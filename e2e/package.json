@@ -26,5 +26,8 @@
     "@wdio/types": "^9.30.1",
     "tsx": "^4.19.2",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.3"
   }
 }
