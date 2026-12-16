@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-grob-detail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+}
+
+.lf-grob-detail h4 {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.lf-grob-detail__fields {
+  display: grid;
+  /* `minmax(0, …)`, not `1fr`: a bare `1fr` track's minimum is its content's min-content width, so
+     a long value row would widen the grid past the card instead of wrapping inside it. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+
+.lf-grob-detail__fields dt {
+  color: var(--color-text-secondary);
+}
+
+.lf-grob-detail__fields dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The interface list flows as text, not as flex items: a flex row gives each name its own column and
+   breaks the names at their hyphens, where text flow keeps each name whole and wraps after a comma. */
+.lf-grob-detail__fields dd.lf-grob-detail__interfaces {
+  display: block;
+}
+
+/* An interface name that opens its catalogue entry. Styled as text with a link
+   affordance rather than as a button: it sits inline in a comma-separated list, and a row of real
+   buttons there would read as a toolbar. */
+.lf-grob-detail__catalog-link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lf-grob-detail__catalog-link:hover,
+.lf-grob-detail__catalog-link:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}

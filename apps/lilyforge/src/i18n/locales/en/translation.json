@@ -1,0 +1,2002 @@
+{
+  "advancedWizard": {
+    "addInstrument": "Add instrument",
+    "buildCounts": "errors {{errors}}, warnings {{warnings}}, {{ms}} ms",
+    "buildStatus": {
+      "failed": "Fails",
+      "not-completed": "Not completed",
+      "succeeded": "Compiles",
+      "succeeded-with-warnings": "Compiles with warnings"
+    },
+    "clef": "Clef",
+    "combine": "Two players",
+    "combinePartCombine": "One shared staff (\\partCombine)",
+    "combineSeparate": "One staff each",
+    "composer": "Composer",
+    "compressRests": "Compress empty bars",
+    "concert": "Sounding (concert)",
+    "count": "Players",
+    "create": "Create project",
+    "default": "default",
+    "details": "Details",
+    "divisi": "Divisi staves",
+    "divisiNone": "None",
+    "doubles": "Doubles",
+    "doublesHint": "Other instruments the player takes up, separated by commas.",
+    "edit": "Edit",
+    "enabled": "Generate",
+    "family": {
+      "brass": "Brass",
+      "keyboards": "Keyboards",
+      "percussion": "Percussion",
+      "plucked": "Plucked strings",
+      "strings": "Strings",
+      "voices": "Voices",
+      "woodwinds": "Woodwinds"
+    },
+    "files": "Files",
+    "filesHeading": "Files ({{number}})",
+    "folderNameInvalid": "A folder name cannot contain / \\ : * ? \" < > |",
+    "groupChecked": "Group selected",
+    "groupKind": {
+      "brace": "Brace",
+      "bracket": "Bracket",
+      "choir": "Choir bracket",
+      "none": "No delimiter",
+      "square": "Square bracket"
+    },
+    "groupKindLabel": "Group delimiter",
+    "groupName": "Group name",
+    "groupRow": "{{kind}}: {{name}}",
+    "groupSiblingsOnly": "Only items at the same level can be grouped together.",
+    "houseStyle": "House style",
+    "houseStyleGenerate": "Generate a style file",
+    "houseStyleInclude": "Include an existing file",
+    "houseStylePath": "Include path",
+    "houseStylePathHint": "Relative to the project folder, or absolute.",
+    "id": "Id",
+    "idHint": "Lowercase letters, digits and hyphens; it names files and variables.",
+    "instrument": "Instrument",
+    "keyMode": "Mode",
+    "keyTonic": "Key",
+    "landscape": "Landscape",
+    "language": "Note names",
+    "layout": "File layout",
+    "layouts": {
+      "per-instrument": "One file per instrument",
+      "shared-music": "One shared music file",
+      "single-file": "A single file"
+    },
+    "lilypondVersion": "LilyPond version",
+    "lilypondVersionHint": "Written in every \\version; {{oldest}} or newer.",
+    "lines": "Lines",
+    "loading": "Loading the instrument catalogue…",
+    "lyrics": "Lyrics",
+    "midi": "MIDI output",
+    "midiInstrument": "MIDI instrument",
+    "moveDown": "Move down",
+    "moveDownNamed": "Move {{name}} down",
+    "moveUp": "Move up",
+    "moveUpNamed": "Move {{name}} up",
+    "name": "Name",
+    "noInstruments": "No instruments yet: add one, or start from a preset.",
+    "none": "None",
+    "notation": "Notation staff above the tablature",
+    "orientation": "Orientation",
+    "paperSize": "Paper size",
+    "part": "Extract a part",
+    "pitchEntries": {
+      "absolute": "Absolute",
+      "fixed": "\\fixed",
+      "relative": "\\relative"
+    },
+    "pitchEntry": "Pitch entry",
+    "portrait": "Portrait",
+    "preset": "Preset",
+    "previewUpdating": "Updating the preview…",
+    "problemCount": "Problems: {{number}}",
+    "problems": "Problems",
+    "problemsHeading": "Errors: {{errors}} · Warnings: {{warnings}}",
+    "remove": "Remove",
+    "removeNamed": "Remove {{name}}",
+    "role": {
+      "part": "part",
+      "score": "full score",
+      "study-score": "study score"
+    },
+    "roleLabel": "Role",
+    "roleSection": "Section",
+    "roleSolo": "Soloist",
+    "saveSpec": "Save the specification as instrumentation.toml",
+    "scoreOrder": "Score order",
+    "scorePitch": "Pitch",
+    "selectToEdit": "Choose Edit on an instrument or a group to change it.",
+    "severity": {
+      "error": "Error",
+      "warning": "Warning"
+    },
+    "shortName": "Short name",
+    "source": "Source",
+    "sourceOf": "Source of {{path}}",
+    "staff": "Staff",
+    "staffClef": "Staff {{number}} clef",
+    "staffSize": "Staff size (pt)",
+    "staffSizeHint": "Empty keeps LilyPond's default of 20.",
+    "staffType": "Staff type",
+    "staffTypes": {
+      "grand": "Grand staff",
+      "percussion": "Percussion",
+      "single": "Single staff",
+      "tablature": "Tablature",
+      "vocal": "Voice"
+    },
+    "startEmpty": "Start empty",
+    "startFromPreset": "Start from preset",
+    "staves": "Staves",
+    "stavesWithPedal": "3 (with a pedal staff)",
+    "stepEnsemble": "Ensemble",
+    "stepReview": "Review and create",
+    "steps": "Project steps",
+    "stepTargets": "Targets and layout",
+    "subtitle": "Subtitle",
+    "target": {
+      "full-score": "Full score",
+      "parts": "Parts",
+      "study-score": "Study score"
+    },
+    "targetsHeading": "Targets",
+    "time": "Time signature",
+    "title": "Title",
+    "transposed": "Written (transposed)",
+    "transposition": "Transposition",
+    "transpositionHint": "In LilyPond's default note names: bes, f, c''. For a transposition, the pitch a written c' sounds.",
+    "tuning": "Tuning",
+    "ungroup": "Ungroup",
+    "ungroupNamed": "Ungroup {{name}}",
+    "validate": "Validate with LilyPond",
+    "validatedWith": "Built with LilyPond {{version}}",
+    "validateHint": "Builds the default score and the first part with the installed LilyPond in a private folder; nothing is written to the destination. Any change cancels it.",
+    "validating": "Building the score and a part…",
+    "validation": "Validation"
+  },
+  "app": {
+    "language": "Language",
+    "title": "LilyForge"
+  },
+  "artifacts": {
+    "allTargets": "All targets",
+    "clean": "Clean…",
+    "cleanConfirm": "Delete",
+    "cleaned": "Output cleaned",
+    "cleanedDetail_one": "1 file, {{size}}",
+    "cleanedDetail_other": "{{count}} files, {{size}}",
+    "cleanMessage_one": "This deletes 1 file, {{size}}, from {{directory}}. Only derived output is removed: your sources stay, and a rebuild produces it again.",
+    "cleanMessage_other": "This deletes {{count}} files, {{size}}, from {{directory}}. Only derived output is removed: your sources stay, and a rebuild produces it all again.",
+    "cleanTitle": "Clean derived output?",
+    "columnBuilt": "Built",
+    "columnDiagnostics": "Problems",
+    "columnKind": "Kind",
+    "columnName": "Artifact",
+    "columnSize": "Size",
+    "columnState": "State",
+    "columnTarget": "Target",
+    "columnToolchain": "LilyPond",
+    "compare": "Compare geometry with…",
+    "compareIncompatible": "These two cannot be compared",
+    "compareIncompatibleHint": "Pick two rendered builds of the same target",
+    "comparePending": "Comparing with {{name}}: choose the second build",
+    "copyPath": "Copy path",
+    "empty": "No artifacts yet",
+    "emptyHint": "Build a target to see its output here",
+    "export": "Export a copy…",
+    "filters": "Artifact filters",
+    "gone": "That file is no longer there. Rebuild the target to produce it again.",
+    "includeSuperseded": "Include superseded",
+    "kind": {
+      "cropped": "Cropped",
+      "log": "Log",
+      "manifest": "Manifest",
+      "midi": "MIDI",
+      "other": "Other",
+      "page": "Page",
+      "performance": "Performance trace",
+      "preview": "Preview",
+      "score": "Score",
+      "trace": "Trace"
+    },
+    "loading": "Loading artifacts…",
+    "openExternally": "Open with system application",
+    "play": "Play",
+    "preview": "Preview in LilyForge",
+    "print": "Print…",
+    "refresh": "Refresh",
+    "reveal": "Reveal in file manager",
+    "rowActions": "Artifact actions",
+    "showLog": "Show this build's log",
+    "state": {
+      "current": "Current",
+      "missing": "Missing",
+      "superseded": "Superseded"
+    },
+    "target": "Target",
+    "truncated": "Showing {{shown}} of {{total}}"
+  },
+  "bridgeError": {
+    "code": {
+      "cancelled": "The request was cancelled.",
+      "internal": "An internal error occurred.",
+      "invalid-request": "The request was malformed.",
+      "message-too-large": "The request or response was too large.",
+      "method-not-found": "That capability is not available yet.",
+      "version-mismatch": "The application and backend protocol versions do not match."
+    }
+  },
+  "build": {
+    "activity": {
+      "cancel": "Cancel build",
+      "label": "Build in progress",
+      "lastTime": "Last time: {{duration}}"
+    },
+    "manager": {
+      "autoBuild": "Auto-build on save",
+      "buildAll": "Build All Targets",
+      "cancel": "Cancel",
+      "error": "Could not start the build: {{message}}",
+      "fallbackUsed": "fallback",
+      "filterTarget": "All targets",
+      "history": {
+        "artifactCount_one": "{{count}} artifact",
+        "artifactCount_other": "{{count}} artifacts",
+        "diagnosticCount_one": "{{count}} diagnostic",
+        "diagnosticCount_other": "{{count}} diagnostics",
+        "empty": "No builds yet",
+        "filter": "Filter",
+        "filterAll": "All",
+        "filterFailed": "Failed",
+        "filterSucceeded": "Succeeded",
+        "title": "History"
+      },
+      "historyTarget": "Target",
+      "manageToolchains": "Manage LilyPond…",
+      "noProject": "No project to build",
+      "profile": "Profile",
+      "queue": {
+        "empty": "Nothing queued",
+        "title": "Queue"
+      },
+      "start": "Start Build",
+      "state": {
+        "queued": "Queued",
+        "running": "Running"
+      },
+      "target": "Target",
+      "targetNone": "No build target",
+      "toolchainDefault": "Project default",
+      "toolchainOverride": "LilyPond for this build"
+    },
+    "output": {
+      "elided_one": "{{count}} line elided",
+      "elided_other": "{{count}} lines elided",
+      "empty": "No build output yet",
+      "filterAll": "All",
+      "level": "Level",
+      "levelErrors": "Errors",
+      "levelWarnings": "Warnings",
+      "noMatches": "No log lines match the filters",
+      "pinnedBuild": "Showing the log of build {{id}}",
+      "search": "Search",
+      "showLatest": "Show the latest",
+      "stream": "Stream",
+      "title": "Output"
+    },
+    "phase": {
+      "converting": "Writing {{format}}",
+      "drawing": "Drawing the systems",
+      "finished": "Finishing",
+      "interpreting": "Interpreting the music",
+      "pageLayout": "Laying out the pages",
+      "parsing": "Reading and interpreting the score",
+      "preprocessing": "Preparing the notation",
+      "queued": "Queued",
+      "starting": "Starting LilyPond"
+    },
+    "problems": {
+      "allSources": "All",
+      "empty": "No problems",
+      "groupBy": "Group by",
+      "groupByFile": "File",
+      "groupBySeverity": "Severity",
+      "noMatches": "No problems match the filters",
+      "severity": "Severity",
+      "severityLabel": {
+        "all": "All",
+        "error": "Errors",
+        "hint": "Hints",
+        "information": "Information",
+        "warning": "Warnings"
+      },
+      "source": "Source"
+    },
+    "status": {
+      "cancelled": "Cancelled",
+      "failed": "Failed",
+      "not-run": "Not run",
+      "succeeded": "Succeeded",
+      "succeeded-with-warnings": "Succeeded with warnings",
+      "timed-out": "Timed out"
+    }
+  },
+  "catalog": {
+    "accepts": "Accepts",
+    "aliases": "Aliases",
+    "allKinds": "Everything",
+    "bundledProperties": "Properties",
+    "class": "Class",
+    "clearScope": "Show all",
+    "columnKind": "Kind",
+    "columnName": "Name",
+    "columnSummary": "Summary",
+    "computed": "computed",
+    "declaredBy": "Declared by",
+    "defaultChild": "Default child",
+    "defaults": "Defaults",
+    "empty": "Nothing matches",
+    "emptyHint": "The catalogue follows the LilyPond this project builds with. Choose one in the Toolchain Manager.",
+    "interfaces": "Interfaces",
+    "kind": "Kind",
+    "kindContext": "Context",
+    "kindGrob": "Grob",
+    "kindInterface": "Interface",
+    "kindProperty": "Property",
+    "loading": "Reading the catalog…",
+    "noDescription": "No description in this installation",
+    "noSelection": "Nothing selected",
+    "noSelectionHint": "Pick an entry to read about it",
+    "onGrobs": "Carried by",
+    "propertyKnown": "In LilyPond {{version}}",
+    "propertyUnknown": "Not in LilyPond {{version}}",
+    "propertyUnknownDetail": "Not listed for this release. It may be a typo, or a property the catalogue does not record. The query runs either way.",
+    "scopedToGrob": "Properties of {{grob}}",
+    "search": "Search the catalog",
+    "searchManuals": "Search the manuals",
+    "searchPlaceholder": "Grob, property, interface or context…",
+    "showAccepted_one": "Show the 1 property it accepts",
+    "showAccepted_other": "Show the {{count}} properties it accepts",
+    "showInCatalog": "In the catalog",
+    "showProperties": "Its properties",
+    "suggestions": "Property suggestions",
+    "truncated": "Showing {{shown}} of {{total}}",
+    "typePredicate": "Type",
+    "unknown": "{{name}} is not in this catalog",
+    "unknownHint": "Nothing by that name in LilyPond {{version}}. It may belong to a different release.",
+    "version": "LilyPond {{version}}",
+    "versionApproximate": "Nearest to {{version}}",
+    "versionApproximateDetail": "No catalog is embedded for the release this project builds with, so this describes the nearest one. Defaults and availability may differ."
+  },
+  "commands": {
+    "keybindings": {
+      "cancel": "Cancel",
+      "conflict": "\"{{key}}\" is already bound to \"{{other}}\". Overwrite it?",
+      "conflictTitle": "Keybinding conflict",
+      "overwrite": "Overwrite",
+      "pressKey": "Press a key…",
+      "reset": "Reset",
+      "unbound": "Unbound"
+    },
+    "notifications": {
+      "openToolchainManager": "Manage LilyPond…"
+    },
+    "palette": {
+      "empty": "No matching commands.",
+      "placeholder": "Type a command…",
+      "results": "Commands",
+      "title": "Command Palette"
+    }
+  },
+  "commandTitles": {
+    "artifacts-clean": "Artifacts: Clean Output",
+    "artifacts-show": "Artifacts: Show Manager",
+    "build-cancel": "Build: Cancel",
+    "build-check": "Build: Check (no artifacts)",
+    "build-start": "Build: Start",
+    "build-toggleWatch": "Build: Toggle Auto-Build on Save",
+    "catalog-lookupAtCursor": "Catalog: Look Up the Word at the Cursor",
+    "catalog-search": "Catalog: Search Grobs and Properties",
+    "docs-openLilyForgeManual": "Documentation: Open LilyForge Manual",
+    "docs-openReference": "Documentation: Open Grob/Property/Context Reference",
+    "docs-search": "Documentation: Search LilyPond Documentation",
+    "docs-showAtCursor": "Documentation: Show for Symbol at Cursor",
+    "editor-reopenClosedTab": "Editor: Reopen Closed Tab",
+    "editor-revert": "File: Revert",
+    "editor-save": "File: Save",
+    "editor-saveAll": "File: Save All",
+    "editor-saveAs": "File: Save As…",
+    "explorer-moveFile": "File: Move…",
+    "explorer-revealActiveFile": "File: Reveal in Project Explorer",
+    "help-copySystemInfo": "Help: Copy System Information",
+    "help-exportDiagnostics": "Help: Export Diagnostic Report…",
+    "help-inspectionTour": "Help: Inspect a Slur",
+    "help-onboarding": "Help: Getting Started",
+    "navigation-back": "Navigate Back",
+    "navigation-forward": "Navigate Forward",
+    "navigation-goToSymbol": "Go to Symbol in Workspace…",
+    "navigation-quickOpen": "Go to File…",
+    "navigation-recentLocations": "Go to Recent Location…",
+    "navigation-showStructure": "Show Outline and Includes",
+    "playback-close": "Playback: Close Session",
+    "playback-playFromCursor": "Playback: Play from Cursor",
+    "playback-playPause": "Playback: Play/Pause",
+    "playback-resume": "Playback: Resume in Latest Build",
+    "playback-stop": "Playback: Stop",
+    "project-close": "Project: Close",
+    "project-editManifest": "Project: Edit lilyforge.toml…",
+    "project-newFromInstrumentation": "Project: New From Instrumentation…",
+    "project-newFromTemplate": "Project: New From Template…",
+    "project-openFile": "Project: Open File",
+    "project-openFolder": "Project: Open Folder",
+    "project-openRecent": "Project: Open Recent",
+    "settings-open": "Settings: Open",
+    "snippets-manage": "Snippets: Manage",
+    "snippets-quickInsert": "Snippets: Quick Insert",
+    "target-buildAll": "Build: Build All Targets",
+    "target-buildCurrent": "Build: Build Current Target",
+    "target-pinPreview": "Preview: Pin to Current Target",
+    "target-select": "Build: Select Target",
+    "themes-install": "Theme: Install from File…",
+    "toolchain-explain": "Toolchain: Why This LilyPond?",
+    "toolchain-manage": "Toolchain: Manage LilyPond Installations…",
+    "toolchain-refresh": "Toolchain: Refresh",
+    "toolchain-rescan": "Toolchain: Rescan for LilyPond",
+    "transform-change-language": "Transform: Change Note-Name Language…",
+    "transform-extract-variable": "Transform: Extract Variable…",
+    "transform-inline-variable": "Transform: Inline Variable…",
+    "transform-join-tied-notes": "Transform: Join Tied Notes",
+    "transform-make-durations-explicit": "Transform: Make Durations Explicit",
+    "transform-move-definition": "Transform: Move Definition to Include…",
+    "transform-remove-redundant-durations": "Transform: Remove Redundant Durations",
+    "transform-respell": "Transform: Respell Pitches…",
+    "transform-scale-durations": "Transform: Scale Durations…",
+    "transform-split-dotted-notes": "Transform: Split Dotted Notes",
+    "transform-to-absolute": "Transform: Convert to Absolute Pitches",
+    "transform-to-relative": "Transform: Convert to \\relative…",
+    "transform-transpose": "Transform: Transpose…",
+    "transform-transpose-interval": "Transform: Transpose by Interval…",
+    "transform-unwrap-tuplet": "Transform: Remove Tuplet",
+    "transform-wrap": "Transform: Wrap in Scaffold…",
+    "transform-wrap-tuplet": "Transform: Wrap in Tuplet…",
+    "updates-check": "Help: Check for Updates…",
+    "workbench-applyPreset-authoring": "Layout: Authoring Layout",
+    "workbench-applyPreset-debugging": "Layout: Debugging Layout",
+    "workbench-applyPreset-inspection": "Layout: Inspection Layout",
+    "workbench-focusPanel-artifacts": "Focus: Artifacts",
+    "workbench-focusPanel-bottomPanel": "Focus: Output",
+    "workbench-focusPanel-buildManager": "Focus: Build",
+    "workbench-focusPanel-catalog": "Focus: Catalog",
+    "workbench-focusPanel-collisions": "Focus: Collisions",
+    "workbench-focusPanel-documentation": "Focus: Documentation",
+    "workbench-focusPanel-editorArea": "Focus: Editor",
+    "workbench-focusPanel-explanation": "Focus: Explanation",
+    "workbench-focusPanel-grobInspector": "Focus: Grob Inspector",
+    "workbench-focusPanel-metadataExplorer": "Focus: Metadata",
+    "workbench-focusPanel-playback": "Focus: Playback",
+    "workbench-focusPanel-previewArea": "Focus: Preview",
+    "workbench-focusPanel-problems": "Focus: Problems",
+    "workbench-focusPanel-schemeConsole": "Focus: Scheme Console",
+    "workbench-focusPanel-search": "Focus: Search",
+    "workbench-focusPanel-sidebar": "Focus: Explorer",
+    "workbench-focusPanel-spacing": "Focus: Spacing",
+    "workbench-focusPanel-structure": "Focus: Structure",
+    "workbench-resetDefaultLayout": "Layout: Reset to Default",
+    "workbench-restoreUserLayout": "Layout: Restore Previous"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "debugger": {
+    "collisions": {
+      "applyFilters": "Apply filters",
+      "axis": {
+        "horizontal": "Horizontal",
+        "vertical": "Vertical"
+      },
+      "columnActions": "Actions",
+      "columnCompleteness": "Completeness",
+      "columnContact": "Contact",
+      "columnKind": "Kind",
+      "columnParticipants": "Participants",
+      "columnPenetration": "Penetration",
+      "columnResponsible": "Responsible",
+      "columnSeverity": "Severity",
+      "contact": {
+        "collision": "Collision",
+        "contact": "Contact",
+        "proximity": "Proximity"
+      },
+      "empty": "Nothing found with these filters",
+      "filterAxis": "Axis",
+      "filterPage": "Page",
+      "filterProximity": "Proximity threshold",
+      "filterSeverity": "Severity",
+      "jumpToGrob": "Inspect {{grob}}",
+      "jumpToSource": "Show {{grob}} in the source",
+      "kind": {
+        "articulationCurve": "Articulation and curve",
+        "dynamicObject": "Dynamic and object",
+        "interStaff": "Between staves",
+        "lyricObject": "Lyric and object",
+        "noteAccidental": "Note and accidental",
+        "noteStem": "Note and stem",
+        "textStaff": "Text and staff"
+      },
+      "loading": "Analysing…",
+      "noInstrumentedData": "Rebuild with inspection to analyse collisions",
+      "noResponsible": "Both participants (no evidence assigns responsibility)",
+      "resultsTable": "Collision findings",
+      "rowActions": "Actions for {{participants}}",
+      "severity": {
+        "any": "Any severity",
+        "high": "High",
+        "info": "Note",
+        "low": "Low",
+        "medium": "Medium"
+      }
+    },
+    "completeness": {
+      "complete": "Complete",
+      "partial": "Partial",
+      "unavailable": "Unavailable",
+      "unsupported": "Unsupported"
+    },
+    "explanation": {
+      "applyCompare": "Compare",
+      "claimsTitle": "Findings",
+      "compareBuildId": "Build id to compare",
+      "copied": "Copied",
+      "copyReport": "Copy report",
+      "empty": "No explanation yet",
+      "evidenceCount_one": "{{count}} piece of evidence",
+      "evidenceCount_other": "{{count}} pieces of evidence",
+      "loading": "Explaining…",
+      "noClaims": "No findings",
+      "noInstrumentedData": "Rebuild with inspection to explain the layout",
+      "noRemedies": "No remedies",
+      "officialDocs": "{{line}} docs",
+      "remediesTitle": "Remedies",
+      "risk": {
+        "high": "High risk",
+        "low": "Low risk",
+        "medium": "Medium risk"
+      },
+      "rule": "Rule",
+      "ruleNamed": "Rule {{rule}}"
+    },
+    "metadata": {
+      "artifactsEmpty": "No artifacts yet",
+      "artifactsTitle": "Artifacts",
+      "contextEmpty": "No explicit \\new or \\context in this file",
+      "contextTitle": "Context hierarchy",
+      "contextUnavailable": "No context tree for the \\version this file declares",
+      "empty": "No metadata yet",
+      "error": "Could not read this file’s metadata",
+      "loading": "Reading metadata…",
+      "noFile": "No file open",
+      "structureEmpty": "No \\header, \\book or \\score in this file",
+      "structureTitle": "Header / book / score structure",
+      "unparseable": "This file could not be read or parsed"
+    },
+    "rebuild": "Rebuild with Inspection",
+    "rebuilding": "Rebuilding…",
+    "scheme": {
+      "breakpointsEmpty": "No matches",
+      "breakpointsHint": "A filter over an already-collected trace from a dedicated debug rebuild, never a live pause inside your own build",
+      "breakpointsRun": "Run",
+      "breakpointsRunning": "Running…",
+      "breakpointsTable": "Breakpoint matches",
+      "breakpointsTitle": "Callback breakpoints",
+      "cancel": "Cancel",
+      "capabilityError": "Could not check this platform's own isolation guarantees: {{error}}",
+      "columnContext": "Context",
+      "columnEnforcedOn": "Enforced on",
+      "columnEventKind": "Event",
+      "columnGrobType": "Grob type",
+      "columnHit": "#",
+      "columnMechanism": "Mechanism",
+      "columnRealBoundary": "Real boundary?",
+      "columnStops": "Stops",
+      "contextPrefix": "Context prefix (/-separated)",
+      "durationAndCompleteness": "{{ms}} ms, completeness: {{kind}}",
+      "evaluate": "Evaluate",
+      "evaluateReason": "Evaluating this Scheme expression",
+      "evaluating": "Evaluating…",
+      "expression": "Scheme expression",
+      "expressionPlaceholder": "(+ 1 2)",
+      "grobType": "Grob type",
+      "hitCount": "Hit count",
+      "isolationTable": "Platform isolation matrix",
+      "isolationTitle": "Platform isolation",
+      "loadingCapability": "Checking this platform's own isolation guarantees…",
+      "noContext": "(no context)",
+      "noValue": "No value (see completeness)",
+      "platform": "Running on: {{os}}",
+      "property": "Property",
+      "realBoundaryNo": "No: {{caveat}}",
+      "realBoundaryYes": "Yes",
+      "resultValue": "Result:",
+      "timeout": "Timeout (seconds)"
+    },
+    "spacing": {
+      "applyFilters": "Apply",
+      "breakTable": "Break candidates",
+      "classes": {
+        "balanced": "balanced",
+        "compressed": "compressed",
+        "loose": "loose",
+        "unknown": "unknown"
+      },
+      "classification": "Classification: {{value}}",
+      "columnActual": "Actual distance",
+      "columnAttached": "Attached",
+      "columnColumn": "Column",
+      "columnIdeal": "Ideal distance",
+      "columnKind": "Kind",
+      "columnKinds": {
+        "musical": "Musical",
+        "nonMusical": "Non-musical"
+      },
+      "columnMinimum": "Minimum distance",
+      "columnPenalty": "Penalty",
+      "columnPermission": "Permission",
+      "columnSelected": "Selected",
+      "compareBuildId": "Build id to compare",
+      "compareRun": "Compare",
+      "compareSummary": "{{added}} added, {{removed}} removed, {{moved}} moved: {{passed}}",
+      "compareTitle": "Before / after comparison",
+      "empty": "No columns with these filters",
+      "filterSystem": "System",
+      "horizontalTable": "Horizontal spacing",
+      "loading": "Analysing…",
+      "mode": "Mode",
+      "modes": {
+        "horizontal": "Horizontal spacing",
+        "lineBreaks": "Line breaks",
+        "pageBreaks": "Page breaks"
+      },
+      "noInstrumentedData": "Rebuild with inspection to analyse spacing",
+      "notObserved": "not observed",
+      "notSelected": "no",
+      "policyFailed": "policy failed",
+      "policyPassed": "policy passed",
+      "selected": "yes"
+    }
+  },
+  "diagnostics": {
+    "copied": "Copied to the clipboard.",
+    "copy": "Copy",
+    "failed": "That did not work: {{reason}}",
+    "gathering": "Gathering…",
+    "includePaths": "Include full paths",
+    "intro": "This is everything the report contains. It stays on this computer unless you copy or save it.",
+    "preview": "Report preview",
+    "save": "Save…",
+    "saved": "Saved as {{name}}.",
+    "title": "Export Diagnostic Report"
+  },
+  "docs": {
+    "allManuals": "Every manual",
+    "back": "Back",
+    "candidates_one": "{{symbol}} is indexed in {{count}} place",
+    "candidates_other": "{{symbol}} is indexed in {{count}} places",
+    "catalogApproximate": "Resolved against catalogue {{version}}, the nearest release this build has",
+    "catalogKind": {
+      "context": "context",
+      "grob": "grob",
+      "interface": "interface",
+      "property": "property"
+    },
+    "contents": "Contents",
+    "contentsOf": "Contents of {{manual}}",
+    "copied": "Example copied",
+    "copyExample": "Copy",
+    "details": "Examples and references for {{title}}",
+    "examples_one": "Example",
+    "examples_other": "Examples ({{count}})",
+    "find": "Find in this page",
+    "findNone": "Nothing on this page matches",
+    "findPlaceholder": "Find in page…",
+    "findResults": "Sections of this page that match",
+    "forward": "Forward",
+    "frameTitle": "{{title}}",
+    "insertExample": "Insert at cursor",
+    "insertUnavailable": "Open a LilyPond file to insert the example",
+    "lilyforgeManual": "LilyForge Manual",
+    "lilyforgeManualTitle": "LilyForge Manual",
+    "manual": "Manual",
+    "matched": {
+      "symbol": "index term",
+      "symbol-prefix": "index term (prefix)",
+      "text": "text",
+      "title": "title",
+      "title-substring": "title (partial)"
+    },
+    "more_one": "{{count}} more: narrow the search to see it",
+    "more_other": "{{count}} more: narrow the search to see them",
+    "noManuals": "No local manuals",
+    "noManualsHint": "Most LilyPond packages do not include the manuals. Download the documentation archive for your release, unpack it, and set documentation.root.",
+    "noMatch": "Nothing in the manuals matches",
+    "nothingOpen": "Nothing open",
+    "nothingOpenHint": "Search the manuals, or press F1 on a LilyPond command",
+    "openReference": "Open reference",
+    "referenceKind": "{{name}} ({{kind}})",
+    "referencePage": "{{name}} (Internals Reference)",
+    "references": "Internals Reference",
+    "results": "Search results",
+    "root": "Documentation release",
+    "rootOption": "LilyPond {{version}} ({{path}})",
+    "search": "Search the manuals",
+    "searchPlaceholder": "polyphony, \\relative, time signature…",
+    "searchPrompt": "Type to search the manuals",
+    "version": "LilyPond {{version}}",
+    "versionUnstated": "unstated"
+  },
+  "editor": {
+    "closeDirty": {
+      "cancel": "Cancel",
+      "discard": "Discard changes",
+      "message": "{{file}} has unsaved changes. Discard them and close the tab?",
+      "title": "Discard unsaved changes?"
+    },
+    "encoding": {
+      "lineEnding": "Line ending"
+    },
+    "externalChange": {
+      "keepMine": "Keep mine",
+      "message": "{{file}} was changed by another program, and this tab has unsaved changes. Reload it from disk (discarding your changes) or keep your version (overwriting the change on disk)?",
+      "reload": "Reload",
+      "title": "File changed on disk"
+    },
+    "group": {
+      "empty": "No file open in this group",
+      "emptyHint": "Pick a file in the Project Explorer, or open one from the Command Palette."
+    },
+    "save": {
+      "failed": "Could not save {{file}}"
+    },
+    "split": {
+      "add": "Split editor",
+      "remove": "Close split",
+      "toggleDirection": "Toggle split direction"
+    },
+    "tabs": {
+      "close": "Close {{file}}"
+    },
+    "transformAction": "Transform…"
+  },
+  "errorBoundary": {
+    "genericMessage": "This part of LilyForge hit an unexpected error and could not continue.",
+    "retry": "Try again",
+    "title": "Something went wrong"
+  },
+  "explorer": {
+    "buildEntry": "Build {{file}}",
+    "cancel": "Cancel",
+    "copyPath": "Copy path",
+    "create": "Create",
+    "delete": "Delete",
+    "deleteMessage": "Delete {{file}}? This cannot be undone.",
+    "deleteTitle": "Delete file?",
+    "emptyHint": "Open a folder or a .ly file to start working on a score.",
+    "entryPoint": "Entry point",
+    "filter": "Filter files",
+    "move": "Move…",
+    "newFile": "New file",
+    "newFolder": "New folder",
+    "pathLabel": "Path",
+    "rename": "Rename",
+    "reveal": "Show in file manager",
+    "rowActions": "File actions",
+    "vcsStatus": {
+      "conflicted": "Conflicted",
+      "modified": "Modified",
+      "staged": "Staged",
+      "untracked": "Untracked"
+    }
+  },
+  "grob": {
+    "source": {
+      "borrowed": "{{grob}} is not written in the source: showing the related {{via}}",
+      "none": "{{grob}} has no place in the source"
+    }
+  },
+  "grobInspector": {
+    "applyFilters": "Apply filters",
+    "columnContext": "Context",
+    "columnKind": "Type",
+    "columnPage": "Page",
+    "columnSelect": "Select",
+    "compare": "Compare",
+    "fieldCauseEngraver": "Caused by",
+    "fieldExtentX": "Extent (X)",
+    "fieldExtentY": "Extent (Y)",
+    "fieldInterfaces": "Interfaces",
+    "fieldKind": "Type",
+    "fieldPage": "Page",
+    "fieldPieces": "Pieces",
+    "fieldSystem": "System",
+    "fieldXParent": "X-parent",
+    "fieldYParent": "Y-parent",
+    "filterByInterface": "Filter by interface",
+    "filterByKind": "Filter by type",
+    "jumpToSource": "Jump to source",
+    "loading": "Querying…",
+    "loadingDetail": "Loading…",
+    "noInstrumentedData": "Rebuild with inspection to browse grobs",
+    "none": "None",
+    "noSelection": "Select a grob to inspect it",
+    "range": "{{min}} .. {{max}}",
+    "rebuilding": "Rebuilding…",
+    "rebuildWithInspection": "Rebuild with Inspection",
+    "resultsTable": "Grob query results",
+    "selectGrob": "Select {{label}}",
+    "unattached": "(unattached)",
+    "unknown": "Unknown"
+  },
+  "manifest": {
+    "addEntry": "Add an entry point",
+    "addItem": "Add",
+    "addOption": "Add an option",
+    "addProfile": "Add a profile",
+    "composer": "Composer",
+    "conflict": "The file changed on disk since this form was opened, so the save was refused.",
+    "defaultProfile": "Default profile",
+    "degraded": "Written by a newer LilyForge",
+    "degradedDetail": "Keys this build does not model are preserved exactly as they are; the ones shown here are the ones it understands.",
+    "description": "Description",
+    "discard": "Discard changes",
+    "editAsToml": "Edit as TOML",
+    "entriesDescription": "Files that can be compiled on their own. Exactly one is the default.",
+    "entryName": "Display name",
+    "entryPath": "Path",
+    "entryRole": "Output role",
+    "entryRoleDescription": "Setting a role raises the manifest's format version; leaving every role unset keeps the file readable by older builds.",
+    "exclude": "Excluded paths",
+    "excludeDescription": "Globs LilyForge should not treat as project files.",
+    "includeHidden": "Include hidden files",
+    "includePaths": "Include paths",
+    "includePathsDescription": "Directories passed to LilyPond as -I, relative to the project root.",
+    "isDefaultEntry": "Default",
+    "lilypondVersion": "Required version",
+    "lilypondVersionDescription": "newest, an exact version such as 2.26.0, or a floor such as >=2.24.",
+    "listItem": "{{label}} {{index}}",
+    "loading": "Reading the manifest…",
+    "makeDefaultEntry": "Make default",
+    "name": "Name",
+    "nameDescription": "Used wherever LilyForge names this project. Not the score's title.",
+    "noDefaultProfile": "Not set",
+    "optionFlag": "On/off",
+    "optionKind": "Value type",
+    "optionName": "Option",
+    "optionNumber": "Number",
+    "optionText": "Text",
+    "optionUnsupported": "This value has a shape this form does not edit. It is left exactly as the file has it.",
+    "optionValue": "Value",
+    "outputDir": "Output directory",
+    "outputDirDescription": "Where builds write, relative to the project root.",
+    "profileBackend": "Backend",
+    "profileBackendDescription": "Leave empty to let LilyPond choose.",
+    "profileFormats": "Output formats",
+    "profileFormatsDescription": "For example svg or pdf.",
+    "profileName": "Profile name",
+    "profileOptions": "LilyPond -d options",
+    "profileOptionsDescription": "Whatever the installed LilyPond accepts. LilyForge does not check these; the build does.",
+    "profilesDescription": "Named build settings. A profile's own formats and options override the defaults.",
+    "projectTitle": "Title",
+    "raisesVersion": "Saving raises the format version to {{version}}",
+    "raisesVersionDetail": "A key you have set needs a newer manifest format. Older LilyForge builds will not read the file after this save.",
+    "removeItem": "Remove",
+    "removeProfile": "Remove this profile",
+    "requirementDetail": "Checked against the installation this project currently resolves to. Change it in the Toolchain Manager.",
+    "requirementMet": "The active LilyPond {{version}} satisfies this",
+    "requirementUnmet": "The active LilyPond {{version}} does not satisfy this",
+    "reread": "Re-read the file",
+    "rolePart": "Part",
+    "roleScore": "Full score",
+    "roleStudyScore": "Study score",
+    "roleUnset": "Not set",
+    "save": "Save",
+    "sectionBuild": "Build",
+    "sectionEntries": "Entry points",
+    "sectionFiles": "Files",
+    "sectionProfiles": "Build profiles",
+    "sectionProject": "Project",
+    "sectionToolchain": "LilyPond",
+    "synthetic": "No lilyforge.toml yet",
+    "syntheticDetail": "These values are LilyForge's defaults for this directory. Saving writes a real file for the first time.",
+    "tags": "Tags",
+    "tagsDescription": "Free-form labels, for your own organisation.",
+    "title": "Project settings (lilyforge.toml)"
+  },
+  "navigation": {
+    "breadcrumbs": {
+      "label": "Breadcrumbs"
+    },
+    "include": {
+      "cycle": "cycle",
+      "cycleCount_one": "{{count}} include cycle in this project",
+      "cycleCount_other": "{{count}} include cycles in this project",
+      "empty": "No include tree",
+      "emptyHint": "Open a project with an entry point to see what it includes.",
+      "repeated": "already shown",
+      "system": "LilyPond data tree",
+      "title": "Includes",
+      "unresolved": "not found"
+    },
+    "kind": {
+      "grob": "Grob",
+      "preview": "Preview page"
+    },
+    "line": "Line",
+    "outline": {
+      "empty": "No outline for this file",
+      "emptyHint": "Open a LilyPond file to see its assignments, books, scores and contexts.",
+      "title": "Outline"
+    },
+    "quickOpen": {
+      "empty": "Nothing matches",
+      "filePlaceholder": "Go to file (@ symbols, ~ recent locations)",
+      "recentPlaceholder": "Recent locations",
+      "results": "Results",
+      "symbolPlaceholder": "Go to symbol in workspace",
+      "title": "Go to"
+    }
+  },
+  "newProjectWizard": {
+    "cancel": "Cancel",
+    "chooseFolder": "Choose folder…",
+    "composer": "Composer",
+    "create": "Create",
+    "creating": "Creating…",
+    "instrument": "Instrument",
+    "loadingTemplates": "Loading templates…",
+    "mode": "Project kind",
+    "modeCustom": "Custom instrumentation",
+    "modeTemplate": "Template",
+    "parentDirectory": "Parent directory",
+    "projectName": "Project folder name",
+    "template": "Template",
+    "title": "New Project",
+    "titleField": "Title"
+  },
+  "notices": {
+    "buildCheckFailed": "Could not run the check build",
+    "buildStartFailed": "Could not start the build",
+    "closeProjectFailed": "Could not close the project",
+    "exported": "Exported",
+    "exportFailed": "Could not export the file",
+    "noClosedTabs": "No closed tabs to reopen",
+    "openedForPrinting": "Opened for printing",
+    "openedForPrintingHint": "LilyForge hands the file to the application your system uses for it; print from there.",
+    "openFailed": "Could not open the file",
+    "openProjectFailed": "Could not open {{path}}",
+    "printOpenFailed": "Could not open the file to print",
+    "revealFailed": "Could not show the file",
+    "revertFailed": "Could not revert the file",
+    "saveAllFailed": "Some files could not be saved",
+    "saveCopyFailed": "Could not save a copy",
+    "saveFailed": "Could not save the file"
+  },
+  "notifications": {
+    "buildFinished": "Build {{status}}",
+    "copyDetails": "Copy details",
+    "history": {
+      "button_one": "Notifications ({{count}})",
+      "button_other": "Notifications ({{count}})",
+      "clear": "Clear history",
+      "empty": "Nothing yet.",
+      "title": "Notification history"
+    }
+  },
+  "onboarding": {
+    "bodyBuild": "Output goes to the project's output directory. The Artifacts panel lists every file with the target, profile and LilyPond that produced it, and the preview shows the pages.",
+    "bodyProfile": "A build target is an entry point plus a profile. The Build Manager is where you pick both; Why this LilyPond? shows which installation each layer of your configuration asks for, and which one won.",
+    "bodyProject": "A project is a folder. LilyForge reads what is in it: a lilyforge.toml if there is one, and the .ly files either way.",
+    "bodyTargets": "An entry point is a file that compiles on its own, such as a full score or a part. LilyForge infers them; in the project settings you name them, give them a role and choose the default.",
+    "bodyToolchain": "LilyForge engraves with the LilyPond you already have installed and never downloads one. The Toolchain Manager shows what it found, why it refused anything, and lets you point at an installation yourself. Editing and navigating work without LilyPond.",
+    "done": "Done",
+    "dontShowAgain": "Don't show this again",
+    "editorOnly": "Continue without LilyPond",
+    "inspectionTour": "Inspect a slur",
+    "intro": "Five things, in order. You can leave at any point and come back from Help: Getting Started.",
+    "later": "Later",
+    "newFromTemplate": "Start from a template",
+    "nextStep": "Next step",
+    "openBuildManager": "Open the Build Manager",
+    "openFolder": "Open a folder",
+    "openToolchainManager": "Open the Toolchain Manager",
+    "reviewEntries": "Review the entry points",
+    "runFirstBuild": "Build now",
+    "showArtifacts": "Show where output goes",
+    "stepBuild": "Run the first build",
+    "stepProfile": "Choose what to build with",
+    "stepProject": "Open or create a project",
+    "stepTargets": "Check the entry points",
+    "stepToolchain": "Find LilyPond",
+    "targetsFound_one": "1 build target found",
+    "targetsFound_other": "{{count}} build targets found",
+    "targetsNone": "No build target yet. Open a project with a .ly file in it.",
+    "title": "Getting started with LilyForge",
+    "todo": "Not yet",
+    "whyThisLilyPond": "Why this LilyPond?"
+  },
+  "overlay": {
+    "hoverInfo": "Grob info on hover",
+    "layer": {
+      "extents": "Extents",
+      "parentage": "Parentage",
+      "references": "References",
+      "skylines": "Skylines"
+    },
+    "legend": {
+      "title": "Overlay layers"
+    }
+  },
+  "overrideGenerator": {
+    "apply": "Apply",
+    "applyAnyway": "Apply anyway (unverified)",
+    "applyFailed": "Could not apply the edit. If the source changed, save it and generate a new proposal.",
+    "diffTitle": "Proposed change",
+    "false": "false",
+    "intent": {
+      "context-definition": "Context definition",
+      "context-remainder": "Context (remainder)",
+      "single-moment": "Single moment",
+      "single-object": "Single object"
+    },
+    "intentLabel": "Scope",
+    "propose": "Propose",
+    "proposeFailed": "Could not propose an override: no safe insertion point, or no inspection data for this build.",
+    "title": "Override property",
+    "true": "true",
+    "valueKind": {
+      "bool": "Boolean",
+      "number": "Number",
+      "str": "String",
+      "symbol": "Symbol"
+    },
+    "valueKindLabel": "Value type",
+    "valueLabel": "Value",
+    "verification": {
+      "failed": "Verification failed: the target did not reach its value, or a protected grob changed.",
+      "inconclusive": "Verification could not confirm the target's post-edit value.",
+      "notRun": "Not verified yet.",
+      "passed": "Verified: the target reached its desired value.",
+      "unavailable": "Verification could not run."
+    },
+    "verify": "Verify",
+    "verifyFailed": "Could not verify: the request returned no result.",
+    "verifying": "Verifying: rebuilding the score with the change…"
+  },
+  "playback": {
+    "bar": "Bar",
+    "beat": "Beat",
+    "close": "Close",
+    "deviceLost": "Output device lost. Close and reopen to continue.",
+    "empty": "No MIDI file for this target yet",
+    "emptyHint": "Add a \\midi block to the \\score and build. With a performance trace, playback also follows the source.",
+    "following": {
+      "ambiguous": "Following: ambiguous",
+      "coverage": "{{mapped}} of {{total}} notes mapped to their source",
+      "exact": "Following: exact",
+      "partial": "Following: partial",
+      "unavailable": "Following: unavailable"
+    },
+    "interpretation": {
+      "asWritten": "As written",
+      "heading": "What you hear",
+      "interpreted": "Interpreted",
+      "notice": {
+        "asWritten": "The MIDI as the score is written: articulations sound; slurs, ornaments, tremolos, glissandi and fermatas do not",
+        "interpreted": "LilyPond’s interpretation, with slurs, ornaments, tremolos, glissandi and fermatas. Repeats are unfolded, so it lasts longer than the page."
+      },
+      "switching": "Build this score in the other reading",
+      "switchToAsWritten": "Play as written",
+      "switchToInterpreted": "Play LilyPond's interpretation"
+    },
+    "meter": "Meter",
+    "mute": "Mute {{name}}",
+    "open": "Open {{name}}",
+    "output": "Output: {{device}}",
+    "pause": "Pause",
+    "play": "Play",
+    "position": "Bar {{bar}}, beat {{beat}} · {{signature}} · ♩ = {{tempo}}",
+    "rebuildWithFollowing": "Rebuild with following",
+    "refused": {
+      "deviceNotFound": "The chosen output is not connected. Choose another in Settings.",
+      "noArtifact": "This build wrote no MIDI file",
+      "noOutput": "No audio device or MIDI port available",
+      "other": "Playback could not start: {{message}}",
+      "unsupported": "This MIDI file cannot be played: {{message}}"
+    },
+    "remap": {
+      "anchor": "Resumed at the note you were hearing",
+      "anchorNearest": "That note sounds more than once; resumed at the nearest occurrence",
+      "nearestVerified": "Note not found; resumed at the nearest earlier exact moment",
+      "start": "No earlier exact moment; resumed from the start"
+    },
+    "resume": "Resume in the new build",
+    "seek": "Position",
+    "solo": "Solo {{name}}",
+    "speed": "Speed",
+    "stale": {
+      "newerBuild": "A newer build exists: this is no longer the current source",
+      "sourceEdited": "Source edited since this build: this is no longer the current source"
+    },
+    "stop": "Stop",
+    "tempo": "Tempo",
+    "tracks": "Tracks",
+    "trackUnnamed": "Track {{index}}",
+    "transport": "Transport",
+    "voice": {
+      "external": "external synthesizer",
+      "fallback": "SoundFont not used",
+      "proofreading": "proofreading voice",
+      "soundFont": "SoundFont {{name}}"
+    },
+    "volume": "Volume"
+  },
+  "preview": {
+    "contextMenu": {
+      "goToSource": "Go to source",
+      "inspectGrob": "Inspect {{label}}",
+      "label": "Score actions",
+      "moreGrobs_one": "{{count}} more grob here, in the Grob Inspector",
+      "moreGrobs_other": "{{count}} more grobs here, in the Grob Inspector",
+      "noGrobs": "No grob data here: build with inspection",
+      "openInspector": "Open Grob Inspector",
+      "searching": "Looking for grobs…"
+    },
+    "hover": {
+      "cause": "Cause",
+      "context": "Context",
+      "hint": "Right-click to inspect",
+      "label": "Grob under the pointer",
+      "moment": "Moment",
+      "moreGrobs_one": "{{count}} more grob here",
+      "moreGrobs_other": "{{count}} more grobs here",
+      "system": "System"
+    },
+    "layout": {
+      "continuous": "Continuous",
+      "group": "Layout",
+      "single": "Single page"
+    },
+    "noBuild": "No build with score output yet",
+    "noBuildHint": "Run a build to see the engraved score here",
+    "page": {
+      "group": "Page",
+      "indicator": "{{page}} / {{total}}",
+      "next": "Next page",
+      "previous": "Previous page",
+      "region": "Score pages"
+    },
+    "pin": "Pin",
+    "sync": "Sync with editor",
+    "unavailable": "This page is no longer available. Rebuild to view it.",
+    "zoom": {
+      "fitPage": "Fit page",
+      "fitWidth": "Fit width",
+      "free": "Free",
+      "group": "Zoom",
+      "in": "Zoom in",
+      "out": "Zoom out"
+    }
+  },
+  "project": {
+    "empty": {
+      "hint": "LilyForge opens a folder as a project, or a single .ly file on its own.",
+      "message": "No project open",
+      "openFile": "Open File…",
+      "openFolder": "Open Folder…"
+    },
+    "openRecent": {
+      "empty": "No recent projects",
+      "title": "Open Recent"
+    },
+    "switch": {
+      "cancel": "Cancel",
+      "closeMessage": "You have unsaved changes. Discard them and close this project?",
+      "discard": "Discard changes",
+      "openMessage": "You have unsaved changes. Discard them and open a different project?",
+      "title": "Discard unsaved changes?"
+    }
+  },
+  "propertyViewer": {
+    "chainUnresolved": "Cause unresolved: no candidate is uniquely supported",
+    "classificationComputed": "Computed",
+    "classificationDefault": "Default",
+    "classificationModified": "Modified",
+    "collectingTrace": "Collecting trace evidence…",
+    "disposition": {
+      "applied": "Applied",
+      "differentTarget": "Different target",
+      "expired": "Expired",
+      "observedButNonCausal": "Observed, not causal",
+      "outOfScope": "Out of scope",
+      "reverted": "Reverted",
+      "superseded": "Superseded",
+      "unresolved": "Unresolved",
+      "wrongContext": "Wrong context"
+    },
+    "getTraceEvidence": "Get trace evidence",
+    "isWinner": "Winner",
+    "jumpToSource": "Jump to source",
+    "loadingChain": "Loading provenance…",
+    "lookupClear": "Clear",
+    "lookupDescription": "Dot-separated, like color or bound-details.left.text. Works even when the table above is empty.",
+    "lookupHeading": "Provenance for {{property}}",
+    "lookupLabel": "Trace a property by name",
+    "lookupPlaceholder": "color",
+    "lookupSubmit": "Trace provenance",
+    "noChain": "No provenance available",
+    "noProperties": "No property snapshot for this build. You can still trace or override a property by name below.",
+    "observedValue": "Observed value",
+    "origin": {
+      "builtinDefault": "Built-in default",
+      "contextSet": "Context setting",
+      "engraverAssigned": "Assigned by an engraver",
+      "grobCreated": "Grob created",
+      "once": "Once",
+      "override": "Override",
+      "propertyObserved": "Property observed",
+      "revert": "Revert",
+      "tweak": "Tweak"
+    },
+    "propertyActions": "Actions",
+    "propertyClassification": "Classification",
+    "propertyName": "Property"
+  },
+  "recovery": {
+    "actionFailed": "Recovery action failed",
+    "close": "Continue to LilyForge",
+    "compareClose": "Hide comparison",
+    "compareDisk": "On disk",
+    "compareDiskUnavailable": "Open this entry's original project to compare it with the file on disk.",
+    "compareLabel": "Recovered text compared with disk",
+    "compareOpen": "Compare with disk",
+    "compareRecovered": "Recovered",
+    "confirmDiscard": "Confirm discard",
+    "defer": "Decide later",
+    "discard": "Discard",
+    "entries": "Protected unsaved buffers",
+    "explanation": "Recovered text is never written over a project file automatically. Restore opens a dirty editor buffer; saving remains an explicit action.",
+    "export": "Save recovered copy as…",
+    "noEntries": "No unsaved buffers require recovery.",
+    "openProjectFirst": "Open the entry's original project before restoring, or export a recovered copy.",
+    "protectionError": "Recovery storage is unavailable: {{error}}",
+    "relationship": {
+      "changed": "Disk changed: compare before saving",
+      "inaccessible": "Disk file is inaccessible",
+      "missing": "Disk file is missing",
+      "unchanged": "Disk is unchanged"
+    },
+    "reset": {
+      "cancel": "Cancel",
+      "completeTitle": "Local application state reset",
+      "confirm": "Reset the listed state",
+      "nothing": "No resettable local state currently exists.",
+      "open": "Reset local application state…",
+      "preserved": "Recovery entries and every user project are preserved.",
+      "previewExplanation": "Only the exact application-owned paths below will be removed.",
+      "previewTitle": "Preview local state reset",
+      "resources": {
+        "cache": "Cached build and toolchain data",
+        "recentProjects": "Recent projects list",
+        "settings": "User settings",
+        "trustedProjects": "Projects you marked as trusted"
+      },
+      "restartRequired": "Restart LilyForge to complete the reset."
+    },
+    "restore": "Restore as dirty buffer",
+    "safeModeActive": "Safe Mode is active: automatic session restoration and nonessential caches are disabled.",
+    "shutdownFailedMessage": "LilyForge stayed open because it could not finish protecting unsaved changes.",
+    "shutdownFailedTitle": "Could not finish a safe shutdown",
+    "shutdownTimedOutMessage": "LilyForge closed before it could confirm every change was protected. Recovery Centre will open next time you start LilyForge.",
+    "shutdownTimedOutTitle": "Closed without finishing a safe shutdown",
+    "startInSafeMode": "Start in Safe Mode",
+    "suggestSafeMode_one": "LilyForge has closed unexpectedly {{count}} time in a row. Safe Mode skips automatic session restoration and nonessential caches while keeping your protected buffers, so it can help break this pattern.",
+    "suggestSafeMode_other": "LilyForge has closed unexpectedly {{count}} times in a row. Safe Mode skips automatic session restoration and nonessential caches while keeping your protected buffers, so it can help break this pattern.",
+    "title": "Recovery Centre",
+    "unprotectedTitle": "Unsaved changes are not protected"
+  },
+  "search": {
+    "applied_one": "Replaced in {{count}} file",
+    "applied_other": "Replaced in {{count}} files",
+    "apply": "Replace",
+    "applying": "Replacing…",
+    "caseSensitive": "Case-sensitive",
+    "empty": "No matches",
+    "error": "Search failed",
+    "noQuery": "Type some text and press Search",
+    "query": "Search",
+    "queryPlaceholder": "Search the workspace…",
+    "regex": "Regex",
+    "regexError": "Not a valid regular expression: {{error}}",
+    "replacement": "Replace with",
+    "replacementPlaceholder": "Replacement text",
+    "resultsTitle": "Search results",
+    "saveBeforeReplace": "Save modified files and search again before replacing",
+    "search": "Search",
+    "searching": "Searching…",
+    "staleResults": "Results are out of date. Search again before replacing.",
+    "truncated": "First 1000 matches shown: narrow the search to see the rest",
+    "undo": "Undo replace",
+    "undoing": "Undoing…",
+    "undone": "Replacement undone"
+  },
+  "settings": {
+    "applies": {
+      "nextBuild": "Next build",
+      "restartApplication": "Restart LilyForge",
+      "restartProject": "Reopen project"
+    },
+    "categories": {
+      "advanced": {
+        "description": "Diagnostics and internal behaviour. Rarely worth changing.",
+        "label": "Advanced"
+      },
+      "appearance": {
+        "description": "The colour theme and the language of the interface.",
+        "label": "Appearance"
+      },
+      "build": {
+        "description": "When LilyForge builds, and how.",
+        "label": "Build"
+      },
+      "documentation": {
+        "description": "Where the LilyPond manuals are.",
+        "label": "Documentation"
+      },
+      "editor": {
+        "description": "How LilyPond source is written and read.",
+        "label": "Editor"
+      },
+      "keybindings": {
+        "description": "The keyboard shortcut of every command. Select one and press the new combination.",
+        "label": "Keyboard shortcuts"
+      },
+      "lilypond": {
+        "description": "Which LilyPond executable builds this layer, and each target.",
+        "label": "LilyPond"
+      },
+      "other": {
+        "description": "Settings this version of the dialog has no place for yet, shown as the configuration file names them.",
+        "label": "Other"
+      },
+      "playback": {
+        "description": "MIDI proofreading: the output, the sound and the starting speed.",
+        "label": "Playback"
+      },
+      "updates": {
+        "description": "Whether and where LilyForge looks for a newer version. It never checks unless asked.",
+        "label": "Updates"
+      }
+    },
+    "categoriesLabel": "Settings categories",
+    "device": {
+      "absent": "{{id}} (not connected)",
+      "systemDefault": "System default"
+    },
+    "fields": {
+      "autoBuild": {
+        "help": "Saving a file queues a preview build.",
+        "label": "Build on save"
+      },
+      "backend": {
+        "help": "The built-in synthesizer needs no MIDI port.",
+        "label": "Output"
+      },
+      "binary": {
+        "help": "An absolute path. Empty uses the LilyPond found on this computer.",
+        "label": "LilyPond executable"
+      },
+      "channel": {
+        "help": "Beta also offers betas and release candidates.",
+        "label": "Channel"
+      },
+      "checkOnStartup": {
+        "help": "Look for a newer version each time LilyForge starts. Nothing is downloaded without asking.",
+        "label": "Check at startup"
+      },
+      "debounce": {
+        "help": "Waits for a burst of file changes to finish before reacting.",
+        "label": "Wait after a change"
+      },
+      "device": {
+        "help": "An audio device for the synthesizer, or a port for MIDI output.",
+        "label": "Device"
+      },
+      "docsRoot": {
+        "help": "An unpacked documentation archive. Searched before the installation's own manuals.",
+        "label": "Manuals folder"
+      },
+      "fontFamily": {
+        "help": "The fonts installed on this computer. None is downloaded or bundled.",
+        "label": "Font"
+      },
+      "fontLigatures": {
+        "help": "Draws sequences such as -> as one glyph, in fonts that have them.",
+        "label": "Ligatures"
+      },
+      "fontSize": {
+        "help": "Line spacing follows the size.",
+        "label": "Font size"
+      },
+      "inlayHints": {
+        "help": "Onset, absolute pitch inside \\relative and unwritten duration, beside each note. On a Mac, Ctrl+Alt is Ctrl+Option.",
+        "label": "Inlay hints"
+      },
+      "locale": {
+        "help": "Applied at once.",
+        "label": "Interface language"
+      },
+      "logFile": {
+        "help": "An absolute path. Empty logs only to the console.",
+        "label": "Log file"
+      },
+      "logFormat": {
+        "label": "Log format"
+      },
+      "logLevel": {
+        "label": "Log level"
+      },
+      "minimap": {
+        "help": "A miniature of the file beside the scroll bar.",
+        "label": "Minimap"
+      },
+      "positionEncoding": {
+        "help": "How columns are counted in positions exchanged with the language server.",
+        "label": "Column encoding"
+      },
+      "profile": {
+        "help": "The build profile when nothing else chooses one.",
+        "label": "Default profile",
+        "placeholder": "From the project"
+      },
+      "queueCapacity": {
+        "help": "Beyond this many pending batches, changes are dropped and reported.",
+        "label": "Change queue"
+      },
+      "renderWhitespace": {
+        "help": "Draws spaces and tabs everywhere, not only in a selection.",
+        "label": "Show whitespace"
+      },
+      "soundfont": {
+        "help": "A SoundFont 2 file (.sf2) to play with instead of the proofreading voice.",
+        "label": "SoundFont"
+      },
+      "speed": {
+        "help": "The speed a playback session starts at.",
+        "label": "Starting speed"
+      },
+      "tabSize": {
+        "help": "Spaces per indentation level.",
+        "label": "Indentation"
+      },
+      "targets": {
+        "help": "A target can build with a different LilyPond than the rest of the project.",
+        "label": "Target bindings"
+      },
+      "theme": {
+        "help": "Applied at once to the whole workbench.",
+        "label": "Colour theme"
+      },
+      "volume": {
+        "help": "Applies to the session playing now. The transport sets it for one session only.",
+        "label": "Volume"
+      },
+      "wordWrap": {
+        "help": "Wraps lines wider than the editor.",
+        "label": "Wrap long lines"
+      }
+    },
+    "font": {
+      "default": "Workbench default",
+      "filter": "Filter fonts",
+      "ligatures": "ligatures",
+      "loading": "Looking for installed fonts…",
+      "none": "No font matches.",
+      "notInstalled": "“{{name}}” is not installed on this computer: the editor uses its default font.",
+      "notMonospaced": "“{{name}}” is not monospaced: indentation will not line up.",
+      "preview": "Preview",
+      "previewComment": "Brahms, op. 118 no. 2, bar 23",
+      "proportional": "proportional",
+      "refresh": "Refresh",
+      "showAll": "All fonts"
+    },
+    "hasChanges": "Contains changed settings",
+    "loading": "Loading settings…",
+    "modified": "Modified",
+    "noResults": "No setting matches.",
+    "options": {
+      "backend": {
+        "midiPort": "MIDI port",
+        "synthesizer": "Synthesizer"
+      },
+      "inlayHints": {
+        "off": "Never",
+        "on": "Always",
+        "whilePressed": "While Ctrl+Alt is held"
+      },
+      "logFormat": {
+        "compact": "Compact",
+        "pretty": "Readable"
+      },
+      "logLevel": {
+        "debug": "Debug",
+        "error": "Errors",
+        "info": "Information",
+        "off": "Off",
+        "trace": "Trace",
+        "warn": "Warnings"
+      },
+      "updateChannel": {
+        "beta": "Beta",
+        "stable": "Stable"
+      }
+    },
+    "path": {
+      "browse": "Browse…",
+      "none": "Not set"
+    },
+    "rejected": "That value was rejected.",
+    "resetNamed": "Reset {{name}}",
+    "resultCount_one": "{{count}} setting",
+    "resultCount_other": "{{count}} settings",
+    "results": "Results for “{{query}}”",
+    "scope": "Applies to",
+    "scopeUser": "This computer",
+    "scopeUserHint": "Every project on this computer",
+    "scopeWorkspace": "This project",
+    "scopeWorkspaceHint": "Only this project",
+    "search": "Search settings",
+    "sections": {
+      "building": "Building",
+      "display": "Display",
+      "executable": "Executable",
+      "fileSystem": "File system",
+      "font": "Font",
+      "language": "Language",
+      "languageServer": "Language server",
+      "logging": "Logging",
+      "manuals": "Manuals",
+      "output": "Output",
+      "perTarget": "Per target",
+      "session": "Session",
+      "text": "Text",
+      "theme": "Theme",
+      "uncatalogued": "Uncatalogued",
+      "updateChecking": "Update checking"
+    },
+    "setForSession": "Set for this session",
+    "setForUser": "Set for this computer",
+    "setForWorkspace": "Set for this project",
+    "targets": {
+      "binary": "Executable",
+      "manage": "Manage LilyPond…",
+      "none": "No target has its own LilyPond.",
+      "target": "Target"
+    },
+    "title": "Settings",
+    "units": {
+      "milliseconds": "ms",
+      "points": "pt"
+    }
+  },
+  "shell": {
+    "artifacts": {
+      "title": "Artifacts"
+    },
+    "bottomPanel": {
+      "output": {
+        "title": "Output"
+      },
+      "problems": {
+        "title": "Problems"
+      }
+    },
+    "buildManager": {
+      "title": "Build"
+    },
+    "catalog": {
+      "title": "Catalog"
+    },
+    "collisions": {
+      "title": "Collisions"
+    },
+    "documentation": {
+      "title": "Documentation"
+    },
+    "editorArea": {
+      "title": "Editor"
+    },
+    "explanation": {
+      "title": "Explanation"
+    },
+    "grobInspector": {
+      "title": "Grob Inspector"
+    },
+    "layout": {
+      "restoredDefault": "Panel layout could not be restored; showing the default layout."
+    },
+    "metadataExplorer": {
+      "title": "Metadata"
+    },
+    "navRail": {
+      "group": {
+        "authoring": "Authoring",
+        "debugging": "Debugging",
+        "inspection": "Inspection",
+        "project": "Project"
+      },
+      "label": "Workbench"
+    },
+    "playback": {
+      "title": "Playback"
+    },
+    "previewArea": {
+      "title": "Preview"
+    },
+    "schemeConsole": {
+      "title": "Scheme Console"
+    },
+    "search": {
+      "title": "Search"
+    },
+    "sidebar": {
+      "placeholder": "No project open",
+      "title": "Explorer"
+    },
+    "spacing": {
+      "title": "Spacing"
+    },
+    "statusBar": {
+      "encoding": {
+        "unknown": "—"
+      },
+      "target": {
+        "announce": "Build {{status}}: {{name}}",
+        "building": "{{name}}: building",
+        "idle": "{{name}}",
+        "label": "Build target: {{name}}",
+        "none": "No target",
+        "queued": "{{name}}: queued",
+        "select": "Build target"
+      },
+      "toolchain": {
+        "error": "LilyPond check failed",
+        "label": "LilyPond {{version}}",
+        "loading": "Checking for LilyPond…",
+        "manage": "Manage LilyPond installations",
+        "none": "No LilyPond found"
+      },
+      "vcs": {
+        "clean": "working tree clean",
+        "dirty": "working tree has uncommitted changes"
+      },
+      "workbenchLayout": {
+        "authoring": "Authoring",
+        "debugging": "Debugging",
+        "inspection": "Inspection",
+        "label": "Layout",
+        "reset": "Reset to default",
+        "restore": "Restore previous"
+      }
+    },
+    "structure": {
+      "title": "Structure"
+    }
+  },
+  "snippets": {
+    "all": "All",
+    "body": "Snippet body",
+    "copyToScope": "Copy to scope",
+    "delete": "Delete",
+    "description": "Description",
+    "destinationScope": "Destination scope",
+    "duplicate": "Duplicate",
+    "enabled": "Enabled",
+    "exportScope": "Export scope",
+    "followUp": {
+      "catalog": "Open catalog",
+      "label": "Authoring follow-up",
+      "none": "None",
+      "override-generator": "Open Override Generator"
+    },
+    "groups": {
+      "articulations-dynamics": "Articulations and dynamics",
+      "contexts-voices": "Contexts and voices",
+      "layout-overrides": "Layout and overrides",
+      "spanners": "Spanners",
+      "structure": "Clefs, keys, time and tuplets",
+      "text": "Text scaffolds"
+    },
+    "id": "Stable ID",
+    "import": "Import",
+    "insert": "Insert",
+    "manager": {
+      "list": "Snippets",
+      "title": "Snippet Manager",
+      "truncated": "Showing {{shown}} of {{total}}. Refine the search to see the rest."
+    },
+    "mode": "Mode",
+    "modes": {
+      "chordmode": "Chord mode",
+      "lyrics": "Lyrics",
+      "markup": "Markup",
+      "music": "Music",
+      "scheme": "Scheme",
+      "top-level": "Top level"
+    },
+    "new": "New",
+    "newDescription": "Describe when this snippet is useful",
+    "newTitle": "New snippet",
+    "noEditor": "Open a LilyPond editor before inserting a snippet.",
+    "preview": "Insertion preview",
+    "quickGroups": "Quick Insert groups",
+    "quickInsert": "Quick Insert",
+    "quickTruncated": "Showing the first {{shown}} of {{total}} in this group. Find the rest in the Snippet Manager.",
+    "recovered": "An invalid snippet file was quarantined and an empty scope was recovered.",
+    "save": "Save",
+    "scope": "Scope",
+    "scopes": {
+      "builtin": "Built-in",
+      "project": "Project",
+      "user": "User",
+      "workspace": "Workspace"
+    },
+    "search": "Search snippets",
+    "shadowed": "Shadowed",
+    "tabstops": "Placeholder order",
+    "tags": "Tags",
+    "title": "Title",
+    "version": "LilyPond version constraint",
+    "versionFilter": "LilyPond version"
+  },
+  "theme": {
+    "dark": "Dark",
+    "highContrast": "High contrast",
+    "label": "Theme",
+    "light": "Light",
+    "system": "Follow the system"
+  },
+  "themes": {
+    "by": "by {{author}}",
+    "hint": "A LilyForge theme file (.json). Installing a theme with the same id updates it.",
+    "install": "Install theme…",
+    "installed": "Theme “{{name}}” installed",
+    "installedHeading": "Installed themes",
+    "installFailed": "The theme could not be installed",
+    "listFailed": "The installed themes could not be read.",
+    "missing": "The theme “{{id}}” is not installed; its base theme is shown instead.",
+    "none": "No themes installed.",
+    "remove": "Remove",
+    "removeFailed": "The theme could not be removed",
+    "removeMessage": "The theme is deleted from LilyForge's themes folder. The file you installed it from is not touched.",
+    "removeTitle": "Remove “{{name}}”?",
+    "updated": "Theme “{{name}}” updated"
+  },
+  "toolchain": {
+    "compatibility": {
+      "compatible": "Compatible",
+      "missing": "Missing: {{options}}",
+      "newer": "Newer than {{required}}",
+      "older": "{{found}} is older than {{required}}",
+      "unknown": "No project open"
+    },
+    "manager": {
+      "add": "Add an installation…",
+      "binary": "Executable",
+      "boundAt": "Bound at {{scope}}",
+      "busy": "Working…",
+      "clearBinding": "Clear",
+      "datadir": "Data tree",
+      "discoveryDefault": "Default",
+      "error": "Something went wrong: {{message}}",
+      "escapeHatch": "Or point LilyForge at an installation with the {{variable}} environment variable.",
+      "fallbackNote": "Nothing binds this project to an installation; this is automatic discovery's choice.",
+      "fingerprint": "Fingerprint",
+      "fingerprintValue": "{{size}} bytes",
+      "forget": "Forget",
+      "foundVia": "Found via",
+      "guile": "Guile",
+      "installed": "Installed",
+      "none": "No LilyPond {{version}} or later was found on this {{platform}}.",
+      "notReported": "not reported",
+      "registered": "Registered by you",
+      "registeredAs": "Registered as",
+      "rejected": "Considered and refused",
+      "rescan": "Rescan",
+      "title": "LilyPond Toolchain Manager",
+      "unresolved": "Named and not found",
+      "unresolvedWarning": "A binding names a path that is not there, so this is a fallback rather than the installation that was asked for.",
+      "useForProject": "Use for this project",
+      "useForUser": "Use everywhere",
+      "validate": "Revalidate",
+      "validated": "Last validated",
+      "version": "LilyPond {{version}}",
+      "why": "Why this LilyPond? (needs {{requirement}})"
+    },
+    "outcome": {
+      "incompatible": "Found but incompatible",
+      "not-configured": "Not set",
+      "not-reached": "Not reached",
+      "selected": "Selected",
+      "unresolved": "Named and not found"
+    },
+    "validated": {
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago",
+      "hours_one": "{{count}} hour ago",
+      "hours_other": "{{count}} hours ago",
+      "justNow": "just now",
+      "minutes_one": "{{count}} minute ago",
+      "minutes_other": "{{count}} minutes ago"
+    }
+  },
+  "transform": {
+    "apply": "Apply",
+    "applyInconclusive": "Apply without full verification",
+    "applyRefused": {
+      "not-applicable": "This plan cannot be applied.",
+      "stale": "{{path}} changed since the preview; preview again.",
+      "stale-dependency": "{{path}}, which this transformation read, changed since the preview; preview again.",
+      "write-refused": "{{path}} could not be written."
+    },
+    "assumptions": "Assumptions",
+    "check": "Check syntax",
+    "checkClean": "{{path}}: no new syntax errors",
+    "checkIntroduced_one": "{{path}}: {{count}} new syntax error",
+    "checkIntroduced_other": "{{path}}: {{count}} new syntax errors",
+    "checkStale": "The sources changed since the preview; preview again before checking.",
+    "choices": {
+      "context": "New context",
+      "flats": "Flats",
+      "relative": "\\relative",
+      "repeat": "\\repeat",
+      "sharps": "Sharps",
+      "simplest": "Simplest",
+      "tag": "\\tag",
+      "times": "\\times",
+      "transpose": "\\transpose",
+      "tuplet": "\\tuplet",
+      "voice": "New voice"
+    },
+    "database": {
+      "entry-directive": "Read as LilyPond {{version}}, the release {{entry}} declares.",
+      "newest-embedded": "Read as LilyPond {{version}}, the newest release LilyForge knows: {{entry}} declares no \\version and no LilyPond is active.",
+      "toolchain": "Read as LilyPond {{version}}, the active installation: {{entry}} declares no \\version."
+    },
+    "databaseApproximate": "{{requested}} is not a release LilyForge knows, so the nearest one is used.",
+    "hints": {
+      "count": "A whole number",
+      "interval": "e.g. M3, -m2, P8",
+      "name": "Letters only",
+      "path": "Relative to this file, ending in .ly or .ily",
+      "pitch": "As written in the document's language, e.g. c' or es,",
+      "ratio": "e.g. 3/2 or 2",
+      "text": ""
+    },
+    "loading": "Loading the transformations…",
+    "mismatch": "{{root}}, event {{event}}: expected {{expected}}, found {{found}}",
+    "operation": "Transformation",
+    "operations": {
+      "change-language": "Change note-name language",
+      "extract-variable": "Extract variable",
+      "inline-variable": "Inline variable",
+      "join-tied-notes": "Join tied notes into dotted notes",
+      "make-durations-explicit": "Make durations explicit",
+      "move-definition": "Move definition to an included file",
+      "remove-redundant-durations": "Remove redundant durations",
+      "respell": "Respell pitches",
+      "scale-durations": "Scale durations",
+      "split-dotted-notes": "Split dotted notes into tied notes",
+      "to-absolute": "Convert to absolute pitches",
+      "to-relative": "Convert to \\relative",
+      "transpose": "Transpose from one pitch to another",
+      "transpose-interval": "Transpose by an interval",
+      "unwrap-tuplet": "Remove a tuplet",
+      "wrap": "Wrap in a scaffold",
+      "wrap-tuplet": "Wrap in a tuplet"
+    },
+    "parameters": {
+      "context": "Context",
+      "count": "Repeat count",
+      "factor": "Factor",
+      "form": "Command",
+      "from": "From",
+      "include": "Include path",
+      "interval": "Interval",
+      "kind": "Repeat kind",
+      "language": "Language",
+      "name": "Name",
+      "policy": "Spelling",
+      "ratio": "Ratio",
+      "reference": "Reference pitch",
+      "remove-definition": "Remove the definition",
+      "scaffold": "Scaffold",
+      "to": "To"
+    },
+    "planFailed": "The transformation could not be planned.",
+    "planning": "Planning and verifying…",
+    "preview": "Preview",
+    "problem": {
+      "choice": "Choose one of the options",
+      "count": "Not a whole number",
+      "interval": "Not an interval name",
+      "name": "Letters only",
+      "path": "Must end in .ly, .ily or .lyi",
+      "pitch": "Not a pitch",
+      "ratio": "Not a ratio",
+      "required": "Required"
+    },
+    "refusals": {
+      "ambiguous-semantics": "Meaning cannot be established",
+      "invalid-parameter": "Invalid parameter",
+      "not-project-owned": "Outside the project",
+      "nothing-to-change": "Nothing to change",
+      "stale-base": "Document changed",
+      "unsupported-syntax": "Unsupported selection"
+    },
+    "targets": {
+      "cursor": "Applies to the construct at the cursor.",
+      "document": "Applies to the whole document.",
+      "selection": "Applies to the selected music."
+    },
+    "title": "Transform",
+    "verification": {
+      "failed": "Verification failed: not applied",
+      "inconclusive_one": "Inconclusive: {{count}} event compared",
+      "inconclusive_other": "Inconclusive: {{count}} events compared",
+      "not-claimed": "Changes the music deliberately",
+      "verified_one": "Verified: {{count}} event re-analysed",
+      "verified_other": "Verified: {{count}} events re-analysed"
+    },
+    "writeFailed": "{{path}} could not be written.",
+    "writeRestored": "Every file is as it was before; nothing was applied.",
+    "writeUnrestored": "These files could not be restored and must be checked: {{paths}}"
+  },
+  "tree": {
+    "collapse": "Collapse",
+    "drag": "Move {{name}}",
+    "expand": "Expand"
+  },
+  "trust": {
+    "body": "This project is not marked trusted yet. “{{reason}}” runs code from this project on your machine. Proceed only if you trust its source.",
+    "cancel": "Cancel",
+    "confirm": "Trust and proceed",
+    "title": "Confirm untrusted project"
+  },
+  "updates": {
+    "available": "LilyForge {{version}} is available",
+    "channels": {
+      "beta": "beta",
+      "stable": "stable"
+    },
+    "checkAgain": "Check again",
+    "checkFailed": "The update check did not complete.",
+    "checking": "Checking for updates…",
+    "current": "This is the newest version on your update channel.",
+    "downloading": "Downloading… {{done}} MB",
+    "downloadingOf": "Downloading… {{done}} of {{total}} MB",
+    "install": "Install",
+    "installed": "LilyForge {{version}} is installed. Quit and reopen LilyForge to start using it; open work is saved first, as on every quit.",
+    "installFailed": "The update was not installed.",
+    "installing": "Verifying and installing…",
+    "offer": "LilyForge {{version}} is available on the {{channel}} channel. You have {{current}}.",
+    "published": "Published {{date}}",
+    "show": "Show",
+    "signed": "The package is checked against LilyForge's signing key before anything is installed.",
+    "title": "Check for Updates",
+    "unchanged": "The installed version is unchanged."
+  }
+}

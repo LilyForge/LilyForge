@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-diagnostics__modal {
+  width: min(52rem, 92vw);
+}
+
+.lf-diagnostics__preview {
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  margin: var(--space-2) 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-family-mono);
+}
+
+.lf-diagnostics__status {
+  min-height: 1.25em;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.lf-diagnostics__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}

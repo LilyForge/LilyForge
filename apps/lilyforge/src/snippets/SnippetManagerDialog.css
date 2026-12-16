@@ -1,0 +1,17 @@
+.lf-snippet-manager__modal { width: min(1100px, 94vw); height: min(820px, 92vh); }
+.lf-snippet-manager { display: grid; grid-template-columns: minmax(240px, 0.7fr) minmax(420px, 1.5fr); min-height: 0; gap: var(--space-4); padding: var(--space-4); }
+.lf-snippet-manager__browser, .lf-snippet-manager__editor { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--space-3); }
+.lf-snippet-manager__filters, .lf-snippet-manager__row, .lf-snippet-manager__checks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.lf-snippet-manager__toolbar, .lf-snippet-manager__actions { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.lf-snippet-manager__list { list-style: none; padding: 0; margin: 0; overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.lf-snippet-manager__list button { width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-bottom: 1px solid var(--color-border); background: transparent; color: inherit; text-align: left; display: grid; gap: 2px; }
+.lf-snippet-manager__list button:hover, .lf-snippet-manager__list button:focus-visible { background: var(--color-element-hover); }
+.lf-snippet-manager__list small { color: var(--color-text-secondary); }
+.lf-snippet-manager__truncated { margin: 0; color: var(--color-text-secondary); }
+.lf-snippet-manager__checks fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-md); display: grid; gap: var(--space-1); }
+.lf-snippet-manager__preview { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3); }
+.lf-snippet-manager__preview h3 { margin-top: 0; }
+.lf-snippet-manager__preview pre { white-space: pre-wrap; }
+.lf-snippet-manager__spacer { flex: 1; }
+.lf-snippet-manager__error, .lf-snippet-manager__recovery { color: var(--color-warning-text); }
+@media (max-width: 760px) { .lf-snippet-manager { grid-template-columns: 1fr; } }

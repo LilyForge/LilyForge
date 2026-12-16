@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-editor-overflow.monaco-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: transparent;
+}
+
+.lf-editor-overflow .overflowingContentWidgets > *,
+.lf-editor-overflow .overflowingOverlayWidgets > * {
+  pointer-events: auto;
+}
+
+/* Monaco owns placement, resizing, scrolling and keyboard interaction. These rules style the
+ * existing Markdown widget; the Rust language server supplies its content and hierarchy. */
+.monaco-editor .monaco-resizable-hover {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-2);
+}
+
+.monaco-editor .monaco-hover {
+  font-family: var(--font-family-ui);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+.monaco-editor .monaco-hover .markdown-hover > .hover-contents:not(.code-hover-contents) {
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 14px 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.monaco-editor .monaco-hover .hover-contents h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+}
+
+.monaco-editor .monaco-hover .hover-contents h3 code {
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.monaco-editor .monaco-hover .hover-contents h3 + p {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.monaco-editor .monaco-hover .hover-contents h3 + p em {
+  font-style: normal;
+}
+
+.monaco-editor .monaco-hover .hover-contents p {
+  margin: 8px 0;
+}
+
+.monaco-editor .monaco-hover .hover-contents code {
+  font-family: var(--font-family-mono);
+  font-size: 0.95em;
+  background: var(--color-element-hover);
+  border-radius: var(--radius-sm);
+}
+
+.monaco-editor .monaco-hover .hover-contents hr {
+  min-width: 0;
+  margin: 12px 0 10px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.monaco-editor .monaco-hover .hover-contents hr + p {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.monaco-editor .monaco-hover .hover-contents a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.monaco-editor .monaco-hover .hover-contents a:hover {
+  color: var(--color-accent-hover);
+}
+
+.monaco-editor .monaco-hover .hover-contents a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

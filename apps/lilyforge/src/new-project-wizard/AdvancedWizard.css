@@ -1,0 +1,133 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-new-project-wizard__modal--custom {
+  width: min(1100px, calc(100vw - 2 * var(--space-6)));
+}
+
+.lf-advanced-wizard,
+.lf-advanced-wizard__step,
+.lf-advanced-wizard__editor,
+.lf-advanced-wizard__validation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.lf-advanced-wizard h3,
+.lf-advanced-wizard h4 {
+  margin: 0;
+}
+
+.lf-advanced-wizard__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.lf-advanced-wizard__columns {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.lf-advanced-wizard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-2) var(--space-3);
+  align-items: end;
+}
+
+.lf-advanced-wizard__targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+}
+
+.lf-advanced-wizard__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lf-advanced-wizard__rows,
+.lf-advanced-wizard__problems,
+.lf-advanced-wizard__builds,
+.lf-advanced-wizard__targets-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lf-advanced-wizard__score-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.lf-advanced-wizard__score-row.is-selected {
+  background: var(--color-element-selected);
+}
+
+.lf-advanced-wizard__row-actions {
+  margin-inline-start: auto;
+  display: inline-flex;
+}
+
+.lf-advanced-wizard__order,
+.lf-advanced-wizard__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 28rem;
+  overflow: auto;
+}
+
+.lf-advanced-wizard__source pre {
+  margin: 0;
+  max-height: 28rem;
+  overflow: auto;
+  padding: var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  white-space: pre;
+}
+
+.lf-advanced-wizard__problems .is-error {
+  color: var(--color-danger-text);
+}
+
+.lf-advanced-wizard code {
+  font-family: var(--font-family-mono);
+  font-size: 0.95em;
+}
+
+.lf-advanced-wizard__hint {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.lf-advanced-wizard__error {
+  margin: 0;
+  color: var(--color-danger-text);
+}
+
+.lf-advanced-wizard__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * The status bar is chrome, not a banner. It previously painted itself `--color-accent` edge to
+ * edge — a full-width, fully-saturated band under every panel, which made the single least
+ * important region of the window its loudest one and forced every control inside it to be
+ * restyled against an accent ground. It now reads as the outermost, quietest step of the surface
+ * ramp (`themes/*.css`): the window-chrome surface, a hairline against the panels above it, and
+ * secondary-weight text. Colour in here is reserved for the one thing that earns it — the
+ * toolchain state dot.
+ */
+
+.lf-status-bar {
+  height: var(--statusbar-height);
+  flex: none;
+  background: var(--color-surface-app);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-2xs);
+  /* The status bar is the one region whose contents must never reflow the window: a long
+     toolchain path or a translated label grows the *item*, never the bar. */
+  overflow: hidden;
+}
+
+.lf-status-bar__row {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-1);
+  gap: var(--space-1);
+}
+
+/* Every item is the same 20px hit target with the same hover affordance, whether it is a plain
+   label, a menu trigger or a select — so the bar reads as one strip of controls rather than as
+   text with widgets dropped into it. Non-interactive items opt out of the hover below by having
+   no interactive child; `:has()` is what distinguishes them without a second class name. */
+.lf-status-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 1.25rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-status-bar__item:has(button):hover,
+.lf-status-bar__item:has([role='button']):hover {
+  background: var(--color-element-hover);
+}
+
+.lf-status-bar__activity {
+  /* The clock is the point of this item: a narrow window shortens its neighbours instead. */
+  flex-shrink: 0;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.lf-status-bar__activity-bar {
+  width: 3rem;
+  flex: none;
+}
+
+.lf-status-bar__spacer {
+  flex: 1;
+  min-width: var(--space-4);
+}
+
+/* The toolchain state, as a state: a 6px dot whose colour is the only colour in the bar, plus the
+   version string. Colour is never the sole carrier — the adjacent text says the same thing — so
+   this stays legible in the high-contrast theme and to a colour-blind reader alike. */
+.lf-status-bar__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--color-text-disabled);
+}
+
+.lf-status-bar__item[data-status='ready'] .lf-status-bar__dot {
+  background: var(--color-success);
+}
+
+.lf-status-bar__item[data-status='error'] .lf-status-bar__dot {
+  background: var(--color-danger);
+}
+
+.lf-status-bar__item[data-status='loading'] .lf-status-bar__dot {
+  background: var(--color-warning);
+}
+
+/*
+ * Status-bar controls are borderless by construction. `Select`/`Menu` render their own bordered,
+ * 28px trigger — correct inside a form, wrong inside a 26px strip — so the whole family is
+ * flattened here in one rule rather than each switcher shipping its own override (which is how
+ * the theme and locale switchers previously ended up with two near-identical blocks of CSS).
+ */
+.lf-status-bar .lf-select__trigger,
+.lf-status-bar .lf-menu__trigger,
+.lf-status-bar .lf-button {
+  height: 1.25rem;
+  min-height: 0;
+  padding: 0 var(--space-1);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-regular);
+}
+
+.lf-status-bar .lf-select__trigger[data-hovered='true'],
+.lf-status-bar .lf-menu__trigger[data-hovered='true'],
+.lf-status-bar .lf-button[data-hovered='true'] {
+  background: var(--color-element-hover);
+}
+
+.lf-status-bar .lf-select__chevron {
+  width: 12px;
+  height: 12px;
+  color: var(--color-text-tertiary);
+}
+
+.lf-status-bar .lf-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+/*
+ * "Theme  Dark   Language  English" is a settings row, not a status bar — the visible field labels
+ * doubled the width of both switchers and told the user something the value itself already says.
+ * They are hidden visually and kept in the accessibility tree (the standard clip technique, not
+ * `display: none`, which would remove the `Select`'s accessible name outright).
+ */
+.lf-status-bar .lf-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lf-status-bar__icon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--color-text-tertiary);
+}
+
+/* A status-bar item that is a real control. Sized to the bar
+   rather than to a form: the point is that it is clickable and focusable, not that it looks like a
+   button sitting in a toolbar. */
+.lf-status-bar__button {
+  height: auto;
+  min-height: 0;
+  padding: 0 var(--space-1);
+  font-size: inherit;
+  color: inherit;
+}
+
+/* The pin marker beside a pinned preview target. Paired with a label everywhere it appears, so it
+   is never the only thing carrying the meaning. */
+.lf-status-bar__pin {
+  margin-left: var(--space-1);
+  font-size: var(--font-size-2xs);
+}

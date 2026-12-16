@@ -1,0 +1,124 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.lf-field__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+}
+
+.lf-input__shell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lf-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height-md);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-panel);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.lf-input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+.lf-input[data-focused='true'] {
+  border-color: var(--color-focus-ring);
+}
+
+.lf-input[data-disabled='true'] {
+  opacity: 0.5;
+}
+
+/*
+ * The `bare` variant: a filter/search box that belongs to a panel header rather than to a form.
+ * The label is kept for assistive technology and taken off screen (the standard clip technique,
+ * not `display: none`, which would remove the field's accessible name outright), the border and
+ * fill come off, and a leading icon carries the affordance instead. The whole shell — not just the
+ * input — is what lights up on focus, so the icon does not look detached from the field it belongs
+ * to.
+ */
+.lf-field--bare .lf-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * A faint recessed fill at rest, not a fully invisible box. "Borderless" was taken literally at
+ * first and the field became unfindable the moment it sat in a toolbar beside other controls
+ * rather than alone: the Collisions filter strip showed two fields as nothing but dim placeholder
+ * text floating between two buttons, with no way to tell where either one could be clicked. The
+ * fill is the quietest thing that still says "this is a field" — one step below the surface it
+ * sits on, no border, no shadow.
+ */
+.lf-field--bare .lf-input__shell {
+  height: var(--control-height-md);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: var(--color-surface-sunken);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-field--bare:hover .lf-input__shell {
+  background: var(--color-element-hover);
+}
+
+.lf-field--bare .lf-input__shell:focus-within {
+  background: var(--color-surface-content);
+  border-color: var(--color-focus-ring);
+}
+
+.lf-field--bare .lf-input {
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.lf-field--bare .lf-input:focus,
+.lf-field--bare .lf-input[data-focused='true'] {
+  outline: none;
+  border-color: transparent;
+}
+
+.lf-input__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex: none;
+  color: var(--color-text-tertiary);
+}
+
+.lf-field__description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-field__error {
+  font-size: var(--font-size-xs);
+  color: var(--color-danger-text);
+}

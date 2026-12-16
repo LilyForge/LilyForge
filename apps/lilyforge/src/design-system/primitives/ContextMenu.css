@@ -1,0 +1,10 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The zero-size anchor `ContextMenu.tsx` positions the popover against. `position: fixed` because
+   the coordinates it carries are the pointer event's own *client* coordinates — the same frame
+   `Popover`'s collision detection works in — so no scroll offset ever has to be added to them. */
+.lf-context-menu__anchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+}

@@ -1,0 +1,71 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-preview-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lf-preview-panel__toolbar {
+  display: flex;
+  align-items: center;
+  /* Glyph controls keep this to one row at any usual pane width; a very narrow pane wraps whole
+     groups rather than clipping one. */
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+}
+
+.lf-preview-panel__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Sync and the overlay legend sit at the far edge: they change what is drawn on the page, not how
+   the page is laid out. */
+.lf-preview-panel__end {
+  margin-left: auto;
+}
+
+.lf-preview-panel__toolbar .lf-segmented__option {
+  padding: 0 var(--space-2);
+}
+
+.lf-preview-panel__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lf-preview-panel__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.lf-preview-panel__zoom-label,
+.lf-preview-panel__page-label {
+  min-width: 3.5ch;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-preview-panel__popover {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+  padding: var(--space-2);
+}
+
+/* The room left under the toolbar, for the empty state to centre itself in. */
+.lf-preview-panel__empty {
+  flex: 1;
+  min-height: 0;
+}

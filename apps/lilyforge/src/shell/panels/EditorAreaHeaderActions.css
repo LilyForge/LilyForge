@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Sits inside dockview's `.dv-right-actions-container`, which is the full height of the tab strip
+   — the controls centre in it rather than sitting on its baseline. */
+.lf-editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 100%;
+  padding-right: var(--space-1);
+  color: var(--color-text-tertiary);
+}

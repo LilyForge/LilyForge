@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * High-contrast theme. Not "dark theme with brighter borders" — every text/surface pair here
+ * targets WCAG AAA (7:1) rather than merely clearing AA, and border tokens are deliberately
+ * near-white so a panel edge is never conveyed by a subtle shadow alone. The project's
+ * phase-8 vision names accessibility a first-class target; the debugger audits it, this is the
+ * foundation it audits.
+ */
+
+:root[data-theme='high-contrast'] {
+  /* The surface *ordering* the other two themes use (content deepest, chrome furthest) collapses
+     here by design: at AAA there is no room for a three-step neutral ramp, so region boundaries are
+     carried entirely by `--color-border`'s near-white line rather than by a fill difference. The
+     content surface is still declared as its own token so no component has to special-case this
+     theme — it simply resolves to the same black. */
+  --color-surface-content: #000000;
+  --color-surface-app: #000000;
+  --color-surface-panel: #000000;
+  --color-surface-raised: #0d0d0d;
+  --color-surface-sunken: #000000;
+  --color-surface-overlay: rgb(0 0 0 / 0.75);
+
+  /* Loud enough to be a state change on a pure-black ground, which the other themes' 6-8% values
+     would not be. */
+  --color-element-hover: rgb(255 255 255 / 0.22);
+  --color-element-active: rgb(255 255 255 / 0.34);
+  --color-element-selected: rgb(255 255 255 / 0.28);
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #ffffff;
+  --color-text-tertiary: #ffffff;
+  --color-text-disabled: #b3b3b3;
+  --color-text-on-accent: #000000;
+
+  --color-border: #ffffff;
+  --color-border-variant: #ffffff;
+  --color-border-strong: #ffffff;
+
+  --color-accent: #66d9ff;
+  --color-accent-hover: #99e6ff;
+  --color-accent-active: #cceffe;
+  --color-focus-ring: #ffff00;
+
+  --color-danger: #ff6b6b;
+  --color-danger-text: #ffb3b3;
+  --color-danger-surface: #330000;
+  --color-warning: #ffd166;
+  --color-warning-text: #ffe4a3;
+  --color-warning-surface: #332600;
+  --color-success: #7fffb3;
+  --color-success-text: #b3ffd4;
+  --color-success-surface: #002b12;
+  --color-accent-surface: #002733;
+
+  --color-evidence-inferred: #d9c2ff;
+  --color-evidence-inferred-text: #e9dcff;
+  --color-evidence-inferred-surface: #1a0033;
+  --color-evidence-unresolved: #cccccc;
+  --color-evidence-unresolved-text: #ffffff;
+  --color-evidence-unresolved-surface: #1a1a1a;
+  --color-evidence-proposed: #99f2ff;
+  --color-evidence-proposed-text: #ccfbff;
+  --color-evidence-proposed-surface: #002326;
+
+  /* At AAA the palette narrows to what stays legible on pure black; the distinctions that survive
+     are hue, not lightness. */
+  --color-syntax-comment: #cccccc;
+  --color-syntax-string: #8fff8f;
+  --color-syntax-number: #ffd166;
+  --color-syntax-keyword: #e0b3ff;
+  --color-syntax-variable: #ffffff;
+  --color-syntax-punctuation: #ffffff;
+
+  --color-scrollbar-thumb: #ffffff;
+  --color-scrollbar-thumb-hover: #ffffff;
+
+  --shadow-color: rgb(0 0 0 / 0.8);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,465 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-playback {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--color-surface-panel);
+}
+
+.lf-playback__toolbar {
+  flex-wrap: wrap;
+}
+
+/* ---- the transport deck ----------------------------------------------------------------------- */
+
+/*
+ * One raised strip: the controls and the readouts on one line, the position slider under them
+ * spanning the full width. Everything is aligned to the centre line of the play button, and the
+ * readouts are tabular so nothing shifts while the numbers run.
+ */
+.lf-transport {
+  container-type: inline-size;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: var(--color-surface-raised);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-transport__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.lf-transport__buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* The one action the panel is for: a round button a size above the chrome around it. */
+.lf-transport__play.lf-button--icon {
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  border-radius: var(--radius-full);
+}
+
+.lf-transport__play svg {
+  fill: currentColor;
+}
+
+.lf-transport__buttons .lf-button--ghost svg {
+  fill: currentColor;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.lf-transport__clock {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-family: var(--font-family-mono);
+  white-space: nowrap;
+}
+
+.lf-transport__now {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+}
+
+.lf-transport__duration {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.lf-transport__readout {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  margin: 0;
+  border: 1px solid var(--color-border-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+
+.lf-transport__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 3rem;
+  padding: 0.125rem var(--space-2);
+}
+
+.lf-transport__cell + .lf-transport__cell {
+  border-left: 1px solid var(--color-border-variant);
+}
+
+.lf-transport__cell dt {
+  font-size: var(--font-size-2xs);
+  line-height: 1.2;
+}
+
+.lf-transport__cell dd {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.lf-transport__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+/* A narrow dock keeps the controls on one line and gives up readouts instead, least needed first:
+   the tempo and meter, then the bar and beat, then the duration. Clipped rather than
+   `display: none`, so a screen reader still reads every value. */
+@container (max-width: 36rem) {
+  .lf-transport__cell:nth-child(n + 3) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-width: 26rem) {
+  .lf-transport__readout {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+  }
+}
+
+@container (max-width: 18rem) {
+  .lf-transport__duration {
+    display: none;
+  }
+}
+
+/* ---- volume ---------------------------------------------------------------------------------- */
+
+.lf-volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-2);
+}
+
+.lf-volume__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-text-tertiary);
+  flex: none;
+}
+
+.lf-volume__track {
+  position: relative;
+  width: 5.5rem;
+  height: 1rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.lf-volume__track::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 2px) 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border-variant);
+}
+
+.lf-volume__fill {
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 0;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-tertiary);
+  pointer-events: none;
+}
+
+.lf-volume__thumb {
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  border: 2px solid var(--color-text-secondary);
+  box-shadow: var(--elevation-1);
+}
+
+.lf-volume__thumb[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lf-volume__value {
+  min-width: 3.25rem;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A narrow dock keeps the volume as a slider alone, a shorter one, and closes up the row so the
+   readouts that stay keep their whole labels. */
+@container (max-width: 36rem) {
+  .lf-volume__value {
+    display: none;
+  }
+
+  .lf-volume__track {
+    width: 3.5rem;
+  }
+
+  .lf-transport__row {
+    gap: var(--space-2);
+  }
+}
+
+/* ---- the position slider ---------------------------------------------------------------------- */
+
+.lf-seek {
+  width: 100%;
+}
+
+.lf-seek__track {
+  position: relative;
+  height: 1rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.lf-seek[data-disabled='true'] .lf-seek__track {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.lf-seek__rail,
+.lf-seek__fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 4px;
+  border-radius: var(--radius-full);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.lf-seek__rail {
+  right: 0;
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border-variant);
+}
+
+.lf-seek__fill {
+  background: var(--color-accent);
+}
+
+.lf-seek__thumb {
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+}
+
+/* The visible dot is drawn inside the thumb's fixed box, so growing it on hover never moves the box
+   react-aria positions. */
+.lf-seek__thumb::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--elevation-1);
+  transition: inset var(--duration-fast) var(--easing-standard);
+}
+
+.lf-seek__track:hover .lf-seek__thumb::before,
+.lf-seek__thumb[data-dragging='true']::before {
+  inset: 0;
+}
+
+.lf-seek__thumb[data-dragging='true']::before {
+  background: var(--color-accent);
+}
+
+.lf-seek__thumb[data-focus-visible='true'] {
+  outline: none;
+}
+
+.lf-seek__thumb[data-focus-visible='true']::before {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---- status, messages ------------------------------------------------------------------------- */
+
+.lf-playback__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-playback__output {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* A stale artifact is never quietly played on: the banner sits above the transport, in the warning
+   colour and in words. */
+.lf-playback__stale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-variant);
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-sm);
+}
+
+.lf-playback__message {
+  margin: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+/* ---- tracks ----------------------------------------------------------------------------------- */
+
+.lf-playback__mixer {
+  padding: var(--space-2) 0 var(--space-3);
+}
+
+.lf-playback__heading {
+  padding: 0 var(--space-3) var(--space-1);
+}
+
+.lf-playback__tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lf-playback__track {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(4rem, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-2) 0 var(--space-3);
+}
+
+.lf-playback__track:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-playback__track-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-playback__track-detail {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A silenced track stays readable but steps back — and says so in words through the pressed
+   toggle, never through the dimming alone. */
+.lf-playback__track--silent .lf-playback__track-name,
+.lf-playback__track--silent .lf-playback__track-detail {
+  color: var(--color-text-tertiary);
+}
+
+.lf-playback__toggles {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.lf-playback__toggle.lf-button {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+}
+
+.lf-playback__toggle--mute[aria-pressed='true'] {
+  background: var(--color-warning-surface);
+  border-color: var(--color-warning);
+  color: var(--color-warning-text);
+}
+
+.lf-playback__toggle--solo[aria-pressed='true'] {
+  background: var(--color-accent-surface);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Which reading of the score is playing. The notice is body text, not a
+   tooltip: a proofreader must read "repeats are unfolded" without hunting for it. */
+.lf-playback__interpretation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+/* The section already has the panel's inset; the heading's own would double it. */
+.lf-playback__interpretation .lf-playback__heading {
+  padding-inline: 0;
+}
+
+.lf-playback__interpretation-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.lf-playback__interpretation-notice {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}

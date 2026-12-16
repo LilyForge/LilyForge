@@ -1,0 +1,172 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Dark theme. See `light.css`'s header comment — the same rules apply here. */
+
+:root[data-theme='dark'] {
+  /* Surfaces, ordered by how close they are to the user's work rather than by lightness. The
+     content surface is the darkest and the window chrome the lightest — the inverse of what a web
+     page does, and deliberately so: in an editor the score and the source *are* the page, so they
+     get the deepest, quietest ground, and every band of chrome around them (rail, tab strips,
+     status bar) steps away from it. Panels sit between the two. The steps are small on purpose;
+     large jumps between adjacent regions are what make a workbench read as a stack of unrelated
+     widgets. */
+  --color-surface-content: #17191e;
+  --color-surface-panel: #1c1f25;
+  --color-surface-app: #23272f;
+  --color-surface-raised: #2a2f38;
+  --color-surface-sunken: #121418;
+  --color-surface-overlay: rgb(0 0 0 / 0.6);
+
+  /* Interaction states are translucent, not opaque, so one hover value is correct over every
+     surface above — an opaque hover tuned for a panel is either invisible on the raised surface or
+     too loud over the editor, which is exactly the drift that made `--color-surface-sunken` end up
+     doing duty as both "a recessed well" and "a hover background". */
+  --color-element-hover: rgb(255 255 255 / 0.06);
+  --color-element-active: rgb(255 255 255 / 0.1);
+  --color-element-selected: rgb(255 255 255 / 0.08);
+
+  --color-text-primary: #e6e9ee;
+  --color-text-secondary: #a7aeba;
+  --color-text-tertiary: #8b94a3;
+  --color-text-disabled: #6a7280;
+  --color-text-on-accent: #0e1526;
+
+  /* Two weights of quiet line and one loud one: `variant` divides rows inside a dense table,
+     `border` divides regions, `border-strong` is the only one that is a UI element in its own
+     right (and the only one WCAG 1.4.11 applies to). */
+  --color-border: #2f343d;
+  --color-border-variant: #24282f;
+  --color-border-strong: #6e7684;
+
+  --color-accent: #8aa9f2;
+  --color-accent-hover: #a4bcf6;
+  --color-accent-active: #bccef9;
+  --color-focus-ring: #8aa9f2;
+
+  --color-danger: #e0787e;
+  --color-danger-text: #f0a9ac;
+  --color-danger-surface: #3a1d21;
+  --color-warning: #dcb877;
+  --color-warning-text: #ecd3a3;
+  --color-warning-surface: #382c15;
+  --color-success: #8fc58c;
+  --color-success-text: #b3daaf;
+  --color-success-surface: #1c3222;
+  --color-accent-surface: #1e2740;
+
+  --color-evidence-inferred: #b6a4ef;
+  --color-evidence-inferred-text: #cdc0f5;
+  --color-evidence-inferred-surface: #272040;
+  --color-evidence-unresolved: #a6aeba;
+  --color-evidence-unresolved-text: #c4cad3;
+  --color-evidence-unresolved-surface: #242830;
+  --color-evidence-proposed: #79cfd6;
+  --color-evidence-proposed-text: #a3e0e5;
+  --color-evidence-proposed-surface: #143034;
+
+  /* The editor's syntax palette. Separate tokens, not the semantic UI ones: mapping strings onto
+     `--color-success` and numbers onto `--color-warning` (as this did) means the editor is tinted
+     by the *status* vocabulary, so a green string reads as "this is fine" and every score looks
+     like a diagnostics report. These are hues chosen to sit apart from each other at small sizes,
+     and each is checked as text against the editor's own surface in `tokens/contrast.test.ts`. */
+  --color-syntax-comment: #7c8797;
+  --color-syntax-string: #a3c98d;
+  --color-syntax-number: #e0a56b;
+  --color-syntax-keyword: #c39ae8;
+  --color-syntax-variable: #dfe3ea;
+  --color-syntax-punctuation: #98a1af;
+
+  --color-scrollbar-thumb: rgb(255 255 255 / 0.16);
+  --color-scrollbar-thumb-hover: rgb(255 255 255 / 0.3);
+
+  --shadow-color: rgb(0 0 0 / 0.45);
+
+  color-scheme: dark;
+}
+
+/* The platform-preference fallback for the first paint only (see `light.css`). Both blocks are
+   generated from one source, so they cannot drift; `tokens/contrast.test.ts` checks the block
+   above and thereby checks this one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* Surfaces, ordered by how close they are to the user's work rather than by lightness. The
+       content surface is the darkest and the window chrome the lightest — the inverse of what a web
+       page does, and deliberately so: in an editor the score and the source *are* the page, so they
+       get the deepest, quietest ground, and every band of chrome around them (rail, tab strips,
+       status bar) steps away from it. Panels sit between the two. The steps are small on purpose;
+       large jumps between adjacent regions are what make a workbench read as a stack of unrelated
+       widgets. */
+    --color-surface-content: #17191e;
+    --color-surface-panel: #1c1f25;
+    --color-surface-app: #23272f;
+    --color-surface-raised: #2a2f38;
+    --color-surface-sunken: #121418;
+    --color-surface-overlay: rgb(0 0 0 / 0.6);
+
+    /* Interaction states are translucent, not opaque, so one hover value is correct over every
+       surface above — an opaque hover tuned for a panel is either invisible on the raised surface or
+       too loud over the editor, which is exactly the drift that made `--color-surface-sunken` end up
+       doing duty as both "a recessed well" and "a hover background". */
+    --color-element-hover: rgb(255 255 255 / 0.06);
+    --color-element-active: rgb(255 255 255 / 0.1);
+    --color-element-selected: rgb(255 255 255 / 0.08);
+
+    --color-text-primary: #e6e9ee;
+    --color-text-secondary: #a7aeba;
+    --color-text-tertiary: #8b94a3;
+    --color-text-disabled: #6a7280;
+    --color-text-on-accent: #0e1526;
+
+    /* Two weights of quiet line and one loud one: `variant` divides rows inside a dense table,
+       `border` divides regions, `border-strong` is the only one that is a UI element in its own
+       right (and the only one WCAG 1.4.11 applies to). */
+    --color-border: #2f343d;
+    --color-border-variant: #24282f;
+    --color-border-strong: #6e7684;
+
+    --color-accent: #8aa9f2;
+    --color-accent-hover: #a4bcf6;
+    --color-accent-active: #bccef9;
+    --color-focus-ring: #8aa9f2;
+
+    --color-danger: #e0787e;
+    --color-danger-text: #f0a9ac;
+    --color-danger-surface: #3a1d21;
+    --color-warning: #dcb877;
+    --color-warning-text: #ecd3a3;
+    --color-warning-surface: #382c15;
+    --color-success: #8fc58c;
+    --color-success-text: #b3daaf;
+    --color-success-surface: #1c3222;
+    --color-accent-surface: #1e2740;
+
+    --color-evidence-inferred: #b6a4ef;
+    --color-evidence-inferred-text: #cdc0f5;
+    --color-evidence-inferred-surface: #272040;
+    --color-evidence-unresolved: #a6aeba;
+    --color-evidence-unresolved-text: #c4cad3;
+    --color-evidence-unresolved-surface: #242830;
+    --color-evidence-proposed: #79cfd6;
+    --color-evidence-proposed-text: #a3e0e5;
+    --color-evidence-proposed-surface: #143034;
+
+    /* The editor's syntax palette. Separate tokens, not the semantic UI ones: mapping strings onto
+       `--color-success` and numbers onto `--color-warning` (as this did) means the editor is tinted
+       by the *status* vocabulary, so a green string reads as "this is fine" and every score looks
+       like a diagnostics report. These are hues chosen to sit apart from each other at small sizes,
+       and each is checked as text against the editor's own surface in `tokens/contrast.test.ts`. */
+    --color-syntax-comment: #7c8797;
+    --color-syntax-string: #a3c98d;
+    --color-syntax-number: #e0a56b;
+    --color-syntax-keyword: #c39ae8;
+    --color-syntax-variable: #dfe3ea;
+    --color-syntax-punctuation: #98a1af;
+
+    --color-scrollbar-thumb: rgb(255 255 255 / 0.16);
+    --color-scrollbar-thumb-hover: rgb(255 255 255 / 0.3);
+
+    --shadow-color: rgb(0 0 0 / 0.45);
+
+    color-scheme: dark;
+  }
+}

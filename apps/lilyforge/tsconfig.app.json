@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "node"],
+    "useDefineForClassFields": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+
+    // docs/CONVENTIONS.md §2: "strict: true and noUncheckedIndexedAccess: true", from the first
+    // commit — not retrofitted once the codebase has grown enough to make adopting it painful.
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    "skipLibCheck": true,
+    "allowJs": false,
+    "noEmit": true
+
+    // No `paths` aliasing: every import is a real relative path or a real package specifier, so
+    // a reader (and every tool that isn't this one config file) resolves it the same way.
+  },
+  "include": ["src"]
+}

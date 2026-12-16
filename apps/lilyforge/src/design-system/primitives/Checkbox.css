@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * Two elements, two jobs: `.lf-checkbox` is `CheckboxField`'s `<div>` and carries the *value*
+ * state (`data-selected`, `data-indeterminate`, `data-disabled`); `.lf-checkbox__button` is
+ * `CheckboxButton`'s `<label>` and carries the *interaction* state (`data-hovered`,
+ * `data-pressed`, `data-focus-visible`). Selectors below are written against whichever of the two
+ * actually receives the attribute, rather than assuming both do.
+ */
+
+.lf-checkbox {
+  display: inline-flex;
+}
+
+.lf-checkbox__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  /* The whole row is the hit target, and a label the user is aiming at should not select as text
+     under the click that toggles it. */
+  user-select: none;
+}
+
+.lf-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-content);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-checkbox__button[data-hovered='true'] .lf-checkbox__box,
+.lf-checkbox__button[data-pressed='true'] .lf-checkbox__box {
+  border-color: var(--color-accent);
+}
+
+.lf-checkbox[data-selected='true'] .lf-checkbox__box,
+.lf-checkbox[data-indeterminate='true'] .lf-checkbox__box {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.lf-checkbox__mark {
+  width: 12px;
+  height: 12px;
+  /* The mark is drawn *on* the accent fill, so it takes the one token guaranteed legible against
+     it — the same pairing `Button --primary` uses. */
+  color: var(--color-text-on-accent);
+  stroke-width: 3;
+}
+
+.lf-checkbox[data-disabled='true'] {
+  opacity: 0.5;
+}
+
+.lf-checkbox[data-disabled='true'] .lf-checkbox__button {
+  cursor: default;
+}
+
+/*
+ * The ring goes on the box, not on the whole row: a 2px outline around a label and its checkbox
+ * reads as "this whole line is focused" rather than "this control is focused", and at this density
+ * it collides with the row above.
+ */
+.lf-checkbox__button[data-focus-visible='true'] {
+  outline: none;
+}
+
+.lf-checkbox__button[data-focus-visible='true'] .lf-checkbox__box {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}

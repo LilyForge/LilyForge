@@ -1,0 +1,157 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-tree {
+  outline: none;
+  height: 100%;
+  overflow: auto;
+  /* A tree adopts whatever surface hosts it — a sidebar, a dialog, a popover — rather than
+     insisting on one of its own. */
+  background: transparent;
+  padding: var(--space-1) 0;
+}
+
+.lf-tree__item {
+  outline: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-tree__item[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lf-tree__item[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+.lf-tree__item[data-selected='true'] {
+  background: var(--color-element-selected);
+  color: var(--color-text-primary);
+}
+
+/*
+ * One line, never two. `Tree.tsx`'s `Virtualizer` positions rows at a fixed `rowHeight`, so a row
+ * whose content wraps is drawn straight over the row beneath it — which is exactly what a file
+ * tree of real paths did, because nothing here stopped a long name from wrapping. The row is
+ * therefore a fixed-height, non-wrapping flex line, and the label is the one part allowed to
+ * shrink and ellipsise.
+ */
+.lf-tree__row {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: var(--space-1);
+  padding-right: var(--space-1);
+  padding-left: calc(var(--space-2) + (var(--tree-item-level, 0) * var(--space-4)));
+  white-space: nowrap;
+  min-width: 0;
+  position: relative;
+}
+
+/*
+ * Indent guides. Nesting in a score's include graph is the structure the tree exists to show, and
+ * at 16px per level the eye cannot reliably tell level three from level four without a rule to
+ * follow. Drawn as a repeating gradient across exactly the indented region rather than as one
+ * element per level, so the cost is a single pseudo-element per row no matter how deep it sits.
+ */
+.lf-tree__row::before {
+  content: '';
+  position: absolute;
+  left: var(--space-2);
+  top: 0;
+  bottom: 0;
+  width: calc(var(--tree-item-level, 0) * var(--space-4));
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-border-variant) 0 1px,
+    transparent 1px var(--space-4)
+  );
+  pointer-events: none;
+}
+
+.lf-tree__chevron,
+.lf-tree__chevron-spacer {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--color-text-tertiary);
+}
+
+.lf-tree__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.lf-tree__chevron:hover {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+.lf-tree__chevron[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+.lf-tree__chevron-icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.lf-tree__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex: none;
+  /* Quieter than the label it introduces: the icon is a category marker, not the row's name. */
+  color: var(--color-text-tertiary);
+}
+
+.lf-tree__item[data-selected='true'] .lf-tree__icon {
+  color: var(--color-accent);
+}
+
+.lf-tree__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/*
+ * Row decorations (a VCS dot, an entry-point control, a row-actions menu) sit on the trailing edge
+ * and are revealed by pointing at or focusing into the row. Every row carrying its actions
+ * permanently turned a 240px sidebar into two columns of controls with the filenames squeezed
+ * between them; the state that must stay visible at rest (the VCS dot) opts back in below.
+ */
+.lf-tree__decoration {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  padding-left: var(--space-1);
+  flex: none;
+}
+
+/*
+ * The fade is applied per child, not to the wrapper: a child of an `opacity: 0` parent cannot opt
+ * back in, so hiding the wrapper would take the persistent VCS dot with it. `[data-persistent]`
+ * marks the decorations that are *state* rather than *actions* — state has to be readable without
+ * pointing at every row in turn, which is the whole reason it is shown in the tree at all.
+ */
+.lf-tree__decoration > *:not([data-persistent='true']) {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+.lf-tree__item[data-hovered='true'] .lf-tree__decoration > *,
+.lf-tree__item[data-selected='true'] .lf-tree__decoration > *,
+.lf-tree__decoration:focus-within > * {
+  opacity: 1;
+}

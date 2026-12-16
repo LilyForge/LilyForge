@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/*
+ * The whole-panel form. It centres in the region rather than sitting wherever the flow put it, and
+ * caps its own text width: an empty-state sentence stretched across a 900px panel is one long line
+ * the eye has to track back across, which is exactly how the previous placeholders rendered in a
+ * wide bottom panel.
+ */
+.lf-empty-state--panel {
+  height: 100%;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+}
+
+.lf-empty-state--panel .lf-empty-state__message {
+  max-width: 32rem;
+}
+
+.lf-empty-state--panel .lf-empty-state__hint {
+  max-width: 32rem;
+}
+
+/* The in-panel form: a quiet line where a list would be, claiming no more room than the list's
+   first row would have. */
+.lf-empty-state--inline {
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.lf-empty-state--inline .lf-empty-state__icon {
+  display: none;
+}
+
+.lf-empty-state__icon {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  color: var(--color-text-disabled);
+  /* Lighter than the body stroke `lucide` ships: at 20px in a large empty region the default
+     weight reads as an illustration competing with the message rather than as a quiet marker. */
+  stroke-width: 1.5;
+}
+
+.lf-empty-state[data-tone='error'] .lf-empty-state__icon {
+  color: var(--color-danger);
+}
+
+.lf-empty-state__message {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+.lf-empty-state[data-tone='error'] .lf-empty-state__message {
+  color: var(--color-danger-text);
+}
+
+/* One step quieter than the message, because it is genuinely subordinate to it — the message says
+   what is missing, this says what to do about it. */
+.lf-empty-state__hint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  line-height: var(--line-height-normal);
+}
+
+.lf-empty-state__action {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}

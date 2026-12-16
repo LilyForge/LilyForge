@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-transform__modal {
+  width: min(760px, calc(100vw - 2 * var(--space-6)));
+}
+
+.lf-transform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lf-transform__parameters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.lf-transform__target {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.lf-transform__plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lf-transform__plan h3,
+.lf-transform__plan h4 {
+  margin: 0;
+}
+
+.lf-transform__summary,
+.lf-transform__assumptions ul,
+.lf-transform__verification ul,
+.lf-transform__check {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+}
+
+.lf-transform__verification,
+.lf-transform__refusal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.lf-transform__plan code,
+.lf-transform__refusal code {
+  font-family: var(--font-family-mono);
+  font-size: 0.95em;
+}
+
+.lf-transform__error {
+  color: var(--color-danger-text);
+}
+
+.lf-transform__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-catalog-detail {
+  flex: 1 1 40%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.lf-catalog-detail__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lf-catalog-detail__name {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-md);
+}
+
+.lf-catalog-detail__description {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* "The installation carries no text for this" is a fact, not blank space. */
+.lf-catalog-detail__absent,
+.lf-catalog-detail__loading {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.lf-catalog-detail__field {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.lf-catalog-detail__mono {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.lf-catalog-detail__names {
+  width: 100%;
+}
+
+.lf-catalog-detail__name-list,
+.lf-catalog-detail__defaults {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.lf-catalog-detail__defaults {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lf-catalog-detail__defaults li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.lf-catalog-detail__link {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-accent);
+  cursor: pointer;
+  text-align: left;
+}
+
+.lf-catalog-detail__link:hover,
+.lf-catalog-detail__link:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}

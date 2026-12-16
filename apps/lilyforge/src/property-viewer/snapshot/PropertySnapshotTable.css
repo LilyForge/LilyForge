@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-property-snapshot {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+}
+
+.lf-property-snapshot__empty {
+  color: var(--color-text-secondary);
+}
+
+.lf-property-snapshot th,
+.lf-property-snapshot td {
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lf-property-snapshot__disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* A long property name breaks rather than pushing the classification out of the pane. */
+  overflow-wrap: anywhere;
+}
+
+.lf-property-snapshot__disclosure svg {
+  flex: none;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.lf-property-snapshot td.lf-property-snapshot__actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.lf-property-snapshot__row:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-property-snapshot__classification--modified {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lf-property-snapshot__classification--computed {
+  color: var(--color-text-secondary);
+}
+
+.lf-property-snapshot__provenance-row td {
+  background: var(--color-surface-sunken);
+  padding: var(--space-2);
+}
+
+.lf-property-snapshot__lookup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.lf-property-snapshot__lookup .lf-field {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.lf-property-snapshot__lookup-result {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.lf-property-snapshot__lookup-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lf-property-snapshot__lookup-header h5 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--font-size-xs);
+}

@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-collisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  height: 100%;
+  box-sizing: border-box;
+  /* The panel itself no longer scrolls: `__results` below owns the one scroll area, so the
+     virtualised table measures against a bounded height instead of against a container that
+     grows with its own content. */
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-collisions--empty {
+  justify-content: center;
+  overflow: auto;
+}
+
+.lf-collisions__error {
+  color: var(--color-danger-text, var(--color-text-primary));
+  margin: 0;
+}
+
+/* Geometry comes from `.lf-panel-toolbar` (`design-system/tokens/tokens.css`); this panel adds
+   only the one thing that is its own — with four controls and two actions, it is the one toolbar
+   that genuinely may need a second row on a narrow dock. */
+.lf-collisions__filters {
+  flex-wrap: wrap;
+}
+
+/* A page number and a proximity threshold are a few characters each; at the browser's default
+   text-field width they pushed the two selects and both buttons onto a second row for no reason.
+   These shrink first, and the row still wraps rather than clipping once even these hit the floor. */
+.lf-collisions__filters .lf-field {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 11rem;
+}
+
+.lf-collisions__filters .lf-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 4rem;
+}
+
+.lf-collisions__results {
+  flex: 1 1 auto;
+  /* Without this an `auto`-basis flex child refuses to shrink below its content, and the table's
+     own `height: 100%` resolves against a container taller than the panel. */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-collisions__results > p {
+  margin: 0;
+}
+
+.lf-collisions__completeness {
+  display: inline-flex;
+  min-width: 0;
+}
+
+/* Nothing under way, nothing there: no gap is kept for it. */
+.lf-collisions__activity:empty {
+  display: none;
+}
+
+.lf-collisions__activity {
+  flex: none;
+}

@@ -1,0 +1,162 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * Light theme. Every colour token a primitive or shell region reads is declared here — nothing
+ * consumes a colour that is not one of these custom properties. Contrast against WCAG 2.1 AA is verified automatically in
+ * `src/design-system/tokens/contrast.test.ts`, which parses this file directly rather than a
+ * hand-kept-in-sync copy of these values, so there is exactly one place a colour can drift from
+ * what was tested.
+ */
+
+:root[data-theme='light'] {
+  /* Surfaces, ordered by how close they are to the user's work rather than by lightness — the same
+     ordering `dark.css` uses, mirrored: the content surface is the brightest (a score is ink on
+     paper, and the editor is the paper) and each band of chrome around it steps away, quieter and
+     greyer. The steps are small on purpose. */
+  --color-surface-content: #ffffff;
+  --color-surface-panel: #f7f8fa;
+  --color-surface-app: #eceef2;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #e9ebf0;
+  --color-surface-overlay: rgb(18 20 26 / 0.4);
+
+  /* Translucent, so one hover value is correct over every surface above — see `dark.css`. */
+  --color-element-hover: rgb(15 20 30 / 0.055);
+  --color-element-active: rgb(15 20 30 / 0.1);
+  --color-element-selected: rgb(15 20 30 / 0.075);
+
+  --color-text-primary: #14171c;
+  --color-text-secondary: #4a515c;
+  --color-text-tertiary: #616875;
+  --color-text-disabled: #9aa1ad;
+  --color-text-on-accent: #ffffff;
+
+  /* Two weights of quiet line and one loud one — see `dark.css`. */
+  --color-border: #dcdfe5;
+  --color-border-variant: #e8eaef;
+  --color-border-strong: #7d8491;
+
+  --color-accent: #2f5ecb;
+  --color-accent-hover: #254dae;
+  --color-accent-active: #1d3f92;
+  --color-focus-ring: #2f5ecb;
+
+  --color-danger: #c0392f;
+  --color-danger-text: #96271f;
+  --color-danger-surface: #fbe6e3;
+  --color-warning: #92640a;
+  --color-warning-text: #714d00;
+  --color-warning-surface: #fbefd6;
+  --color-success: #197f43;
+  --color-success-text: #0f6234;
+  --color-success-surface: #e2f4e9;
+  --color-accent-surface: #e5ecfb;
+
+  /* The design system's evidence vocabulary: `observed`/`verified`/`warning`/`error` reuse the tokens
+     above (accent/success/warning/danger) — only the three states with no existing analogue get a
+     colour of their own here. */
+  --color-evidence-inferred: #6b4fc4;
+  --color-evidence-inferred-text: #4d3396;
+  --color-evidence-inferred-surface: #eee9fb;
+  --color-evidence-unresolved: #59616e;
+  --color-evidence-unresolved-text: #3e444e;
+  --color-evidence-unresolved-surface: #eaecf0;
+  --color-evidence-proposed: #0f7a82;
+  --color-evidence-proposed-text: #0a5c62;
+  --color-evidence-proposed-surface: #ddf2f3;
+
+  /* The editor's syntax palette — see `dark.css` for why these are not the semantic UI tokens. */
+  --color-syntax-comment: #6b7383;
+  --color-syntax-string: #2e7d32;
+  --color-syntax-number: #a35a00;
+  --color-syntax-keyword: #7b3fb5;
+  --color-syntax-variable: #1a1d22;
+  --color-syntax-punctuation: #5b6270;
+
+  --color-scrollbar-thumb: rgb(15 20 30 / 0.22);
+  --color-scrollbar-thumb-hover: rgb(15 20 30 / 0.38);
+
+  --shadow-color: rgb(18 22 30 / 0.14);
+
+  color-scheme: light;
+}
+
+/* Before the layout store restores a persisted theme, fall back to the platform
+   preference rather than flashing an assumed default — the same reasoning `prefers-color-scheme`
+   exists for at the OS level, applied here for the first paint only. Both blocks are generated
+   from one source, so they cannot drift; `tokens/contrast.test.ts` checks the block above and
+   thereby checks this one. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    /* Surfaces, ordered by how close they are to the user's work rather than by lightness — the same
+       ordering `dark.css` uses, mirrored: the content surface is the brightest (a score is ink on
+       paper, and the editor is the paper) and each band of chrome around it steps away, quieter and
+       greyer. The steps are small on purpose. */
+    --color-surface-content: #ffffff;
+    --color-surface-panel: #f7f8fa;
+    --color-surface-app: #eceef2;
+    --color-surface-raised: #ffffff;
+    --color-surface-sunken: #e9ebf0;
+    --color-surface-overlay: rgb(18 20 26 / 0.4);
+
+    /* Translucent, so one hover value is correct over every surface above — see `dark.css`. */
+    --color-element-hover: rgb(15 20 30 / 0.055);
+    --color-element-active: rgb(15 20 30 / 0.1);
+    --color-element-selected: rgb(15 20 30 / 0.075);
+
+    --color-text-primary: #14171c;
+    --color-text-secondary: #4a515c;
+    --color-text-tertiary: #616875;
+    --color-text-disabled: #9aa1ad;
+    --color-text-on-accent: #ffffff;
+
+    /* Two weights of quiet line and one loud one — see `dark.css`. */
+    --color-border: #dcdfe5;
+    --color-border-variant: #e8eaef;
+    --color-border-strong: #7d8491;
+
+    --color-accent: #2f5ecb;
+    --color-accent-hover: #254dae;
+    --color-accent-active: #1d3f92;
+    --color-focus-ring: #2f5ecb;
+
+    --color-danger: #c0392f;
+    --color-danger-text: #96271f;
+    --color-danger-surface: #fbe6e3;
+    --color-warning: #92640a;
+    --color-warning-text: #714d00;
+    --color-warning-surface: #fbefd6;
+    --color-success: #197f43;
+    --color-success-text: #0f6234;
+    --color-success-surface: #e2f4e9;
+    --color-accent-surface: #e5ecfb;
+
+    /* The design system's evidence vocabulary: `observed`/`verified`/`warning`/`error` reuse the tokens
+       above (accent/success/warning/danger) — only the three states with no existing analogue get a
+       colour of their own here. */
+    --color-evidence-inferred: #6b4fc4;
+    --color-evidence-inferred-text: #4d3396;
+    --color-evidence-inferred-surface: #eee9fb;
+    --color-evidence-unresolved: #59616e;
+    --color-evidence-unresolved-text: #3e444e;
+    --color-evidence-unresolved-surface: #eaecf0;
+    --color-evidence-proposed: #0f7a82;
+    --color-evidence-proposed-text: #0a5c62;
+    --color-evidence-proposed-surface: #ddf2f3;
+
+    /* The editor's syntax palette — see `dark.css` for why these are not the semantic UI tokens. */
+    --color-syntax-comment: #6b7383;
+    --color-syntax-string: #2e7d32;
+    --color-syntax-number: #a35a00;
+    --color-syntax-keyword: #7b3fb5;
+    --color-syntax-variable: #1a1d22;
+    --color-syntax-punctuation: #5b6270;
+
+    --color-scrollbar-thumb: rgb(15 20 30 / 0.22);
+    --color-scrollbar-thumb-hover: rgb(15 20 30 / 0.38);
+
+    --shadow-color: rgb(18 22 30 / 0.14);
+
+    color-scheme: light;
+  }
+}

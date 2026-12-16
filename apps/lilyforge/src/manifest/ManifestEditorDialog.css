@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-manifest__modal {
+  width: min(52rem, 94vw);
+  max-height: 88vh;
+}
+
+.lf-manifest__path {
+  margin: 0 var(--space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-manifest__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.lf-manifest__loading {
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.lf-manifest__notices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.lf-manifest__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lf-manifest__hint {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* One entry point or profile is a bordered card rather than a run of fields: several of them in a
+   flat column read as one long form whose boundaries the reader has to infer. */
+.lf-manifest__entry,
+.lf-manifest__profile,
+.lf-manifest__option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.lf-manifest__profile,
+.lf-manifest__options {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.lf-manifest__options {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.lf-manifest__actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.lf-manifest__spacer {
+  flex: 1;
+}
+
+.lf-manifest__conflict {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger-text);
+}

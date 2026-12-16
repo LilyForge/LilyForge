@@ -1,0 +1,298 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * Theme-independent tokens: spacing, typography, radii, elevation, motion, and the geometry the
+ * shell's chrome agrees on. Every design-system primitive and every shell region reads these
+ * custom properties; none hard-codes a value of its own.
+ * Colour tokens live in `../themes/` instead, because they are exactly the values that change per
+ * theme — keeping them out of this file is what makes the theme files a complete, reviewable diff
+ * of "everything that changes when you switch theme".
+ */
+
+:root {
+  /* Spacing: a 4px base scale, the common ground between a compact IDE density and touch-usable
+     hit targets. */
+  --space-0: 0px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Typography. `ui-monospace`/`ui-sans-serif` resolve to each platform's own system font stack
+     with no network fetch and no bundled font file (docs/NON-GOALS.md §7: no remote fonts). */
+  --font-family-ui:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono:
+    ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* The scale is deliberately narrow. A workbench is read at a glance, not browsed: every size
+     below is a *role*, not a decoration, and `md` (13px) is the body size for effectively all
+     chrome — the density every desktop editor converges on, and the reason the previous 14px base
+     made this app read as a web page rather than a tool. `2xs` exists for the two places that
+     genuinely need to whisper: the status bar and micro-labels. */
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.8125rem;
+  --font-size-lg: 0.9375rem;
+  --font-size-xl: 1.125rem;
+  --font-size-2xl: 1.375rem;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.45;
+  --line-height-relaxed: 1.6;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Tracking: none. Every label in the workbench is set in sentence case, which needs no
+     opening up at these sizes. */
+  --letter-spacing-normal: 0;
+
+  /* Radii. Tight on controls — a 5px pill on a 28px button reads soft and consumer-grade next to
+     the hard geometry of a text editor; the larger radius is reserved for surfaces that genuinely
+     float above the workbench (popovers, dialogs). */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Elevation. Shadow colour is a themed token (`--shadow-color`, defined per theme); alpha and
+     spread stay fixed here so a theme only ever changes *what* colour floats, never how far. Each
+     level pairs a tight contact shadow with a wide ambient one — a single blurred drop shadow is
+     what makes a floating surface look pasted on rather than lifted. */
+  --elevation-1: 0 1px 2px var(--shadow-color, rgb(0 0 0 / 0.16));
+  --elevation-2:
+    0 1px 2px var(--shadow-color, rgb(0 0 0 / 0.2)),
+    0 4px 12px var(--shadow-color, rgb(0 0 0 / 0.2));
+  --elevation-3:
+    0 2px 4px var(--shadow-color, rgb(0 0 0 / 0.24)),
+    0 12px 32px var(--shadow-color, rgb(0 0 0 / 0.24));
+
+  /* Motion. The 100ms theme-switch budget without a flash of unstyled content is the tightest
+     consumer; every other transition in the design system uses one of these two durations so nothing
+     invents its own pace. */
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Focus ring geometry — colour is themed (`--focus-ring-color`), width and offset are not. */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Layout constants the shell's chrome agrees on. These are the numbers that decide whether the
+     app reads as a workbench or as a web page, so they live together rather than one per
+     component: the rail, the tab strips, the toolbars and the status bar all measure themselves
+     against this set. */
+  --statusbar-height: 1.625rem;
+  --panel-tab-height: 1.875rem;
+  --navrail-width: 2.75rem;
+  --toolbar-height: 2rem;
+  --control-height-sm: 1.5rem;
+  --control-height-md: 1.75rem;
+  --control-height-lg: 2rem;
+
+  /* Icon geometry (the one `lucide-react` icon source `design-system/composites/icons.ts`
+     resolves against — every icon-consuming primitive reads one of these two sizes rather than a
+     one-off pixel value). */
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background: var(--color-surface-app);
+  /* The theme switch itself (background/colour) is the one thing every themed element transitions,
+     so the "no visible flash" budget applies uniformly rather than per component. */
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+  /* Chrome text is short, dense and read at a glance; the platform's own UI rendering is what
+     every other native window on the user's screen uses, and matching it is most of why an
+     Electron-era webview reads as "not a real app" when it does not. */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Numbers in this app are almost always *compared* — build durations, grob coordinates, staff
+   positions, line numbers — and proportional digits make a column of them jitter. Every table,
+   measurement and duration reads this rather than restating the font-feature-settings locally. */
+.lf-numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/*
+ * Geometry Overlay layer colours (`overlay/`). Theme-independent on purpose: each one is a layer's
+ * identity, shared by the legend's swatch and the shapes drawn over the engraved page, and a theme
+ * file has no say in them.
+ */
+:root {
+  --color-overlay-extent: #e07b39;
+  --color-overlay-reference: #3a86ff;
+  --color-overlay-anchor: #8338ec;
+  --color-overlay-parentage: #2a9d8f;
+  --color-overlay-skyline: #d62828;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/*
+ * The one micro-label style the workbench uses: panel section headers and table column
+ * heads. Declared once here so a new panel cannot invent a fifth variant of "small grey heading" —
+ * which is exactly what five of them had done, each with its own size, weight and colour, so that
+ * a `<h3>` in the Spacing panel and a `<h3>` in the Metadata Explorer looked like headings of
+ * different ranks in the same dock group.
+ *
+ * The margin reset is part of it: this is applied to real `<h3>` elements, and a browser's default
+ * heading margins are sized for a document, not for a 190px panel.
+ */
+.lf-label-micro {
+  margin: 0;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-tertiary);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* react-aria-components sets `data-focus-visible` itself rather than relying on `:focus-visible`
+   everywhere (some of its elements are focused programmatically in ways the pseudo-class does not
+   catch); mirrored here so both mechanisms produce the same visible ring. */
+[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Scrollbars are chrome too. A workbench that paints its own panels and then hands the platform's
+   default scrollbar a white track has a visible seam in every scrollable region; these three rules
+   are what close it in both engines this app ships on (WebKit/Blink via `::-webkit-scrollbar`,
+   Gecko via `scrollbar-*`). Overlay-style, no arrows, thumb only visible against its own track. */
+* {
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border: 3px solid transparent;
+  border-radius: var(--radius-full);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Every animation respects the platform's reduced-motion
+   preference. Every transition/animation in this design system reads `--duration-fast`/
+   `--duration-normal` (this file's own "Motion" tokens above) rather than inventing its own pace
+   (`body`'s theme-switch transition above, `primitives/Button.css`'s hover/press transition, and
+   every `react-aria-components` internal transition that reads these same custom properties) —
+   collapsing both durations to effectively zero here is therefore a single, global fix, not one
+   change per component. `0.01ms`, not `0s`: some libraries' own transition-end listeners never
+   fire for a zero-duration transition, which would leave state stuck mid-transition instead of
+   settled; a near-zero duration still fires the event while being visually instantaneous. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Text that must exist for a screen reader and must not take space on screen. The standard clip
+   technique, not `display: none` — which would remove it from the accessibility tree too, defeating
+   the point. Declared once here because three regions now need it (the status bar's switchers, the
+   `bare` field variant's label, the VCS state word beside the branch icon). */
+.lf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * The one panel-toolbar idiom the workbench has: a single strip at the standard toolbar height,
+ * closed by a hairline, holding borderless controls (`Input`/`Select`'s `bare` variant) and ghost
+ * actions.
+ *
+ * Declared once because it was being reinvented once per panel, and reinvented *wrongly* in the
+ * same way each time: every one of them used `align-items: flex-end`, which aligned its controls
+ * against the bottom of a stacked field label, and `flex-wrap: wrap`, which let three labelled
+ * fields grow the strip to two or three rows. In a dock panel 190px tall that spent a third of the
+ * available height naming controls that already show their own value.
+ */
+.lf-panel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--toolbar-height);
+  flex: none;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+/* A filter field takes the strip's slack, up to a readable maximum — an 800px-wide search box in a
+   wide bottom panel is not more useful than a 350px one, and it pushes the controls that follow it
+   off the far edge. */
+.lf-panel-toolbar__filter {
+  flex: 1;
+  min-width: 8rem;
+  max-width: 22rem;
+}

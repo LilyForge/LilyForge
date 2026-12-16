@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Following in the editor: solid for an exact origin, dashed for a partial or ambiguous one, never
+   colour alone. */
+.lf-playback-follow {
+  background: var(--color-accent-surface);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+  border-radius: 2px;
+}
+
+.lf-playback-follow--uncertain {
+  outline-style: dashed;
+}

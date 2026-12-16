@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-editor-group {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* Root-cause fix: this is `.lf-split-pane__groups`'s flex *item* (row-direction with one group
+   * normally, row/column when split) — with no `flex-grow` of its own, the default `flex: 0 1
+   * auto` sized it to its own content's intrinsic width instead of the space actually available,
+   * and Monaco's own width (an `.lf-editor` descendant) circularly depends on *that* container's
+   * width, settling on a sliver neither one ever escaped on its own. It only ever looked
+   * correct in the `--vertical` split orientation, where flexbox's cross-axis `stretch` default
+   * (not `flex-grow`) was doing the real work by accident. `flex: 1` makes this item actually
+   * grow to fill the row, the same way `--vertical`'s stretch always incidentally did. */
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.lf-editor-group:last-child {
+  border-right: none;
+}
+
+.lf-editor {
+  flex: 1;
+  min-height: 0;
+}

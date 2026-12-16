@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-geometry-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Every stroke is measured in screen pixels (`non-scaling-stroke`). The overlay shares the page's
+   own coordinates, staff spaces, and a width given in those was a fifth of a pixel on a fitted
+   page. */
+.lf-geometry-overlay rect,
+.lf-geometry-overlay circle,
+.lf-geometry-overlay line,
+.lf-geometry-overlay path {
+  vector-effect: non-scaling-stroke;
+}
+
+.lf-geometry-overlay__extent-box {
+  fill: none;
+  stroke: var(--color-overlay-extent);
+  stroke-width: 1px;
+}
+
+/* The two markers are too small to see by their fill at page scale; the stroke gives them a
+   constant size on screen. */
+.lf-geometry-overlay__reference-point {
+  fill: var(--color-overlay-reference);
+  stroke: var(--color-overlay-reference);
+  stroke-width: 3px;
+}
+
+.lf-geometry-overlay__anchor-point {
+  fill: var(--color-overlay-anchor);
+  stroke: var(--color-overlay-anchor);
+  stroke-width: 3px;
+}
+
+.lf-geometry-overlay__parent-relation {
+  stroke: var(--color-overlay-parentage);
+  stroke-width: 1px;
+  stroke-dasharray: 4 2;
+}
+
+/* A skyline building is a single short segment with nothing around it to give it context, so it is
+   drawn heavier than the closed extent box. */
+.lf-geometry-overlay__skyline {
+  fill: none;
+  stroke: var(--color-overlay-skyline);
+  stroke-width: 2px;
+  stroke-linecap: round;
+}

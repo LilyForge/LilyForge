@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.lf-dialog__modal {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-3);
+  min-width: 24rem;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow: auto;
+}
+
+.lf-dialog {
+  outline: none;
+  padding: var(--space-4);
+}
+
+.lf-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.lf-dialog__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.lf-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.lf-dialog__close-icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.lf-dialog__close[data-hovered='true'] {
+  background: var(--color-surface-sunken);
+}
+
+.lf-dialog__body {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}

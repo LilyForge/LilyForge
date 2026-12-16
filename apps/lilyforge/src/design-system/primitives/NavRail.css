@@ -1,0 +1,160 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * The rail is the outermost band of chrome, so it takes the window-chrome surface — the same one
+ * the status bar takes — and the two together frame the workbench on two sides in one tone.
+ */
+
+.lf-nav-rail {
+  --nav-item-size: 2rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--navrail-width);
+  flex-shrink: 0;
+  background: var(--color-surface-app);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-2) 0;
+}
+
+.lf-nav-rail__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  /* A window can be shorter than the rail. The list scrolls, so no panel is ever out of reach;
+     focus moving through it brings each item into view. */
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.lf-nav-rail__groups::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Every item must keep its own height inside that scrolling column. */
+.lf-nav-rail__group {
+  flex-shrink: 0;
+}
+
+/*
+ * Group breaks are a *gap plus a short rule*, not a full-bleed border. A line drawn edge to edge
+ * across a 44px rail reads as the app being chopped into segments; an inset rule reads as what it
+ * is — a pause between related icons. `::after` rather than `border-bottom` so the rule can be
+ * inset without also insetting the group's own hit targets.
+ */
+.lf-nav-rail__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  position: relative;
+}
+
+.lf-nav-rail__group::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.lf-nav-rail__group:last-child {
+  padding-bottom: 0;
+}
+
+.lf-nav-rail__group:last-child::after {
+  content: none;
+}
+
+.lf-nav-rail__item {
+  width: var(--nav-item-size);
+  height: var(--nav-item-size);
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-text-tertiary);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-nav-rail__item[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-secondary);
+}
+
+/*
+ * Active state is *weight*, not a filled accent chip. A saturated blue tile behind a 16px glyph is
+ * the loudest thing in the window competing with the user's own score, and it read as a selected
+ * toggle rather than as "this panel has focus". A brightened icon plus the quiet selected fill
+ * says the same thing at a fraction of the volume — and the 2px accent marker on the left edge is
+ * the same vocabulary the active dock tab uses (`shell/panels/PanelHost.css`), so "active" looks
+ * like one idea across the whole shell rather than two unrelated highlights.
+ */
+.lf-nav-rail__item[data-active='true'] {
+  background: var(--color-element-selected);
+  color: var(--color-text-primary);
+  position: relative;
+}
+
+.lf-nav-rail__item[data-active='true']::before {
+  content: '';
+  position: absolute;
+  /* Flush against the rail's own left edge: the item sits centred inside `--navrail-width`, so
+     half the difference is exactly how far out the marker has to sit. Hard-coding a spacing token
+     here put it outside the rail entirely, where it was clipped and never seen. */
+  left: calc((var(--navrail-width) - var(--nav-item-size)) / -2);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 1rem;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: var(--color-accent);
+}
+
+.lf-nav-rail__icon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.lf-nav-rail__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  position: relative;
+}
+
+.lf-nav-rail__footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Short windows first tighten the rail, which keeps every item on screen down to about 560px of
+   height before anything has to scroll. */
+@media (max-height: 46rem) {
+  .lf-nav-rail {
+    --nav-item-size: 1.5rem;
+    padding: var(--space-1) 0;
+  }
+
+  .lf-nav-rail__groups,
+  .lf-nav-rail__group {
+    gap: 2px;
+  }
+
+  .lf-nav-rail__group {
+    padding-bottom: var(--space-1);
+  }
+}

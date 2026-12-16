@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-catalog {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-catalog__toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lf-catalog__search {
+  flex: 1 1 12rem;
+  min-width: 8rem;
+}
+
+.lf-catalog__scope {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* The list and the detail pane side by side: a catalogue entry is read *against* the list it came
+   from, and stacking them would mean losing the search results on every selection. */
+.lf-catalog__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 0;
+}
+
+.lf-catalog__list {
+  flex: 1 1 60%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--color-border);
+}
+
+.lf-catalog__name {
+  font-family: var(--font-family-mono);
+}
+
+.lf-catalog__note {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 900px) {
+  .lf-catalog__body {
+    flex-direction: column;
+  }
+
+  .lf-catalog__list {
+    flex: 1 1 50%;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}

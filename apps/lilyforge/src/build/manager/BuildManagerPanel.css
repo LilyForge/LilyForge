@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-build-manager {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+/* Geometry comes from `.lf-panel-toolbar`; the negative margin is this panel's own, so the strip
+   bleeds to the panel's edges through the body's horizontal padding and its closing hairline reads
+   as the panel's own rule rather than as a box drawn inside it. */
+.lf-build-manager__toolbar {
+  margin: 0 calc(var(--space-3) * -1);
+  padding: 0 var(--space-3);
+  /* Whole controls move to a second row in a narrow dock; a label is never broken to fit. */
+  flex-wrap: wrap;
+}
+
+.lf-build-manager__toolbar label {
+  white-space: nowrap;
+}
+
+.lf-build-manager__error {
+  color: var(--color-danger-text, var(--color-text-primary));
+  margin: 0;
+}
+
+.lf-build-manager__toolchain-chip {
+  font-size: var(--font-size-xs);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+
+/* Sizing and weight come from `.lf-label-micro` (`design-system/tokens/tokens.css`), the one
+   section-heading style the workbench has; only the spacing is this panel's own. */
+.lf-build-manager__heading {
+  margin: 0 0 var(--space-2) 0;
+}
+
+/* No rule between sections: the micro-label already separates them, and a border *plus* a heading
+   is two separators doing one job. */
+.lf-build-manager__section {
+  padding-top: var(--space-1);
+}
+
+.lf-build-manager__queue-list,
+.lf-build-manager__history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lf-build-manager__queue-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.lf-build-manager__target {
+  flex: 1;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.lf-build-manager__phase {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* The heading and its filter sit on one baseline. `flex-end` was aligning the heading against the
+   bottom of the `Select`'s *label stack*, which is why the filter floated a row below the heading
+   it belongs to once that label came off. */
+.lf-build-manager__history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.lf-build-manager__history-header .lf-build-manager__heading {
+  margin-bottom: 0;
+}
+
+.lf-build-manager__history-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lf-build-manager__duration {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.lf-build-manager__history-detail {
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-build-manager__history-detail p {
+  margin: 0 0 var(--space-1) 0;
+}

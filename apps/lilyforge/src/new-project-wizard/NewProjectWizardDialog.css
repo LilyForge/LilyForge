@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-new-project-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 22rem;
+}
+
+.lf-new-project-wizard__description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  margin: 0;
+}
+
+.lf-new-project-wizard__folder {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.lf-new-project-wizard__error {
+  color: var(--color-danger-text);
+}
+
+.lf-new-project-wizard__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.lf-new-project-wizard__template {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

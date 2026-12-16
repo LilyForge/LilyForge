@@ -1,0 +1,111 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-table {
+  outline: none;
+  /* Two declarations for two kinds of parent, and both are needed: `height: 100%` sizes this
+     against a block parent with a definite height, while the flex properties make it fill — and,
+     with `min-height: 0`, actually *scroll* — inside the flex columns most panels are built from.
+     With only `height: 100%`, a table sharing a flex column with a toolbar computed its height
+     against the whole column and then overflowed it by the toolbar's height.
+
+     `flex-basis: auto`, not `0`: with a zero basis a table in a column that is *already* over its
+     container's height gets none of the (negative) free space and collapses to nothing, which is
+     exactly what happened to the Spacing panel's column table — it vanished entirely rather than
+     scrolling. From a content-height basis it shrinks to fit and scrolls instead. A panel that
+     stacks a table among other sections in a scrolling column should still give it a definite
+     height and `flex: none`, because a virtualised table has no natural size to negotiate with. */
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Both axes: the virtualizer sizes the body to the sum of the column widths, so once the
+     columns' own `minWidth` floors no longer fit the panel this scrolls sideways instead of
+     squeezing every column into an unreadable sliver. */
+  overflow: auto;
+  background: transparent;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.lf-table__header {
+  background: var(--color-surface-panel);
+  position: relative;
+  z-index: 1;
+}
+
+.lf-table__column {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-align: left;
+  padding: var(--space-1) var(--space-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  outline: none;
+}
+
+.lf-table__row {
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.lf-table__row[data-hovered='true'] {
+  background: var(--color-element-hover);
+}
+
+.lf-table__row[data-selected='true'] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.lf-table__row[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lf-table__cell {
+  /* The full row, so that every cell's rule is drawn at the same height: a cell whose content is
+     only for assistive technology, or only a button, is otherwise shorter than its neighbours. */
+  height: 100%;
+  box-sizing: border-box;
+  /* Every row is laid out at exactly the `rowHeight` the virtualizer positions its neighbours by
+     (`Table.tsx`), so nothing in a cell may grow the row: content that does not fit is clipped
+     here rather than wrapping onto — and painting over — the rows below it. Flex centring is what
+     keeps a one-line cell vertically aligned with a chip- or button-bearing one. */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  outline: none;
+}
+
+.lf-table__column--end,
+.lf-table__cell--end {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* The element `text-overflow` actually applies to: a flex container cannot ellipsise its own
+   anonymous text child, and `min-width: 0` is what lets this shrink below its content's natural
+   width inside one. Cells holding elements (chips, action buttons) lay those out inside it
+   unchanged. */
+.lf-table__cell-content {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* `showHeader={false}`: the virtualizer already gives the heading row zero height, and this stops
+   its border and padding from drawing a stray hairline where the header would have been. */
+.lf-table--headerless .lf-table__header,
+.lf-table--headerless .lf-table__column {
+  height: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+}

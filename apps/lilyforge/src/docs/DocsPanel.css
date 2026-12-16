@@ -1,0 +1,260 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-docs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lf-docs__search {
+  flex: 1 1 12rem;
+  min-width: 8rem;
+}
+
+.lf-docs__body {
+  display: grid;
+  grid-template-columns: minmax(14rem, 22rem) 1fr;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.lf-docs__side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.lf-docs__advice {
+  margin: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.lf-docs__advice p {
+  margin: 0;
+}
+
+.lf-docs__advice-title {
+  font-weight: 600;
+}
+
+.lf-docs__advice .lf-docs__advice-hint {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.lf-docs__candidates {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-docs__results {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.lf-docs__result {
+  display: grid;
+  grid-template-areas:
+    'title manual'
+    'matched matched'
+    'snippet snippet';
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--color-border-variant);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lf-docs__result:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-docs__result:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lf-docs__result--current {
+  background: var(--color-element-selected);
+}
+
+.lf-docs__result-title {
+  grid-area: title;
+  font-weight: 600;
+}
+
+.lf-docs__result-manual,
+.lf-docs__result-matched {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-docs__result-manual {
+  grid-area: manual;
+}
+
+.lf-docs__result-matched {
+  grid-area: matched;
+}
+
+.lf-docs__result-snippet {
+  grid-area: snippet;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.lf-docs__results-empty,
+.lf-docs__results-more {
+  padding: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-docs__page {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-docs__page-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-docs__page-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.lf-docs__find {
+  flex: 0 1 16rem;
+  min-width: 8rem;
+}
+
+.lf-docs__find-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 10rem;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lf-docs__find-result {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--color-border-variant);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lf-docs__find-result:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-docs__find-result:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lf-docs__details {
+  flex: 0 0 auto;
+  max-height: 40%;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.lf-docs__details-heading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.lf-docs__example-list,
+.lf-docs__reference-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lf-docs__example {
+  margin-bottom: var(--space-2);
+}
+
+.lf-docs__example-source {
+  margin: 0;
+  padding: var(--space-2);
+  max-height: 8rem;
+  overflow: auto;
+  border: 1px solid var(--color-border-variant);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  white-space: pre;
+}
+
+.lf-docs__example-actions {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.lf-docs__references {
+  margin-top: var(--space-2);
+}
+
+.lf-docs__reference-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.lf-docs__catalog-note {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-docs__frame {
+  flex: 1 1 auto;
+  border: 0;
+  /* The manuals set their own light background; without this the frame shows the shell's colour
+     around a page that does not fill it. */
+  background: #fff;
+}

@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+}
+
+.lf-status-chip__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+
+.lf-status-chip__label {
+  white-space: nowrap;
+}
+
+/* Visually hidden but present for assistive tech — the `dot` variant's accessible name, per the
+   "never rely on colour alone" (a dot alone conveys nothing to a screen reader either). */
+.lf-status-chip__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lf-status-chip--dot {
+  padding: 0;
+}
+
+.lf-status-chip--dot .lf-status-chip__icon {
+  display: none;
+}
+
+.lf-status-chip--dot::before {
+  content: '';
+  display: block;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: currentcolor;
+}
+
+.lf-status-chip__toggle {
+  height: auto;
+  padding: var(--space-0) var(--space-1);
+  gap: var(--space-1);
+  /* The button's own weight and colour would make a state read as an action. */
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.lf-status-chip .lf-status-chip__toggle {
+  color: inherit;
+}
+
+.lf-status-chip__detail {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+/* A state is words in the line it belongs to, not a filled pill: a table with one on every row
+   drew the eye to what was ordinary. The ordinary states are plain secondary text without a glyph;
+   colour and a glyph mark what is out of the ordinary, and the words carry the meaning either
+   way. */
+.lf-status-chip--observed,
+.lf-status-chip--verified,
+.lf-status-chip--success,
+.lf-status-chip--info,
+.lf-status-chip--neutral {
+  color: var(--color-text-secondary);
+}
+
+.lf-status-chip--default:is(
+    .lf-status-chip--observed,
+    .lf-status-chip--verified,
+    .lf-status-chip--success,
+    .lf-status-chip--info,
+    .lf-status-chip--neutral
+  )
+  .lf-status-chip__icon {
+  display: none;
+}
+
+.lf-status-chip--inferred {
+  color: var(--color-evidence-inferred-text);
+}
+
+.lf-status-chip--unresolved {
+  color: var(--color-evidence-unresolved-text);
+}
+
+.lf-status-chip--proposed {
+  color: var(--color-evidence-proposed-text);
+}
+
+.lf-status-chip--warning {
+  color: var(--color-warning-text);
+}
+
+.lf-status-chip--error {
+  color: var(--color-danger-text);
+}
+
+.lf-status-chip--dot:is(.lf-status-chip--verified, .lf-status-chip--success) {
+  color: var(--color-success-text);
+}
+
+.lf-status-chip--dot:is(.lf-status-chip--observed, .lf-status-chip--info) {
+  color: var(--color-accent);
+}

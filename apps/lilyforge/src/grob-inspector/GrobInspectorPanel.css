@@ -1,0 +1,68 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-grob-inspector {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-grob-inspector--empty {
+  justify-content: center;
+}
+
+/* Nothing under way, nothing there: no gap is kept for it. */
+.lf-grob-inspector__activity:empty {
+  display: none;
+}
+
+.lf-grob-inspector__error {
+  color: var(--color-danger-text, var(--color-text-primary));
+  margin: 0;
+}
+
+.lf-grob-inspector__body {
+  display: flex;
+  gap: var(--space-3);
+  flex: 1;
+  min-height: 0;
+}
+
+.lf-grob-inspector__results {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.lf-grob-inspector__details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+/* Two columns need room for both. In a narrow dock the detail goes under the results, each with
+   the full width, and the panel scrolls. */
+@container (max-width: 40rem) {
+  .lf-grob-inspector__body {
+    flex-direction: column;
+    flex: none;
+  }
+
+  .lf-grob-inspector__results {
+    flex: none;
+    height: 12rem;
+  }
+
+  .lf-grob-inspector__details {
+    flex: none;
+    overflow-y: visible;
+  }
+}

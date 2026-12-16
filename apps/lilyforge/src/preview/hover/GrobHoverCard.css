@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The same chrome as the design system's own `.lf-tooltip`, at the pointer rather than a trigger. */
+.lf-grob-hover {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: 20rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  box-shadow: var(--elevation-1);
+}
+
+.lf-grob-hover__title {
+  font-weight: 600;
+}
+
+.lf-grob-hover__fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+}
+
+.lf-grob-hover__fields dt {
+  color: var(--color-text-secondary);
+}
+
+.lf-grob-hover__fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lf-grob-hover__more,
+.lf-grob-hover__hint {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+}

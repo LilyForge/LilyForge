@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-grob-hover-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* `vector-effect` keeps the outline one screen pixel wide at every zoom; a width in staff spaces
+   would be invisible zoomed out and heavy zoomed in. */
+.lf-grob-hover-highlight__box {
+  fill: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  stroke: var(--color-accent);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}

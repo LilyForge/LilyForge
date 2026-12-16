@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-problems {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* The list scrolls, not the panel: `overflow-y: auto` used to sit on the root, so scrolling to the
+   twentieth problem also scrolled the filter toolbar off the top of the panel. */
+.lf-problems__groups {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-2);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* `.lf-label-micro`'s size and weight on a heading that is data — a filename, or a severity's
+   translated name. The count sits on the same line rather than on one of its own. */
+.lf-problems__group-label {
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-1) 0;
+  padding: 0 var(--space-3);
+}
+
+.lf-problems__group-count {
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-regular);
+}
+
+.lf-problems__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lf-problems__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+}
+
+/*
+ * One line per problem, never two. A wrapped diagnostic message pushes every row below it out of
+ * alignment and makes the list impossible to scan for the one error among the warnings — the
+ * message truncates and carries its full text on `title` instead.
+ */
+.lf-problems__entry {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 1.5rem;
+  padding: 0 var(--space-1);
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.lf-problems__entry:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-problems__entry:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lf-problems__severity {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex: none;
+}
+
+.lf-problems__severity--error {
+  color: var(--color-danger);
+}
+
+.lf-problems__severity--warning {
+  color: var(--color-warning);
+}
+
+.lf-problems__severity--information {
+  color: var(--color-accent);
+}
+
+.lf-problems__severity--hint {
+  color: var(--color-text-tertiary);
+}
+
+.lf-problems__message {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Trailing edge, quiet, and never squeezed: the message gives way first, because "which file and
+   line" is a fixed short string while a diagnostic message can be any length. */
+.lf-problems__location {
+  flex: none;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}

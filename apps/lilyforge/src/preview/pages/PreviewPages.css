@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-preview-pages {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  background: var(--color-surface-sunken);
+  padding: var(--space-4);
+}
+
+/* Focusable, so the arrow and page keys reach it. The ring is drawn inside: the pane clips
+   anything outside its own box. */
+.lf-preview-pages:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.lf-preview-pages__scroll-content {
+  position: relative;
+  width: 100%;
+}
+
+/* `width`/`height` are set inline, per slot, by `PreviewPages.tsx` (the same computed size passed
+   to `PreviewPage`/`GeometryOverlayLayer`) — required, not optional: both of this element's own
+   children (`.lf-preview-page` and `GeometryOverlayLayer`'s `<svg>`) are themselves
+   `position: absolute`, so this element has no in-flow content to shrink-wrap around and would
+   otherwise collapse to `width: 0`. `translate: -50%` then translates by *zero* (50% of a 0-width
+   box), leaving the page effectively left-anchored at the container's horizontal center instead of
+   centered on it — confirmed directly via `getBoundingClientRect()` before this comment existed:
+   the slot measured `width: 0` at exactly the container's midpoint, and its child measured that
+   same midpoint as its own *left* edge rather than its center. */
+.lf-preview-pages__page-slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  margin-bottom: var(--space-4);
+}
+
+/* A page out of view during a zoom (`PreviewPages.tsx`'s `markOffscreenSlots`): its slot keeps its
+   size, so the layout is unchanged, and its drawings are not rendered. `display`, not
+   `visibility`, which would still lay every glyph out. */
+.lf-preview-pages__page-slot[data-offscreen] svg {
+  display: none;
+}
+
+/* `safe center`, not plain `center`: a centred flex item that grows wider than its container
+   overflows it on *both* sides, and browsers give `overflow: auto` no `scrollLeft` range into the
+   half that overflows before the box — so at any zoom past fit-width, the left of the page would
+   simply be unreachable. The `safe` keyword falls back to `start` alignment exactly when the item
+   no longer fits, turning that into ordinary, fully scrollable overflow while keeping the page
+   centred whenever it does fit. Same class of bug, and the same fix in spirit, as the explicit
+   width `PreviewPages.tsx` gives `.lf-preview-pages__scroll-content` in continuous mode. */
+.lf-preview-pages--single {
+  display: flex;
+  align-items: flex-start;
+  justify-content: safe center;
+}
+
+/* `width`/`height` set inline by `PreviewPages.tsx`, for the identical reason documented on
+   `.lf-preview-pages__page-slot` above — the parent's `justify-content: safe center` needs this
+   element's own box to have a real size to center, not the `width: 0` its absolutely-positioned
+   children would otherwise leave it with. Horizontal centring is the parent flex container's job
+   alone; an `auto` side margin here would re-introduce exactly the unreachable-overflow problem
+   documented on it. */
+.lf-preview-pages__single-page {
+  position: relative;
+  margin: var(--space-4) 0;
+}

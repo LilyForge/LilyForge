@@ -1,0 +1,89 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-preview-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--elevation-1);
+}
+
+/* The inlined, unmodified SVG root fills its wrapper's own `width`/`height` (set inline by
+   `PreviewPage.tsx` from zoom/fit-mode state) — the browser does the scaling, losslessly, since
+   this is vector output (ADR-0007). No `transform: scale(...)` bookkeeping needed on top of it. */
+.lf-preview-page > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lf-preview-page--loading {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface-sunken);
+  border: 1px dashed var(--color-border);
+}
+
+.lf-preview-page--unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  padding: var(--space-4);
+}
+
+/* Say that an anchored glyph can be clicked: WebKit gives an SVG `<a>` no hand cursor of its own.
+   `*|href` matches the attribute in any namespace, LilyPond's `xlink:href` included. */
+.lf-preview-page a[*|href^='textedit:'] {
+  cursor: pointer;
+}
+
+/* Only what leads somewhere takes the pointer. LilyPond draws no anchor around staff lines, stems
+   or automatic beams, and a score can paint them over the notes, where they would take both the
+   hand cursor and the click from the glyph beneath. */
+.lf-preview-page > svg {
+  pointer-events: none;
+}
+
+.lf-preview-page > svg a {
+  pointer-events: visiblePainted;
+}
+
+/* A music-font glyph (LilyPond writes each as a path under its own `scale`) answers over its whole
+   box, not its ink alone: at a fitted zoom a notehead is a few pixels, and a half note or a
+   dynamic is mostly holes. Not for the other anchored shapes: the box of a slur or a beam would
+   cover the notes under it. */
+.lf-preview-page > svg a[*|href^='textedit:'] path[transform^='scale('] {
+  pointer-events: bounding-box;
+}
+
+/* The highlight, presentation only: recolour the identified element's own painted
+   shapes, overriding LilyPond's `fill="currentColor"`/`stroke="currentColor"` presentation
+   attributes (a class rule wins over those without `!important`).
+
+   Not an `outline` or a `filter`: inside an SVG their lengths are user units — staff spaces — so a
+   3px outline drew a solid square over the music in Chromium engines, while WebKit, which has to
+   work the same region through each glyph's `scale(0.004, -0.004)`, painted nothing at all. Fill
+   and stroke have no region to compute. Both are needed: a slur is a thin filled sliver outlined by
+   its own stroke. `non-scaling-stroke` keeps that stroke a legible two screen pixels at any zoom,
+   which is what makes a notehead's highlight visible on a fitted page. */
+.lf-preview-highlight path,
+.lf-preview-highlight rect,
+.lf-preview-highlight line,
+.lf-preview-highlight polygon,
+.lf-preview-highlight polyline,
+.lf-preview-highlight ellipse,
+.lf-preview-highlight circle {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.lf-preview-highlight text {
+  fill: var(--color-accent);
+}

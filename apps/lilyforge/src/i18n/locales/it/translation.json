@@ -1,0 +1,2026 @@
+{
+  "advancedWizard": {
+    "addInstrument": "Aggiungi strumento",
+    "buildCounts": "errori {{errors}}, avvisi {{warnings}}, {{ms}} ms",
+    "buildStatus": {
+      "failed": "Non compila",
+      "not-completed": "Non completata",
+      "succeeded": "Compila",
+      "succeeded-with-warnings": "Compila con avvisi"
+    },
+    "clef": "Chiave",
+    "combine": "Due esecutori",
+    "combinePartCombine": "Un rigo condiviso (\\partCombine)",
+    "combineSeparate": "Un rigo ciascuno",
+    "composer": "Compositore",
+    "compressRests": "Comprimi le battute vuote",
+    "concert": "Reali (in do)",
+    "count": "Esecutori",
+    "create": "Crea il progetto",
+    "default": "predefinita",
+    "details": "Dettagli",
+    "divisi": "Righi divisi",
+    "divisiNone": "Nessuno",
+    "doubles": "Strumenti aggiuntivi",
+    "doublesHint": "Altri strumenti suonati dallo stesso esecutore, separati da virgole.",
+    "edit": "Modifica",
+    "enabled": "Genera",
+    "family": {
+      "brass": "Ottoni",
+      "keyboards": "Tastiere",
+      "percussion": "Percussioni",
+      "plucked": "Corde pizzicate",
+      "strings": "Archi",
+      "voices": "Voci",
+      "woodwinds": "Legni"
+    },
+    "files": "File",
+    "filesHeading": "File ({{number}})",
+    "folderNameInvalid": "Il nome di una cartella non può contenere / \\ : * ? \" < > |",
+    "groupChecked": "Raggruppa i selezionati",
+    "groupKind": {
+      "brace": "Graffa",
+      "bracket": "Parentesi quadra",
+      "choir": "Parentesi corale",
+      "none": "Nessun delimitatore",
+      "square": "Parentesi squadrata"
+    },
+    "groupKindLabel": "Delimitatore del gruppo",
+    "groupName": "Nome del gruppo",
+    "groupRow": "{{kind}}: {{name}}",
+    "groupSiblingsOnly": "Si possono raggruppare solo elementi allo stesso livello.",
+    "houseStyle": "Stile editoriale",
+    "houseStyleGenerate": "Genera un file di stile",
+    "houseStyleInclude": "Includi un file esistente",
+    "houseStylePath": "Percorso da includere",
+    "houseStylePathHint": "Relativo alla cartella del progetto, oppure assoluto.",
+    "id": "Identificativo",
+    "idHint": "Lettere minuscole, cifre e trattini; dà il nome a file e variabili.",
+    "instrument": "Strumento",
+    "keyMode": "Modo",
+    "keyTonic": "Tonalità",
+    "landscape": "Orizzontale",
+    "language": "Nomi delle note",
+    "layout": "Struttura dei file",
+    "layouts": {
+      "per-instrument": "Un file per strumento",
+      "shared-music": "Un unico file di musica",
+      "single-file": "Un solo file"
+    },
+    "lilypondVersion": "Versione di LilyPond",
+    "lilypondVersionHint": "Scritta in ogni \\version; {{oldest}} o successiva.",
+    "lines": "Linee",
+    "loading": "Caricamento del catalogo degli strumenti…",
+    "lyrics": "Testo",
+    "midi": "Uscita MIDI",
+    "midiInstrument": "Strumento MIDI",
+    "moveDown": "Sposta giù",
+    "moveDownNamed": "Sposta {{name}} giù",
+    "moveUp": "Sposta su",
+    "moveUpNamed": "Sposta {{name}} su",
+    "name": "Nome",
+    "noInstruments": "Nessuno strumento: aggiungine uno o parti da un modello.",
+    "none": "Nessuno",
+    "notation": "Rigo di notazione sopra l'intavolatura",
+    "orientation": "Orientamento",
+    "paperSize": "Formato carta",
+    "part": "Estrai una parte",
+    "pitchEntries": {
+      "absolute": "Assoluto",
+      "fixed": "\\fixed",
+      "relative": "\\relative"
+    },
+    "pitchEntry": "Inserimento delle altezze",
+    "portrait": "Verticale",
+    "preset": "Modello di organico",
+    "previewUpdating": "Aggiornamento dell'anteprima…",
+    "problemCount": "Problemi: {{number}}",
+    "problems": "Problemi",
+    "problemsHeading": "Errori: {{errors}} · Avvisi: {{warnings}}",
+    "remove": "Rimuovi",
+    "removeNamed": "Rimuovi {{name}}",
+    "role": {
+      "part": "parte",
+      "score": "partitura",
+      "study-score": "partitura di studio"
+    },
+    "roleLabel": "Ruolo",
+    "roleSection": "Sezione",
+    "roleSolo": "Solista",
+    "saveSpec": "Salva la specifica come instrumentation.toml",
+    "scoreOrder": "Ordine in partitura",
+    "scorePitch": "Altezze",
+    "selectToEdit": "Scegli Modifica su uno strumento o un gruppo per cambiarlo.",
+    "severity": {
+      "error": "Errore",
+      "warning": "Avviso"
+    },
+    "shortName": "Nome abbreviato",
+    "source": "Sorgente",
+    "sourceOf": "Sorgente di {{path}}",
+    "staff": "Rigo",
+    "staffClef": "Chiave del rigo {{number}}",
+    "staffSize": "Dimensione del rigo (pt)",
+    "staffSizeHint": "Vuoto mantiene il valore predefinito di LilyPond, 20.",
+    "staffType": "Tipo di rigo",
+    "staffTypes": {
+      "grand": "Doppio rigo",
+      "percussion": "Percussioni",
+      "single": "Rigo singolo",
+      "tablature": "Intavolatura",
+      "vocal": "Voce"
+    },
+    "startEmpty": "Parti da zero",
+    "startFromPreset": "Parti dal modello",
+    "staves": "Righi",
+    "stavesWithPedal": "3 (con rigo del pedale)",
+    "stepEnsemble": "Organico",
+    "stepReview": "Revisione e creazione",
+    "steps": "Passaggi del progetto",
+    "stepTargets": "Destinazioni e struttura",
+    "subtitle": "Sottotitolo",
+    "target": {
+      "full-score": "Partitura",
+      "parts": "Parti",
+      "study-score": "Partitura di studio"
+    },
+    "targetsHeading": "Destinazioni",
+    "time": "Tempo",
+    "title": "Titolo",
+    "transposed": "Scritte (traspositrice)",
+    "transposition": "Trasposizione",
+    "transpositionHint": "Nei nomi di nota predefiniti di LilyPond: bes, f, c''. Per una trasposizione, l'altezza reale di un c' scritto.",
+    "tuning": "Accordatura",
+    "ungroup": "Separa il gruppo",
+    "ungroupNamed": "Separa il gruppo {{name}}",
+    "validate": "Valida con LilyPond",
+    "validatedWith": "Compilato con LilyPond {{version}}",
+    "validateHint": "Compila la partitura predefinita e la prima parte con il LilyPond installato, in una cartella privata; nella destinazione non viene scritto nulla. Qualsiasi modifica la annulla.",
+    "validating": "Compilazione della partitura e di una parte…",
+    "validation": "Validazione"
+  },
+  "app": {
+    "language": "Lingua",
+    "title": "LilyForge"
+  },
+  "artifacts": {
+    "allTargets": "Tutte le destinazioni",
+    "clean": "Pulisci…",
+    "cleanConfirm": "Elimina",
+    "cleaned": "Output ripulito",
+    "cleanedDetail_one": "1 file, {{size}}",
+    "cleanedDetail_many": "{{count}} file, {{size}}",
+    "cleanedDetail_other": "{{count}} file, {{size}}",
+    "cleanMessage_one": "Verrà eliminato 1 file, {{size}}, da {{directory}}. Si tratta solo di un risultato derivato: i sorgenti restano e una nuova compilazione lo ricrea.",
+    "cleanMessage_many": "Verranno eliminati {{count}} file, {{size}}, da {{directory}}. Solo output derivato: i sorgenti restano intatti e una nuova compilazione li riproduce tutti.",
+    "cleanMessage_other": "Verranno eliminati {{count}} file, {{size}}, da {{directory}}. Si tratta solo di risultati derivati: i sorgenti restano e una nuova compilazione li ricrea.",
+    "cleanTitle": "Pulire il risultato delle compilazioni?",
+    "columnBuilt": "Compilato",
+    "columnDiagnostics": "Problemi",
+    "columnKind": "Tipo",
+    "columnName": "Artefatto",
+    "columnSize": "Dimensione",
+    "columnState": "Stato",
+    "columnTarget": "Destinazione",
+    "columnToolchain": "LilyPond",
+    "compare": "Confronta la geometria con…",
+    "compareIncompatible": "Questi due non si possono confrontare",
+    "compareIncompatibleHint": "Scegli due compilazioni della stessa destinazione, entrambe con la partitura",
+    "comparePending": "Confronto con {{name}}: scegli la seconda compilazione",
+    "copyPath": "Copia il percorso",
+    "empty": "Nessun artefatto",
+    "emptyHint": "Compila una destinazione per vederne qui i file",
+    "export": "Esporta una copia…",
+    "filters": "Filtri degli artefatti",
+    "gone": "Il file non c’è più. Ricompila la destinazione per ricrearlo.",
+    "includeSuperseded": "Includi i sostituiti",
+    "kind": {
+      "cropped": "Ritagliato",
+      "log": "Log",
+      "manifest": "Manifest",
+      "midi": "MIDI",
+      "other": "Altro",
+      "page": "Pagina",
+      "performance": "Traccia di esecuzione",
+      "preview": "Anteprima",
+      "score": "Partitura",
+      "trace": "Traccia"
+    },
+    "loading": "Caricamento degli artefatti…",
+    "openExternally": "Apri con l'applicazione di sistema",
+    "play": "Riproduci",
+    "preview": "Anteprima in LilyForge",
+    "print": "Stampa…",
+    "refresh": "Aggiorna",
+    "reveal": "Mostra nel gestore file",
+    "rowActions": "Azioni sull'artefatto",
+    "showLog": "Mostra il log di questa compilazione",
+    "state": {
+      "current": "Attuale",
+      "missing": "Mancante",
+      "superseded": "Sostituito"
+    },
+    "target": "Destinazione",
+    "truncated": "Mostrati {{shown}} di {{total}}"
+  },
+  "bridgeError": {
+    "code": {
+      "cancelled": "La richiesta è stata annullata.",
+      "internal": "Si è verificato un errore interno.",
+      "invalid-request": "La richiesta non era valida.",
+      "message-too-large": "La richiesta o la risposta erano troppo grandi.",
+      "method-not-found": "Questa funzionalità non è ancora disponibile.",
+      "version-mismatch": "Le versioni del protocollo dell'applicazione e del backend non corrispondono."
+    }
+  },
+  "build": {
+    "activity": {
+      "cancel": "Annulla compilazione",
+      "label": "Compilazione in corso",
+      "lastTime": "L’ultima volta: {{duration}}"
+    },
+    "manager": {
+      "autoBuild": "Compilazione automatica al salvataggio",
+      "buildAll": "Compila tutte le destinazioni",
+      "cancel": "Annulla",
+      "error": "Impossibile avviare la compilazione: {{message}}",
+      "fallbackUsed": "ripiego",
+      "filterTarget": "Tutte le destinazioni",
+      "history": {
+        "artifactCount_one": "{{count}} artefatto",
+        "artifactCount_many": "{{count}} artefatti",
+        "artifactCount_other": "{{count}} artefatti",
+        "diagnosticCount_one": "{{count}} diagnostica",
+        "diagnosticCount_many": "{{count}} diagnostiche",
+        "diagnosticCount_other": "{{count}} diagnostiche",
+        "empty": "Nessuna compilazione",
+        "filter": "Filtro",
+        "filterAll": "Tutte",
+        "filterFailed": "Non riuscite",
+        "filterSucceeded": "Riuscite",
+        "title": "Cronologia"
+      },
+      "historyTarget": "Destinazione",
+      "manageToolchains": "Gestisci LilyPond…",
+      "noProject": "Nessun progetto da compilare",
+      "profile": "Profilo",
+      "queue": {
+        "empty": "Coda vuota",
+        "title": "Coda"
+      },
+      "start": "Avvia compilazione",
+      "state": {
+        "queued": "In coda",
+        "running": "In esecuzione"
+      },
+      "target": "Destinazione",
+      "targetNone": "Nessuna destinazione di compilazione",
+      "toolchainDefault": "Predefinito del progetto",
+      "toolchainOverride": "LilyPond per questa compilazione"
+    },
+    "output": {
+      "elided_one": "{{count}} riga omessa",
+      "elided_many": "{{count}} righe omesse",
+      "elided_other": "{{count}} righe omesse",
+      "empty": "Nessun output di compilazione",
+      "filterAll": "Tutto",
+      "level": "Livello",
+      "levelErrors": "Errori",
+      "levelWarnings": "Avvisi",
+      "noMatches": "Nessuna riga corrisponde ai filtri",
+      "pinnedBuild": "Log della compilazione {{id}}",
+      "search": "Cerca",
+      "showLatest": "Mostra l'ultima",
+      "stream": "Flusso",
+      "title": "Output"
+    },
+    "phase": {
+      "converting": "Scrittura di {{format}}",
+      "drawing": "Disegno dei sistemi",
+      "finished": "Conclusione",
+      "interpreting": "Interpretazione della musica",
+      "pageLayout": "Impaginazione",
+      "parsing": "Lettura e interpretazione della partitura",
+      "preprocessing": "Preparazione della notazione",
+      "queued": "In coda",
+      "starting": "Avvio di LilyPond"
+    },
+    "problems": {
+      "allSources": "Tutte",
+      "empty": "Nessun problema",
+      "groupBy": "Raggruppa per",
+      "groupByFile": "File",
+      "groupBySeverity": "Gravità",
+      "noMatches": "Nessun problema corrisponde ai filtri",
+      "severity": "Gravità",
+      "severityLabel": {
+        "all": "Tutti",
+        "error": "Errori",
+        "hint": "Suggerimenti",
+        "information": "Informazioni",
+        "warning": "Avvisi"
+      },
+      "source": "Origine"
+    },
+    "status": {
+      "cancelled": "Annullata",
+      "failed": "Non riuscita",
+      "not-run": "Non eseguita",
+      "succeeded": "Riuscita",
+      "succeeded-with-warnings": "Riuscita con avvisi",
+      "timed-out": "Tempo scaduto"
+    }
+  },
+  "catalog": {
+    "accepts": "Accetta",
+    "aliases": "Alias",
+    "allKinds": "Tutto",
+    "bundledProperties": "Proprietà",
+    "class": "Classe",
+    "clearScope": "Mostra tutto",
+    "columnKind": "Tipo",
+    "columnName": "Nome",
+    "columnSummary": "Descrizione",
+    "computed": "calcolato",
+    "declaredBy": "Dichiarata da",
+    "defaultChild": "Figlio predefinito",
+    "defaults": "Valori predefiniti",
+    "empty": "Nessuna corrispondenza",
+    "emptyHint": "Il catalogo segue il LilyPond usato dal progetto. Scegline uno nel Gestore delle toolchain.",
+    "interfaces": "Interfacce",
+    "kind": "Tipo",
+    "kindContext": "Contesto",
+    "kindGrob": "Grob",
+    "kindInterface": "Interfaccia",
+    "kindProperty": "Proprietà",
+    "loading": "Lettura del catalogo…",
+    "noDescription": "Nessuna descrizione in questa installazione",
+    "noSelection": "Nessuna selezione",
+    "noSelectionHint": "Scegli una voce per leggerne i dettagli",
+    "onGrobs": "Presente su",
+    "propertyKnown": "Presente in LilyPond {{version}}",
+    "propertyUnknown": "Assente in LilyPond {{version}}",
+    "propertyUnknownDetail": "Non risulta per questa versione. Può essere un errore di battitura, o una proprietà che il catalogo non registra. La richiesta viene eseguita comunque.",
+    "scopedToGrob": "Proprietà di {{grob}}",
+    "search": "Cerca nel catalogo",
+    "searchManuals": "Cerca nei manuali",
+    "searchPlaceholder": "Grob, proprietà, interfaccia o contesto…",
+    "showAccepted_one": "Mostra l'unica proprietà che accetta",
+    "showAccepted_many": "Mostra le {{count}} proprietà che accetta",
+    "showAccepted_other": "Mostra le {{count}} proprietà che accetta",
+    "showInCatalog": "Nel catalogo",
+    "showProperties": "Le sue proprietà",
+    "suggestions": "Suggerimenti di proprietà",
+    "truncated": "Mostrati {{shown}} di {{total}}",
+    "typePredicate": "Tipo",
+    "unknown": "{{name}} non è in questo catalogo",
+    "unknownHint": "Nessuna voce con questo nome in LilyPond {{version}}. Potrebbe appartenere a un’altra versione.",
+    "version": "LilyPond {{version}}",
+    "versionApproximate": "Il più vicino a {{version}}",
+    "versionApproximateDetail": "Non è incluso un catalogo per la versione con cui questo progetto compila, quindi questo descrive quella più vicina. Valori predefiniti e disponibilità possono differire."
+  },
+  "commands": {
+    "keybindings": {
+      "cancel": "Annulla",
+      "conflict": "\"{{key}}\" è già associato a \"{{other}}\". Sovrascrivere?",
+      "conflictTitle": "Conflitto di scelta rapida",
+      "overwrite": "Sovrascrivi",
+      "pressKey": "Premi un tasto…",
+      "reset": "Ripristina",
+      "unbound": "Non associato"
+    },
+    "notifications": {
+      "openToolchainManager": "Gestisci LilyPond…"
+    },
+    "palette": {
+      "empty": "Nessun comando corrispondente.",
+      "placeholder": "Digita un comando…",
+      "results": "Comandi",
+      "title": "Palette dei comandi"
+    }
+  },
+  "commandTitles": {
+    "artifacts-clean": "Artefatti: Pulisci l’output",
+    "artifacts-show": "Artefatti: Mostra il gestore",
+    "build-cancel": "Compilazione: Annulla",
+    "build-check": "Compilazione: Verifica (senza artefatti)",
+    "build-start": "Compilazione: Avvia",
+    "build-toggleWatch": "Compilazione: Attiva o disattiva quella automatica al salvataggio",
+    "catalog-lookupAtCursor": "Catalogo: Cerca la parola al cursore",
+    "catalog-search": "Catalogo: Cerca grob e proprietà",
+    "docs-openLilyForgeManual": "Documentazione: Apri il manuale di LilyForge",
+    "docs-openReference": "Documentazione: Apri il riferimento di grob, proprietà e contesti",
+    "docs-search": "Documentazione: Cerca nella documentazione di LilyPond",
+    "docs-showAtCursor": "Documentazione: Mostra per il simbolo al cursore",
+    "editor-reopenClosedTab": "Editor: Riapri la scheda chiusa",
+    "editor-revert": "File: Ripristina",
+    "editor-save": "File: Salva",
+    "editor-saveAll": "File: Salva tutto",
+    "editor-saveAs": "File: Salva con nome…",
+    "explorer-moveFile": "File: Sposta…",
+    "explorer-revealActiveFile": "File: Mostra in Esplora risorse",
+    "help-copySystemInfo": "Aiuto: Copia le informazioni di sistema",
+    "help-exportDiagnostics": "Aiuto: Esporta il rapporto diagnostico…",
+    "help-inspectionTour": "Aiuto: Ispeziona una legatura di frase",
+    "help-onboarding": "Aiuto: Primi passi",
+    "navigation-back": "Torna indietro",
+    "navigation-forward": "Vai avanti",
+    "navigation-goToSymbol": "Vai a un simbolo nell’area di lavoro…",
+    "navigation-quickOpen": "Vai al file…",
+    "navigation-recentLocations": "Vai a una posizione recente…",
+    "navigation-showStructure": "Mostra struttura e inclusioni",
+    "playback-close": "Riproduzione: Chiudi la sessione",
+    "playback-playFromCursor": "Riproduzione: Avvia dal cursore",
+    "playback-playPause": "Riproduzione: Avvia o metti in pausa",
+    "playback-resume": "Riproduzione: Riprendi nell’ultima compilazione",
+    "playback-stop": "Riproduzione: Ferma",
+    "project-close": "Progetto: Chiudi",
+    "project-editManifest": "Progetto: Modifica lilyforge.toml…",
+    "project-newFromInstrumentation": "Progetto: Nuovo da organico…",
+    "project-newFromTemplate": "Progetto: Nuovo da modello…",
+    "project-openFile": "Progetto: Apri file",
+    "project-openFolder": "Progetto: Apri cartella",
+    "project-openRecent": "Progetto: Apri recente",
+    "settings-open": "Impostazioni: Apri",
+    "snippets-manage": "Snippet: Gestisci",
+    "snippets-quickInsert": "Snippet: Inserimento rapido",
+    "target-buildAll": "Compilazione: Compila tutte le destinazioni",
+    "target-buildCurrent": "Compilazione: Compila la destinazione corrente",
+    "target-pinPreview": "Anteprima: Blocca sulla destinazione corrente",
+    "target-select": "Compilazione: Scegli la destinazione",
+    "themes-install": "Tema: Installa da file…",
+    "toolchain-explain": "Toolchain: Perché questo LilyPond?",
+    "toolchain-manage": "Toolchain: Gestisci le installazioni di LilyPond…",
+    "toolchain-refresh": "Toolchain: Aggiorna",
+    "toolchain-rescan": "Toolchain: Cerca di nuovo LilyPond",
+    "transform-change-language": "Trasforma: Cambia la lingua dei nomi delle note…",
+    "transform-extract-variable": "Trasforma: Estrai variabile…",
+    "transform-inline-variable": "Trasforma: Sostituisci la variabile con il valore…",
+    "transform-join-tied-notes": "Trasforma: Unisci le note legate",
+    "transform-make-durations-explicit": "Trasforma: Rendi esplicite le durate",
+    "transform-move-definition": "Trasforma: Sposta la definizione in un file incluso…",
+    "transform-remove-redundant-durations": "Trasforma: Rimuovi le durate ridondanti",
+    "transform-respell": "Trasforma: Riscrivi le alterazioni…",
+    "transform-scale-durations": "Trasforma: Scala le durate…",
+    "transform-split-dotted-notes": "Trasforma: Dividi le note puntate",
+    "transform-to-absolute": "Trasforma: Converti in altezze assolute",
+    "transform-to-relative": "Trasforma: Converti in \\relative…",
+    "transform-transpose": "Trasforma: Trasporta…",
+    "transform-transpose-interval": "Trasforma: Trasporta di un intervallo…",
+    "transform-unwrap-tuplet": "Trasforma: Rimuovi il gruppo irregolare",
+    "transform-wrap": "Trasforma: Racchiudi in una struttura…",
+    "transform-wrap-tuplet": "Trasforma: Racchiudi in un gruppo irregolare…",
+    "updates-check": "Aiuto: Cerca aggiornamenti…",
+    "workbench-applyPreset-authoring": "Layout: Layout di composizione",
+    "workbench-applyPreset-debugging": "Layout: Layout di debug",
+    "workbench-applyPreset-inspection": "Layout: Layout di ispezione",
+    "workbench-focusPanel-artifacts": "Vai a: Artefatti",
+    "workbench-focusPanel-bottomPanel": "Vai a: Output",
+    "workbench-focusPanel-buildManager": "Vai a: Compilazione",
+    "workbench-focusPanel-catalog": "Vai a: Catalogo",
+    "workbench-focusPanel-collisions": "Vai a: Collisioni",
+    "workbench-focusPanel-documentation": "Vai a: Documentazione",
+    "workbench-focusPanel-editorArea": "Vai a: Editor",
+    "workbench-focusPanel-explanation": "Vai a: Spiegazione",
+    "workbench-focusPanel-grobInspector": "Vai a: Ispettore grob",
+    "workbench-focusPanel-metadataExplorer": "Vai a: Metadati",
+    "workbench-focusPanel-playback": "Vai a: Riproduzione",
+    "workbench-focusPanel-previewArea": "Vai a: Anteprima",
+    "workbench-focusPanel-problems": "Vai a: Problemi",
+    "workbench-focusPanel-schemeConsole": "Vai a: Console Scheme",
+    "workbench-focusPanel-search": "Vai a: Cerca",
+    "workbench-focusPanel-sidebar": "Vai a: Esplora risorse",
+    "workbench-focusPanel-spacing": "Vai a: Spaziatura",
+    "workbench-focusPanel-structure": "Vai a: Struttura",
+    "workbench-resetDefaultLayout": "Layout: Ripristina il predefinito",
+    "workbench-restoreUserLayout": "Layout: Ripristina il precedente"
+  },
+  "common": {
+    "cancel": "Annulla",
+    "close": "Chiudi"
+  },
+  "debugger": {
+    "collisions": {
+      "applyFilters": "Applica filtri",
+      "axis": {
+        "horizontal": "Orizzontale",
+        "vertical": "Verticale"
+      },
+      "columnActions": "Azioni",
+      "columnCompleteness": "Completezza",
+      "columnContact": "Contatto",
+      "columnKind": "Tipo",
+      "columnParticipants": "Partecipanti",
+      "columnPenetration": "Penetrazione",
+      "columnResponsible": "Responsabile",
+      "columnSeverity": "Gravità",
+      "contact": {
+        "collision": "Collisione",
+        "contact": "Contatto",
+        "proximity": "Prossimità"
+      },
+      "empty": "Nessun risultato con questi filtri",
+      "filterAxis": "Asse",
+      "filterPage": "Pagina",
+      "filterProximity": "Soglia di prossimità",
+      "filterSeverity": "Gravità",
+      "jumpToGrob": "Ispeziona {{grob}}",
+      "jumpToSource": "Mostra {{grob}} nel sorgente",
+      "kind": {
+        "articulationCurve": "Articolazione e curva",
+        "dynamicObject": "Dinamica e oggetto",
+        "interStaff": "Tra righi",
+        "lyricObject": "Testo cantato e oggetto",
+        "noteAccidental": "Nota e alterazione",
+        "noteStem": "Nota e gambo",
+        "textStaff": "Testo e rigo"
+      },
+      "loading": "Analisi in corso…",
+      "noInstrumentedData": "Ricompila con ispezione per analizzare le collisioni",
+      "noResponsible": "Entrambi i partecipanti (nessuna prova assegna la responsabilità)",
+      "resultsTable": "Risultati delle collisioni",
+      "rowActions": "Azioni per {{participants}}",
+      "severity": {
+        "any": "Ogni gravità",
+        "high": "Alta",
+        "info": "Nota",
+        "low": "Bassa",
+        "medium": "Media"
+      }
+    },
+    "completeness": {
+      "complete": "Completo",
+      "partial": "Parziale",
+      "unavailable": "Non disponibile",
+      "unsupported": "Non supportato"
+    },
+    "explanation": {
+      "applyCompare": "Confronta",
+      "claimsTitle": "Riscontri",
+      "compareBuildId": "ID da confrontare",
+      "copied": "Copiato",
+      "copyReport": "Copia rapporto",
+      "empty": "Nessuna spiegazione",
+      "evidenceCount_one": "{{count}} prova",
+      "evidenceCount_many": "{{count}} prove",
+      "evidenceCount_other": "{{count}} prove",
+      "loading": "Spiegazione in corso…",
+      "noClaims": "Nessun riscontro",
+      "noInstrumentedData": "Ricompila con ispezione per spiegare l’impaginazione",
+      "noRemedies": "Nessun rimedio",
+      "officialDocs": "Documentazione {{line}}",
+      "remediesTitle": "Rimedi",
+      "risk": {
+        "high": "Rischio alto",
+        "low": "Rischio basso",
+        "medium": "Rischio medio"
+      },
+      "rule": "Regola",
+      "ruleNamed": "Regola {{rule}}"
+    },
+    "metadata": {
+      "artifactsEmpty": "Nessun artefatto",
+      "artifactsTitle": "Artefatti",
+      "contextEmpty": "Nessun \\new o \\context esplicito in questo file",
+      "contextTitle": "Gerarchia dei contesti",
+      "contextUnavailable": "Nessun albero dei contesti per la \\version dichiarata nel file",
+      "empty": "Nessun metadato",
+      "error": "Impossibile leggere i metadati di questo file",
+      "loading": "Lettura dei metadati…",
+      "noFile": "Nessun file aperto",
+      "structureEmpty": "Nessun \\header, \\book o \\score in questo file",
+      "structureTitle": "Struttura header / book / score",
+      "unparseable": "Impossibile leggere o analizzare questo file"
+    },
+    "rebuild": "Ricompila con ispezione",
+    "rebuilding": "Ricompilazione in corso…",
+    "scheme": {
+      "breakpointsEmpty": "Nessuna corrispondenza",
+      "breakpointsHint": "È un filtro su una traccia già raccolta da una ricompilazione di debug apposita, mai una pausa dentro la tua compilazione",
+      "breakpointsRun": "Esegui",
+      "breakpointsRunning": "Esecuzione in corso…",
+      "breakpointsTable": "Corrispondenze dei breakpoint",
+      "breakpointsTitle": "Breakpoint sui callback",
+      "cancel": "Annulla",
+      "capabilityError": "Impossibile verificare le garanzie di isolamento di questa piattaforma: {{error}}",
+      "columnContext": "Contesto",
+      "columnEnforcedOn": "Applicato su",
+      "columnEventKind": "Evento",
+      "columnGrobType": "Tipo di grob",
+      "columnHit": "N.",
+      "columnMechanism": "Meccanismo",
+      "columnRealBoundary": "Barriera reale?",
+      "columnStops": "Blocca",
+      "contextPrefix": "Prefisso del contesto (separato da /)",
+      "durationAndCompleteness": "{{ms}} ms, completezza: {{kind}}",
+      "evaluate": "Valuta",
+      "evaluateReason": "Valutazione di questa espressione Scheme",
+      "evaluating": "Valutazione in corso…",
+      "expression": "Espressione Scheme",
+      "expressionPlaceholder": "(+ 1 2)",
+      "grobType": "Tipo di grob",
+      "hitCount": "Numero di corrispondenze",
+      "isolationTable": "Matrice di isolamento della piattaforma",
+      "isolationTitle": "Isolamento della piattaforma",
+      "loadingCapability": "Verifica delle garanzie di isolamento di questa piattaforma…",
+      "noContext": "(nessun contesto)",
+      "noValue": "Nessun valore (vedi completezza)",
+      "platform": "In esecuzione su: {{os}}",
+      "property": "Proprietà",
+      "realBoundaryNo": "No: {{caveat}}",
+      "realBoundaryYes": "Sì",
+      "resultValue": "Risultato:",
+      "timeout": "Timeout (secondi)"
+    },
+    "spacing": {
+      "applyFilters": "Applica",
+      "breakTable": "Candidati per l'interruzione",
+      "classes": {
+        "balanced": "equilibrata",
+        "compressed": "compressa",
+        "loose": "larga",
+        "unknown": "sconosciuta"
+      },
+      "classification": "Classificazione: {{value}}",
+      "columnActual": "Distanza effettiva",
+      "columnAttached": "Collegato",
+      "columnColumn": "Colonna",
+      "columnIdeal": "Distanza ideale",
+      "columnKind": "Tipo",
+      "columnKinds": {
+        "musical": "Musicale",
+        "nonMusical": "Non musicale"
+      },
+      "columnMinimum": "Distanza minima",
+      "columnPenalty": "Penalità",
+      "columnPermission": "Permesso",
+      "columnSelected": "Selezionato",
+      "compareBuildId": "ID da confrontare",
+      "compareRun": "Confronta",
+      "compareSummary": "{{added}} aggiunti, {{removed}} rimossi, {{moved}} spostati: {{passed}}",
+      "compareTitle": "Confronto prima / dopo",
+      "empty": "Nessuna colonna con questi filtri",
+      "filterSystem": "Sistema",
+      "horizontalTable": "Spaziatura orizzontale",
+      "loading": "Analisi in corso…",
+      "mode": "Modalità",
+      "modes": {
+        "horizontal": "Spaziatura orizzontale",
+        "lineBreaks": "Interruzioni di rigo",
+        "pageBreaks": "Interruzioni di pagina"
+      },
+      "noInstrumentedData": "Ricompila con ispezione per analizzare la spaziatura",
+      "notObserved": "non osservato",
+      "notSelected": "no",
+      "policyFailed": "policy non superata",
+      "policyPassed": "policy superata",
+      "selected": "sì"
+    }
+  },
+  "diagnostics": {
+    "copied": "Copiato negli appunti.",
+    "copy": "Copia",
+    "failed": "Non è riuscito: {{reason}}",
+    "gathering": "Raccolta in corso…",
+    "includePaths": "Includi i percorsi completi",
+    "intro": "Questo è tutto ciò che il report contiene. Resta su questo computer, a meno che tu non lo copi o lo salvi.",
+    "preview": "Anteprima del report",
+    "save": "Salva…",
+    "saved": "Salvato come {{name}}.",
+    "title": "Esporta report diagnostico"
+  },
+  "docs": {
+    "allManuals": "Tutti i manuali",
+    "back": "Indietro",
+    "candidates_one": "{{symbol}} è indicizzato in {{count}} punto",
+    "candidates_many": "{{symbol}} è indicizzato in {{count}} punti",
+    "candidates_other": "{{symbol}} è indicizzato in {{count}} punti",
+    "catalogApproximate": "Risolto sul catalogo {{version}}, la versione più vicina disponibile in questa build",
+    "catalogKind": {
+      "context": "contesto",
+      "grob": "grob",
+      "interface": "interfaccia",
+      "property": "proprietà"
+    },
+    "contents": "Indice",
+    "contentsOf": "Indice di {{manual}}",
+    "copied": "Esempio copiato",
+    "copyExample": "Copia",
+    "details": "Esempi e riferimenti per {{title}}",
+    "examples_one": "Esempio",
+    "examples_many": "Esempi ({{count}})",
+    "examples_other": "Esempi ({{count}})",
+    "find": "Trova in questa pagina",
+    "findNone": "Nessuna corrispondenza in questa pagina",
+    "findPlaceholder": "Trova nella pagina…",
+    "findResults": "Sezioni di questa pagina che corrispondono",
+    "forward": "Avanti",
+    "frameTitle": "{{title}}",
+    "insertExample": "Inserisci al cursore",
+    "insertUnavailable": "Apri un file LilyPond per inserire l'esempio",
+    "lilyforgeManual": "Manuale di LilyForge",
+    "lilyforgeManualTitle": "Manuale di LilyForge",
+    "manual": "Manuale",
+    "matched": {
+      "symbol": "voce d'indice",
+      "symbol-prefix": "voce d'indice (prefisso)",
+      "text": "testo",
+      "title": "titolo",
+      "title-substring": "titolo (parziale)"
+    },
+    "more_one": "Ancora {{count}}: restringi la ricerca per vederlo",
+    "more_many": "Altri {{count}}: restringi la ricerca per vederli",
+    "more_other": "Altri {{count}}: restringi la ricerca per vederli",
+    "noManuals": "Nessun manuale locale",
+    "noManualsHint": "La maggior parte dei pacchetti LilyPond non include i manuali. Scarica l'archivio della documentazione per la tua versione, scompattalo e imposta documentation.root.",
+    "noMatch": "Nessun risultato nei manuali",
+    "nothingOpen": "Nessuna pagina aperta",
+    "nothingOpenHint": "Cerca nei manuali, o premi F1 su un comando LilyPond",
+    "openReference": "Apri riferimento",
+    "referenceKind": "{{name}} ({{kind}})",
+    "referencePage": "{{name}} (Internals Reference)",
+    "references": "Internals Reference",
+    "results": "Risultati della ricerca",
+    "root": "Versione della documentazione",
+    "rootOption": "LilyPond {{version}} ({{path}})",
+    "search": "Cerca nei manuali",
+    "searchPlaceholder": "polifonia, \\relative, indicazione di tempo…",
+    "searchPrompt": "Scrivi per cercare nei manuali",
+    "version": "LilyPond {{version}}",
+    "versionUnstated": "non dichiarata"
+  },
+  "editor": {
+    "closeDirty": {
+      "cancel": "Annulla",
+      "discard": "Scarta le modifiche",
+      "message": "{{file}} ha modifiche non salvate. Scartarle e chiudere la scheda?",
+      "title": "Scartare le modifiche non salvate?"
+    },
+    "encoding": {
+      "lineEnding": "Terminazione di riga"
+    },
+    "externalChange": {
+      "keepMine": "Mantieni la mia versione",
+      "message": "{{file}} è stato modificato da un altro programma, e questa scheda ha modifiche non salvate. Ricaricarlo dal disco (scartando le modifiche) o mantenere la propria versione (sovrascrivendo la modifica su disco)?",
+      "reload": "Ricarica",
+      "title": "File modificato su disco"
+    },
+    "group": {
+      "empty": "Nessun file aperto in questo gruppo",
+      "emptyHint": "Scegli un file nell’Esplora progetto, oppure aprine uno dalla Palette dei comandi."
+    },
+    "save": {
+      "failed": "Impossibile salvare {{file}}"
+    },
+    "split": {
+      "add": "Dividi editor",
+      "remove": "Chiudi divisione",
+      "toggleDirection": "Inverti direzione divisione"
+    },
+    "tabs": {
+      "close": "Chiudi {{file}}"
+    },
+    "transformAction": "Trasforma…"
+  },
+  "errorBoundary": {
+    "genericMessage": "Questa parte di LilyForge ha riscontrato un errore imprevisto e non ha potuto continuare.",
+    "retry": "Riprova",
+    "title": "Qualcosa è andato storto"
+  },
+  "explorer": {
+    "buildEntry": "Compila {{file}}",
+    "cancel": "Annulla",
+    "copyPath": "Copia il percorso",
+    "create": "Crea",
+    "delete": "Elimina",
+    "deleteMessage": "Eliminare {{file}}? Questa azione non può essere annullata.",
+    "deleteTitle": "Eliminare il file?",
+    "emptyHint": "Apri una cartella o un file .ly per iniziare a lavorare su una partitura.",
+    "entryPoint": "Punto di ingresso",
+    "filter": "Filtra file",
+    "move": "Sposta…",
+    "newFile": "Nuovo file",
+    "newFolder": "Nuova cartella",
+    "pathLabel": "Percorso",
+    "rename": "Rinomina",
+    "reveal": "Mostra nel gestore file",
+    "rowActions": "Azioni sul file",
+    "vcsStatus": {
+      "conflicted": "In conflitto",
+      "modified": "Modificato",
+      "staged": "In staging",
+      "untracked": "Non tracciato"
+    }
+  },
+  "grob": {
+    "source": {
+      "borrowed": "{{grob}} non è scritto nel sorgente: mostrato {{via}}, collegato",
+      "none": "{{grob}} non ha una posizione nel sorgente"
+    }
+  },
+  "grobInspector": {
+    "applyFilters": "Applica filtri",
+    "columnContext": "Contesto",
+    "columnKind": "Tipo",
+    "columnPage": "Pagina",
+    "columnSelect": "Seleziona",
+    "compare": "Confronta",
+    "fieldCauseEngraver": "Causato da",
+    "fieldExtentX": "Estensione (X)",
+    "fieldExtentY": "Estensione (Y)",
+    "fieldInterfaces": "Interfacce",
+    "fieldKind": "Tipo",
+    "fieldPage": "Pagina",
+    "fieldPieces": "Pezzi",
+    "fieldSystem": "Sistema",
+    "fieldXParent": "Genitore X",
+    "fieldYParent": "Genitore Y",
+    "filterByInterface": "Filtra per interfaccia",
+    "filterByKind": "Filtra per tipo",
+    "jumpToSource": "Vai alla sorgente",
+    "loading": "Interrogazione in corso…",
+    "loadingDetail": "Caricamento…",
+    "noInstrumentedData": "Ricompila con ispezione per esplorare i grob",
+    "none": "Nessuno",
+    "noSelection": "Seleziona un grob per ispezionarlo",
+    "range": "{{min}} .. {{max}}",
+    "rebuilding": "Ricompilazione in corso…",
+    "rebuildWithInspection": "Ricompila con ispezione",
+    "resultsTable": "Elenco dei grob",
+    "selectGrob": "Seleziona {{label}}",
+    "unattached": "(non collegato)",
+    "unknown": "Sconosciuto"
+  },
+  "manifest": {
+    "addEntry": "Aggiungi un punto d'ingresso",
+    "addItem": "Aggiungi",
+    "addOption": "Aggiungi un'opzione",
+    "addProfile": "Aggiungi un profilo",
+    "composer": "Compositore",
+    "conflict": "Il file è cambiato su disco da quando questo modulo è stato aperto, quindi il salvataggio è stato rifiutato.",
+    "defaultProfile": "Profilo predefinito",
+    "degraded": "Scritto da un LilyForge più recente",
+    "degradedDetail": "Le chiavi che questa build non modella sono conservate esattamente come sono; qui sono mostrate quelle che comprende.",
+    "description": "Descrizione",
+    "discard": "Annulla le modifiche",
+    "editAsToml": "Modifica come TOML",
+    "entriesDescription": "File compilabili da soli. Esattamente uno è quello predefinito.",
+    "entryName": "Nome visualizzato",
+    "entryPath": "Percorso",
+    "entryRole": "Ruolo dell'output",
+    "entryRoleDescription": "Impostare un ruolo alza la versione di formato del manifest; lasciarli tutti vuoti mantiene il file leggibile dalle build precedenti.",
+    "exclude": "Percorsi esclusi",
+    "excludeDescription": "Glob che LilyForge non deve considerare file di progetto.",
+    "includeHidden": "Includi i file nascosti",
+    "includePaths": "Percorsi di inclusione",
+    "includePathsDescription": "Directory passate a LilyPond con -I, relative alla radice del progetto.",
+    "isDefaultEntry": "Predefinito",
+    "lilypondVersion": "Versione richiesta",
+    "lilypondVersionDescription": "newest, una versione esatta come 2.26.0, oppure un minimo come >=2.24.",
+    "listItem": "{{label}} {{index}}",
+    "loading": "Lettura del manifest…",
+    "makeDefaultEntry": "Rendi predefinito",
+    "name": "Nome",
+    "nameDescription": "Usato ovunque LilyForge nomini questo progetto. Non è il titolo della partitura.",
+    "noDefaultProfile": "Non impostato",
+    "optionFlag": "Attiva/disattiva",
+    "optionKind": "Tipo di valore",
+    "optionName": "Opzione",
+    "optionNumber": "Numero",
+    "optionText": "Testo",
+    "optionUnsupported": "Questo valore ha una forma che questo modulo non modifica. Resta esattamente com'è nel file.",
+    "optionValue": "Valore",
+    "outputDir": "Directory di output",
+    "outputDirDescription": "Dove scrivono le compilazioni, relativa alla radice del progetto.",
+    "profileBackend": "Backend",
+    "profileBackendDescription": "Lascia vuoto per far scegliere a LilyPond.",
+    "profileFormats": "Formati di output",
+    "profileFormatsDescription": "Per esempio svg o pdf.",
+    "profileName": "Nome del profilo",
+    "profileOptions": "Opzioni -d di LilyPond",
+    "profileOptionsDescription": "Quelle che il LilyPond installato accetta. LilyForge non le verifica: lo fa la compilazione.",
+    "profilesDescription": "Impostazioni di compilazione con un nome. I formati e le opzioni di un profilo prevalgono sui valori predefiniti.",
+    "projectTitle": "Titolo",
+    "raisesVersion": "Salvando, la versione di formato sale a {{version}}",
+    "raisesVersionDetail": "Una chiave che hai impostato richiede un formato di manifest più recente. Dopo il salvataggio le build precedenti di LilyForge non leggeranno il file.",
+    "removeItem": "Rimuovi",
+    "removeProfile": "Rimuovi questo profilo",
+    "requirementDetail": "Verificato sull'installazione a cui questo progetto si risolve ora. Cambiala nel Gestore delle toolchain.",
+    "requirementMet": "Il LilyPond attivo {{version}} la soddisfa",
+    "requirementUnmet": "Il LilyPond attivo {{version}} non la soddisfa",
+    "reread": "Rileggi il file",
+    "rolePart": "Parte",
+    "roleScore": "Partitura completa",
+    "roleStudyScore": "Partitura di studio",
+    "roleUnset": "Non impostato",
+    "save": "Salva",
+    "sectionBuild": "Compilazione",
+    "sectionEntries": "Punti d'ingresso",
+    "sectionFiles": "File",
+    "sectionProfiles": "Profili di compilazione",
+    "sectionProject": "Progetto",
+    "sectionToolchain": "LilyPond",
+    "synthetic": "Non c'è ancora un lilyforge.toml",
+    "syntheticDetail": "Questi valori sono i predefiniti di LilyForge per questa directory. Salvando si scrive un vero file per la prima volta.",
+    "tags": "Etichette",
+    "tagsDescription": "Etichette libere, per la tua organizzazione.",
+    "title": "Impostazioni del progetto (lilyforge.toml)"
+  },
+  "navigation": {
+    "breadcrumbs": {
+      "label": "Percorso di navigazione"
+    },
+    "include": {
+      "cycle": "ciclo",
+      "cycleCount_one": "{{count}} ciclo di inclusioni in questo progetto",
+      "cycleCount_many": "{{count}} cicli di inclusioni in questo progetto",
+      "cycleCount_other": "{{count}} cicli di inclusioni in questo progetto",
+      "empty": "Nessun albero delle inclusioni",
+      "emptyHint": "Apri un progetto con un punto d'ingresso per vedere che cosa include.",
+      "repeated": "già mostrato",
+      "system": "albero dei dati di LilyPond",
+      "title": "Inclusioni",
+      "unresolved": "non trovato"
+    },
+    "kind": {
+      "grob": "Grob",
+      "preview": "Pagina dell'anteprima"
+    },
+    "line": "Riga",
+    "outline": {
+      "empty": "Nessuna struttura per questo file",
+      "emptyHint": "Apri un file LilyPond per vederne assegnazioni, book, score e contesti.",
+      "title": "Struttura del file"
+    },
+    "quickOpen": {
+      "empty": "Nessuna corrispondenza",
+      "filePlaceholder": "Vai al file (@ simboli, ~ posizioni recenti)",
+      "recentPlaceholder": "Posizioni recenti",
+      "results": "Risultati",
+      "symbolPlaceholder": "Vai al simbolo nell'area di lavoro",
+      "title": "Vai a"
+    }
+  },
+  "newProjectWizard": {
+    "cancel": "Annulla",
+    "chooseFolder": "Scegli cartella…",
+    "composer": "Compositore",
+    "create": "Crea",
+    "creating": "Creazione in corso…",
+    "instrument": "Strumento",
+    "loadingTemplates": "Caricamento modelli…",
+    "mode": "Tipo di progetto",
+    "modeCustom": "Strumentazione personalizzata",
+    "modeTemplate": "Modello",
+    "parentDirectory": "Cartella superiore",
+    "projectName": "Nome della cartella del progetto",
+    "template": "Modello",
+    "title": "Nuovo progetto",
+    "titleField": "Titolo"
+  },
+  "notices": {
+    "buildCheckFailed": "Impossibile eseguire la compilazione di verifica",
+    "buildStartFailed": "Impossibile avviare la compilazione",
+    "closeProjectFailed": "Impossibile chiudere il progetto",
+    "exported": "Esportato",
+    "exportFailed": "Impossibile esportare il file",
+    "noClosedTabs": "Nessuna scheda chiusa da riaprire",
+    "openedForPrinting": "Aperto per la stampa",
+    "openedForPrintingHint": "LilyForge passa il file all’applicazione che il sistema usa per aprirlo: stampalo da lì.",
+    "openFailed": "Impossibile aprire il file",
+    "openProjectFailed": "Impossibile aprire {{path}}",
+    "printOpenFailed": "Impossibile aprire il file per la stampa",
+    "revealFailed": "Impossibile mostrare il file",
+    "revertFailed": "Impossibile ripristinare il file",
+    "saveAllFailed": "Non è stato possibile salvare alcuni file",
+    "saveCopyFailed": "Impossibile salvare una copia",
+    "saveFailed": "Impossibile salvare il file"
+  },
+  "notifications": {
+    "buildFinished": "Compilazione {{status}}",
+    "copyDetails": "Copia dettagli",
+    "history": {
+      "button_one": "Notifiche ({{count}})",
+      "button_many": "Notifiche ({{count}})",
+      "button_other": "Notifiche ({{count}})",
+      "clear": "Cancella cronologia",
+      "empty": "Ancora nulla.",
+      "title": "Cronologia notifiche"
+    }
+  },
+  "onboarding": {
+    "bodyBuild": "Il risultato va nella directory di output del progetto. Il pannello Artefatti elenca ogni file con la destinazione, il profilo e il LilyPond che l'hanno prodotto, e l'anteprima mostra le pagine.",
+    "bodyProfile": "Una destinazione di compilazione è un punto d'ingresso più un profilo. Nel Gestore compilazioni scegli entrambi; «Perché questo LilyPond?» mostra quale installazione chiede ogni livello della configurazione, e quale ha vinto.",
+    "bodyProject": "Un progetto è una cartella. LilyForge legge ciò che contiene: un lilyforge.toml se c'è, e in ogni caso i file .ly.",
+    "bodyTargets": "Un punto d'ingresso è un file che si compila da solo: una partitura completa, una parte. LilyForge li deduce; nelle impostazioni del progetto puoi dar loro un nome, un ruolo e scegliere quello predefinito.",
+    "bodyToolchain": "LilyForge incide con il LilyPond che hai già installato: non ne scarica mai uno. Il Gestore delle toolchain mostra che cosa ha trovato, perché ha rifiutato ciò che non ha accettato, e ti permette di indicare tu un'installazione. Se vuoi solo scrivere e navigare, questo funziona anche senza LilyPond.",
+    "done": "Fatto",
+    "dontShowAgain": "Non mostrare più",
+    "editorOnly": "Continua senza LilyPond",
+    "inspectionTour": "Ispeziona una legatura",
+    "intro": "Cinque cose, in ordine. Puoi uscire quando vuoi e tornare da Aiuto: Primi passi.",
+    "later": "Più tardi",
+    "newFromTemplate": "Parti da un modello",
+    "nextStep": "Passo successivo",
+    "openBuildManager": "Apri il Gestore compilazioni",
+    "openFolder": "Apri una cartella",
+    "openToolchainManager": "Apri il Gestore delle toolchain",
+    "reviewEntries": "Rivedi i punti d'ingresso",
+    "runFirstBuild": "Compila ora",
+    "showArtifacts": "Mostra dove va l'output",
+    "stepBuild": "Esegui la prima compilazione",
+    "stepProfile": "Scegli con che cosa compilare",
+    "stepProject": "Apri o crea un progetto",
+    "stepTargets": "Controlla i punti d'ingresso",
+    "stepToolchain": "Trova LilyPond",
+    "targetsFound_one": "1 destinazione di compilazione trovata",
+    "targetsFound_many": "{{count}} destinazioni di compilazione trovate",
+    "targetsFound_other": "{{count}} destinazioni di compilazione trovate",
+    "targetsNone": "Nessuna destinazione. Apri un progetto che contenga un file .ly.",
+    "title": "Primi passi con LilyForge",
+    "todo": "Non ancora",
+    "whyThisLilyPond": "Perché questo LilyPond?"
+  },
+  "overlay": {
+    "hoverInfo": "Info sui grob al passaggio del mouse",
+    "layer": {
+      "extents": "Estensioni",
+      "parentage": "Parentela",
+      "references": "Riferimenti",
+      "skylines": "Skyline"
+    },
+    "legend": {
+      "title": "Livelli di sovrapposizione"
+    }
+  },
+  "overrideGenerator": {
+    "apply": "Applica",
+    "applyAnyway": "Applica comunque (non verificato)",
+    "applyFailed": "Impossibile applicare la modifica. Se il sorgente è cambiato, salvalo e genera una nuova proposta.",
+    "diffTitle": "Modifica proposta",
+    "false": "false",
+    "intent": {
+      "context-definition": "Definizione del contesto",
+      "context-remainder": "Contesto (rimanente)",
+      "single-moment": "Singolo momento",
+      "single-object": "Singolo oggetto"
+    },
+    "intentLabel": "Ambito",
+    "propose": "Proponi",
+    "proposeFailed": "Impossibile proporre un override: nessun punto di inserimento sicuro, o nessun dato di ispezione per questa compilazione.",
+    "title": "Sovrascrivi proprietà",
+    "true": "true",
+    "valueKind": {
+      "bool": "Booleano",
+      "number": "Numero",
+      "str": "Stringa",
+      "symbol": "Simbolo"
+    },
+    "valueKindLabel": "Tipo di valore",
+    "valueLabel": "Valore",
+    "verification": {
+      "failed": "Verifica non riuscita: la destinazione non ha raggiunto il valore voluto, oppure è cambiato un grob protetto.",
+      "inconclusive": "La verifica non ha potuto confermare il valore del target dopo la modifica.",
+      "notRun": "Non ancora verificato.",
+      "passed": "Verificato: il target ha raggiunto il valore desiderato.",
+      "unavailable": "Impossibile eseguire la verifica."
+    },
+    "verify": "Verifica",
+    "verifyFailed": "Impossibile verificare: la richiesta non ha restituito un risultato.",
+    "verifying": "Verifica in corso: ricompilazione con la modifica…"
+  },
+  "playback": {
+    "bar": "Battuta",
+    "beat": "Movimento",
+    "close": "Chiudi",
+    "deviceLost": "Dispositivo di uscita perso. Chiudi e riapri per continuare.",
+    "empty": "Nessun file MIDI per questa destinazione",
+    "emptyHint": "Aggiungi un blocco \\midi allo \\score e compila. Con la traccia di esecuzione, la riproduzione segue anche il sorgente.",
+    "following": {
+      "ambiguous": "Posizione: ambigua",
+      "coverage": "{{mapped}} note su {{total}} ricondotte al sorgente",
+      "exact": "Posizione: esatta",
+      "partial": "Posizione: parziale",
+      "unavailable": "Posizione: non disponibile"
+    },
+    "interpretation": {
+      "asWritten": "Come scritto",
+      "heading": "Ascolto",
+      "interpreted": "Interpretato",
+      "notice": {
+        "asWritten": "Il MIDI della partitura come è scritta: si sentono le articolazioni, non legature, abbellimenti, tremoli, glissandi e corone",
+        "interpreted": "L’interpretazione di LilyPond, con legature, abbellimenti, tremoli, glissandi e corone. I ritornelli sono sviluppati, quindi dura più della pagina."
+      },
+      "switching": "Compila questa partitura nell'altra lettura",
+      "switchToAsWritten": "Riproduci come scritto",
+      "switchToInterpreted": "Riproduci l'interpretazione di LilyPond"
+    },
+    "meter": "Metro",
+    "mute": "Silenzia {{name}}",
+    "open": "Apri {{name}}",
+    "output": "Uscita: {{device}}",
+    "pause": "Pausa",
+    "play": "Riproduci",
+    "position": "Battuta {{bar}}, movimento {{beat}} · {{signature}} · ♩ = {{tempo}}",
+    "rebuildWithFollowing": "Ricompila con il segui-partitura",
+    "refused": {
+      "deviceNotFound": "L’uscita scelta non è collegata. Scegline un’altra nelle Impostazioni.",
+      "noArtifact": "Questa compilazione non ha scritto un file MIDI",
+      "noOutput": "Nessun dispositivo audio o porta MIDI disponibile",
+      "other": "Impossibile avviare la riproduzione: {{message}}",
+      "unsupported": "Questo file MIDI non si può riprodurre: {{message}}"
+    },
+    "remap": {
+      "anchor": "Ripreso dalla nota che stavi ascoltando",
+      "anchorNearest": "La nota suona più volte; ripreso dall’occorrenza più vicina",
+      "nearestVerified": "Nota non trovata; ripreso dal momento esatto precedente più vicino",
+      "start": "Nessun momento esatto precedente; ripreso dall’inizio"
+    },
+    "resume": "Riprendi nella nuova compilazione",
+    "seek": "Posizione",
+    "solo": "Solo {{name}}",
+    "speed": "Velocità",
+    "stale": {
+      "newerBuild": "Esiste una compilazione più recente: non stai ascoltando il sorgente attuale",
+      "sourceEdited": "Sorgente modificato dopo questa compilazione: non stai ascoltando la versione attuale"
+    },
+    "stop": "Stop",
+    "tempo": "Tempo",
+    "tracks": "Tracce",
+    "trackUnnamed": "Traccia {{index}}",
+    "transport": "Trasporto",
+    "voice": {
+      "external": "sintetizzatore esterno",
+      "fallback": "SoundFont non usato",
+      "proofreading": "voce di rilettura",
+      "soundFont": "SoundFont {{name}}"
+    },
+    "volume": "Volume"
+  },
+  "preview": {
+    "contextMenu": {
+      "goToSource": "Vai alla sorgente",
+      "inspectGrob": "Ispeziona {{label}}",
+      "label": "Azioni sulla partitura",
+      "moreGrobs_one": "{{count}} altro grob qui, nell’Ispettore grob",
+      "moreGrobs_many": "Altri {{count}} grob qui, nell’Ispettore grob",
+      "moreGrobs_other": "Altri {{count}} grob qui, nell’Ispettore grob",
+      "noGrobs": "Nessun dato sui grob: compila con ispezione",
+      "openInspector": "Apri il Grob Inspector",
+      "searching": "Ricerca dei grob…"
+    },
+    "hover": {
+      "cause": "Causato da",
+      "context": "Contesto",
+      "hint": "Tasto destro per ispezionare",
+      "label": "Grob sotto il puntatore",
+      "moment": "Momento",
+      "moreGrobs_one": "{{count}} altro grob qui",
+      "moreGrobs_many": "{{count}} altri grob qui",
+      "moreGrobs_other": "{{count}} altri grob qui",
+      "system": "Sistema"
+    },
+    "layout": {
+      "continuous": "Continuo",
+      "group": "Layout",
+      "single": "Pagina singola"
+    },
+    "noBuild": "Nessuna compilazione con la partitura",
+    "noBuildHint": "Avvia una compilazione per vedere qui la partitura",
+    "page": {
+      "group": "Pagina",
+      "indicator": "{{page}} / {{total}}",
+      "next": "Pagina successiva",
+      "previous": "Pagina precedente",
+      "region": "Pagine della partitura"
+    },
+    "pin": "Blocca",
+    "sync": "Sincronizza con l'editor",
+    "unavailable": "Questa pagina non è più disponibile. Ricompila per vederla.",
+    "zoom": {
+      "fitPage": "Adatta alla pagina",
+      "fitWidth": "Adatta alla larghezza",
+      "free": "Libero",
+      "group": "Zoom",
+      "in": "Aumenta zoom",
+      "out": "Riduci zoom"
+    }
+  },
+  "project": {
+    "empty": {
+      "hint": "LilyForge apre una cartella come progetto, oppure un singolo file .ly.",
+      "message": "Nessun progetto aperto",
+      "openFile": "Apri file…",
+      "openFolder": "Apri cartella…"
+    },
+    "openRecent": {
+      "empty": "Nessun progetto recente",
+      "title": "Apri recenti"
+    },
+    "switch": {
+      "cancel": "Annulla",
+      "closeMessage": "Ci sono modifiche non salvate. Scartarle e chiudere questo progetto?",
+      "discard": "Scarta le modifiche",
+      "openMessage": "Ci sono modifiche non salvate. Scartarle e aprire un progetto diverso?",
+      "title": "Scartare le modifiche non salvate?"
+    }
+  },
+  "propertyViewer": {
+    "chainUnresolved": "Causa non risolta: nessun candidato prevale",
+    "classificationComputed": "Calcolato",
+    "classificationDefault": "Predefinito",
+    "classificationModified": "Modificato",
+    "collectingTrace": "Raccolta delle prove dalla traccia…",
+    "disposition": {
+      "applied": "Applicato",
+      "differentTarget": "Altra destinazione",
+      "expired": "Scaduto",
+      "observedButNonCausal": "Osservato, non causale",
+      "outOfScope": "Fuori ambito",
+      "reverted": "Ripristinato",
+      "superseded": "Sostituito",
+      "unresolved": "Non risolto",
+      "wrongContext": "Contesto errato"
+    },
+    "getTraceEvidence": "Ottieni prove della traccia",
+    "isWinner": "Vincente",
+    "jumpToSource": "Vai alla sorgente",
+    "loadingChain": "Caricamento provenienza…",
+    "lookupClear": "Chiudi",
+    "lookupDescription": "Separa con punti, come color o bound-details.left.text. Funziona anche se la tabella sopra è vuota.",
+    "lookupHeading": "Provenienza di {{property}}",
+    "lookupLabel": "Traccia una proprietà per nome",
+    "lookupPlaceholder": "color",
+    "lookupSubmit": "Traccia la provenienza",
+    "noChain": "Nessuna provenienza disponibile",
+    "noProperties": "Nessuna proprietà raccolta per questa compilazione. Puoi comunque tracciarne o modificarne una indicando il nome qui sotto.",
+    "observedValue": "Valore osservato",
+    "origin": {
+      "builtinDefault": "Predefinito integrato",
+      "contextSet": "Impostazione del contesto",
+      "engraverAssigned": "Assegnato da un engraver",
+      "grobCreated": "Creazione del grob",
+      "once": "Una sola volta",
+      "override": "Override",
+      "propertyObserved": "Proprietà osservata",
+      "revert": "Revert",
+      "tweak": "Tweak"
+    },
+    "propertyActions": "Azioni",
+    "propertyClassification": "Classificazione",
+    "propertyName": "Proprietà"
+  },
+  "recovery": {
+    "actionFailed": "Azione di recupero non riuscita",
+    "close": "Continua in LilyForge",
+    "compareClose": "Nascondi confronto",
+    "compareDisk": "Su disco",
+    "compareDiskUnavailable": "Apri il progetto originale di questa voce per confrontarla con il file su disco.",
+    "compareLabel": "Testo recuperato confrontato con il disco",
+    "compareOpen": "Confronta con il disco",
+    "compareRecovered": "Recuperato",
+    "confirmDiscard": "Conferma eliminazione",
+    "defer": "Decidi più tardi",
+    "discard": "Elimina",
+    "entries": "Buffer non salvati protetti",
+    "explanation": "Il testo recuperato non sovrascrive mai automaticamente un file del progetto. Il ripristino apre un buffer modificato; il salvataggio resta un'azione esplicita.",
+    "export": "Salva copia recuperata con nome…",
+    "noEntries": "Nessun buffer non salvato richiede il recupero.",
+    "openProjectFirst": "Apri il progetto originale della voce prima del ripristino oppure esporta una copia recuperata.",
+    "protectionError": "Archivio di recupero non disponibile: {{error}}",
+    "relationship": {
+      "changed": "Il file su disco è cambiato: confrontalo prima di salvare",
+      "inaccessible": "Il file su disco non è accessibile",
+      "missing": "Il file su disco non esiste",
+      "unchanged": "Il file su disco non è cambiato"
+    },
+    "reset": {
+      "cancel": "Annulla",
+      "completeTitle": "Stato locale dell'applicazione reimpostato",
+      "confirm": "Reimposta lo stato elencato",
+      "nothing": "Non esiste alcuno stato locale reimpostabile.",
+      "open": "Reimposta lo stato locale dell'applicazione…",
+      "preserved": "Le voci di recupero e tutti i progetti dell'utente vengono conservati.",
+      "previewExplanation": "Verranno rimossi soltanto i percorsi dell'applicazione elencati qui sotto.",
+      "previewTitle": "Anteprima della reimpostazione dello stato locale",
+      "resources": {
+        "cache": "Dati memorizzati di build e toolchain",
+        "recentProjects": "Elenco dei progetti recenti",
+        "settings": "Impostazioni utente",
+        "trustedProjects": "Progetti che hai contrassegnato come attendibili"
+      },
+      "restartRequired": "Riavvia LilyForge per completare la reimpostazione."
+    },
+    "restore": "Ripristina come buffer modificato",
+    "safeModeActive": "La modalità sicura è attiva: il ripristino automatico della sessione e le cache non essenziali sono disabilitati.",
+    "shutdownFailedMessage": "LilyForge è rimasto aperto perché non ha potuto completare la protezione delle modifiche non salvate.",
+    "shutdownFailedTitle": "Impossibile completare un arresto sicuro",
+    "shutdownTimedOutMessage": "LilyForge si è chiuso prima di poter confermare che ogni modifica fosse protetta. Il Centro recupero si aprirà al prossimo avvio di LilyForge.",
+    "shutdownTimedOutTitle": "Chiuso senza completare un arresto sicuro",
+    "startInSafeMode": "Avvia in modalità sicura",
+    "suggestSafeMode_one": "LilyForge si è chiuso inaspettatamente {{count}} volta di seguito. La modalità sicura disabilita il ripristino automatico della sessione e le cache non essenziali, mantenendo i buffer protetti, e può aiutare a interrompere questo schema.",
+    "suggestSafeMode_many": "LilyForge si è chiuso inaspettatamente {{count}} volte di seguito. La modalità sicura disabilita il ripristino automatico della sessione e le cache non essenziali, mantenendo i buffer protetti, e può aiutare a interrompere questo schema.",
+    "suggestSafeMode_other": "LilyForge si è chiuso inaspettatamente {{count}} volte di seguito. La modalità sicura disabilita il ripristino automatico della sessione e le cache non essenziali, mantenendo i buffer protetti, e può aiutare a interrompere questo schema.",
+    "title": "Centro recupero",
+    "unprotectedTitle": "Le modifiche non salvate non sono protette"
+  },
+  "search": {
+    "applied_one": "Sostituito in {{count}} file",
+    "applied_many": "Sostituito in {{count}} file",
+    "applied_other": "Sostituito in {{count}} file",
+    "apply": "Sostituisci",
+    "applying": "Sostituzione in corso…",
+    "caseSensitive": "Maiuscole/minuscole",
+    "empty": "Nessuna corrispondenza",
+    "error": "Ricerca non riuscita",
+    "noQuery": "Scrivi un testo e premi Cerca",
+    "query": "Cerca",
+    "queryPlaceholder": "Cerca nell'area di lavoro…",
+    "regex": "Espressione regolare",
+    "regexError": "Espressione regolare non valida: {{error}}",
+    "replacement": "Sostituisci con",
+    "replacementPlaceholder": "Testo di sostituzione",
+    "resultsTitle": "Risultati della ricerca",
+    "saveBeforeReplace": "Salva i file modificati e ripeti la ricerca prima di sostituire",
+    "search": "Cerca",
+    "searching": "Ricerca in corso…",
+    "staleResults": "I risultati non sono aggiornati. Ripeti la ricerca prima di sostituire.",
+    "truncated": "Mostrate le prime 1000 corrispondenze: restringi la ricerca per le altre",
+    "undo": "Annulla sostituzione",
+    "undoing": "Annullamento in corso…",
+    "undone": "Sostituzione annullata"
+  },
+  "settings": {
+    "applies": {
+      "nextBuild": "Alla prossima build",
+      "restartApplication": "Riavvia LilyForge",
+      "restartProject": "Riapri il progetto"
+    },
+    "categories": {
+      "advanced": {
+        "description": "Diagnostica e comportamento interno. Raramente serve cambiarle.",
+        "label": "Avanzate"
+      },
+      "appearance": {
+        "description": "Il tema dei colori e la lingua dell'interfaccia.",
+        "label": "Aspetto"
+      },
+      "build": {
+        "description": "Quando e come LilyForge compila.",
+        "label": "Build"
+      },
+      "documentation": {
+        "description": "Dove si trovano i manuali di LilyPond.",
+        "label": "Documentazione"
+      },
+      "editor": {
+        "description": "Come si scrive e si legge il sorgente LilyPond.",
+        "label": "Editor"
+      },
+      "keybindings": {
+        "description": "La scorciatoia da tastiera di ogni comando. Selezionane uno e premi la nuova combinazione.",
+        "label": "Scorciatoie da tastiera"
+      },
+      "lilypond": {
+        "description": "Quale eseguibile LilyPond compila questo livello e ciascun target.",
+        "label": "LilyPond"
+      },
+      "other": {
+        "description": "Impostazioni a cui questa versione del dialogo non ha ancora dato un posto, con il nome che hanno nel file di configurazione.",
+        "label": "Altro"
+      },
+      "playback": {
+        "description": "Rilettura MIDI: uscita, suono e velocità di partenza.",
+        "label": "Riproduzione"
+      },
+      "updates": {
+        "description": "Se e dove LilyForge cerca una versione più recente. Non controlla mai se non glielo chiedi.",
+        "label": "Aggiornamenti"
+      }
+    },
+    "categoriesLabel": "Categorie delle impostazioni",
+    "device": {
+      "absent": "{{id}} (non collegato)",
+      "systemDefault": "Predefinito di sistema"
+    },
+    "fields": {
+      "autoBuild": {
+        "help": "Salvare un file mette in coda una build di anteprima.",
+        "label": "Compila al salvataggio"
+      },
+      "backend": {
+        "help": "Il sintetizzatore interno non richiede porte MIDI.",
+        "label": "Uscita"
+      },
+      "binary": {
+        "help": "Un percorso assoluto. Vuoto usa il LilyPond trovato su questo computer.",
+        "label": "Eseguibile LilyPond"
+      },
+      "channel": {
+        "help": "Beta offre anche le versioni beta e le release candidate.",
+        "label": "Canale"
+      },
+      "checkOnStartup": {
+        "help": "Cerca una versione più recente a ogni avvio di LilyForge. Non scarica nulla senza chiedere.",
+        "label": "Controlla all'avvio"
+      },
+      "debounce": {
+        "help": "Attende che una raffica di modifiche ai file finisca prima di reagire.",
+        "label": "Attesa dopo una modifica"
+      },
+      "device": {
+        "help": "Un dispositivo audio per il sintetizzatore, o una porta per l'uscita MIDI.",
+        "label": "Dispositivo"
+      },
+      "docsRoot": {
+        "help": "Un archivio della documentazione estratto. Consultato prima dei manuali dell'installazione.",
+        "label": "Cartella dei manuali"
+      },
+      "fontFamily": {
+        "help": "I caratteri installati su questo computer. Nessuno viene scaricato o incluso nell'app.",
+        "label": "Carattere"
+      },
+      "fontLigatures": {
+        "help": "Disegna sequenze come -> con un solo glifo, nei caratteri che le hanno.",
+        "label": "Legature"
+      },
+      "fontSize": {
+        "help": "L'interlinea segue la dimensione.",
+        "label": "Dimensione del carattere"
+      },
+      "inlayHints": {
+        "help": "Onset, altezza assoluta dentro \\relative e durata sottintesa, accanto a ogni nota. Su Mac, Ctrl+Alt è Ctrl+Option.",
+        "label": "Suggerimenti in linea"
+      },
+      "locale": {
+        "help": "Si applica subito.",
+        "label": "Lingua dell'interfaccia"
+      },
+      "logFile": {
+        "help": "Un percorso assoluto. Vuoto scrive solo sulla console.",
+        "label": "File di log"
+      },
+      "logFormat": {
+        "label": "Formato del log"
+      },
+      "logLevel": {
+        "label": "Livello di log"
+      },
+      "minimap": {
+        "help": "Una miniatura del file accanto alla barra di scorrimento.",
+        "label": "Minimappa"
+      },
+      "positionEncoding": {
+        "help": "Come si contano le colonne nelle posizioni scambiate con il language server.",
+        "label": "Codifica delle colonne"
+      },
+      "profile": {
+        "help": "Il profilo di build quando nient'altro ne sceglie uno.",
+        "label": "Profilo predefinito",
+        "placeholder": "Dal progetto"
+      },
+      "queueCapacity": {
+        "help": "Oltre questo numero di gruppi in attesa, le modifiche vengono scartate e segnalate.",
+        "label": "Coda delle modifiche"
+      },
+      "renderWhitespace": {
+        "help": "Mostra spazi e tabulazioni ovunque, non solo nella selezione.",
+        "label": "Mostra gli spazi"
+      },
+      "soundfont": {
+        "help": "Un file SoundFont 2 (.sf2) da usare al posto della voce di rilettura.",
+        "label": "SoundFont"
+      },
+      "speed": {
+        "help": "La velocità da cui parte una sessione di riproduzione.",
+        "label": "Velocità iniziale"
+      },
+      "tabSize": {
+        "help": "Spazi per ogni livello di rientro.",
+        "label": "Rientro"
+      },
+      "targets": {
+        "help": "Un target può compilare con un LilyPond diverso dal resto del progetto.",
+        "label": "Associazioni per target"
+      },
+      "theme": {
+        "help": "Si applica subito a tutto il workbench.",
+        "label": "Tema dei colori"
+      },
+      "volume": {
+        "help": "Si applica subito alla sessione in corso. Il trasporto lo regola solo per quella sessione.",
+        "label": "Volume"
+      },
+      "wordWrap": {
+        "help": "Manda a capo le righe più larghe dell'editor.",
+        "label": "A capo automatico"
+      }
+    },
+    "font": {
+      "default": "Predefinito del workbench",
+      "filter": "Filtra i caratteri",
+      "ligatures": "legature",
+      "loading": "Ricerca dei caratteri installati…",
+      "none": "Nessun carattere corrisponde.",
+      "notInstalled": "«{{name}}» non è installato su questo computer: l'editor usa il carattere predefinito.",
+      "notMonospaced": "«{{name}}» non è monospazio: i rientri non si allineeranno.",
+      "preview": "Anteprima",
+      "previewComment": "Brahms, op. 118 n. 2, battuta 23",
+      "proportional": "proporzionale",
+      "refresh": "Aggiorna",
+      "showAll": "Tutti i caratteri"
+    },
+    "hasChanges": "Contiene impostazioni modificate",
+    "loading": "Caricamento impostazioni…",
+    "modified": "Modificato",
+    "noResults": "Nessuna impostazione corrisponde.",
+    "options": {
+      "backend": {
+        "midiPort": "Porta MIDI",
+        "synthesizer": "Sintetizzatore"
+      },
+      "inlayHints": {
+        "off": "Mai",
+        "on": "Sempre",
+        "whilePressed": "Tenendo premuto Ctrl+Alt"
+      },
+      "logFormat": {
+        "compact": "Compatto",
+        "pretty": "Leggibile"
+      },
+      "logLevel": {
+        "debug": "Debug",
+        "error": "Errori",
+        "info": "Informazioni",
+        "off": "Disattivato",
+        "trace": "Trace",
+        "warn": "Avvisi"
+      },
+      "updateChannel": {
+        "beta": "Beta",
+        "stable": "Stabile"
+      }
+    },
+    "path": {
+      "browse": "Sfoglia…",
+      "none": "Non impostato"
+    },
+    "rejected": "Quel valore è stato rifiutato.",
+    "resetNamed": "Ripristina {{name}}",
+    "resultCount_one": "{{count}} impostazione",
+    "resultCount_many": "",
+    "resultCount_other": "{{count}} impostazioni",
+    "results": "Risultati per «{{query}}»",
+    "scope": "Si applica a",
+    "scopeUser": "Questo computer",
+    "scopeUserHint": "Tutti i progetti su questo computer",
+    "scopeWorkspace": "Questo progetto",
+    "scopeWorkspaceHint": "Solo questo progetto",
+    "search": "Cerca nelle impostazioni",
+    "sections": {
+      "building": "Compilazione",
+      "display": "Visualizzazione",
+      "executable": "Eseguibile",
+      "fileSystem": "File system",
+      "font": "Carattere",
+      "language": "Lingua",
+      "languageServer": "Language server",
+      "logging": "Log",
+      "manuals": "Manuali",
+      "output": "Uscita",
+      "perTarget": "Per target",
+      "session": "Sessione",
+      "text": "Testo",
+      "theme": "Tema",
+      "uncatalogued": "Non catalogate",
+      "updateChecking": "Controllo aggiornamenti"
+    },
+    "setForSession": "Impostato per questa sessione",
+    "setForUser": "Impostato per questo computer",
+    "setForWorkspace": "Impostato per questo progetto",
+    "targets": {
+      "binary": "Eseguibile",
+      "manage": "Gestisci LilyPond…",
+      "none": "Nessun target ha un proprio LilyPond.",
+      "target": "Target"
+    },
+    "title": "Impostazioni",
+    "units": {
+      "milliseconds": "ms",
+      "points": "pt"
+    }
+  },
+  "shell": {
+    "artifacts": {
+      "title": "Artefatti"
+    },
+    "bottomPanel": {
+      "output": {
+        "title": "Output"
+      },
+      "problems": {
+        "title": "Problemi"
+      }
+    },
+    "buildManager": {
+      "title": "Compilazione"
+    },
+    "catalog": {
+      "title": "Catalogo"
+    },
+    "collisions": {
+      "title": "Collisioni"
+    },
+    "documentation": {
+      "title": "Documentazione"
+    },
+    "editorArea": {
+      "title": "Editor"
+    },
+    "explanation": {
+      "title": "Spiegazione"
+    },
+    "grobInspector": {
+      "title": "Ispettore grob"
+    },
+    "layout": {
+      "restoredDefault": "Impossibile ripristinare il layout dei pannelli; verrà mostrato il layout predefinito."
+    },
+    "metadataExplorer": {
+      "title": "Metadati"
+    },
+    "navRail": {
+      "group": {
+        "authoring": "Composizione",
+        "debugging": "Debug",
+        "inspection": "Ispezione",
+        "project": "Progetto"
+      },
+      "label": "Area di lavoro"
+    },
+    "playback": {
+      "title": "Riproduzione"
+    },
+    "previewArea": {
+      "title": "Anteprima"
+    },
+    "schemeConsole": {
+      "title": "Console Scheme"
+    },
+    "search": {
+      "title": "Cerca"
+    },
+    "sidebar": {
+      "placeholder": "Nessun progetto aperto",
+      "title": "Esplora risorse"
+    },
+    "spacing": {
+      "title": "Spaziatura"
+    },
+    "statusBar": {
+      "encoding": {
+        "unknown": "—"
+      },
+      "target": {
+        "announce": "Compilazione {{status}}: {{name}}",
+        "building": "{{name}}: compilazione in corso",
+        "idle": "{{name}}",
+        "label": "Destinazione di compilazione: {{name}}",
+        "none": "Nessuna destinazione",
+        "queued": "{{name}}: in coda",
+        "select": "Destinazione di compilazione"
+      },
+      "toolchain": {
+        "error": "Verifica di LilyPond non riuscita",
+        "label": "LilyPond {{version}}",
+        "loading": "Verifica di LilyPond in corso…",
+        "manage": "Gestisci le installazioni di LilyPond",
+        "none": "Nessuna installazione di LilyPond trovata"
+      },
+      "vcs": {
+        "clean": "albero di lavoro pulito",
+        "dirty": "albero di lavoro con modifiche non committate"
+      },
+      "workbenchLayout": {
+        "authoring": "Composizione",
+        "debugging": "Debug",
+        "inspection": "Ispezione",
+        "label": "Layout",
+        "reset": "Ripristina predefinito",
+        "restore": "Ripristina precedente"
+      }
+    },
+    "structure": {
+      "title": "Struttura"
+    }
+  },
+  "snippets": {
+    "all": "Tutti",
+    "body": "Corpo dello snippet",
+    "copyToScope": "Copia nell'ambito",
+    "delete": "Elimina",
+    "description": "Descrizione",
+    "destinationScope": "Ambito di destinazione",
+    "duplicate": "Duplica",
+    "enabled": "Attivo",
+    "exportScope": "Esporta ambito",
+    "followUp": {
+      "catalog": "Apri catalogo",
+      "label": "Passaggio successivo",
+      "none": "Nessuno",
+      "override-generator": "Apri Generatore di override"
+    },
+    "groups": {
+      "articulations-dynamics": "Articolazioni e dinamiche",
+      "contexts-voices": "Contesti e voci",
+      "layout-overrides": "Layout e override",
+      "spanners": "Spanner",
+      "structure": "Chiavi, armature, tempi e gruppi irregolari",
+      "text": "Strutture testuali"
+    },
+    "id": "ID stabile",
+    "import": "Importa",
+    "insert": "Inserisci",
+    "manager": {
+      "list": "Snippet",
+      "title": "Gestione snippet",
+      "truncated": "Mostrati {{shown}} di {{total}}. Restringi la ricerca per vedere gli altri."
+    },
+    "mode": "Modalità",
+    "modes": {
+      "chordmode": "Accordi",
+      "lyrics": "Testo cantato",
+      "markup": "Markup",
+      "music": "Musica",
+      "scheme": "Scheme",
+      "top-level": "Livello principale"
+    },
+    "new": "Nuovo",
+    "newDescription": "Descrivi quando è utile questo snippet",
+    "newTitle": "Nuovo snippet",
+    "noEditor": "Apri un editor LilyPond prima di inserire uno snippet.",
+    "preview": "Anteprima dell'inserimento",
+    "quickGroups": "Gruppi Inserimento rapido",
+    "quickInsert": "Inserimento rapido",
+    "quickTruncated": "Mostrati i primi {{shown}} di {{total}} in questo gruppo. Trovi gli altri nella Gestione snippet.",
+    "recovered": "Un file di snippet non valido è stato isolato e l'ambito è stato ripristinato vuoto.",
+    "save": "Salva",
+    "scope": "Ambito",
+    "scopes": {
+      "builtin": "Integrato",
+      "project": "Progetto",
+      "user": "Utente",
+      "workspace": "Workspace"
+    },
+    "search": "Cerca snippet",
+    "shadowed": "Sostituito",
+    "tabstops": "Ordine dei segnaposto",
+    "tags": "Etichette",
+    "title": "Titolo",
+    "version": "Vincolo di versione LilyPond",
+    "versionFilter": "Versione LilyPond"
+  },
+  "theme": {
+    "dark": "Scuro",
+    "highContrast": "Alto contrasto",
+    "label": "Tema",
+    "light": "Chiaro",
+    "system": "Segui il sistema"
+  },
+  "themes": {
+    "by": "di {{author}}",
+    "hint": "Un file di tema LilyForge (.json). Installare un tema con lo stesso id lo aggiorna.",
+    "install": "Installa tema…",
+    "installed": "Tema “{{name}}” installato",
+    "installedHeading": "Temi installati",
+    "installFailed": "Impossibile installare il tema",
+    "listFailed": "Impossibile leggere i temi installati.",
+    "missing": "Il tema “{{id}}” non è installato; viene mostrato il suo tema di base.",
+    "none": "Nessun tema installato.",
+    "remove": "Rimuovi",
+    "removeFailed": "Impossibile rimuovere il tema",
+    "removeMessage": "Il tema viene eliminato dalla cartella dei temi di LilyForge. Il file da cui è stato installato non viene toccato.",
+    "removeTitle": "Rimuovere “{{name}}”?",
+    "updated": "Tema “{{name}}” aggiornato"
+  },
+  "toolchain": {
+    "compatibility": {
+      "compatible": "Compatibile",
+      "missing": "Mancanti: {{options}}",
+      "newer": "Più recente di {{required}}",
+      "older": "{{found}} è più vecchia di {{required}}",
+      "unknown": "Nessun progetto aperto"
+    },
+    "manager": {
+      "add": "Aggiungi un'installazione…",
+      "binary": "Eseguibile",
+      "boundAt": "Vincolata a livello {{scope}}",
+      "busy": "Operazione in corso…",
+      "clearBinding": "Rimuovi",
+      "datadir": "Albero dei dati",
+      "discoveryDefault": "Predefinita",
+      "error": "Si è verificato un errore: {{message}}",
+      "escapeHatch": "Oppure indica un'installazione a LilyForge con la variabile d'ambiente {{variable}}.",
+      "fallbackNote": "Nessun vincolo lega questo progetto a un'installazione: questa è la scelta del rilevamento automatico.",
+      "fingerprint": "Impronta",
+      "fingerprintValue": "{{size}} byte",
+      "forget": "Dimentica",
+      "foundVia": "Trovata tramite",
+      "guile": "Guile",
+      "installed": "Installate",
+      "none": "Nessun LilyPond {{version}} o successivo è stato trovato su questo sistema {{platform}}.",
+      "notReported": "non dichiarata",
+      "registered": "Registrata da te",
+      "registeredAs": "Registrata come",
+      "rejected": "Esaminate e rifiutate",
+      "rescan": "Riesamina",
+      "title": "Gestore delle installazioni LilyPond",
+      "unresolved": "Indicate e non trovate",
+      "unresolvedWarning": "Un vincolo indica un percorso che non esiste: questa è una scelta di ripiego, non l'installazione richiesta.",
+      "useForProject": "Usa per questo progetto",
+      "useForUser": "Usa ovunque",
+      "validate": "Verifica di nuovo",
+      "validated": "Ultima verifica",
+      "version": "LilyPond {{version}}",
+      "why": "Perché questo LilyPond? (richiede {{requirement}})"
+    },
+    "outcome": {
+      "incompatible": "Trovato ma non compatibile",
+      "not-configured": "Non impostato",
+      "not-reached": "Non raggiunto",
+      "selected": "Scelto",
+      "unresolved": "Indicato ma non trovato"
+    },
+    "validated": {
+      "days_one": "{{count}} giorno fa",
+      "days_many": "{{count}} giorni fa",
+      "days_other": "{{count}} giorni fa",
+      "hours_one": "{{count}} ora fa",
+      "hours_many": "{{count}} ore fa",
+      "hours_other": "{{count}} ore fa",
+      "justNow": "adesso",
+      "minutes_one": "{{count}} minuto fa",
+      "minutes_many": "{{count}} minuti fa",
+      "minutes_other": "{{count}} minuti fa"
+    }
+  },
+  "transform": {
+    "apply": "Applica",
+    "applyInconclusive": "Applica senza verifica completa",
+    "applyRefused": {
+      "not-applicable": "Questo piano non può essere applicato.",
+      "stale": "{{path}} è cambiato dopo l'anteprima; rifai l'anteprima.",
+      "stale-dependency": "{{path}}, letto da questa trasformazione, è cambiato dopo l’anteprima; rigenera l’anteprima.",
+      "write-refused": "Non è stato possibile scrivere {{path}}."
+    },
+    "assumptions": "Presupposti",
+    "check": "Controlla la sintassi",
+    "checkClean": "{{path}}: nessun nuovo errore di sintassi",
+    "checkIntroduced_one": "{{path}}: {{count}} nuovo errore di sintassi",
+    "checkIntroduced_many": "{{path}}: {{count}} nuovi errori di sintassi",
+    "checkIntroduced_other": "{{path}}: {{count}} nuovi errori di sintassi",
+    "checkStale": "I sorgenti sono cambiati dopo l’anteprima; rigenerala prima del controllo.",
+    "choices": {
+      "context": "Nuovo contesto",
+      "flats": "Bemolle",
+      "relative": "\\relative",
+      "repeat": "\\repeat",
+      "sharps": "Diesis",
+      "simplest": "Più semplice",
+      "tag": "\\tag",
+      "times": "\\times",
+      "transpose": "\\transpose",
+      "tuplet": "\\tuplet",
+      "voice": "Nuova voce"
+    },
+    "database": {
+      "entry-directive": "Letto come LilyPond {{version}}, la versione dichiarata da {{entry}}.",
+      "newest-embedded": "Letto come LilyPond {{version}}, la versione più recente nota a LilyForge: {{entry}} non dichiara \\version e nessun LilyPond è attivo.",
+      "toolchain": "Letto come LilyPond {{version}}, l’installazione attiva: {{entry}} non dichiara \\version."
+    },
+    "databaseApproximate": "{{requested}} non è una versione nota a LilyForge, quindi si usa la più vicina.",
+    "hints": {
+      "count": "Un numero intero",
+      "interval": "per esempio M3, -m2, P8",
+      "name": "Solo lettere",
+      "path": "Relativo a questo file, con estensione .ly o .ily",
+      "pitch": "Come si scrive nella lingua del documento, per esempio c' o es,",
+      "ratio": "per esempio 3/2 o 2",
+      "text": ""
+    },
+    "loading": "Caricamento delle trasformazioni…",
+    "mismatch": "{{root}}, evento {{event}}: atteso {{expected}}, trovato {{found}}",
+    "operation": "Trasformazione",
+    "operations": {
+      "change-language": "Cambia lingua dei nomi delle note",
+      "extract-variable": "Estrai variabile",
+      "inline-variable": "Sostituisci la variabile con il suo valore",
+      "join-tied-notes": "Unisci le note legate in note puntate",
+      "make-durations-explicit": "Rendi esplicite le durate",
+      "move-definition": "Sposta la definizione in un file incluso",
+      "remove-redundant-durations": "Rimuovi le durate ridondanti",
+      "respell": "Riscrivi le alterazioni",
+      "scale-durations": "Scala le durate",
+      "split-dotted-notes": "Dividi le note puntate in note legate",
+      "to-absolute": "Converti in altezze assolute",
+      "to-relative": "Converti in \\relative",
+      "transpose": "Trasporta da un'altezza a un'altra",
+      "transpose-interval": "Trasporta di un intervallo",
+      "unwrap-tuplet": "Rimuovi un gruppo irregolare",
+      "wrap": "Racchiudi in una struttura",
+      "wrap-tuplet": "Racchiudi in un gruppo irregolare"
+    },
+    "parameters": {
+      "context": "Contesto",
+      "count": "Numero di ripetizioni",
+      "factor": "Fattore",
+      "form": "Comando",
+      "from": "Da",
+      "include": "Percorso di inclusione",
+      "interval": "Intervallo",
+      "kind": "Tipo di ripetizione",
+      "language": "Lingua",
+      "name": "Nome",
+      "policy": "Grafia",
+      "ratio": "Rapporto",
+      "reference": "Altezza di riferimento",
+      "remove-definition": "Rimuovi la definizione",
+      "scaffold": "Struttura",
+      "to": "A"
+    },
+    "planFailed": "Non è stato possibile pianificare la trasformazione.",
+    "planning": "Pianificazione e verifica…",
+    "preview": "Anteprima",
+    "problem": {
+      "choice": "Scegli una delle opzioni",
+      "count": "Non è un numero intero",
+      "interval": "Non è un nome di intervallo",
+      "name": "Solo lettere",
+      "path": "Deve terminare con .ly, .ily o .lyi",
+      "pitch": "Non è un'altezza",
+      "ratio": "Non è un rapporto",
+      "required": "Obbligatorio"
+    },
+    "refusals": {
+      "ambiguous-semantics": "Significato non determinabile",
+      "invalid-parameter": "Parametro non valido",
+      "not-project-owned": "Fuori dal progetto",
+      "nothing-to-change": "Niente da cambiare",
+      "stale-base": "Documento modificato",
+      "unsupported-syntax": "Selezione non supportata"
+    },
+    "targets": {
+      "cursor": "Si applica al costrutto sotto il cursore.",
+      "document": "Si applica all'intero documento.",
+      "selection": "Si applica alla musica selezionata."
+    },
+    "title": "Trasforma",
+    "verification": {
+      "failed": "Verifica fallita: non applicata",
+      "inconclusive_one": "Non conclusiva: {{count}} evento confrontato",
+      "inconclusive_many": "Non conclusiva: {{count}} eventi confrontati",
+      "inconclusive_other": "Non conclusiva: {{count}} eventi confrontati",
+      "not-claimed": "Cambia deliberatamente la musica",
+      "verified_one": "Verificata: {{count}} evento rianalizzato",
+      "verified_many": "Verificata: {{count}} eventi rianalizzati",
+      "verified_other": "Verificata: {{count}} eventi rianalizzati"
+    },
+    "writeFailed": "Impossibile scrivere {{path}}.",
+    "writeRestored": "Ogni file è com’era prima; non è stato applicato nulla.",
+    "writeUnrestored": "Questi file non è stato possibile ripristinarli e vanno controllati: {{paths}}"
+  },
+  "tree": {
+    "collapse": "Comprimi",
+    "drag": "Sposta {{name}}",
+    "expand": "Espandi"
+  },
+  "trust": {
+    "body": "Questo progetto non è ancora contrassegnato come attendibile. «{{reason}}» esegue codice del progetto sul tuo computer. Procedi solo se ti fidi della sua origine.",
+    "cancel": "Annulla",
+    "confirm": "Considera attendibile e procedi",
+    "title": "Conferma progetto non attendibile"
+  },
+  "updates": {
+    "available": "È disponibile LilyForge {{version}}",
+    "channels": {
+      "beta": "beta",
+      "stable": "stabile"
+    },
+    "checkAgain": "Controlla di nuovo",
+    "checkFailed": "Il controllo degli aggiornamenti non è riuscito.",
+    "checking": "Controllo degli aggiornamenti…",
+    "current": "Questa è la versione più recente del tuo canale di aggiornamento.",
+    "downloading": "Download in corso… {{done}} MB",
+    "downloadingOf": "Download in corso… {{done}} di {{total}} MB",
+    "install": "Installa",
+    "installed": "LilyForge {{version}} è installato. Chiudi e riapri LilyForge per usarlo; il lavoro aperto viene salvato prima, come a ogni chiusura.",
+    "installFailed": "L'aggiornamento non è stato installato.",
+    "installing": "Verifica e installazione…",
+    "offer": "LilyForge {{version}} è disponibile sul canale {{channel}}. Hai la versione {{current}}.",
+    "published": "Pubblicato il {{date}}",
+    "show": "Mostra",
+    "signed": "Il pacchetto viene verificato con la chiave di firma di LilyForge prima di installare qualsiasi cosa.",
+    "title": "Controlla aggiornamenti",
+    "unchanged": "La versione installata non è cambiata."
+  }
+}

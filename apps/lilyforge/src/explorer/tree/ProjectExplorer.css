@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-project-explorer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/*
+ * The panel's own header: which project is open, and the two actions that create something in it.
+ * The dock tab above says "Explorer" — the name of the *panel* — so without this the one thing the
+ * panel is actually showing, the project, was never named anywhere on screen.
+ */
+.lf-project-explorer__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--toolbar-height);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  flex: none;
+}
+
+.lf-project-explorer__project {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Geometry comes from `.lf-panel-toolbar`; the explorer's filter strip carries no hairline of its
+   own, because the tree beneath it is already visually separated by the rows' own indentation. */
+.lf-project-explorer__toolbar {
+  border-bottom: none;
+}
+
+.lf-project-explorer__toolbar .lf-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The context-menu host. A plain wrapper: `Tree` virtualises its own rows, so
+   there is no per-row element here to attach a handler to, and the row is identified from the
+   event's target instead. Sized to fill so a right-click anywhere in the tree's area is caught —
+   including below the last row, where it correctly opens nothing. */
+.lf-project-explorer__tree {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/*
+ * The tree fills the wrapper.
+ *
+ * Load-bearing, not tidying. `.lf-tree` carries `height: 100%` and nothing about its width, which
+ * was right while it was a direct child of this panel's own *column*: a block-level child of a
+ * column flex container fills the width by default. Introducing the wrapper above made it a child
+ * of a **row** flex container instead, where the default `flex: 0 1 auto` sizes an item from its
+ * content — and the content of a `Virtualizer` is measured from the container it is inside. The
+ * width resolved to zero, every row was laid out at zero width, and the Project Explorer showed a
+ * header, a filter box and nothing else.
+ *
+ * jsdom has no layout engine, so no unit test can see this; `docs/book/src/developer-guide/
+ * lilyforge.md`'s note about checking `Tree`/`Table` by hand in the running build exists for
+ * exactly this class of defect, and this is an instance of it.
+ */
+.lf-project-explorer__tree > .lf-tree {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+/* One row per action, everything on it vertically centred — the fields are borderless
+   (`Input`'s `bare` variant) and their labels are off screen, so there is no label row to align a
+   `flex-end` baseline against any more. */
+.lf-search__query,
+.lf-search__replace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* The field takes the row's slack; the toggles and the action keep their natural width. */
+.lf-search__field {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.lf-search__status {
+  color: var(--color-text-secondary);
+}
+
+.lf-search__error {
+  color: var(--color-danger-text);
+}
+
+.lf-search__truncated {
+  color: var(--color-text-secondary);
+}
+
+.lf-search__results {
+  flex: 1;
+  min-height: 240px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}

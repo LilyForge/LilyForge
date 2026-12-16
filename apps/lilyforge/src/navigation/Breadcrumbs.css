@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-breadcrumbs {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.lf-breadcrumbs__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  list-style: none;
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-breadcrumbs__item + .lf-breadcrumbs__item::before {
+  content: '›';
+  margin-right: var(--space-1);
+  color: var(--color-text-disabled);
+}
+
+.lf-breadcrumbs__button {
+  border: none;
+  background: none;
+  padding: 0 var(--space-1);
+  font: inherit;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.lf-breadcrumbs__button:hover,
+.lf-breadcrumbs__button:focus-visible {
+  color: var(--color-text-primary);
+  background: var(--color-surface-raised);
+  outline: none;
+}
+
+.lf-breadcrumbs__text {
+  padding: 0 var(--space-1);
+}

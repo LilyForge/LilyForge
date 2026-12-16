@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-metadata-explorer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+/*
+ * No border. A tree in a rounded, fully-bordered 220px box is a card containing a widget; the
+ * indentation and the tree's own guides already say where it begins and ends. The height is a
+ * floor, not a fixed size, so three top-level nodes do not reserve two hundred pixels of empty
+ * box beneath them.
+ */
+.lf-metadata-explorer__tree {
+  min-height: 8rem;
+  max-height: 20rem;
+}
+
+.lf-metadata-explorer__artifacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Rows, not bordered cards — the same call the Explanation panel's claim list makes, for the same
+   reason: a border per row says nothing the row's own position does not. */
+.lf-metadata-explorer__artifacts li {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-metadata-explorer__artifacts li:last-child {
+  border-bottom: none;
+}
+
+.lf-metadata-explorer__artifact-kind {
+  font-weight: var(--font-weight-semibold);
+}
+
+.lf-metadata-explorer__artifact-format,
+.lf-metadata-explorer__artifact-size {
+  color: var(--color-text-secondary);
+}

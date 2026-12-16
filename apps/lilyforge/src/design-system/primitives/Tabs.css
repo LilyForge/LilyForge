@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * `height: 100%` is load-bearing, not tidiness. Without it this sized itself to its *content*, and
+ * because dockview's own panel wrapper is a plain block with `overflow: visible`, a tab panel
+ * taller than the dock group simply spilled past the bottom of it — silently, with no scrollbar,
+ * because nothing in the chain had anything to scroll. That is what cut the last third of every
+ * build log off: the Output panel was 246px tall inside a 189px group, and the missing 57px were
+ * not clipped-but-reachable, they were unreachable.
+ */
+.lf-tabs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lf-tabs__list {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lf-tabs__tab {
+  height: var(--panel-tab-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  outline: none;
+}
+
+.lf-tabs__tab[data-hovered='true'] {
+  color: var(--color-text-primary);
+}
+
+.lf-tabs__tab[data-selected='true'] {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-accent);
+}
+
+.lf-tabs__tab[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.lf-tabs__panel {
+  flex: 1;
+  min-height: 0;
+  outline: none;
+}

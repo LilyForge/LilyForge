@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The trailing-edge wrapper now belongs to `Tree` (`design-system/primitives/Tree.css`'s
+   `.lf-tree__decoration`), which owns the hover-reveal behaviour every tree row shares; what is
+   left here is only what a *file* row adds inside it. */
+.lf-explorer__vcs {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lf-explorer__entry-badge {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* The entry-point marker as a pressable control (see `decorations.tsx`): the same badge-sized
+   triangle, plus the hover/focus treatment that tells a reader it is pressable at all. */
+.lf-explorer__entry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.lf-explorer__entry-button:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-explorer__entry-button[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -1px;
+}

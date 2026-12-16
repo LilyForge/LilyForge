@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-property-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Overlaid rather than in flow: the field sits inside forms whose layout must not jump by the
+   height of a suggestion list every time the user types a letter. */
+.lf-property-field__suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 14rem;
+  overflow-y: auto;
+  margin-top: var(--space-1);
+  padding: var(--space-1);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+  outline: none;
+}
+
+.lf-property-field__suggestion {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.lf-property-field__suggestion[data-focused='true'],
+.lf-property-field__suggestion[data-hovered='true'] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.lf-property-field__suggestion-name {
+  font-family: var(--font-family-mono);
+  white-space: nowrap;
+}
+
+.lf-property-field__suggestion-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-property-field__suggestion[data-focused='true'] .lf-property-field__suggestion-summary,
+.lf-property-field__suggestion[data-hovered='true'] .lf-property-field__suggestion-summary {
+  color: inherit;
+  opacity: 0.85;
+}

@@ -1,0 +1,77 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-menu__trigger {
+  height: 1.75rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.lf-menu__trigger[data-hovered='true'],
+.lf-menu__trigger[data-pressed='true'] {
+  background: var(--color-surface-sunken);
+}
+
+.lf-menu__popover {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+  min-width: 12rem;
+}
+
+.lf-menu {
+  outline: none;
+  padding: var(--space-1);
+}
+
+.lf-menu__item {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.lf-menu__item[data-focused='true'] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.lf-menu__item[data-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.lf-menu__separator {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-1) 0;
+}
+
+/* The icon-only trigger (`Menu`'s `icon` prop): square, borderless, and quiet until pointed at —
+   the shape every other dense-chrome control in this design system uses. */
+.lf-menu__trigger--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  color: var(--color-text-tertiary);
+}
+
+.lf-menu__trigger--icon[data-hovered='true'],
+.lf-menu__trigger--icon[data-pressed='true'] {
+  color: var(--color-text-primary);
+}
+
+.lf-menu__trigger-icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}

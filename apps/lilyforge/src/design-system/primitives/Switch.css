@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* `.lf-switch` is `SwitchField` and carries the value (`data-selected`, `data-disabled`);
+   `.lf-switch__button` is `SwitchButton` and carries the interaction state. */
+
+.lf-switch {
+  display: inline-flex;
+}
+
+.lf-switch__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.lf-switch__track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  box-shadow: var(--elevation-1);
+  transition: transform var(--duration-fast) var(--easing-standard);
+}
+
+.lf-switch[data-selected='true'] .lf-switch__track {
+  background: var(--color-accent);
+}
+
+.lf-switch[data-selected='true'] .lf-switch__thumb {
+  transform: translateX(12px);
+}
+
+.lf-switch__button[data-focus-visible='true'] {
+  outline: none;
+}
+
+.lf-switch__button[data-focus-visible='true'] .lf-switch__track {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lf-switch[data-disabled='true'] .lf-switch__button {
+  opacity: 0.5;
+  cursor: default;
+}

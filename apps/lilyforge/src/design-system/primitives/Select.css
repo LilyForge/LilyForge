@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-select__trigger {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 1.75rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-panel);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.lf-select__trigger[data-focus-visible='true'] {
+  border-color: var(--color-focus-ring);
+}
+
+.lf-select__chevron {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.lf-select__value[data-placeholder='true'] {
+  color: var(--color-text-disabled);
+}
+
+.lf-select__popover {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+  min-width: var(--trigger-width);
+  overflow: auto;
+  max-height: 16rem;
+}
+
+.lf-select__listbox {
+  outline: none;
+  padding: var(--space-1);
+}
+
+.lf-select__option {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.lf-select__option[data-focused='true'] {
+  background: var(--color-element-hover);
+}
+
+.lf-select__option[data-selected='true'] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+/*
+ * The `bare` variant, for a select inside a panel toolbar. `Input.css` hides the label for the
+ * same variant name and the same reason; the trigger loses its border here too, so a row of
+ * toolbar controls reads as one strip rather than as a row of boxed widgets.
+ */
+.lf-field--bare .lf-select__trigger {
+  height: var(--control-height-sm);
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.lf-field--bare .lf-select__trigger[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+.lf-field--bare .lf-select__trigger[data-focus-visible='true'] {
+  border-color: var(--color-focus-ring);
+}

@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-provenance-chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.lf-provenance-chain__status {
+  color: var(--color-text-secondary);
+}
+
+.lf-provenance-chain__observed {
+  font-weight: 600;
+}
+
+.lf-provenance-chain__unresolved-banner {
+  padding: var(--space-2);
+  border: 1px solid var(--color-warning);
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.lf-provenance-chain__contributions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lf-provenance-chain__contribution {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+}
+
+.lf-provenance-chain__contribution--winner {
+  border-color: var(--color-success);
+  border-width: 2px;
+}
+
+/* Tone/icon come from `StatusChip` (the design system's evidence vocabulary,
+ * "rendered distinctly and legibly for every case");
+ * only the row-layout margin belongs to this file. */
+.lf-provenance-chain__disposition {
+  margin-right: var(--space-2);
+}
+
+.lf-provenance-chain__origin {
+  color: var(--color-text-secondary);
+}
+
+.lf-provenance-chain__value {
+  font-family: var(--font-family-mono);
+  margin-left: var(--space-2);
+}
+
+.lf-provenance-chain__reason {
+  margin: var(--space-1) 0;
+}
+
+.lf-provenance-chain__evidence {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.lf-provenance-chain__winner-badge {
+  margin-right: var(--space-2);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-sm);
+  color: var(--color-success-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Paths, rule names and reasons are long and unbroken; they wrap inside the card. */
+.lf-provenance-chain__contribution {
+  overflow-wrap: anywhere;
+}

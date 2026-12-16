@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-command-palette__overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface-overlay);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 200;
+}
+
+.lf-command-palette__modal {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-3);
+  width: 32rem;
+  max-width: 90vw;
+  max-height: 70vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-command-palette {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lf-command-palette__input {
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  padding: var(--space-3) var(--space-4);
+  outline: none;
+}
+
+.lf-command-palette__list {
+  overflow-y: auto;
+  outline: none;
+  padding: var(--space-1);
+}
+
+.lf-command-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.lf-command-palette__item[data-focused='true'] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.lf-command-palette__item[data-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.lf-command-palette__label {
+  flex: 1;
+}
+
+.lf-command-palette__keybinding {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-command-palette__item[data-focused='true'] .lf-command-palette__keybinding {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.lf-command-palette__empty {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

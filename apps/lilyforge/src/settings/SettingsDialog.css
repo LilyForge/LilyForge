@@ -1,0 +1,899 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * The overlay and the close button come from `design-system/primitives/Dialog.css`; this file lays
+ * out the dialog itself. Large and fixed in size rather than sized to its content: switching
+ * category must not make the window jump.
+ */
+
+.lf-settings__modal {
+  width: min(56rem, 94vw);
+  height: min(40rem, 88vh);
+  max-height: none;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+}
+
+.lf-settings {
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-panel);
+}
+
+.lf-settings__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.75rem;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border-variant);
+  background: var(--color-surface-raised);
+}
+
+.lf-settings__title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.lf-settings__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+}
+
+/* ---- categories ------------------------------------------------------------------------------ */
+
+.lf-settings__side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--color-border-variant);
+}
+
+.lf-settings__search {
+  padding: var(--space-2);
+}
+
+.lf-settings__search .lf-field {
+  width: 100%;
+}
+
+.lf-settings__categories {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-3);
+  overflow: auto;
+  display: grid;
+  gap: 1px;
+  align-content: start;
+}
+
+.lf-settings__category {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: var(--control-height-md);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lf-settings__category[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+.lf-settings__category[aria-current='page'] {
+  background: var(--color-accent-surface);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+}
+
+.lf-settings__category[data-dimmed='true'] {
+  opacity: 0.5;
+}
+
+.lf-settings__category-icon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  flex: none;
+}
+
+.lf-settings__category-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-settings__count {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-settings__changed {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  flex: none;
+}
+
+/* ---- the pane -------------------------------------------------------------------------------- */
+
+.lf-settings__pane {
+  min-height: 0;
+  overflow: auto;
+  background: var(--color-surface-content);
+}
+
+.lf-settings__pane-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  background: var(--color-surface-content);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-settings__pane-title {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.lf-settings__pane-title h3 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+}
+
+.lf-settings__pane-title p {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.lf-settings__scope {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+.lf-settings__scope-hint {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-tertiary);
+}
+
+.lf-settings__sections {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-6);
+}
+
+.lf-settings__section h4 {
+  padding: 0 0 var(--space-1) 2px;
+}
+
+.lf-settings__group {
+  border: 1px solid var(--color-border-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-panel);
+}
+
+.lf-settings__loading,
+.lf-settings__empty {
+  margin: 0;
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-settings__keybindings {
+  padding: var(--space-3) var(--space-5) var(--space-5);
+}
+
+/* ---- one setting ----------------------------------------------------------------------------- */
+
+.lf-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+}
+
+.lf-setting + .lf-setting {
+  border-top: 1px solid var(--color-border-variant);
+}
+
+.lf-setting--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lf-setting__label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.lf-setting__help {
+  margin: 2px 0 0;
+  max-width: 60ch;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.lf-setting__error {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-danger-text);
+}
+
+.lf-setting__modified,
+.lf-setting__elsewhere {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.lf-setting__modified {
+  color: var(--color-accent);
+}
+
+.lf-setting__modified::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.lf-setting__elsewhere {
+  color: var(--color-text-tertiary);
+}
+
+/* A restart asks something of the user and is drawn in the warning colour; the next build asks
+   nothing, and stays neutral. */
+.lf-setting__applies {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.lf-setting__applies[data-restart='true'] {
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+}
+
+.lf-setting__control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lf-setting--wide .lf-setting__control {
+  display: block;
+}
+
+.lf-setting--wide .lf-setting__reset {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lf-setting__reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+.lf-setting__reset svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.lf-setting:hover .lf-setting__reset,
+.lf-setting__reset[data-focus-visible='true'] {
+  opacity: 1;
+}
+
+.lf-setting__reset[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+/* ---- generic controls ------------------------------------------------------------------------ */
+
+/* A select inside a row keeps the border a form control needs; the `bare` variant only hides its
+   stacked label, which the row already shows. */
+.lf-setting__select .lf-select__trigger {
+  min-width: 11rem;
+  height: var(--control-height-md);
+  border-color: var(--color-border);
+  background: var(--color-surface-content);
+  color: var(--color-text-primary);
+}
+
+.lf-setting__input {
+  width: 16rem;
+  height: var(--control-height-md);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-content);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.lf-setting__input--mono {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.lf-setting__input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+.lf-setting__input[data-focused='true'],
+.lf-setting__input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+.lf-setting__path {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lf-setting__stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lf-setting__stepper-group {
+  display: inline-flex;
+  height: var(--control-height-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-content);
+  overflow: hidden;
+}
+
+.lf-setting__stepper-group[data-focus-within='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+.lf-setting__stepper-button {
+  width: var(--control-height-md);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+}
+
+.lf-setting__stepper-button[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+.lf-setting__stepper-button[data-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lf-setting__stepper-input {
+  width: 4.5rem;
+  border: 0;
+  border-inline: 1px solid var(--color-border-variant);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+.lf-setting__unit {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.lf-setting__slider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lf-setting__slider-track {
+  position: relative;
+  width: 12rem;
+  height: 1rem;
+}
+
+.lf-setting__slider-track::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 2px) 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border-variant);
+}
+
+.lf-setting__slider-fill {
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 0;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.lf-setting__slider-thumb {
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-raised);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--elevation-1);
+}
+
+.lf-setting__slider-thumb[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lf-setting__slider-output {
+  width: 3.5rem;
+  text-align: right;
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+/* ---- theme ----------------------------------------------------------------------------------- */
+
+.lf-theme-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.lf-theme-picker__option {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-content);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lf-theme-picker__option[data-hovered='true'] {
+  border-color: var(--color-border-strong);
+}
+
+.lf-theme-picker__option[data-selected='true'] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.lf-theme-picker__option[data-focus-visible='true'] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Each thumbnail depicts one theme with that theme's own colours, whichever theme is on screen. */
+.lf-theme-picker__thumb {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  --thumb-app: #eceef2;
+  --thumb-rail: #f7f8fa;
+  --thumb-page: #ffffff;
+  --thumb-line: #c9ced8;
+  --thumb-accent: #2f5ecb;
+  background: var(--thumb-app);
+}
+
+.lf-theme-picker__thumb--dark {
+  --thumb-app: #23272f;
+  --thumb-rail: #1c1f25;
+  --thumb-page: #17191e;
+  --thumb-line: #3a404b;
+  --thumb-accent: #8aa9f2;
+}
+
+.lf-theme-picker__thumb--high-contrast {
+  --thumb-app: #000000;
+  --thumb-rail: #000000;
+  --thumb-page: #000000;
+  --thumb-line: #ffffff;
+  --thumb-accent: #ffd166;
+}
+
+.lf-theme-picker__thumb--system {
+  background: linear-gradient(135deg, #ffffff 0 50%, #17191e 50% 100%);
+  --thumb-rail: transparent;
+  --thumb-page: transparent;
+  --thumb-line: #8a93a3;
+}
+
+.lf-theme-picker__rail {
+  background: var(--thumb-rail);
+  border-right: 1px solid var(--thumb-line);
+}
+
+.lf-theme-picker__thumb--system .lf-theme-picker__rail {
+  border-right: 0;
+}
+
+.lf-theme-picker__page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: 8px;
+  background: var(--thumb-page);
+}
+
+.lf-theme-picker__page span {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--thumb-line);
+}
+
+.lf-theme-picker__page span:first-child {
+  width: 40%;
+  background: var(--thumb-accent);
+}
+
+.lf-theme-picker__page span:last-child {
+  width: 70%;
+}
+
+/* Installed themes (`docs/THEMES.md`): the families, any file that could not be used, and the
+   control that installs another. */
+.lf-theme-settings {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lf-theme-settings__warning {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-xs);
+}
+
+.lf-theme-settings__installed {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lf-theme-settings__installed .lf-label-micro {
+  margin: 0;
+}
+
+.lf-theme-settings__empty {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.lf-theme-settings__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lf-theme-settings__family {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.lf-theme-settings__family + .lf-theme-settings__family {
+  border-top: 1px solid var(--color-border-variant);
+}
+
+.lf-theme-settings__name {
+  color: var(--color-text-primary);
+}
+
+.lf-theme-settings__author,
+.lf-theme-settings__problem {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-theme-settings__family--broken .lf-theme-settings__problem {
+  color: var(--color-warning-text);
+  white-space: normal;
+}
+
+/* A family with no author still pushes its button to the end of the row. */
+.lf-theme-settings__name:has(+ .lf-button) {
+  flex: 1;
+}
+
+.lf-theme-settings__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lf-theme-settings__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* ---- font ------------------------------------------------------------------------------------ */
+
+.lf-font-picker {
+  display: grid;
+  grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.lf-font-picker__list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-content);
+}
+
+.lf-font-picker__list > .lf-field {
+  border-bottom: 1px solid var(--color-border-variant);
+  padding: 2px var(--space-1);
+}
+
+.lf-font-picker__options {
+  height: 13rem;
+  overflow: auto;
+  padding: var(--space-1);
+  outline: none;
+}
+
+.lf-font-picker__option {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.lf-font-picker__option[data-focused='true'],
+.lf-font-picker__option[data-hovered='true'] {
+  background: var(--color-element-hover);
+}
+
+.lf-font-picker__option[data-selected='true'] {
+  background: var(--color-accent-surface);
+  color: var(--color-accent);
+}
+
+.lf-font-picker__option[data-focus-visible='true'] {
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--color-focus-ring);
+}
+
+.lf-font-picker__face {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-md);
+}
+
+.lf-font-picker__tag {
+  flex: none;
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-tertiary);
+}
+
+.lf-font-picker__empty {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.lf-font-picker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  border-top: 1px solid var(--color-border-variant);
+  font-size: var(--font-size-xs);
+}
+
+.lf-font-picker__footer .lf-switch__button {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.lf-font-picker__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lf-font-picker__preview {
+  margin: 0;
+  min-height: 9rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-content);
+  color: var(--color-syntax-variable);
+  line-height: 1.55;
+  overflow: auto;
+  white-space: pre;
+}
+
+.lf-font-picker__keyword {
+  color: var(--color-syntax-keyword);
+}
+
+.lf-font-picker__number {
+  color: var(--color-syntax-number);
+}
+
+.lf-font-picker__comment {
+  color: var(--color-syntax-comment);
+}
+
+.lf-font-picker__warning {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-surface);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-xs);
+}
+
+/* ---- per-target bindings --------------------------------------------------------------------- */
+
+.lf-targets {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.lf-targets__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+  border: 1px solid var(--color-border-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-content);
+}
+
+.lf-targets__table th {
+  text-align: left;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border-variant);
+}
+
+.lf-targets__table td {
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.lf-targets__table tr + tr td {
+  border-top: 1px solid var(--color-border-variant);
+}
+
+.lf-targets__binary {
+  font-family: var(--font-family-mono);
+  overflow-wrap: anywhere;
+}
+
+.lf-targets__empty {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+@media (max-width: 44rem) {
+  .lf-settings__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .lf-settings__side {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border-variant);
+    max-height: 11rem;
+  }
+
+  .lf-theme-picker,
+  .lf-font-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lf-font-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

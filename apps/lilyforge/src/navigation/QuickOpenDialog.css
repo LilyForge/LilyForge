@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-quick-open__overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface-overlay);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 200;
+}
+
+.lf-quick-open__modal {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-3);
+  width: 36rem;
+  max-width: 90vw;
+  max-height: 70vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-quick-open {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lf-quick-open__input {
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  padding: var(--space-3) var(--space-4);
+  outline: none;
+}
+
+.lf-quick-open__list {
+  overflow-y: auto;
+  outline: none;
+  padding: var(--space-1);
+}
+
+.lf-quick-open__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.lf-quick-open__item[data-focused='true'] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.lf-quick-open__primary {
+  flex: 0 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lf-quick-open__secondary {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  /* The interesting end of a long path is its tail, so it is the head that is clipped. */
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+
+.lf-quick-open__item[data-focused='true'] .lf-quick-open__secondary {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.lf-quick-open__empty {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

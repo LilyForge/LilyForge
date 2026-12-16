@@ -1,0 +1,160 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/*
+ * Maps `dockview`'s own theme variables onto this design system's tokens ("never a
+ * hard-coded value in component styles"), rather than adopting one of its bundled named themes
+ * (abyss, gh, mocha, ...), none of which is this design system's own light/dark/high-contrast
+ * triad. Because no bundled theme class is applied either (`PanelHost.tsx` passes only
+ * `lf-dockview-theme`), the handful of rules *below* the variable block are not overrides of a
+ * theme — they are the theme: dockview's variables alone cannot express a tab strip whose active
+ * tab merges into the panel body beneath it, which is the single change that makes a docked group
+ * read as one surface instead of as a row of buttons above an unrelated box.
+ */
+
+.lf-panel-host {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* `LspClientProvider` renders no DOM of its own — this is the actual flex item beside `NavRail`,
+   filling whatever width the rail did not claim. */
+.lf-panel-host > :not(.lf-nav-rail) {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.lf-dockview-theme {
+  /* A panel body is *content*, and takes the content surface; the tab strip above it is chrome,
+     and takes the panel surface one step out. The active tab then takes the content surface back,
+     so it reads as the front edge of the body below rather than as a highlighted button. */
+  --dv-group-view-background-color: var(--color-surface-content);
+  --dv-tabs-and-actions-container-background-color: var(--color-surface-panel);
+  --dv-tabs-and-actions-container-height: var(--panel-tab-height);
+  --dv-tabs-and-actions-container-font-size: var(--font-size-sm);
+  --dv-activegroup-visiblepanel-tab-background-color: var(--color-surface-content);
+  --dv-activegroup-visiblepanel-tab-color: var(--color-text-primary);
+  --dv-inactivegroup-visiblepanel-tab-background-color: var(--color-surface-content);
+  --dv-inactivegroup-visiblepanel-tab-color: var(--color-text-secondary);
+  --dv-activegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-activegroup-hiddenpanel-tab-color: var(--color-text-secondary);
+  --dv-inactivegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-inactivegroup-hiddenpanel-tab-color: var(--color-text-tertiary);
+  /* Not a divider despite the name: dockview's only use of this variable is the `!important`
+     outline it draws on `.dv-tab:focus-within` (`dockview.css`), i.e. it is the tab strip's focus
+     indicator, and pointing it at anything other than the focus-ring token gave keyboard users a
+     ring in a colour no other focusable thing in the app uses. */
+  --dv-tab-divider-color: var(--color-focus-ring);
+  /* The boundary between docked groups (Explorer/Editor/Preview, the bottom-panel row) — this
+   * was previously missing, so `dv-split-view-container.dv-separator-border`'s own rule
+   * (`node_modules/dockview/dist/styles/dockview.css`) resolved the variable to nothing and drew
+   * no visible line between panels at all. `1px solid ...` was set as a value here before, but
+   * that CSS property expects a *color*, not a border shorthand — `--dv-active-sash-color` above
+   * takes a bare color too, for the same reason. */
+  --dv-separator-border: var(--color-border);
+  --dv-sash-color: transparent;
+  --dv-active-sash-color: var(--color-accent);
+  --dv-drag-over-background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --dv-drag-over-border-color: var(--color-accent);
+  --dv-paneview-header-border-color: var(--color-border);
+  --dv-icon-hover-background-color: var(--color-element-hover);
+  --dv-tabs-container-scrollbar-color: var(--color-scrollbar-thumb);
+  height: 100%;
+  min-height: 0;
+}
+
+/*
+ * The hairline that closes the tab strip. dockview draws this only in its bundled themes, so
+ * without it the strip and the body it belongs to floated apart with nothing between them.
+ *
+ * `box-sizing: content-box` is load-bearing, not tidiness — and every bundled dockview theme that
+ * draws this border sets it too, for this reason: the strip's height is fixed by
+ * `--dv-tabs-and-actions-container-height`, so under the inherited `border-box` the border eats a
+ * pixel out of the *inside* of the strip, leaving each 30px tab 1px taller than the box holding
+ * it. dockview detects tab overflow with an `IntersectionObserver`, which reports any partially
+ * clipped tab as hidden — so that single pixel made every group, including ones showing one tab in
+ * a half-empty strip, sprout an overflow dropdown claiming a tab was hidden.
+ */
+.lf-dockview-theme .dv-tabs-and-actions-container {
+  box-sizing: content-box;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lf-dockview-theme .dv-tab {
+  height: var(--panel-tab-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  /* Long panel titles are truncated, never allowed to push the strip into a scroll: a tab is a
+     label, and the full title is still on the element for a tooltip/screen reader. */
+  max-width: 14rem;
+  color: var(--color-text-tertiary);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-dockview-theme .dv-tab.dv-inactive-tab:hover {
+  background: var(--color-element-hover);
+  color: var(--color-text-secondary);
+}
+
+/* Which group has focus is real, load-bearing state here — a keystroke, a command and a drop all
+   go to the active group — so it gets the one accent mark in the strip: a 2px inset rule along the
+   top of that group's visible tab. `box-shadow: inset`, not `border-top`, because a border would
+   shift the tab's own 30px box and misalign it against its neighbours. */
+.lf-dockview-theme .dv-groupview.dv-active-group .dv-tab.dv-active-tab {
+  box-shadow: inset 0 2px 0 0 var(--color-accent);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.lf-dockview-theme .dv-groupview.dv-inactive-group .dv-tab.dv-active-tab {
+  color: var(--color-text-secondary);
+}
+
+/* The close affordance is a control, not a decoration: quiet until pointed at, and never louder
+   than the title it sits beside. dockview already hides it on inactive tabs and reveals it on
+   hover (`dockview.css`); this only settles how loud it is once visible. */
+.lf-dockview-theme .dv-default-tab-action {
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  opacity: 0.7;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+.lf-dockview-theme .dv-default-tab-action:hover {
+  color: var(--color-text-primary);
+  opacity: 1;
+}
+
+.lf-dockview-theme .dv-default-tab-action svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* The empty space to the right of the last tab is part of the strip, not part of the body — it
+   inherits the tab-strip background rather than showing the body's surface through a gap. */
+.lf-dockview-theme .dv-void-container {
+  background: var(--color-surface-panel);
+}
+
+/* The editor area's own vertical stack: the breadcrumb bar above, the split editor
+   filling what is left. `SplitPane` asks for `height: 100%`, which is right when it is the whole
+   panel and wrong the moment anything shares the panel with it — `flex: 1` here is what makes the
+   two agree without changing `SplitPane` for the callers that still give it the whole region. */
+.lf-editor-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lf-editor-area > .lf-split-pane {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}

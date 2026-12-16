@@ -1,0 +1,103 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-explanation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 0 var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.lf-explanation--empty {
+  justify-content: center;
+}
+
+/* Everything below the toolbar shares the panel's own text inset; the toolbar itself is full
+   bleed, so its closing hairline reads as the panel's rule. */
+.lf-explanation > *:not(.lf-panel-toolbar) {
+  margin-left: var(--space-3);
+  margin-right: var(--space-3);
+}
+
+.lf-explanation__error {
+  color: var(--color-danger-text, var(--color-text-primary));
+  margin: 0;
+}
+
+.lf-explanation__completeness {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* The narrative is the panel's lead paragraph — the one place here that is prose rather than
+   structured findings — so it reads at body width rather than running the full width of a docked
+   panel, where the eye loses the line on the way back. */
+.lf-explanation__narrative {
+  max-width: 62ch;
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+.lf-explanation__claims,
+.lf-explanation__remedies {
+  list-style: none;
+  margin: 0 var(--space-3);
+  padding: 0;
+}
+
+/*
+ * Rows separated by a hairline, not a bordered card each. A rounded, fully-bordered box per claim
+ * turned a list of findings into a stack of panels — six visible boxes in a dock group that can
+ * hold six lines of text — and the border said nothing the row's own position in the list did not.
+ */
+.lf-explanation__claims li,
+.lf-explanation__remedies li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-variant);
+  line-height: var(--line-height-normal);
+}
+
+.lf-explanation__claims li:last-child,
+.lf-explanation__remedies li:last-child {
+  border-bottom: none;
+}
+
+.lf-explanation__claims li,
+.lf-explanation__remedies li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* What backs a line, and where to read about it: present, and out of the sentence's way. */
+.lf-explanation__meta {
+  display: inline-flex;
+  gap: var(--space-3);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* Nothing under way, nothing there: no gap is kept for it. */
+.lf-explanation__activity:empty {
+  display: none;
+}
+
+.lf-explanation__activity {
+  flex: none;
+}
+
+/* In the empty panel the build stands alone, inside the panel's own text inset. */
+.lf-explanation--empty > .lf-build-activity {
+  width: auto;
+  align-self: stretch;
+  max-width: none;
+}
+
+.lf-explanation .lf-panel-toolbar .lf-field {
+  flex: 0 1 18rem;
+}

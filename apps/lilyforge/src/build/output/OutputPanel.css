@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-output {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* Without this the log area's own `min-height: auto` floor (its full content height) keeps this
+     column from ever shrinking to its container — the difference between "the log scrolls" and
+     "the log runs off the bottom of the panel". */
+  min-height: 0;
+}
+
+/* Geometry comes from `.lf-panel-toolbar`. Three stacked labels ("Search", "Stream", "Level")
+   used to make this 66px tall inside a 189px panel — a third of the space, spent naming three
+   controls that show their own value. */
+.lf-output__search {
+  flex: 1;
+  min-width: 8rem;
+  max-width: 22rem;
+}
+
+.lf-output__elided {
+  margin: 0;
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-sunken);
+}
+
+.lf-output__line-text,
+.lf-output__line-link {
+  display: block;
+  width: 100%;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lf-output__line-link {
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  cursor: pointer;
+  padding: 0;
+}
+
+.lf-output__line-link:hover {
+  text-decoration: underline;
+}
+
+/*
+ * A build log is continuous text, so the rows carry no separators between them — a hairline under
+ * every line turned eight lines of output into eight boxed cells. The two lines a reader is
+ * actually looking for get a tint instead.
+ */
+.lf-output .lf-table__cell,
+.lf-output .lf-table__row {
+  border-bottom: none;
+}
+
+.lf-output__line {
+  display: block;
+  min-width: 0;
+}
+
+.lf-output__line[data-tone='error'] .lf-output__line-text,
+.lf-output__line[data-tone='error'] .lf-output__line-link {
+  color: var(--color-danger-text);
+}
+
+.lf-output__line[data-tone='warning'] .lf-output__line-text,
+.lf-output__line[data-tone='warning'] .lf-output__line-link {
+  color: var(--color-warning-text);
+}
+
+/* The "you are looking at an older build" banner. Deliberately at the very top,
+   above the toolbar: it changes what every line below it means, so it cannot be one control among
+   the filters. */
+.lf-output__pinned {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}

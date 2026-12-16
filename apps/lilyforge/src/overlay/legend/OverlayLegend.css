@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-overlay-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  font-size: var(--font-size-xs);
+}
+
+.lf-overlay-legend__row label {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+
+.lf-overlay-legend__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.lf-overlay-legend__swatch--extents {
+  background: var(--color-overlay-extent);
+}
+
+.lf-overlay-legend__swatch--skylines {
+  background: var(--color-overlay-skyline);
+}
+
+.lf-overlay-legend__swatch--parentage {
+  background: var(--color-overlay-parentage);
+}
+
+.lf-overlay-legend__swatch--references {
+  background: var(--color-overlay-reference);
+}
+
+/* The hover-info switch is not a layer: set apart from the four layer rows. */
+.lf-overlay-legend__row--hover {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-variant);
+}

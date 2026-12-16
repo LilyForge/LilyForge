@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+.lf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  /* In a flex row that runs out of room, a button with no minimum width can be squeezed by its
+   * siblings until its own label wraps or clips mid-word — never shrinking below the label's
+   * natural width means a cramped container has to wrap its *layout* (e.g. `flex-wrap` on the
+   * toolbar) instead of mangling text inside the button. */
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.lf-button--sm {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  gap: var(--space-1);
+}
+
+/* Square, and sized from the height it already has, so an icon button lines up with the text
+   buttons beside it instead of being a slightly different box. */
+.lf-button--icon {
+  width: var(--control-height-md);
+  padding: 0;
+}
+
+.lf-button--icon.lf-button--sm {
+  width: var(--control-height-sm);
+}
+
+.lf-button--icon svg {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.lf-button--icon.lf-button--sm svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.lf-button--primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+.lf-button--primary[data-hovered='true'] {
+  background: var(--color-accent-hover);
+}
+.lf-button--primary[data-pressed='true'] {
+  background: var(--color-accent-active);
+}
+
+.lf-button--secondary {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+.lf-button--secondary[data-hovered='true'] {
+  border-color: var(--color-border-strong);
+}
+.lf-button--secondary[data-pressed='true'] {
+  background: var(--color-element-active);
+}
+
+/*
+ * The chrome default. No border and no fill at rest — a toolbar is a row of *actions*, and drawing
+ * a box around each one turns it into a row of *objects*, which is most of what made this app read
+ * as an early prototype. It still hovers, presses and focuses like the others; it simply does not
+ * announce itself until the pointer is on it.
+ */
+.lf-button--ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.lf-button--ghost[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+.lf-button--ghost[data-pressed='true'] {
+  background: var(--color-element-active);
+}
+
+/* On: the quiet selected fill every other "this one is current" mark in the shell uses. */
+.lf-button--toggle[data-selected='true'] {
+  background: var(--color-element-selected);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.lf-button[data-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}

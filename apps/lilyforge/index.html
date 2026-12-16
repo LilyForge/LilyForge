@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      No CDN-hosted stylesheet, font or script anywhere in this file (docs/NON-GOALS.md §7): every
+      asset the app needs is bundled by Vite from node_modules and served same-origin, in dev and
+      in the packaged build alike.
+
+      This `meta` tag mirrors `src-tauri/tauri.conf.json`'s `app.security.csp` except for
+      `frame-ancestors`: browsers ignore that directive in a meta policy, while Tauri's
+      response header enforces it in the packaged app. Tauri enforces the packaged app's CSP
+      through the webview, not this tag; the
+      duplicate here is what makes the *same* restrictive policy apply during `vite dev`/`vite
+      preview` too, so `scripts/security-audit.mjs`'s malicious-payload test exercises the real
+      policy rather than an unenforced stand-in, and so a contributor previewing in a plain
+      browser sees the same behaviour the shipped app has.
+
+      `style-src` carries `'unsafe-inline'` — a real, deliberate, documented widening found and
+      fixed in end-to-end verification, not assumed away: `react-aria-components`
+      injects one global `<style id="react-aria-pressable-style">` block for
+      its pointer/touch-action handling, needed by every interactive primitive this app has
+      (`Button`, `Menu`, `Tree`, …), and a strict `style-src 'self'` blocks it outright — this was
+      never actually exercised against a real, CSP-enforcing browser until a verification
+      pass loaded the built app in one. `script-src` is untouched and still `'self'` with no
+      `'unsafe-inline'`/`'unsafe-eval'` — the security-relevant half of the policy, and
+      `scripts/security-audit.mjs`'s "an injected inline `<script>` was blocked by CSP" check
+      still passes against this exact file.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; connect-src 'self' ipc: http://ipc.localhost lilyforge-artifact: lilyforge-artifact://localhost http://lilyforge-artifact.localhost; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src lilyforge-docs: lilyforge-docs://localhost http://lilyforge-docs.localhost"
+    />
+    <title>LilyForge</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

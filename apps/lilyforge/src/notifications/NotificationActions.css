@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* The action row a notification's `actions` render as, in a toast and in history alike.
+   Its own file rather than a rule in each host's stylesheet, for the same
+   reason the component is shared: two copies of this would drift. */
+.lf-notification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
