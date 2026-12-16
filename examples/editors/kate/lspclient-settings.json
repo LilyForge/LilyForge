@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "lilypond": {
+      "command": ["lilyls-server", "--log-file", "/tmp/lilyls-server.log"],
+      "highlightingModeRegex": "^LilyPond$",
+      "url": "https://github.com/LilyForge/LilyForge"
+    }
+  }
+}

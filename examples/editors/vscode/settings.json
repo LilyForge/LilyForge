@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// Reference VS Code workspace settings for lilyls-server. This is deliberately NOT a packaged
+// extension (see docs/EDITORS.md for why). VS Code has no built-in mechanism for arbitrary stdio
+// language servers, so this requires a generic-LSP-client extension -- tested against the
+// "Generic LSP Client" extension (marketplace id zsol.vscode-glspc). Merge these keys into
+// .vscode/settings.json, and put `lilyls-server` on PATH (or use an absolute path here).
+{
+  "files.associations": { "*.ly": "lilypond", "*.ily": "lilypond" },
+  "glspc.server.command": "lilyls-server",
+  "glspc.server.commandArguments": ["--log-file", "/tmp/lilyls-server.log"],
+  "glspc.server.languageId": ["lilypond"]
+}

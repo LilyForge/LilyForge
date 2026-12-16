@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# Reference Helix `languages.toml` entry for `lilyls-server`. Merge this into
+# `~/.config/helix/languages.toml` (Helix merges user config with its own defaults, so this can be
+# the whole file or appended to an existing one).
+
+[language-server.lilyls]
+command = "lilyls-server"
+args = ["--log-file", "/tmp/lilyls-server.log"]
+
+[[language]]
+name = "lilypond"
+scope = "source.lilypond"
+file-types = ["ly", "ily"]
+comment-token = "%"
+language-servers = ["lilyls"]

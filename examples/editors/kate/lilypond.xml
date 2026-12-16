@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0
+
+     Minimal KSyntaxHighlighting language definition for LilyPond (`.ly`/`.ily`). Kate ships no
+     LilyPond highlighting definition of its own, and its LSP Client plugin keys a server
+     configuration off Kate's highlighting-mode name (see `lspclient-settings.json`'s
+     "highlightingModeRegex" in this directory) -- so a language definition, even a bare one with
+     no syntax rules, is a prerequisite for wiring up lilyls-server in Kate at all, not an
+     optional nicety. Install alongside `lspclient-settings.json`; see README.md in this
+     directory for install paths and load order. -->
+<language name="LilyPond" version="1" kateversion="5.0" section="Other"
+           extensions="*.ly;*.ily" mimetype="text/x-lilypond" priority="5">
+  <highlighting>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay"/>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="%"/>
+    </comments>
+  </general>
+</language>
