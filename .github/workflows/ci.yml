@@ -1,0 +1,509 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The gates that make `docs/CONVENTIONS.md` and `docs/ARCHITECTURE.md` binding rather than
+# aspirational. `cargo xtask ci` runs the same stages locally, in the same order.
+#
+# Pull requests from forks run this file, so it names no secret, its token can only read, every
+# third-party action is pinned to a commit, and only `main` writes a cache that `main` later reads.
+#
+# No toolchain-installing action appears here. `rust-toolchain.toml` pins the channel and the
+# components, and `rustup show` installs them.
+#
+# Jobs whose answer cannot depend on the operating system run on Linux, where hosted runners are
+# most plentiful; only the platform jobs use macOS and Windows.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A superseded run on the same ref is wasted compute.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # Line numbers in backtraces, without the debug information that would fill a hosted disk.
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  RUST_BACKTRACE: 1
+
+jobs:
+  fmt:
+    name: fmt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - run: cargo fmt --all --check
+
+  clippy:
+    name: clippy (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, runner: ubuntu-24.04 }
+          - { os: windows, runner: windows-2025 }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      # The corpus sweep and the probe's invariant suite bound every LilyPond they start. Hosted
+      # machines are slower than the one the shipped bound was measured on, so that is
+      # widened here rather than in the default.
+      LILYFORGE_FIXTURE_COMPILE_TIMEOUT_SECS: "300"
+      # The same for the tests that time an operation against a budget.
+      LILYFORGE_TIMING_BUDGET_SCALE: "5"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, runner: ubuntu-24.04 }
+          - { os: windows, runner: windows-2025 }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - uses: ./.github/actions/lilypond
+      # `--no-fail-fast`: cargo otherwise stops at the first test binary with a failure, so a run
+      # reports one problem at a time and hides the rest.
+      - run: cargo test --workspace --all-features --no-fail-fast
+
+  # What clippy, test and frontend check on the other two systems, on one machine: hosted macOS
+  # runners are scarce enough that a job asking for one is sometimes cancelled without ever starting,
+  # and one job asks once.
+  macos:
+    name: macos
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      LILYFORGE_FIXTURE_COMPILE_TIMEOUT_SECS: "300"
+      LILYFORGE_TIMING_BUDGET_SCALE: "5"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - uses: ./.github/actions/lilypond
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      # `!cancelled()`: a failure of one check does not hide the results of the next.
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: test
+        if: ${{ !cancelled() }}
+        run: cargo test --workspace --all-features --no-fail-fast
+      - name: cargo build (the desktop application's Rust half)
+        if: ${{ !cancelled() }}
+        run: cargo build --package lilyforge
+      - name: frontend
+        if: ${{ !cancelled() }}
+        working-directory: apps/lilyforge
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run i18n:extract:check
+          npm run i18n:lint
+          npm run perf:bundle
+
+  doc:
+    name: doc
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - name: rustdoc
+        env:
+          # A broken intra-doc link is a defect in the documentation, and the documentation is part
+          # of the contract (docs/CONVENTIONS.md §5).
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --all-features
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: mdbook@0.5.4
+      - run: mdbook build docs/book
+
+  deny:
+    name: deny
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-deny@0.22.3
+      # All four sections: licences, advisories, bans, sources.
+      - run: cargo deny check
+
+  # A bounded, coverage-guided run, not exhaustive fuzzing. On a push and not on a pull request: it
+  # needs a nightly toolchain and a fixed time that does not scale with the size of a change.
+  fuzz:
+    name: fuzz
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: rustup toolchain install nightly --profile minimal
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-fuzz@0.13.2
+      # The target is explicit because the prebuilt cargo-fuzz is linked against musl and would
+      # otherwise build for musl, which the address sanitizer rejects.
+      #
+      # libFuzzer writes what it discovers into the first corpus directory it is given, so that is a
+      # scratch one.
+      - name: cargo fuzz run parse
+        working-directory: crates/lilyparse/fuzz
+        run: |
+          mkdir -p "$RUNNER_TEMP/fuzz-corpus"
+          cargo +nightly fuzz run --target x86_64-unknown-linux-gnu parse \
+            "$RUNNER_TEMP/fuzz-corpus" corpus/parse -- -max_total_time=120
+
+  layers:
+    name: layers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/xtask-build-env
+      - run: cargo xtask check-layers
+
+  # Every `ls/*` handler of the desktop application is a thin translation.
+  ls-handlers:
+    name: ls-handlers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/xtask-build-env
+      - run: cargo xtask check-ls-handlers
+
+  # Every place that states the product version agrees with `Cargo.toml`.
+  release-check:
+    name: release-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/xtask-build-env
+      - run: cargo xtask release check
+
+  # Regenerating the schemas and the TypeScript from an unmodified checkout produces no diff.
+  schema-drift:
+    name: schema-drift
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      - uses: ./.github/actions/xtask-build-env
+      - run: cargo xtask gen-schema
+      - run: cargo xtask gen-ts
+      - name: fail on drift
+        run: |
+          git diff --exit-code -- crates/lilybridge/schemas packages/lilybridge-client/src/generated \
+            || (echo "::error::regenerating the schemas or the TypeScript produced a diff — commit the regenerated files" && exit 1)
+
+  # The only job that builds the desktop application's Rust half and its frontend together, so that a
+  # Node failure never hides a result of the Rust jobs above.
+  frontend:
+    name: frontend (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, runner: ubuntu-24.04 }
+          - { os: windows, runner: windows-2025 }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+        with:
+          # The real bundle is built below; a placeholder would hide a broken frontend build.
+          frontend-placeholder: "false"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      - name: cargo build (the desktop application's Rust half)
+        run: cargo build --package lilyforge
+      - name: npm ci
+        working-directory: apps/lilyforge
+        run: npm ci
+      - name: typecheck
+        working-directory: apps/lilyforge
+        run: npm run typecheck
+      - name: lint
+        working-directory: apps/lilyforge
+        run: npm run lint
+      - name: unit and component tests
+        working-directory: apps/lilyforge
+        run: npm test
+      - name: translations are extracted
+        working-directory: apps/lilyforge
+        run: npm run i18n:extract:check
+      - name: no hard-coded interface text
+        working-directory: apps/lilyforge
+        run: npm run i18n:lint
+      - name: production build within its size budget
+        working-directory: apps/lilyforge
+        run: npm run perf:bundle
+
+  performance-reliability:
+    name: performance-reliability
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LILYFORGE_TIMING_BUDGET_SCALE: "5"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      - uses: ./.github/actions/lilypond
+      - name: npm ci
+        working-directory: apps/lilyforge
+        run: npm ci
+      - name: deterministic workload corpus
+        run: cargo xtask perf generate --force
+      - name: retained-object and stale-result contracts
+        run: cargo xtask reliability soak
+      - name: injected-failure contracts
+        run: cargo xtask reliability fault
+      - name: parser and language-server benchmark smoke
+        run: cargo bench --package lilyparse --package lilyls -- --test
+      - name: frontend bundle budget
+        working-directory: apps/lilyforge
+        run: npm run perf:bundle
+
+  # A real browser, because jsdom enforces no content security policy: the built application loads
+  # nothing from the network, and a crafted payload is blocked.
+  frontend-security-audit:
+    name: frontend-security-audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      - name: npm ci
+        working-directory: apps/lilyforge
+        run: npm ci
+      - name: production build
+        working-directory: apps/lilyforge
+        run: npm run build
+      - name: install Chromium
+        working-directory: apps/lilyforge
+        run: npx playwright install --with-deps chromium
+      - name: security audit
+        working-directory: apps/lilyforge
+        run: npm run audit:security
+
+  # The Rust workspace builds with no Node anywhere on `PATH`.
+  node-free-workspace-build:
+    name: node-free-workspace-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - name: cargo build --workspace with no node on PATH
+        run: |
+          set -euo pipefail
+          new_path="$PATH"
+          while node_bin=$(PATH="$new_path" command -v node); do
+            node_dir=$(dirname "$node_bin")
+            new_path=$(printf '%s' "$new_path" | tr ':' '\n' | grep -vxF "$node_dir" | paste -sd: - || true)
+            echo "removed from PATH: $node_dir"
+          done
+          PATH="$new_path" cargo build --workspace
+
+  # Nothing, each feature alone, and everything: it catches an item used behind one feature and
+  # defined behind another. `cargo xtask ci` walks the same list.
+  features:
+    name: features (${{ matrix.crate }}, ${{ matrix.features }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { crate: lilycore, features: "" }
+          - { crate: lilycore, features: "serde" }
+          - { crate: lilycore, features: "async" }
+          - { crate: lilycore, features: "watch" }
+          - { crate: lilycore, features: "schema" }
+          - { crate: lilycore, features: "json" }
+          - { crate: lilycore, features: "serde,async,watch,schema,json" }
+          - { crate: lilytool, features: "" }
+          - { crate: lilytool, features: "serde" }
+          - { crate: lilyforge-cli, features: "" }
+          - { crate: lilyforge-cli, features: "fixtures" }
+          - { crate: lilybridge, features: "" }
+          - { crate: lilybridge, features: "tauri-ipc" }
+    env:
+      LILYFORGE_TIMING_BUDGET_SCALE: "5"
+      CRATE: ${{ matrix.crate }}
+      FEATURES: ${{ matrix.features }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          key: ${{ strategy.job-index }}
+      - uses: ./.github/actions/workspace-build-env
+      - uses: ./.github/actions/lilypond
+      # `--all-targets`, so that a test behind the wrong `cfg` is caught too.
+      - name: clippy
+        run: cargo clippy --package "$CRATE" --all-targets --no-default-features --features "$FEATURES" -- -D warnings
+      - name: test
+        run: cargo test --package "$CRATE" --no-default-features --features "$FEATURES"
+
+  no-default-features:
+    name: no-default-features
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+      - run: cargo check --workspace --no-default-features
+
+  # The declared minimum Rust version equals the pinned toolchain, because no older one is tested.
+  # Raising the pin without deciding about the minimum fails here.
+  msrv:
+    name: msrv
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: the declared minimum matches the pinned toolchain
+        run: |
+          set -euo pipefail
+          pinned=$(grep -E '^channel *=' rust-toolchain.toml | cut -d'"' -f2)
+          declared=$(grep -E '^rust-version *=' Cargo.toml | cut -d'"' -f2)
+          case "$pinned" in
+            "$declared"|"$declared".*) echo "$pinned and $declared agree" ;;
+            *)
+              echo "::error::rust-toolchain.toml pins $pinned but Cargo.toml declares $declared. See docs/DEPENDENCIES.md."
+              exit 1
+              ;;
+          esac

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# What a job needs before it may run `cargo xtask` and compile nothing else. `xtask` links
+# `lilybridge`, whose playback reaches ALSA on Linux (docs/MIDI-PLAYBACK.md §10).
+#
+# A job that compiles the whole workspace uses `workspace-build-env` instead.
+name: xtask build environment
+description: ALSA's development files on Linux.
+
+runs:
+  using: composite
+  steps:
+    - name: install ALSA's development files
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        set -euo pipefail
+        .github/scripts/apt-install.sh --no-install-recommends libasound2-dev pkg-config

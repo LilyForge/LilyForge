@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# LilyPond 2.26.0, for the jobs whose tests drive a real one.
+#
+# It is named through `LILYFORGE_LILYPOND`, the layer `lilytool::discovery` documents for a job that
+# wants to override discovery, and not by prepending its `bin/` to `PATH`: on Windows that directory
+# carries its own builds of `libglib-2.0-0.dll` and other libraries, which every process of the job
+# would then load in place of the right ones.
+#
+# Downloaded from LilyPond's own package registry and checked against a pinned SHA-256. Whoever
+# raises the version verifies all four digests again.
+name: LilyPond
+description: Install a pinned LilyPond and name it to LilyForge.
+
+runs:
+  using: composite
+  steps:
+    # LilyPond warns about a character that no installed font can draw, and a hosted Linux image has
+    # no font for Chinese or for the musical symbols of Unicode. The corpus uses both.
+    - name: install fonts for the corpus
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        set -euo pipefail
+        .github/scripts/apt-install.sh --no-install-recommends fontconfig fonts-noto-core fonts-wqy-zenhei
+
+    - name: Install LilyPond 2.26.0
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        set -euo pipefail
+        version=2.26.0
+        case "$(uname -s)-$(uname -m)" in
+          Linux-x86_64)
+            file="lilypond-$version-linux-x86_64.tar.gz"
+            sha=cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24 ;;
+          Darwin-x86_64)
+            file="lilypond-$version-darwin-x86_64.tar.gz"
+            sha=6dcbca34b13ad6d4ba3606a0b48edd02688284fcd52e9c00141242df1996a148 ;;
+          Darwin-arm64)
+            file="lilypond-$version-darwin-arm64.tar.gz"
+            sha=18ffc454fef3753c26a015d95a3c232f89b22f052b897c046e0198740a1221be ;;
+          *)
+            echo "::error::no LilyPond $version pinned for $(uname -s)/$(uname -m)"
+            exit 1 ;;
+        esac
+
+        root="${RUNNER_TOOL_CACHE:-$RUNNER_TEMP}/lilypond/$version"
+        if [ ! -x "$root/bin/lilypond" ]; then
+          tmp=$(mktemp -d)
+          curl -sSLf -o "$tmp/$file" \
+            "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/generic/lilypond/$version/$file"
+          # `sha256sum` on Linux, `shasum` on macOS, which has no `sha256sum`.
+          if command -v sha256sum >/dev/null 2>&1; then
+            echo "$sha  $tmp/$file" | sha256sum -c -
+          else
+            echo "$sha  $tmp/$file" | shasum -a 256 -c -
+          fi
+          # Extracted to a temporary sibling and moved into place only once it is complete, so a
+          # half-unpacked tree is never used.
+          mkdir -p "$(dirname "$root")"
+          staging=$(mktemp -d)
+          tar xzf "$tmp/$file" -C "$staging" --strip-components=1
+          rm -rf "$root"
+          mv "$staging" "$root"
+          rm -rf "$tmp"
+        fi
+        echo "LILYFORGE_LILYPOND=$root/bin/lilypond" >> "$GITHUB_ENV"
+        "$root/bin/lilypond" --version
+
+    - name: Install LilyPond 2.26.0
+      if: runner.os == 'Windows'
+      shell: powershell
+      env:
+        LILYPOND_SHA256: 14ddddc233b469ef60d4ffc1c7f35520f15ac6b58e38cab458c60bdcc3af650c
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $version = '2.26.0'
+        $cache = if ($env:RUNNER_TOOL_CACHE) { $env:RUNNER_TOOL_CACHE } else { $env:RUNNER_TEMP }
+        $root = Join-Path $cache "lilypond\$version"
+        $exe = Join-Path $root 'bin\lilypond.exe'
+        if (-not (Test-Path $exe)) {
+          $file = "lilypond-$version-mingw-x86_64.zip"
+          $url = "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/generic/lilypond/$version/$file"
+          $tmp = Join-Path $env:RUNNER_TEMP ([System.Guid]::NewGuid().ToString())
+          New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+          $archive = Join-Path $tmp $file
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $actual = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $env:LILYPOND_SHA256) {
+            throw "LilyPond archive checksum mismatch: expected $env:LILYPOND_SHA256, got $actual"
+          }
+          # The zip nests everything under `lilypond-<version>/`, so it is expanded to a staging
+          # directory and that inner directory becomes the root — moved into place only when
+          # complete.
+          $staging = Join-Path $tmp 'x'
+          Expand-Archive -Path $archive -DestinationPath $staging
+          if (Test-Path $root) { Remove-Item -Recurse -Force $root }
+          New-Item -ItemType Directory -Force -Path (Split-Path $root -Parent) | Out-Null
+          Move-Item (Join-Path $staging "lilypond-$version") $root
+          Remove-Item -Recurse -Force $tmp
+        }
+        if (-not (Test-Path $exe)) { throw "lilypond.exe not found at $exe after install" }
+        Add-Content -Path $env:GITHUB_ENV -Value "LILYFORGE_LILYPOND=$exe"
+        & $exe --version

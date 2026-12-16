@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# What a job needs before it may compile the whole workspace, as opposed to one crate of it.
+#
+# `apps/lilyforge/src-tauri` is a member of the workspace, so `--workspace` reaches Tauri, and Tauri
+# has two demands that a bare checkout does not satisfy.
+name: workspace build environment
+description: WebKitGTK on Linux, and a frontend directory for `tauri::generate_context!`.
+
+inputs:
+  frontend-placeholder:
+    description: >
+      Create a stand-in `apps/lilyforge/dist` so `generate_context!` can expand. `true` for jobs
+      that only need the Rust half to compile; `false` for a job that builds the real bundle and must
+      not be handed a decoy that hides a broken build.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    # Tauri links against the system WebKitGTK on Linux, and `lilyplay` reaches ALSA
+    # (docs/MIDI-PLAYBACK.md §10). macOS and Windows provide both with the system.
+    - name: install the Linux system libraries
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        set -euo pipefail
+        .github/scripts/apt-install.sh libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev \
+          patchelf build-essential curl wget file libssl-dev libgtk-3-dev libasound2-dev
+
+    # `frontendDist` is `../dist`, which is git-ignored, and `tauri::generate_context!()` fails to
+    # expand if the path is absent. The contents do not matter to these jobs, and running Vite here
+    # would put Node in the path of the job that proves it is not needed.
+    - name: placeholder frontend bundle
+      if: inputs.frontend-placeholder == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p apps/lilyforge/dist
+        printf '%s\n' \
+          '<!doctype html>' \
+          '<title>placeholder</title>' \
+          '<!-- Not a build artefact. See .github/actions/workspace-build-env. -->' \
+          > apps/lilyforge/dist/index.html

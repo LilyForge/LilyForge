@@ -1,0 +1,280 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# Builds, signs, verifies and stages a release. Started by hand only: no push or tag triggers it, and
+# nothing is published by it. The most it does is create a *draft* release, which a maintainer still
+# has to publish. docs/RELEASING.md describes the whole procedure.
+#
+# The updater's signing key exists in one place, the `release` environment, and reaches one step of
+# one job. That job runs no code from a dependency: it signs the files the build jobs made. The build
+# jobs, which run hundreds of third-party build scripts, never see it.
+#
+# Without `sign`, the packages carry no updater signature and `build.json` says so.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build; must equal the committed workspace version
+        required: true
+        type: string
+      channel:
+        description: Update channel
+        required: true
+        default: beta
+        type: choice
+        options: [beta, stable]
+      test:
+        description: Test build (never published)
+        required: true
+        default: true
+        type: boolean
+      sign:
+        description: Sign the update packages (needs approval of the `release` environment)
+        required: true
+        default: false
+        type: boolean
+      draft-release:
+        description: Create a draft GitHub release (needs `sign`, approval, and not `test`)
+        required: true
+        default: false
+        type: boolean
+      notes:
+        description: Release notes for the update manifest and the draft
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # One plan, made once, for the commit every platform then builds.
+  plan:
+    name: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ inputs.version }}
+      CHANNEL: ${{ inputs.channel }}
+      TEST: ${{ inputs.test && '--test' || '' }}
+      TEST_BUILD: ${{ inputs.test }}
+      SIGN: ${{ inputs.sign }}
+      DRAFT: ${{ inputs.draft-release }}
+    steps:
+      - name: the inputs agree
+        run: |
+          set -euo pipefail
+          if [ "$DRAFT" = true ]; then
+            [ "$TEST_BUILD" = false ] || { echo "::error::a test build is never published"; exit 1; }
+            [ "$SIGN" = true ] || { echo "::error::a release is signed for the updater: tick sign"; exit 1; }
+            [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::a release is built from main"; exit 1; }
+          fi
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: ./.github/actions/xtask-build-env
+      - run: cargo xtask release check
+      # `$TEST` is empty or one fixed flag.
+      - run: cargo xtask release plan --version "$VERSION" --channel "$CHANNEL" $TEST
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: plan
+          path: target/lilyforge-release/release-plan.json
+          if-no-files-found: error
+          retention-days: 1
+
+  build:
+    name: build (${{ matrix.os }})
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest hosted image: a package made here also runs on newer distributions.
+          - { os: linux, runner: ubuntu-22.04 }
+          - { os: macos, runner: macos-15 }
+          - { os: windows, runner: windows-2025 }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      # No cache in this workflow: what is released is built from its sources alone.
+      - uses: ./.github/actions/workspace-build-env
+        with:
+          # The real bundle is built below; a placeholder would hide a broken frontend build.
+          frontend-placeholder: "false"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      - name: npm ci
+        working-directory: apps/lilyforge
+        run: npm ci
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: plan
+          path: target/lilyforge-release
+      # Refuses a plan that is not for this commit and this version.
+      - run: cargo xtask release build
+      # On macOS the updater installs an archive of the application, which only a signing build makes
+      # by itself. It is added before the checksums are written again, in `stage`.
+      - name: macOS update archive
+        if: runner.os == 'macOS'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          COPYFILE_DISABLE=1 tar -czf \
+            "target/lilyforge-release/$VERSION/aarch64-apple-darwin/LilyForge.app.tar.gz" \
+            -C target/dist/bundle/macos LilyForge.app
+      - name: published files
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: built-${{ matrix.os }}
+          path: |
+            target/lilyforge-release/${{ inputs.version }}/
+            !target/lilyforge-release/${{ inputs.version }}/*/private/
+          if-no-files-found: error
+          retention-days: 3
+      - name: debug symbols (kept by the maintainer, never published)
+        if: ${{ !inputs.test }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: debug-symbols-${{ matrix.os }}
+          path: target/lilyforge-release/${{ inputs.version }}/*/private/*.tar.gz
+          if-no-files-found: warn
+          retention-days: 3
+
+  # The only job that sees the signing key, in the only step that uses it.
+  sign:
+    name: sign the update packages
+    needs: build
+    if: ${{ inputs.sign }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: release
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: built-*
+          path: staging
+          merge-multiple: true
+      # One signed package of the distribution, and nothing that depends on this repository's own
+      # dependencies.
+      - run: .github/scripts/apt-install.sh --no-install-recommends minisign
+      - name: sign
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: .github/scripts/sign-updates.sh staging signatures
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: signatures
+          path: signatures
+          if-no-files-found: error
+          retention-days: 3
+
+  stage:
+    name: verify and stage
+    needs: [build, sign]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.sign.result == 'success' || !inputs.sign) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SIGNED: ${{ inputs.sign }}
+      TEST: ${{ inputs.test && '--test' || '' }}
+      NOTES: ${{ inputs.notes }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: built-*
+          path: staging
+          merge-multiple: true
+      - if: ${{ inputs.sign }}
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: signatures
+          path: staging
+      - name: checksums, build records and one commit
+        run: .github/scripts/stage-release.sh staging
+      - name: release notes
+        run: printf '%s\n' "$NOTES" > staging/RELEASE-NOTES.md
+      - if: ${{ inputs.sign }}
+        uses: ./.github/actions/xtask-build-env
+      - name: update manifest
+        if: ${{ inputs.sign }}
+        run: cargo xtask release manifest --input staging --notes staging/RELEASE-NOTES.md --output staging/latest.json $TEST
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: staged
+          path: staging
+          if-no-files-found: error
+          retention-days: 3
+
+  draft:
+    name: draft GitHub release
+    needs: stage
+    if: ${{ !cancelled() && needs.stage.result == 'success' && inputs.draft-release && inputs.sign && !inputs.test && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: staged
+          path: staging
+      # A release's assets share one namespace, and every platform has its own SHA256SUMS, notices and
+      # SBOM: the last two take the target's name, and the checksums become one file.
+      - name: create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          set -euo pipefail
+          assets=$(mktemp -d "$RUNNER_TEMP/assets.XXXXXX")
+          for directory in staging/*/; do
+            target=$(basename "$directory")
+            while read -r digest name; do
+              case "$name" in
+                THIRD_PARTY_NOTICES.md) asset="THIRD_PARTY_NOTICES-$target.md" ;;
+                sbom.cdx.json) asset="sbom-$target.cdx.json" ;;
+                *) asset="$name" ;;
+              esac
+              test ! -e "$assets/$asset" || { echo "::error::two platforms ship a file named $asset"; exit 1; }
+              cp "$directory$name" "$assets/$asset"
+              printf '%s  %s\n' "$digest" "$asset" >> "$assets/SHA256SUMS"
+            done < "${directory}SHA256SUMS"
+          done
+          (cd "$assets" && sha256sum -c SHA256SUMS)
+          cp staging/latest.json "$assets/"
+          prerelease=$([ "$CHANNEL" = beta ] && echo --prerelease || true)
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft $prerelease \
+            --target "$GITHUB_SHA" --title "LilyForge $VERSION" \
+            --notes-file staging/RELEASE-NOTES.md "$assets"/*

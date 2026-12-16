@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# One pull request a month for each kind of dependency. Security updates are opened as soon as they
+# are known, whatever this schedule says.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directories: ["/", "/crates/lilyparse/fuzz"]
+    schedule: { interval: monthly }
+    groups:
+      cargo: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directories: ["/apps/lilyforge", "/packages/lilybridge-client", "/e2e"]
+    schedule: { interval: monthly }
+    groups:
+      npm: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }

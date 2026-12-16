@@ -1,0 +1,148 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The real desktop application, driven through its window with a real LilyPond.
+# docs/DESKTOP-SUPPORT.md says what has been qualified; e2e/README.md describes the suites.
+#
+# macOS is not here: its suite needs a logged-in desktop session, and is run by hand.
+
+name: Desktop qualification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to qualify
+        required: true
+        default: all
+        type: choice
+        options: [windows, linux, all]
+      suite:
+        description: Scenario group
+        required: true
+        default: full
+        type: choice
+        options: [smoke, recovery, authoring, full]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  # A push and a pull request have no inputs: they run everything.
+  LILYFORGE_E2E_SUITE: ${{ inputs.suite || 'full' }}
+
+jobs:
+  windows:
+    if: ${{ inputs.platform != 'linux' }}
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      LILYFORGE_E2E_RESULTS: ${{ github.workspace }}/target/e2e/windows
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+        with:
+          frontend-placeholder: "false"
+      - uses: ./.github/actions/lilypond
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.6.0"
+          package-manager-cache: false
+      - run: npm ci --prefix packages/lilybridge-client
+      - run: npm ci --prefix apps/lilyforge
+      - run: npm ci --prefix e2e
+      - run: npm --prefix e2e run test:qualification
+      # The full suite builds its own candidate.
+      - if: env.LILYFORGE_E2E_SUITE != 'full'
+        run: npm run build --prefix apps/lilyforge -- --mode e2e
+      - if: env.LILYFORGE_E2E_SUITE != 'full'
+        run: cargo build --manifest-path apps/lilyforge/src-tauri/Cargo.toml --features e2e
+      - name: desktop suite
+        id: product
+        run: npm --prefix e2e run "test:$LILYFORGE_E2E_SUITE"
+      - name: record a setup failure
+        if: failure() && steps.product.outcome != 'failure'
+        run: node e2e/scripts/write-environment-error.mjs
+      - name: evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: desktop-windows
+          # Reports, logs and screenshots; not the application state each suite ran against.
+          path: |
+            target/e2e/windows
+            !target/e2e/windows/**/state/**
+          if-no-files-found: warn
+          retention-days: 3
+
+  linux:
+    if: ${{ inputs.platform != 'windows' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      LILYFORGE_E2E_RESULTS: ${{ github.workspace }}/target/e2e/linux
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: ./.github/actions/workspace-build-env
+        with:
+          frontend-placeholder: "false"
+      - name: virtual display
+        run: sudo apt-get install -y xvfb
+      - uses: ./.github/actions/lilypond
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24.6.0"
+          package-manager-cache: false
+      - run: npm ci --prefix packages/lilybridge-client
+      - run: npm ci --prefix apps/lilyforge
+      - run: npm ci --prefix e2e
+      - run: npm --prefix e2e run test:qualification
+      # The full suite builds its own candidate.
+      - if: env.LILYFORGE_E2E_SUITE != 'full'
+        run: npm run build --prefix apps/lilyforge -- --mode e2e
+      - if: env.LILYFORGE_E2E_SUITE != 'full'
+        run: cargo build --manifest-path apps/lilyforge/src-tauri/Cargo.toml --features e2e
+      - name: desktop suite
+        id: product
+        run: xvfb-run --auto-servernum npm --prefix e2e run "test:$LILYFORGE_E2E_SUITE"
+      - name: record a setup failure
+        if: failure() && steps.product.outcome != 'failure'
+        run: node e2e/scripts/write-environment-error.mjs
+      - name: evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: desktop-linux
+          # Reports, logs and screenshots; not the application state each suite ran against.
+          path: |
+            target/e2e/linux
+            !target/e2e/linux/**/state/**
+          if-no-files-found: warn
+          retention-days: 3
