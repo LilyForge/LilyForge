@@ -26,7 +26,7 @@
  * between a useful completion list and a thousand-row one.
  */
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListBox, ListBoxItem } from 'react-aria-components';
 import type { catalogSearch, catalogSearchResult } from '@lilyforge/lilybridge-client';
@@ -72,6 +72,8 @@ export function PropertyNameField({
   const [suggestions, setSuggestions] = useState<readonly catalogSearchResult.CatalogEntryDto[]>([]);
   const [version, setVersion] = useState('');
   const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => { clearTimeout(closeTimer.current); }, []);
 
   // The *first* dotted segment is the property; `bound-details.left.text` is one property with a
   // path into its value, and the catalogue knows `bound-details`, not the path.
@@ -114,12 +116,14 @@ export function PropertyNameField({
         placeholder={placeholder}
         value={value}
         onChange={(next) => {
+          clearTimeout(closeTimer.current);
           onChange(next);
           setOpen(true);
         }}
         onBlur={() => {
           // Deferred so a click on a suggestion lands before the list is removed from the DOM.
-          setTimeout(() => { setOpen(false); }, 120);
+          clearTimeout(closeTimer.current);
+          closeTimer.current = setTimeout(() => { setOpen(false); }, 120);
         }}
       />
       {judged ? (
