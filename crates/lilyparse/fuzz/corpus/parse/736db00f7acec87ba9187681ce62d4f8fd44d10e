@@ -1,0 +1,9 @@
+\version "2.24.0"
+% The negative half of finding 3 (`doc/LILYPOND-GRAMMAR.md` §3): `#{ … #}` is LilyPond's own
+% escaph no enclosing Scheme read open yet, so Guile's o\version "2.24.0"<<<<<<<<<<
+{ c4 d3 e f }
+ `#{ symbol }#` extended-symbol syntax before LilyPond's
+% lexele's own
+% Pond syntax, but it is recognised only when t compiles because it sits inside an already-open `#( … )`.
+melody = #{ c8 d4 e4 f4 #}
+{ \melody }

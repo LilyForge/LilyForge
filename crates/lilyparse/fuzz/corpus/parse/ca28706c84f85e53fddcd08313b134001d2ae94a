@@ -1,0 +1,9 @@
+\ve2siresentablnto a diagnostic.
+\new Staff {
+  \new Voice {
+    \override StaffSymbol.orStaff  
+\we n{ Voice {
+    \override StaffSymbol.coioz "κκκκκκκ\κκκκκκκκκκκκκκκκlor = #red
+    d4
+  }
+}

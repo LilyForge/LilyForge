@@ -1,0 +1,118 @@
+Options supported by `ly:set-option':
+
+  anti-alias-factor (1)       Render at higher resolution (using given
+                              positive integer factor <=8) and scale down
+                              result to prevent jaggies in PNG images.
+  aux-files (#f)              Create .tex, .texi, .count files for use with
+                              lilypond-book
+  backend ('ps)               Select backend.  Possible values are 'ps and
+                              'svg.
+  clip-systems (#f)           Generate cut-out snippets of a score.
+  compile-scheme-code (#f)
+                              Use the Guile byte-compiler to run Scheme code,
+                              instead of the evaluator.  This makes for better
+                              diagnostics. On the other hand, due to a
+                              limitation in the Guile compiler, this option
+                              produces an error if there are more than a few
+                              thousand Scheme expressions in the file.
+  crop (#f)                   Generate additional, possibly tall
+                              single-page output file(s) with cropped margins.
+  datadir ("/opt/lilypond-2.24.4/share/lilypond/2.24.4")
+                              LilyPond prefix for data files (read-only).
+  debug-eval (#f)             Use the debugging Scheme evaluator.
+  debug-skylines (#f)         Debug skylines.
+  delete-intermediate-files (#t)
+                              Delete unusable, intermediate PostScript files.
+  embed-source-code (#f)      Embed the source files inside the generated PDF
+                              document.
+  eps-box-padding (#f)        Pad left edge of the output EPS bounding box by
+                              given amount (in mm).
+  font-export-dir (#f)        Directory for exporting fonts as PostScript
+                              files.
+  font-ps-resdir (#f)         Build a subset of PostScript resource directory
+                              for embedding fonts.
+  gs-api (#f)                 Whether to use the Ghostscript API (read-only
+                              if not available).
+  gs-load-fonts (#f)          Load fonts via Ghostscript.
+  gs-load-lily-fonts (#f)     Load only LilyPond fonts via Ghostscript.
+  gs-never-embed-fonts (#f)
+                              Make Ghostscript embed only TrueType fonts and
+                              no other font format.
+  help (#t)                   Show this help.
+  help-internal (#f)          Show help for internal options.
+  include-book-title-preview (#t)
+                              Include book titles in preview images.
+  include-eps-fonts (#t)      Include fonts in separate-system EPS files.
+  include-settings (#f)       If string FOO is given as an argument, include
+                              file `FOO' (using LilyPond syntax) for global
+                              settings, included before the score is
+                              processed.
+  job-count (#f)              Process in parallel, using the given number of
+                              jobs.
+  log-file (#f)               If string FOO is given as an argument, redirect
+                              output to log file `FOO.log'.
+  max-markup-depth (1024)     Maximum depth for the markup tree.  If a markup
+                              has more levels, assume it will not terminate
+                              on its own, print a warning and return a null
+                              markup instead.
+  midi-extension ("midi")     Set the default file extension for MIDI output
+                              file to given string.
+  music-font-encodings (#f)
+                              Use font encodings and the PostScript `show'
+                              operator with music fonts.
+  music-strings-to-paths (#f)
+                              Convert text strings to paths when glyphs
+                              belong to a music font.
+  outline-bookmarks (#t)      Use bookmarks in table of contents metadata
+                              (e.g., for PDF viewers).
+  paper-size ("a4")           Set default paper size.
+  pixmap-format ("png16m")
+                              Set GhostScript's output format for pixel
+                              images.
+  png-height (0)              Image height for PNG output (in pixels).
+  png-width (0)               Image width for PNG output (in pixels).
+  point-and-click (#t)        Add point & click links to PDF and SVG output.
+  preview (#f)                Create preview images also.
+  print-pages (#t)            Print pages in the normal way.
+  protected-scheme-parsing (#t)
+                              Continue when errors in inline Scheme are
+                              caught in the parser.  If #f, halt on errors
+                              and print a stack trace.
+  relative-includes (#t)      When processing an \include command, look for
+                              the included file relative to the current file
+                              (instead of the root file).
+  resolution (101)            Set resolution for generating PNG pixmaps to
+                              given value (in dpi).
+  safe (#f)                   Safe mode has been removed; using this option results
+                              in an error.
+  separate-log-files (#f)     For input files `FILE1.ly', `FILE2.ly', ...
+                              output log data to files `FILE1.log',
+                              `FILE2.log', ...
+  separate-page-formats (#f)
+                              formats to use for
+                              separate-page output in lilypond-book. Format is
+                              a symbol containing as comma-separated
+                              formats
+  show-available-fonts (#f)
+                              List available font names.
+  strip-output-dir (#t)       Don't use directories from input files while
+                              constructing output file names.
+  strokeadjust (#f)           Set the PostScript `strokeadjust' operator
+                              explicitly.  This employs different drawing
+                              primitives, resulting in large PDF file size
+                              increases but often markedly better PDF
+                              previews.
+  svg-woff (#f)               Use woff font files in SVG backend.
+  tall-page-formats (#f)      formats to use for
+                              tall-page output in lilypond-book. Format is
+                              a symbol containing as comma-separated
+                              formats
+  use-paper-size-for-page (#t)
+                              Set page stencil size to paper size defined in
+                              \paper. If unset, the size of the page stencil will be
+                              defined by the extents of its contents.
+  verbose (#f)                Verbose output, i.e., loglevel at least DEBUG
+                              (read-only).
+  warning-as-error (#f)       Change all warning and programming_error
+                              messages into errors.
+

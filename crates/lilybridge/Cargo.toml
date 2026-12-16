@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilybridge"
+description = "The Rust-to-TypeScript boundary: wire protocol, DTOs, generated JSON Schema, transports and event bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+# Stdio and WebSocket are ordinary, always-compiled parts of this crate — `default = []`
+# only keeps the **Tauri** adapter out, so that `cargo build --workspace`
+# never resolves `tauri` unless `tauri-ipc` is explicitly requested.
+[features]
+default = []
+# The Tauri IPC transport. Off by default: `lilybridge`'s analysis requires
+# `cargo build --workspace` to resolve no `tauri` crate in its default graph.
+tauri-ipc = ["dep:tauri"]
+
+[dependencies]
+# `schema` implies `serde`: every DTO derives both. `async` for `CancellationToken`'s awaiting
+# half, which `dispatch::dispatch` races against a request's own work per AC-3. `watch` for
+# `FileWatcher`, driving the editor's live Project Explorer index and
+# the external-change detection — both push `lilybridge` events, never poll.
+lilycore = { workspace = true, features = ["schema", "async", "watch", "fonts"] }
+# `schema`: the instrumentation specification travels as `lilyproject`'s own type (`dto::generate`).
+lilyproject = { workspace = true, features = ["schema"] }
+lilybuild.workspace = true
+# The `playback` domain: sessions, score following and continuity.
+# `native` because the desktop application plays through this crate's sessions.
+lilyplay = { workspace = true, features = ["native", "serde"] }
+# Needed directly for `dto::build::ToolchainDto`'s projection of `lilytool::Toolchain` — grouped
+# under the `build` domain per `lilybridge` rather than invented as a seventh domain.
+# `layers.toml`'s rank rule permits this: `lilytool` is `foundations`, `lilybridge` is `boundary`.
+# `manual`: `docs/*` answers from LilyForge's own manual as well as LilyPond's, and the
+# documentation scheme serves its pages.
+lilytool = { workspace = true, features = ["manual"] }
+# The `grob`/`geometry` domain: a direct projection of `groblens`'s already-real
+# model/overlay/query/sourcemap types — see `crate::dto::grob`/`crate::dto::geometry`.
+groblens.workspace = true
+# The `trace` domain: provenance and the Override Generator — see
+# `crate::dto::trace`. `layers.toml`'s rank rule permits this the same way it permits `groblens`:
+# both are `services`-rank, `lilybridge` is `boundary`.
+grobtrace.workspace = true
+# `crate::grob::GrobState`'s own throwaway static analysis (mirroring
+# `apps/lilyforge-cli/src/cmd/grob.rs`'s `build_static_analysis`) needs `lilyparse`'s
+# `AnalysisHost`/`ContextTree`/`BuiltinDb` to assemble a `grobtrace::provenance::ProvenanceInput`/
+# `override_gen::ProposalInput`'s static half.
+lilyparse.workspace = true
+num-rational.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+# `settings/set` edits the user configuration file directly: the same
+# `toml::Value`/`toml::Table` vocabulary `lilycore::config::ConfigSources` already speaks, not a
+# second TOML representation.
+toml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+camino.workspace = true
+# The opaque `ArtifactHandleDto` id: a stable, non-reversible token derived from the artifact's
+# path, never the path itself. See the workspace manifest for the wider justification.
+blake3.workspace = true
+# `build/fetch-artifact`'s protocol-generic, always-
+# available response shape: an artifact's bytes, base64-encoded so they fit inside the JSON
+# envelope every transport already speaks. See the workspace manifest for the wider justification,
+# including why this is *not* the path a real Tauri preview page takes for its hot-path fetches.
+base64.workspace = true
+
+# The dispatch loop and both non-Tauri transports are ordinary, non-optional dependencies —
+# matching `lilybuild`'s own precedent of a mandatory, feature-scoped `tokio`. Only the `tauri`
+# crate itself is optional.
+tokio = { workspace = true, features = ["rt", "sync", "io-util", "io-std", "net", "time", "macros"] }
+tokio-stream.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+tauri = { workspace = true, optional = true }
+# `project/save-file` (the editor D2) writes atomically: a temp file in the
+# same directory, then a rename, so a crash or a racing reader never observes a half-written file.
+# No longer dev-only for that reason — the fixture-building use below still applies too.
+tempfile.workspace = true
+
+[dev-dependencies]
+lilyfixtures.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+insta.workspace = true
+# `async_tokio`: `crates/lilybridge/benches/lilybridge.rs` benchmarks the dispatch loop and the
+# event bus, both of which are `async fn`s, matching `lilybuild`'s own precedent
+# (`crates/lilybuild/benches/pipeline.rs`) for the same reason.
+criterion = { workspace = true, features = ["async_tokio"] }
+
+[[bench]]
+name = "lilybridge"
+harness = false
+
+[lints]
+workspace = true

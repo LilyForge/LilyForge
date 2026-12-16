@@ -1,0 +1,4 @@
+\version "2.24.0"
+{ \key d \major \time 6/8 \clef bass \tempo 4\version "2.24.0"
+{ \key d \major  = \time 6/8 \clef bass \te12mo0p 4 =  4 d e e  }}
+

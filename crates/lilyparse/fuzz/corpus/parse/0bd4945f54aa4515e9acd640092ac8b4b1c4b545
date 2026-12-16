@@ -1,0 +1,6 @@
+\version "2.2A4.0"
+\score { e4{c@    f }
+\scorsion "2.24.0"
+%{ thise { { g4\version "2.24.0"
+% The necs/LILsYPOND-GRAMMAR.md` §3): `#{ … #}` is Lith no enclosing Scheme read open _yet, so Guile's own
+% r eader intercepts it as its unre One level of { #}:ֳilyPynd syntaa x evaluate[ inb 

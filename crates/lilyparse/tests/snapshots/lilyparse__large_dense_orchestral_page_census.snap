@@ -1,0 +1,39 @@
+---
+source: crates/lilyparse/tests/golden_tree.rs
+description: "produced by lilyparse: one golden tree per fixture corpus category"
+expression: census_rendered
+---
+Assignment: 19
+CommandWord: 103
+DoubleHyphen: 108
+Duration: 555
+LBrace: 35
+LDoubleAngle: 1
+LayoutBlock: 1
+LineComment: 3
+MarkupCommandCall: 16
+MarkupExpr: 16
+MusicFunctionCall: 32
+NewContextExpr: 17
+NoteEvent: 555
+PaperBlock: 1
+Punct: 1195
+RBrace: 35
+RDoubleAngle: 1
+SchemeAtom: 2
+SchemeBool: 1
+SchemeExpr: 2
+SchemeOpenAtom: 1
+SchemeOpenList: 1
+SchemeRParen: 1
+ScoreBlock: 1
+ScriptEvent: 345
+SequentialMusic: 16
+SimultaneousMusic: 1
+SourceFile: 1
+String: 17
+Unsigned: 589
+Version: 1
+Whitespace: 968
+WithBlock: 16
+Word: 607

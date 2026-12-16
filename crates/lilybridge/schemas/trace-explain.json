@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/explain`'s parameters: runs [`grobtrace::collision::collisions`] over `build`, then\n[`grobtrace::explain::explain`] over the result — the same composition `lilyforge grob explain`\nperforms, mirrored exactly (the CLI and the IDE agree). Provenance-derived responsibility claims\nare not made here (this handler passes an empty provenance slice, per\n[`grobtrace::explain::ExplanationInput::provenance`]'s own doc — an honest, disclosed scope\nreduction, not a silent omission).",
+  "properties": {
+    "build": {
+      "description": "Which build's instrumented manifest to explain.",
+      "type": "string"
+    },
+    "compare-with": {
+      "description": "A second, already-indexed build to diff against — when set, the explanation also covers\n`grobtrace::diff::diff(build, compare_with)`'s own findings (the before/after mode, and the\n\"why did this change\" explanation).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page": {
+      "description": "Restrict the underlying collision analysis to one page.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "proximity-threshold": {
+      "description": "The proximity threshold, same convention as [`CollisionsParamsDto::proximity_threshold`].",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "build"
+  ],
+  "title": "ExplainParamsDto",
+  "type": "object"
+}

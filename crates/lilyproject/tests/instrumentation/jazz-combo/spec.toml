@@ -1,0 +1,124 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The preset of the same name, as `lilyforge project generate --preset` starts from it.
+
+spec-version = 1
+layout = "shared-music"
+
+[project]
+title = "Tune"
+
+[music]
+lilypond-version = "2.24.0"
+language = "nederlands"
+pitch-entry = "relative"
+key-tonic = "c"
+key-mode = "major"
+time = "4/4"
+
+[targets.full-score]
+enabled = true
+pitch = "transposed"
+midi = true
+
+[targets.full-score.paper]
+size = "a4"
+orientation = "portrait"
+
+[targets.study-score]
+enabled = false
+pitch = "concert"
+midi = false
+staff-size = 14
+
+[targets.study-score.paper]
+size = "a4"
+orientation = "portrait"
+
+[targets.parts]
+enabled = true
+compress-rests = true
+
+[targets.parts.paper]
+size = "a4"
+orientation = "portrait"
+
+[[instruments]]
+id = "trumpet-bb"
+kind = "trumpet-bb"
+name = "Trumpet in B♭"
+short-name = "Tpt."
+count = 1
+transposition = "bes"
+midi-instrument = "trumpet"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "tenor-sax"
+kind = "tenor-sax"
+name = "Tenor Saxophone"
+short-name = "T. Sax."
+count = 1
+transposition = "bes,"
+midi-instrument = "tenor sax"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "guitar"
+kind = "guitar"
+name = "Guitar"
+short-name = "Gtr."
+count = 1
+midi-instrument = "acoustic guitar (nylon)"
+part = true
+
+[instruments.staff]
+type = "tablature"
+clef = "treble_8"
+tuning = "guitar"
+notation = true
+
+[[instruments]]
+id = "bass-guitar"
+kind = "bass-guitar"
+name = "Bass Guitar"
+short-name = "Bass"
+count = 1
+midi-instrument = "electric bass (finger)"
+part = true
+
+[instruments.staff]
+type = "tablature"
+clef = "bass_8"
+tuning = "bass"
+notation = true
+
+[[instruments]]
+id = "drums"
+kind = "percussion"
+name = "Drums"
+short-name = "Dr."
+count = 1
+part = true
+
+[instruments.staff]
+type = "percussion"
+lines = 5
+
+[[groups]]
+id = "horns"
+kind = "bracket"
+members = ["trumpet-bb", "tenor-sax"]
+
+[[groups]]
+id = "rhythm"
+kind = "none"
+members = ["guitar", "bass-guitar", "drums"]

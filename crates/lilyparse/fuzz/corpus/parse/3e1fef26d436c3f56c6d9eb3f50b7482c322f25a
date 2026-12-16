@@ -1,0 +1,9 @@
+\version "2.24.0"
+{ \set Staff.instrument\version "2.24.0"
+{ \set Staff.instrument24.0"
+{ \grace c8 \version "2.24.0"
+{ \grace c8 d4 \version "2.24.0"
+{ \2overrid4 \vName = "Vn." c4 d \unset Staff.instrumentNde NoteHead.color Name = "Vn." c4= \acciaccatura e8 f4 \appoame e fg }
+g d \unset iatura g8 a}4 \afStterGra
+ce b2 { c8 aff.instrumentName e f} } 
+}

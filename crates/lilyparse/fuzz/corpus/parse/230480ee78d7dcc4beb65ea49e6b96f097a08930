@@ -1,0 +1,5 @@
+\version "2.24.0"
+{ \set Sta4 \version "2.24.0"
+{ \2overrid4 \vName 4 d \unset Staff.instrumentNdame 4 d \unset Staff.instrumentNde NoteHead.color Namm =fStterGra
+ce b2 { c8 aff.instrumentName e f} } 
+}

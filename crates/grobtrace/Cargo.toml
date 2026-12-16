@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "grobtrace"
+description = "Typographic debugger: property provenance, override generation, collision and spacing analysis"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lilycore.workspace = true
+lilybuild.workspace = true
+lilyparse.workspace = true
+groblens.workspace = true
+thiserror.workspace = true
+num-rational.workspace = true
+tracing.workspace = true
+# `override_gen::verify`'s temporary-overlay rebuild: a scratch directory per verification call,
+# and UTF-8 path handling matching every other crate in this workspace (`lilycore::vfs::VfsPath`
+# is itself camino-backed). Not a test-only need — see that module's own documentation.
+tempfile.workspace = true
+camino.workspace = true
+
+[dev-dependencies]
+lilyfixtures.workspace = true
+# Only to construct a `lilybuild::BuildRequest` from scratch in tests, exactly the reason
+# `groblens`'s own dev-dependency on this crate gives (see its `Cargo.toml`) — never used by this
+# crate's own runtime code, which only ever receives an already-built `BuildRequest` from a caller
+# that has its own `lilyproject` dependency (`apps/lilyforge-cli`, `crates/lilyls`).
+lilyproject.workspace = true
+lilytool.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+criterion.workspace = true
+
+[[bench]]
+name = "trace"
+harness = false
+
+[[bench]]
+name = "analysis"
+harness = false

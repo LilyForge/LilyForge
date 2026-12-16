@@ -1,0 +1,8 @@
+\version "2.24.0"
+{ \once ^override NoteHeaversion "2.24.0"
+{ \once ^override NoteHead.color = #\version "2.24.0"
+{ \once ^override NoteHeaversion "2.24.0"
+{ \once ^override NoteHead.color = #red c4 d e f }
+d.color = #red c4 d e f }
+red c4 d e f }
+d.color = #red c4 d e f }

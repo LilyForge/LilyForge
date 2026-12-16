@@ -1,0 +1,48 @@
+{
+  "$defs": {
+    "LocalStateResetItemDto": {
+      "description": "One backend-owned local-state target shown before reset.",
+      "properties": {
+        "path": {
+          "description": "Exact local path affected by reset.",
+          "type": "string"
+        },
+        "resource": {
+          "description": "Stable resource label for localisation/presentation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Preview of the exact application-owned state a reset would remove.",
+  "properties": {
+    "items": {
+      "description": "Existing resources that would be removed now.",
+      "items": {
+        "$ref": "#/$defs/LocalStateResetItemDto"
+      },
+      "type": "array"
+    },
+    "preserves-projects": {
+      "description": "User project directories are deliberately outside reset scope.",
+      "type": "boolean"
+    },
+    "preserves-recovery": {
+      "description": "Recovery is deliberately outside reset scope.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "items",
+    "preserves-recovery",
+    "preserves-projects"
+  ],
+  "title": "LocalStateResetPreviewDto",
+  "type": "object"
+}

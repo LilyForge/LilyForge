@@ -1,0 +1,4 @@
+\version "2.24.0"
+% \timion "2.24.0"
+% \time g e given a ted differently.
+{ \time ³ c4 }

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+id = "quartet"
+name = "String quartet"
+description = "Four staves in a StaffGroup, plus separate part entry points"
+variables = ["title", "composer"]

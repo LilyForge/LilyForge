@@ -1,0 +1,7 @@
+# Captured by `cargo xtask capture-logs`. Do not hand-edit.
+version = "2.26.0"
+platform = "macos"
+command = "lilypond --loglevel=INFO -o out/score score.ly"
+exit_code = 0
+captured_unix_s = 1785653555
+description = "a score with no diagnostics at all"

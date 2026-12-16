@@ -1,0 +1,645 @@
+{
+  "$defs": {
+    "BackendDto": {
+      "description": "Mirrors [`Backend`].",
+      "oneOf": [
+        {
+          "const": "ps",
+          "description": "PostScript.",
+          "type": "string"
+        },
+        {
+          "const": "svg",
+          "description": "SVG — the inspection substrate for the whole ecosystem (ADR-0007).",
+          "type": "string"
+        },
+        {
+          "const": "cairo",
+          "description": "Cairo.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A backend this crate does not know about.",
+          "properties": {
+            "other": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "other"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BinaryFingerprintDto": {
+      "description": "What a binary looked like when it was last probed. Mirrors [`BinaryFingerprint`].\n\nThis is what makes \"last validated\" mean something. A binary that has been replaced on disk has\na different size or modification time, so the fingerprint no longer matches and the probe is\nvisibly stale rather than quietly wrong.",
+      "properties": {
+        "modified-unix-ns": {
+          "description": "Its modification time in nanoseconds since the Unix epoch, where the platform reports one.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The path that was fingerprinted.",
+          "type": "string"
+        },
+        "size-bytes": {
+          "description": "Its size in bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size-bytes"
+      ],
+      "type": "object"
+    },
+    "BindingScopeDto": {
+      "description": "Where a binding was expressed. Mirrors [`BindingScope`].",
+      "oneOf": [
+        {
+          "const": "session",
+          "description": "One build only.",
+          "type": "string"
+        },
+        {
+          "const": "target",
+          "description": "One build target within the open project.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "The open project's own configuration.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "The user's default.",
+          "type": "string"
+        }
+      ]
+    },
+    "CapabilitiesSummaryDto": {
+      "description": "A probed capability set. Mirrors [`Capabilities`].",
+      "properties": {
+        "backends": {
+          "description": "Every backend this installation reported.",
+          "items": {
+            "$ref": "#/$defs/BackendDto"
+          },
+          "type": "array"
+        },
+        "formats": {
+          "description": "Every value `--formats` accepts.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "missing-required": {
+          "description": "Options LilyForge depends on that this installation lacks.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "option-count": {
+          "description": "How many entries [`CapabilitiesSummaryDto::options`] has, so a consumer does not have to\ncount.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "options": {
+          "description": "Every `-d` option, with its default.",
+          "items": {
+            "$ref": "#/$defs/OptionInfoDto"
+          },
+          "type": "array"
+        },
+        "probe-age-seconds": {
+          "description": "How many seconds ago that was, if the clock allows the subtraction.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "probed-at-unix-ms": {
+          "description": "When the probe ran, in milliseconds since the Unix epoch.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "backends",
+        "formats",
+        "options",
+        "missing-required",
+        "option-count",
+        "probed-at-unix-ms"
+      ],
+      "type": "object"
+    },
+    "CompanionsDto": {
+      "description": "The companion programs found beside a LilyPond binary. Mirrors [`Companions`].",
+      "properties": {
+        "abc2ly": {
+          "description": "`abc2ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "convert-ly": {
+          "description": "`convert-ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lilypond-book": {
+          "description": "`lilypond-book`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "missing": {
+          "description": "The ones that were looked for and not found.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "musicxml2ly": {
+          "description": "`musicxml2ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "missing"
+      ],
+      "type": "object"
+    },
+    "CompatibilityDto": {
+      "description": "Version verdict and capability shortfall, kept apart. Mirrors [`Compatibility`].",
+      "properties": {
+        "complete": {
+          "description": "Whether everything is in order: usable *and* nothing missing.",
+          "type": "boolean"
+        },
+        "missing-capabilities": {
+          "description": "`-d` options LilyForge depends on that this installation does not accept.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "usable": {
+          "description": "Whether a build could use it at all — the version satisfies the requirement.",
+          "type": "boolean"
+        },
+        "version": {
+          "$ref": "#/$defs/VersionVerdictDto",
+          "description": "The version comparison."
+        }
+      },
+      "required": [
+        "version",
+        "missing-capabilities",
+        "usable",
+        "complete"
+      ],
+      "type": "object"
+    },
+    "DiscoverySourceDto": {
+      "description": "Mirrors [`DiscoverySource`].",
+      "oneOf": [
+        {
+          "const": "explicit",
+          "description": "A path the caller named.",
+          "type": "string"
+        },
+        {
+          "const": "environment",
+          "description": "The override environment variable.",
+          "type": "string"
+        },
+        {
+          "const": "path",
+          "description": "A directory on `PATH`.",
+          "type": "string"
+        },
+        {
+          "const": "platform-location",
+          "description": "A platform-conventional location.",
+          "type": "string"
+        }
+      ]
+    },
+    "IdentificationChannelDto": {
+      "description": "Mirrors [`IdentificationChannel`].",
+      "oneOf": [
+        {
+          "const": "scheme",
+          "description": "`(display (ly:version))` and its companions.",
+          "type": "string"
+        },
+        {
+          "const": "version-output",
+          "description": "`--version`, parsed.",
+          "type": "string"
+        }
+      ]
+    },
+    "OptionInfoDto": {
+      "description": "One `-d` option and the default it was probed with. Mirrors [`OptionInfo`].",
+      "properties": {
+        "default": {
+          "description": "Its default, as the Scheme datum LilyPond printed, verbatim.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The option's name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "ResolutionStepDto": {
+      "description": "One line of the **Why this LilyPond?** explanation. Mirrors [`ResolutionStep`].",
+      "properties": {
+        "binary": {
+          "description": "The path this layer named, when it named one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "describes": {
+          "description": "A phrase naming the layer, for a report a person reads.",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/StepOutcomeDto",
+          "description": "What happened."
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BindingScopeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The scope, or absent for the automatic-discovery fallback."
+        }
+      },
+      "required": [
+        "describes",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "SelectionOriginDto": {
+      "description": "Why the selected installation was selected. Mirrors [`SelectionOrigin`].",
+      "oneOf": [
+        {
+          "description": "A binding at this scope named it.",
+          "properties": {
+            "origin": {
+              "const": "binding",
+              "type": "string"
+            },
+            "scope": {
+              "$ref": "#/$defs/BindingScopeDto",
+              "description": "Which scope."
+            }
+          },
+          "required": [
+            "origin",
+            "scope"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Nobody bound anything; automatic discovery chose it.",
+          "properties": {
+            "origin": {
+              "const": "automatic-fallback",
+              "type": "string"
+            }
+          },
+          "required": [
+            "origin"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Nothing was selected.",
+          "properties": {
+            "origin": {
+              "const": "none",
+              "type": "string"
+            }
+          },
+          "required": [
+            "origin"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "StepOutcomeDto": {
+      "description": "What one precedence layer contributed. Mirrors [`StepOutcome`].",
+      "oneOf": [
+        {
+          "description": "Nobody configured this layer.",
+          "properties": {
+            "outcome": {
+              "const": "not-configured",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "It named a path that is not a usable installation.",
+          "properties": {
+            "outcome": {
+              "const": "unresolved",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "It named a usable installation that cannot build this project.",
+          "properties": {
+            "compatibility": {
+              "$ref": "#/$defs/CompatibilityDto",
+              "description": "How it fails."
+            },
+            "outcome": {
+              "const": "incompatible",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome",
+            "compatibility"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Its installation was chosen.",
+          "properties": {
+            "outcome": {
+              "const": "selected",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A higher-precedence layer had already decided.",
+          "properties": {
+            "outcome": {
+              "const": "not-reached",
+              "type": "string"
+            }
+          },
+          "required": [
+            "outcome"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ToolchainDto": {
+      "description": "One LilyPond installation. Mirrors [`Toolchain`].",
+      "properties": {
+        "binary": {
+          "description": "The binary, absolute.",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/CapabilitiesSummaryDto",
+          "description": "What it supports."
+        },
+        "companions": {
+          "$ref": "#/$defs/CompanionsDto",
+          "description": "The companion programs found beside the binary."
+        },
+        "datadir": {
+          "description": "Its data tree, absolute.",
+          "type": "string"
+        },
+        "discovered-via": {
+          "$ref": "#/$defs/DiscoverySourceDto",
+          "description": "Which precedence layer found it."
+        },
+        "fingerprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BinaryFingerprintDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the binary looked like when it was last probed.\n\n`None` for an installation whose capabilities were parsed from captured output rather than\nprobed from a real binary — the tests and the benchmark — which is exactly when a\nfingerprint would be a fiction. Present for every installation a user actually has."
+        },
+        "guile-version": {
+          "description": "The Guile it runs on, if it said.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identified-via": {
+          "$ref": "#/$defs/IdentificationChannelDto",
+          "description": "Which channel its facts came from."
+        },
+        "ly-dir": {
+          "description": "`datadir/ly`.",
+          "type": "string"
+        },
+        "scm-dir": {
+          "description": "`datadir/scm`, where `groblens`' probe finds the modules it is written against.",
+          "type": "string"
+        },
+        "validated-at-unix-ms": {
+          "description": "When that probe ran, in milliseconds since the Unix epoch — the \"last validated\" time the\nToolchain Manager shows. Equal to\n[`CapabilitiesSummaryDto::probed_at_unix_ms`]; carried here too so that a client rendering\na list of installations does not have to reach into a nested capability summary for the one\nfact every row shows.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "version": {
+          "description": "Its version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "binary",
+        "datadir",
+        "discovered-via",
+        "identified-via",
+        "scm-dir",
+        "ly-dir",
+        "companions",
+        "capabilities",
+        "validated-at-unix-ms"
+      ],
+      "type": "object"
+    },
+    "VersionVerdictDto": {
+      "description": "How an installation's version stands against a project's requirement. Mirrors\n[`VersionVerdict`].",
+      "oneOf": [
+        {
+          "description": "Satisfies it exactly.",
+          "properties": {
+            "verdict": {
+              "const": "compatible",
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Satisfies it and is newer.",
+          "properties": {
+            "required": {
+              "description": "What the project asked for.",
+              "type": "string"
+            },
+            "verdict": {
+              "const": "newer",
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "required"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Older than the requirement.",
+          "properties": {
+            "found": {
+              "description": "What this installation is.",
+              "type": "string"
+            },
+            "required": {
+              "description": "What the project asked for.",
+              "type": "string"
+            },
+            "verdict": {
+              "const": "older",
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "required",
+            "found"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The **Why this LilyPond?** answer in full. Mirrors [`ToolchainResolution`].",
+  "properties": {
+    "has-unresolved-binding": {
+      "description": "Whether some layer named a path that could not be resolved — true even when a lower layer\nthen supplied a usable installation, because that is exactly the state a user must be told\nabout.",
+      "type": "boolean"
+    },
+    "is-fallback": {
+      "description": "Whether the selection came from automatic discovery rather than from anything anybody said.\nA fallback is always visibly a fallback.",
+      "type": "boolean"
+    },
+    "origin": {
+      "$ref": "#/$defs/SelectionOriginDto",
+      "description": "Why."
+    },
+    "requirement": {
+      "description": "What was resolved against.",
+      "type": "string"
+    },
+    "selected": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ToolchainDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The installation a build would use, if there is one."
+    },
+    "steps": {
+      "description": "Every layer, in descending precedence, including the ones that said nothing.",
+      "items": {
+        "$ref": "#/$defs/ResolutionStepDto"
+      },
+      "type": "array"
+    },
+    "target": {
+      "description": "The target this resolution is for, when it is for one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "origin",
+    "is-fallback",
+    "has-unresolved-binding",
+    "steps",
+    "requirement"
+  ],
+  "title": "ToolchainResolutionDto",
+  "type": "object"
+}

@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "lilyls-server"
+description = "The standalone LilyPond language server binary, speaking LSP over stdio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "GPL-3.0-or-later"
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The synchronous stdio transport. See `docs/DEPENDENCIES.md` §3.20 and this crate's own rustdoc
+# for why a synchronous, thread-and-channel transport is the deliberate choice here.
+lsp-server.workspace = true
+lsp-types.workspace = true
+
+# The library every LSP method here delegates to — this binary owns transport only, per
+# `docs/ARCHITECTURE.md` §3.12.
+lilyls.workspace = true
+lilycore = { workspace = true, features = ["watch"] }
+lilyproject.workspace = true
+lilybuild.workspace = true
+# Toolchain discovery for the `lilyforge.convertLy` command (`actions::convert::COMMAND`) — the
+# one place this binary needs to find `convert-ly` itself, since `lilyls` cannot spawn processes.
+lilytool.workspace = true
+
+anyhow.workspace = true
+camino.workspace = true
+clap = { workspace = true, features = ["derive"] }
+crossbeam-channel.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+# The conformance-and-latency harness runs its scenario over the corpus's `large/` fixtures,
+# the same ones `crates/lilyls/benches/lilyls.rs` uses for its in-process numbers.
+lilyfixtures.workspace = true

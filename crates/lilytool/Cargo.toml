@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilytool"
+description = "LilyPond toolchain discovery: binary location, version, Guile version, data tree and capability probing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+# One feature, following `lilycore`'s precedent exactly: the `serde` *crate* is a mandatory
+# dependency because the capability cache is a serialised file, so the `serde` *feature* gates only
+# the derives on the public data types. The types the cache itself stores — `Capabilities`,
+# `OptionInfo`, `Backend`, `BinaryFingerprint` — therefore derive `serde` unconditionally: their
+# implementations are load-bearing, not optional. See `src/cache.rs`.
+[features]
+default = []
+# `serde` derives on `Toolchain`, `LilyPondVersion`, `Companions`, `DiscoverySource`,
+# `IdentificationChannel`, `VersionRequirement` and the discovery report. Implies `lilycore/serde`,
+# because those types carry `VfsPath`.
+serde = ["lilycore/serde"]
+# LilyForge's own manual, embedded and rendered: `docs::manual`. Off by default so that a crate that
+# only needs toolchain discovery — `lilyls`, and through it `lilyls-server` — does not carry the
+# book's text and a Markdown parser. `lilybridge` and `lilyforge-cli` turn it on.
+manual = ["dep:pulldown-cmark"]
+
+[dependencies]
+lilycore.workspace = true
+
+camino.workspace = true
+# The capability cache's file names are an `FxHash` of the binary path. Not a cryptographic choice
+# and not required to be one: the full fingerprint is stored inside the file and compared on read,
+# so a collision costs a re-probe rather than a wrong answer. See `src/cache.rs`.
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+pulldown-cmark = { workspace = true, optional = true }
+
+[dev-dependencies]
+criterion.workspace = true
+insta.workspace = true
+# The gated tests need the shared gate, which lives in `lilyfixtures`. `lilyfixtures` depends on
+# this crate in turn; a dev-dependency cycle is legal in Cargo and is what `layers.toml`'s
+# `dev_dependency_from_any_rank` exemption exists for.
+lilyfixtures.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "capability"
+harness = false
+
+[lints]
+workspace = true

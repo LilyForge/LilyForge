@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `project/read-file`: opening a file in the editor needs its content from\nsomewhere that is not the frontend reading disk itself (`docs/CONVENTIONS.md` §2 — every backend\nread crosses through the generated bridge client).",
+  "properties": {
+    "path": {
+      "description": "The file to read, relative to the project root.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "ReadFileParamsDto",
+  "type": "object"
+}

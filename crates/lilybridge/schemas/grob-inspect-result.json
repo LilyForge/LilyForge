@@ -1,0 +1,459 @@
+{
+  "$defs": {
+    "ClassifiedDto": {
+      "description": "Mirrors [`Classified`] exactly — three cases, never collapsed: a property is a builtin\ndefault, an explicitly modified value, or driven by a callback (whose value this generation of\nthe probe does not evaluate — see [`Classified::Computed`]'s own documentation).",
+      "oneOf": [
+        {
+          "description": "[`Classified::Default`].",
+          "properties": {
+            "kind": {
+              "const": "default",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Classified::Modified`].",
+          "properties": {
+            "kind": {
+              "const": "modified",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/PropertyValueDto",
+              "description": "The observed value."
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Classified::Computed`].",
+          "properties": {
+            "callback_name": {
+              "description": "The callback's name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "computed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "callback_name"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ExtentDto": {
+      "description": "A one-axis extent — `(negative, positive)` staff-space offsets from a grob's own reference\npoint, mirroring [`groblens::geometry::Extent`]'s own field names exactly. Never a bare tuple —\nsee [`PointDto`]'s own doc for why.",
+      "properties": {
+        "negative": {
+          "description": "The extent toward the negative direction (left, or down) from the reference point.",
+          "format": "double",
+          "type": "number"
+        },
+        "positive": {
+          "description": "The extent toward the positive direction (right, or up) from the reference point.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "negative",
+        "positive"
+      ],
+      "type": "object"
+    },
+    "GrobDetailDto": {
+      "description": "The full detail view for one selected grob — its dual X/Y navigable tree data and its full\nproperty snapshot, together.",
+      "properties": {
+        "extent-x": {
+          "$ref": "#/$defs/ExtentDto",
+          "description": "Staff-space extent, X axis, relative to this grob's own reference point — never an\nabsolute box; see `docs/GLOSSARY.md`'s `extent` entry."
+        },
+        "extent-y": {
+          "$ref": "#/$defs/ExtentDto",
+          "description": "The same, Y axis."
+        },
+        "pieces": {
+          "description": "Every fragment sharing this grob's logical identity (a broken spanner's pieces) — a\nsingle-element list for a grob that was never broken.",
+          "items": {
+            "$ref": "#/$defs/GrobIdDto"
+          },
+          "type": "array"
+        },
+        "properties": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PropertySnapshotDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The full property snapshot, when this manifest's records include one for this grob."
+        },
+        "summary": {
+          "$ref": "#/$defs/GrobSummaryDto",
+          "description": "The summary fields, repeated here so a caller holding only a [`GrobDetailDto`] never needs\na second request to get them."
+        },
+        "x-parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrobIdDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "This grob's X-axis reference-point parent — see this module's own doc for why this is\nnever merged with `y_parent`."
+        },
+        "y-parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrobIdDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "This grob's Y-axis reference-point parent."
+        }
+      },
+      "required": [
+        "summary",
+        "extent-x",
+        "extent-y",
+        "pieces"
+      ],
+      "type": "object"
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "GrobSummaryDto": {
+      "description": "A summary row for the Grob Inspector's tree/list: type, interfaces, cause engraver, system/page.",
+      "properties": {
+        "cause-engraver": {
+          "description": "[`GrobNode::cause_engraver`] — **not an engraver**, despite the field's name: the causing\nmusic event's name (`NoteEvent`, `SlurEvent`) or, when `cause` names a `Grob` rather than\nan event, that grob's type name (a `Stem`'s cause is its `NoteHead`). `None` for a grob\nLilyPond synthesised without a direct cause. `docs/GROBLENS-PROBE.md` §5 explains why the\nfield is secondary to [`GrobIdDto::context_path`] and records the two probe-side defects\nthat once left it empty for every event-caused grob. The name is kept as-is rather than\ncorrected in place: it is part of the published bridge protocol.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/GrobIdDto",
+          "description": "This grob's identity."
+        },
+        "interfaces": {
+          "description": "[`GrobNode::interfaces`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "[`GrobNode::kind`] — the grob's type name.",
+          "type": "string"
+        },
+        "page": {
+          "description": "[`GrobNode::page`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "system": {
+          "description": "[`GrobNode::system`] — a global, book-wide system ordinal, `None` when unresolved.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "interfaces",
+        "page"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "PropertySnapshotDto": {
+      "description": "A grob's full property snapshot.",
+      "properties": {
+        "grob": {
+          "$ref": "#/$defs/GrobIdDto",
+          "description": "The grob this snapshot belongs to."
+        },
+        "values": {
+          "description": "Every property, in the order [`groblens::model::classify`] produced them.",
+          "items": {
+            "$ref": "#/$defs/PropertySnapshotEntryDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "grob",
+        "values"
+      ],
+      "type": "object"
+    },
+    "PropertySnapshotEntryDto": {
+      "description": "One property, name plus classification — [`groblens::model::PropertySnapshot`]'s\n`values: Vec<(String, Classified)>` entries, named rather than left as a tuple on the wire.",
+      "properties": {
+        "classified": {
+          "$ref": "#/$defs/ClassifiedDto",
+          "description": "Its classification."
+        },
+        "name": {
+          "description": "The property's name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "classified"
+      ],
+      "type": "object"
+    },
+    "PropertyValueDto": {
+      "description": "Mirrors [`PropertyValue`] — one property value the probe observed, tagged by shape so a\nconsumer never has to guess which variant is present.",
+      "oneOf": [
+        {
+          "description": "[`PropertyValue::Number`].",
+          "properties": {
+            "kind": {
+              "const": "number",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`PropertyValue::Symbol`].",
+          "properties": {
+            "kind": {
+              "const": "symbol",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`PropertyValue::Bool`].",
+          "properties": {
+            "kind": {
+              "const": "bool",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`PropertyValue::Str`].",
+          "properties": {
+            "kind": {
+              "const": "str",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`PropertyValue::Pair`] — `first`/`second` are formatted for display\n(`{value:?}`, matching `apps/lilyforge-cli/src/json.rs::ProvenanceValueResponse::Pair`'s\nown established precedent for the same value shape), not a recursive DTO: a `PropertyValue`\nis display-only data projected from a manifest record, never round-tripped back into a\ndomain value, so there is no reason to pay a self-referential wire schema's cost for it\n(`json-schema-to-typescript` cannot generate one — verified directly, `cargo xtask gen-ts`\nstack-overflows on a `Box<Self>`-shaped variant here).",
+          "properties": {
+            "first": {
+              "description": "The pair's car, formatted.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "pair",
+              "type": "string"
+            },
+            "second": {
+              "description": "The pair's cdr, formatted.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "first",
+            "second"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`PropertyValue::Callback`].",
+          "properties": {
+            "kind": {
+              "const": "callback",
+              "type": "string"
+            },
+            "name": {
+              "description": "The callback's name, `\"anonymous\"` when the probe could not recover one.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`PropertyValue::Unrepresentable`] — a real, observed value the probe cannot show, never\nconfused with a property that was simply never set (which is absent from the wire\naltogether, not this variant).",
+          "properties": {
+            "kind": {
+              "const": "unrepresentable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`grob/inspect`'s response — `None` when `id` names no grob in this build's manifest.",
+  "properties": {
+    "detail": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GrobDetailDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The detail, when found."
+    }
+  },
+  "title": "GrobInspectResultDto",
+  "type": "object"
+}

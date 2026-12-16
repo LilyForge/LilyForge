@@ -1,0 +1,11 @@
+\version "2.24.0"
+{ \oet Sta4 \version "2.24.0"
+{ \2overrid4 \vName = "Vn." c4 d \unset Saff.instrumentNde NoteHead.color Name = "Vn."  c9= \acciaccatura e8 f4 \appoame e fg }rrid4 \vName = "Vn." c5 d \unset Staff.instrumentNde NoteHead.color Name = "Vn." c9= \acciaccatura e8 f4 \appoame e fg }
+g d \unset iatu c8= \acciaccatura e8 f4 \aunset iatura g \afStterGra
+ce b2 { c8 aff.instrumentName e f} } 
+}
+
+g d \unset iatu c8= \acciaccatura e8 f4 \appoame e fg }
+g d \unset iatura g \afStterGra
+ce b2 { c8 aff.instrumentName e f} } 
+}

@@ -1,0 +1,212 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The layer policy: the single, machine-readable source of truth for `docs/ARCHITECTURE.md` §2.1.
+# It is enforced by `cargo xtask check-layers`, which runs in CI. The rule is written here and
+# nowhere else; the architecture document explains it, this file defines it.
+#
+# Cargo enforces acyclicity of the graph it resolves, but it has no notion of layers: without this
+# file, `lilyparse` depending on `lilybuild` would compile perfectly and destroy the property that
+# makes the parser reusable on its own.
+
+# Ranks, lowest first. A crate may depend on a crate in its own rank or below, never above.
+#
+# `docs/ARCHITECTURE.md` §1 names four layers, with the boundary crate and the applications in the
+# fourth. This file splits that fourth layer into `boundary` and `applications` because rule
+# 2.1(4) — "applications are leaves" — is a statement about their relative rank, and a single
+# combined layer would mechanically permit `lilybridge` to depend on an application. The
+# refinement adds a prohibition; it removes none.
+layers = ["foundations", "domain", "services", "boundary", "applications"]
+
+# Every workspace member must appear here or in `excluded.members`. A member assigned to neither
+# is itself a violation: a new crate must be placed in the architecture deliberately.
+[assignment]
+lilycore = "foundations"
+lilytool = "foundations"
+lilyfixtures = "foundations"
+
+lilyproject = "domain"
+lilybuild = "domain"
+lilyparse = "domain"
+lilyplay = "domain"
+
+lilyls = "services"
+groblens = "services"
+grobtrace = "services"
+
+lilybridge = "boundary"
+
+lilyforge-cli = "applications"
+lilyls-server = "applications"
+lilyforge = "applications"
+
+[excluded]
+# `xtask` is build automation. It is a workspace member so that it shares the lock file and the
+# lint policy, but it is not part of the ecosystem's dependency architecture and is never
+# published. By default it may depend on nothing in the workspace, which the check verifies; the
+# `[[permitted]]` list below carries the narrow, named exceptions to that default, exactly as it
+# does for `lilyforge-cli` -> `lilyfixtures`.
+members = ["xtask"]
+
+[exemptions]
+# `lilyfixtures` is a test-support crate: `docs/ARCHITECTURE.md` §2.1(6) requires it to appear only
+# under `[dev-dependencies]`, and there it may be used by any crate at any rank, including ranks
+# below its own. The check therefore ignores rank for dev-dependency edges targeting it — and
+# reports it as a violation if it ever appears as a normal dependency.
+dev_dependency_from_any_rank = ["lilyfixtures"]
+
+# Edges that would otherwise be refused, permitted by name. There is one, and it is as narrow as it
+# can be made.
+[[permitted]]
+from = "lilyforge-cli"
+to = "lilyfixtures"
+requires_optional = true
+reason = """
+`lilytool` requires `lilyforge fixtures list|verify`, which needs `lilyfixtures` at run \
+time — and rule 2.1(6) says test support appears only under [dev-dependencies]. The two are \
+reconciled by asking what 2.1(6) actually protects, which is that test support never reaches a \
+shipped artefact.
+
+An **optional dependency outside the default feature set** does not reach one: `cargo build` \
+produces a `lilyforge` with no fixture code in it at all, and `cargo build --features fixtures` is \
+what a contributor working in a checkout runs. That is not a technicality — the corpus is located \
+relative to the workspace root, so the command is only meaningful inside a checkout, and a shipped \
+binary carrying it would offer a command that could never work.
+
+`requires_optional` is what makes the permission conditional rather than a hole: the moment the \
+dependency stops being optional, or a default feature turns it on, this check refuses it again. \
+Recorded in `apps/lilyforge-cli/Cargo.toml`, `docs/CLI.md` §4.4 and `docs/ARCHITECTURE.md` §12.3."""
+
+[[permitted]]
+from = "xtask"
+to = "lilycore"
+reason = """
+`xtask gen-builtins` calls `lilytool::ToolchainRegistry`/`Toolchain`, whose own \
+public API is written in terms of `lilycore::cancel::CancellationToken` and \
+`lilycore::vfs::VfsPath` — a caller of `lilytool` takes this dependency whether or not it names \
+`lilycore` itself. `lilycore` is the foundations-layer crate with no dependencies of its own \
+(`docs/ARCHITECTURE.md` §3.1), so this edge is at least as safe as the `lilytool` permission it \
+follows from and cannot create a cycle."""
+
+[[permitted]]
+from = "xtask"
+to = "lilytool"
+reason = """
+The semantic model's `xtask gen-builtins` is the first `xtask` command that needs anything from the \
+workspace at all: it extracts the builtin database from a real LilyPond installation, and \
+`lilytool::ToolchainRegistry`/`Toolchain` already exist to find and identify exactly that \
+installation. Reimplementing toolchain discovery inside `xtask` a second time — the way \
+`capture-logs` reimplements `--version` parsing rather than take this dependency — would be \
+reinventing `lilytool`'s own crate for the first time there is a genuine reason not to. \
+`lilytool` is a foundations-layer crate with no dependencies of its own, so this edge cannot \
+create a cycle or smuggle a higher-layer crate into `xtask`'s build. The permission is deliberately \
+narrow: it names `lilytool` alone, not a general licence for `xtask` to depend on anything in the \
+workspace."""
+
+[[permitted]]
+from = "xtask"
+to = "lilyparse"
+reason = """
+`xtask gen-builtins` constructs and serialises `lilyparse::builtins::schema`'s own \
+types directly, so the wire format the generator writes and the format `BuiltinDb` deserialises at \
+`lilyparse` build time are mechanically the same Rust type rather than two hand-kept-in-sync \
+definitions drifting apart across a crate boundary. `lilyparse` depends on `lilycore` only \
+(`docs/ARCHITECTURE.md` §3.6), so this edge is a leaf from `xtask`'s side and cannot create a \
+cycle. As with the `lilytool` permission above, this names `lilyparse` alone."""
+
+[[permitted]]
+from = "xtask"
+to = "lilybridge"
+reason = """
+`lilybridge`'s `xtask gen-schema` writes `lilybridge::schema::all_schemas()`'s output to \
+`crates/lilybridge/schemas/*.json`, so the committed schema files and the Rust DTOs they describe \
+are generated from the same running code rather than two hand-kept-in-sync definitions — the same \
+reasoning as the `xtask` -> `lilyparse` permission above, applied to the boundary crate instead of \
+the builtin database. `lilybridge` is the highest-ranked crate in the whole graph (`boundary`), so \
+this is the only `[[permitted]]` entry that could not, even in principle, create a cycle by \
+depending on anything above it: there is nothing above it. The permission is deliberately narrow: \
+it names `lilybridge` alone, not a general licence for `xtask` to depend on anything in the \
+workspace."""
+
+[[permitted]]
+from = "xtask"
+to = "lilyfixtures"
+reason = """
+`xtask measure-conformance` is what regenerates `docs/CONFORMANCE.md`'s \
+measured numbers, and doing that means compiling the whole corpus against a real LilyPond — \
+exactly the job `lilyfixtures::verify::verify` already does for `lilyforge fixtures verify` and \
+for `lilyfixtures`' own gated corpus test. Reimplementing "spawn LilyPond, poll with a deadline, \
+capture output" a third time is the mistake `docs/PERFORMANCE.md`'s discipline against \
+duplicated infrastructure exists to prevent; `lilyfixtures::Corpus` is also this workspace's one \
+source of fixture metadata, needed to attribute each measured disagreement to its fixture id and \
+category. `lilyfixtures` is a foundations-layer crate with no dependency of its own on `xtask`, \
+so this edge cannot create a cycle. This is a second, narrow exception to \
+`docs/ARCHITECTURE.md` §2.1(6) (test support appears only under `[dev-dependencies]`) for the \
+same reason the `lilyforge-cli` -> `lilyfixtures` permission above is one: `xtask` is build \
+tooling that never ships as a product artefact, so "test support reaching a shipped binary" does \
+not apply to it at all."""
+
+# Same-rank prohibitions, which the rank rule alone cannot express.
+[[forbidden]]
+from = "lilyparse"
+to = "lilybuild"
+reason = """
+docs/ARCHITECTURE.md §2.1(3), the load-bearing rule of the graph. `lilyparse` understands source \
+text; `lilybuild` runs an external compiler. The knowledge both need about the LilyPond \
+installation lives beneath them in `lilytool`. This edge would force anyone who wants only a \
+parser to take a process manager into their dependency closure, and would put the build pipeline \
+behind every call that reads a Scheme file. The two crates meet in `lilyls`, which is the correct \
+place for them to meet."""
+
+# The shell's analysis: "the frontend never imports a domain crate's
+# concept directly", mechanised for the Rust half of `apps/lilyforge` the same way 2.1(3) is
+# mechanised above. The rank rule alone does not forbid these five edges — `applications` may
+# depend on anything at or below it, and every one of these crates ranks below `applications` — so
+# each is named explicitly. `lilyforge` may depend on exactly two workspace crates: `lilybridge`,
+# always, and `lilyls`, the one named, charter-permitted exception
+# (`docs/ARCHITECTURE.md` §3.11) — added once this shell had an editor and a use for the
+# language server. Every other
+# domain capability this shell exposes crosses through `lilybridge::dispatch`; a Rust command
+# handler in `apps/lilyforge/src-tauri` is a thin adapter into that dispatcher (or, for `lilyls`,
+# a thin translation into `LanguageServer`'s own typed methods — `crates/lilyls`'s own module doc),
+# never a second implementation with its own direct line to a domain crate.
+[[forbidden]]
+from = "lilyforge"
+to = "lilyproject"
+reason = """
+`apps/lilyforge/src-tauri` talks to `lilyproject` only through `lilybridge::dispatch`'s `project` \
+domain. A direct dependency would be a second, competing implementation reaching around the \
+boundary crate ADR-0008 exists to make the only one — see \
+`docs/ARCHITECTURE.md` §3.11."""
+
+[[forbidden]]
+from = "lilyforge"
+to = "lilybuild"
+reason = """
+Same rule as `lilyforge` -> `lilyproject`, applied to the `build` domain: build requests, progress \
+and outcomes cross through `lilybridge::dispatch`, never through a direct call into `lilybuild` \
+from the Tauri backend."""
+
+[[forbidden]]
+from = "lilyforge"
+to = "lilyparse"
+reason = """
+Same rule as `lilyforge` -> `lilyproject`, applied to `lilyparse`. Nothing in this shell parses \
+LilyPond source directly; static analysis and diagnostics cross through `lilybridge::dispatch`."""
+
+[[forbidden]]
+from = "lilyforge"
+to = "groblens"
+reason = """
+Same rule as `lilyforge` -> `lilyproject`, applied to `groblens`. This work does not add the \
+`grob`/`geometry` `lilybridge` domain at all, so \
+there is nothing yet for this shell to reach through it, let alone to reach around it — that \
+domain, and this dependency, are the grob inspector's."""
+
+[[forbidden]]
+from = "lilyforge"
+to = "grobtrace"
+reason = """
+Same rule as `lilyforge` -> `lilyproject`, applied to `grobtrace`. The `trace` `lilybridge` domain \
+does not exist yet either; this shell has no debugger \
+panel to back and gains no dependency on it until both the domain and the \
+panel exist."""

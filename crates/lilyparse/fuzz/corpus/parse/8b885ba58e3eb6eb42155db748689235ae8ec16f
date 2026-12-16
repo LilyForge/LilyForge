@@ -1,0 +1,2 @@
+\version "4.24.0"
+{ \grace c8 d4 \acciaccatura e8 f4 \c\ b2 { }

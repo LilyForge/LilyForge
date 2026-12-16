@@ -1,0 +1,175 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+
+/* LilyForge's own manual, as the documentation panel frames it (`lilytool::docs::manual`).
+   Served as a file of its own because the page's policy admits `style-src 'self'`; there is no
+   script, and nothing here depends on one. */
+
+:root {
+  color-scheme: light dark;
+  --ground: #fbfbfa;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --rule: #dcdcdc;
+  --code-ground: #f0f0ee;
+  --link: #1f5fbf;
+  --current: #e8eefb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1b1c1e;
+    --text: #e6e6e6;
+    --muted: #a0a4aa;
+    --rule: #3a3b3e;
+    --code-ground: #26282b;
+    --link: #8ab4f8;
+    --current: #2a3446;
+  }
+}
+
+html {
+  background: var(--ground);
+  color: var(--text);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--link);
+}
+
+.toc {
+  border-right: 1px solid var(--rule);
+  padding: 1rem 0.75rem;
+  font-size: 0.87rem;
+  overflow-wrap: anywhere;
+}
+
+.toc-title {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.toc-part {
+  margin: 1rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc li {
+  margin: 0.1rem 0;
+}
+
+.toc li a {
+  display: block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.toc li.depth-1 a {
+  padding-left: 1.2rem;
+}
+
+.toc li.depth-2 a {
+  padding-left: 2rem;
+}
+
+.toc a[aria-current="page"] {
+  background: var(--current);
+  font-weight: 600;
+}
+
+main {
+  padding: 1rem 2rem 3rem;
+  max-width: 52rem;
+  min-width: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+code {
+  background: var(--code-ground);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--code-ground);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+th,
+td {
+  border: 1px solid var(--rule);
+  padding: 0.3rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: 0 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}
+
+/* A link that leaves the manual is shown, not followed: the panel works offline, and a remote page
+   has no business loading inside the IDE. The address stays readable and copyable. */
+.external-link {
+  text-decoration: underline dotted;
+}
+
+.external-address {
+  color: var(--muted);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}

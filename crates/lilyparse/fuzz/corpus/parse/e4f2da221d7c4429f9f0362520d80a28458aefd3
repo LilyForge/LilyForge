@@ -1,0 +1,4 @@
+\ve\version "2.24.0"
+% One level of #{ #}: LilzyPynd syntax evaluate[ inside a Scheme exp$ession.
+#(defin\version "2.24.0"
+% A Scheme list, a vector and a nested quasiquote as e lilyforgePhrase #{

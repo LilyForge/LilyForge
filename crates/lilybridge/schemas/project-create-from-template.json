@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "TemplateVarsDto": {
+      "description": "Mirrors [`lilyproject::template::TemplateVars`] exactly — every field, no more, no fewer, per\nthis module's own doc.",
+      "properties": {
+        "composer": {
+          "description": "`{{composer}}`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "instrument": {
+          "description": "`{{instrument}}` — only the `solo` template uses this one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "`{{title}}`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/create-from-template`'s parameters.",
+  "properties": {
+    "id": {
+      "description": "[`TemplateDto::id`] to instantiate.",
+      "type": "string"
+    },
+    "into": {
+      "description": "Where to instantiate it, absolute. Must not already exist as a non-empty directory —\n[`lilyproject::template::instantiate`]'s own refusal, surfaced as a real\n[`crate::envelope::BridgeError`], never silently merged into existing files.",
+      "type": "string"
+    },
+    "vars": {
+      "$ref": "#/$defs/TemplateVarsDto",
+      "description": "The substitution variables."
+    }
+  },
+  "required": [
+    "id",
+    "into",
+    "vars"
+  ],
+  "title": "CreateFromTemplateParamsDto",
+  "type": "object"
+}

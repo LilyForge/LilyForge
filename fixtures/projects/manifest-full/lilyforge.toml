@@ -1,0 +1,35 @@
+manifest_version = 1
+
+[project]
+name = "sonata-in-c"
+title = "Sonata in C"
+composer = "A. Composer"
+description = "A fixture exercising every manifest key"
+tags = ["piano", "solo"]
+
+[lilypond]
+version = ">=2.24"
+
+[[entry]]
+path = "score.ly"
+name = "Full score"
+default = true
+[[entry]]
+path = "parts/violin.ly"
+name = "Violin part"
+
+[include]
+paths = ["lib"]
+
+[build]
+output-dir = "out"
+default-profile = "draft"
+
+[build.profiles.draft]
+formats = ["svg"]
+backend = "svg"
+options = { point-and-click = true }
+
+[files]
+exclude = ["drafts/**", "*.bak"]
+include-hidden = false

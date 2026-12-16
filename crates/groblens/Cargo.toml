@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "groblens"
+description = "Grob and geometry inspector: Scheme probe, SVG indexing, geometry engine and renderer-independent overlays"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lilycore.workspace = true
+lilytool.workspace = true
+lilybuild.workspace = true
+thiserror.workspace = true
+num-rational.workspace = true
+roxmltree.workspace = true
+rstar.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+lilyfixtures.workspace = true
+# Only to construct a `lilybuild::BuildRequest` from scratch in tests, which requires a
+# `lilyproject::include::CompilationUnit` value by construction — never used by this crate's own
+# runtime code, which only ever receives a `BuildRequest` a caller already built.
+lilyproject.workspace = true
+tempfile.workspace = true
+camino.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+criterion.workspace = true
+
+[[bench]]
+name = "model"
+harness = false

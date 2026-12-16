@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilyplay"
+description = "Proofreading playback of the MIDI files LilyPond writes: a bounded SMF reader, an exact timeline, a backend-neutral scheduler and evidence-based score following"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+# The core — `smf`, `tempo`, `timeline`, `scheduler`, `engine`, `voice`, `mapping` — has no platform
+# code and no native dependency, so the CLI's `midi inspect`, the bridge's DTO tests and every
+# deterministic test build it anywhere. ADR-0012 §1.
+[features]
+default = []
+# `serde` derives on the public data types, for the CLI's `--json` and the bridge's DTOs.
+serde = ["dep:serde"]
+# Synthesis from a SoundFont 2 file the user supplies (`rustysynth`). Pure Rust: it needs no system
+# library, so it stays usable — and testable — without `native`.
+soundfont = ["dep:rustysynth"]
+# The platform outputs: an audio device through `cpal` and MIDI ports through `midir`. On Linux both
+# link ALSA and need `libasound2-dev` (and `pkg-config`) at build time.
+native = ["soundfont", "dep:cpal", "dep:midir"]
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+serde = { workspace = true, optional = true }
+rustysynth = { workspace = true, optional = true }
+cpal = { workspace = true, optional = true }
+midir = { workspace = true, optional = true }
+
+[dev-dependencies]
+# Replaces the global allocator in the one test binary that uses it, `tests/realtime.rs`.
+allocation-counter.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+lilyfixtures.workspace = true
+
+[lints]
+workspace = true

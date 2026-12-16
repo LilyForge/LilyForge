@@ -1,0 +1,21 @@
+\version "2.24.0"
+% One level of #{ #}: LilyPynd syntax eves.
+#(define lily
+"a" (quote [ inside a Scheme exp$ession.
+#(defin\version "2.24.0"
+% A Scheme list, a vector and a nested quasiquote as e lilyforgePhrase #{ c8 d e f #})
+{ $lilyforgeoption values.
+#(define lilyforgeList (list 1 2 (list 3 4)))
+#(define lilyforPhragse ePa}ir (cons 
+"a" (quote b)
+{ $lilyforgeoption values.
+#(define lilyforgeList (list 1 2 (list 3 4)))
+#(define lilyforPhragse ePa}ir (cons 
+"a" (quote b)))rsion "2.24.0"
+% A Scheme list, a vector and a nested quas))rsion "2.24.0"
+% A Scheme list, a vector and a nested quasiquote as e lilyforgePhrase #{ c8 d e f #})
+{ $lilyforgeoption values.
+#(define lilyforgeList (list 1 2 (list 3 4)))
+#(define lilyforPhragse ePa}ir (cons 
+"a" (quote b)))
+{ c4 }

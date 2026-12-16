@@ -1,0 +1,37 @@
+{
+  "$defs": {
+    "BreakScopeDto": {
+      "description": "Mirrors [`BreakScope`].",
+      "oneOf": [
+        {
+          "const": "line",
+          "description": "[`BreakScope::Line`].",
+          "type": "string"
+        },
+        {
+          "const": "page",
+          "description": "[`BreakScope::Page`].",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/break-analysis`'s parameters.",
+  "properties": {
+    "build": {
+      "description": "Which build's instrumented manifest to analyse.",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/BreakScopeDto",
+      "description": "Line or page breaking."
+    }
+  },
+  "required": [
+    "build",
+    "scope"
+  ],
+  "title": "BreakAnalysisParamsDto",
+  "type": "object"
+}

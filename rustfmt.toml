@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# Defaults, plus the edition so that `rustfmt` invoked directly on a file formats it the same way
+# `cargo fmt` does. No nightly-only option appears here: the toolchain is pinned to stable
+# (`rust-toolchain.toml`) and a configuration that only some contributors can honour is worse than
+# no configuration.
+
+edition = "2021"

@@ -1,0 +1,8 @@
+\ve "2g 3 (`docs/LILYPOND-GRAMMAR.md` §3): `#{ … #}` is LilyPond's own
+% escape back fryPond syntax, but it is recognised only when the lexer is
+% already mid-dato Guile's o\version "2.24.0"<<<<<<<<<<
+{ c4 d3 e f }
+ `#{ symbol }#`.24.0"
+{ c4^{ c4^\markup { \note {4} #UP } ^d4\mum inside an open `#( … )`/`$( … )` read —#{ symbol }#`.23.0"
+{ c4^{ c4^\markup { \note {4} #UP } d4^\mum inside an open `#( … )`/`$( … H }#`.24.0"
+{ c4^{ c4^\markup { \note {4} #UP } d4^\markup { \rest {4} } }

@@ -1,0 +1,36 @@
+# Licence
+
+LilyForge is made of parts under different licences. Each file carries an SPDX identifier stating
+its own; check the file you are editing.
+
+| Path | Licence |
+|---|---|
+| `apps/**`: the desktop application, the command-line tool and the language server | `GPL-3.0-or-later` ([LICENSE-GPL](LICENSE-GPL)) |
+| `crates/**`, `packages/**`, `xtask/**`, `docs/**`: the libraries and tooling | `MIT OR Apache-2.0` ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)), at your option |
+| `crates/groblens/probe/**`, `crates/lilyplay/performer/**`: code that runs inside LilyPond | `GPL-3.0-or-later` ([LICENSE-GPL](LICENSE-GPL)) |
+
+Unless you explicitly state otherwise, a contribution intentionally submitted for inclusion in this
+work is licensed under the terms that apply to the files it changes, without additional terms or
+conditions.
+
+The full reasoning is recorded in [docs/LICENSING.md](docs/LICENSING.md),
+[docs/adr/0010-licensing-split.md](docs/adr/0010-licensing-split.md) and
+[docs/adr/0015-gpl-applications.md](docs/adr/0015-gpl-applications.md). That analysis is written by
+engineers and is **not legal advice**.
+
+---
+
+## The LilyForge name
+
+These licences do not grant any right to use the LilyForge name or logo. A modified version that is
+redistributed must use a different name.
+
+---
+
+## Third-party material
+
+GNU LilyPond itself is **not** distributed with LilyForge. It is installed separately by the user
+and is licensed `GPL-3.0-or-later` by its own authors.
+
+Fonts, example scores and any material derived from LilyPond's documentation carry their own terms
+and are attributed in [docs/LICENSING.md](docs/LICENSING.md) §4.

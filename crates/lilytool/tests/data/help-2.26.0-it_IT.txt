@@ -1,0 +1,48 @@
+Uso: lilypond [OPZIONE]... [FILE]...
+
+Stampa partitura oppure crea MIDI da FILE.
+
+LilyPond produce bella notazione musicale.
+Per maggiori informazioni si veda https://lilypond.org
+
+Opzioni:
+  -f, --formats=FORMATO                       scarica FORMATO,...  Anche come opzioni separate:
+      --pdf                                   genera file PDF (predefinito)
+      --svg                                   genera file SVG 
+      --png                                   genera file PNG 
+      --ps                                    genera file PostScript
+  -E, --eps                                   genera file Encapsulated PostScript
+  -O, --pspdfopt=CHIAVE                       set ps/pdf optimization to KEY, which is
+                                                either 'size' (default), 'TeX', or
+                                                'TeX-GS'
+  -d, --define-default=SIMBOLO[=VALORE]       set Scheme option SYM to VAL (default:
+                                                '#t')
+  -d, --define-default=no-SIMBOLO             imposta l'opzione SIMBOLO su "#f"
+  -d, --define-default=aiuto                  mostra l'aiuto per le opzioni Scheme
+  -e, --evaluate=ESPRESSIONE                  esamina il codice Scheme
+  -h, --help                                  mostra questo messaggio di aiuto ed esce
+  -H, --header=CAMPO                          dump \header field FIELD to file named
+                                                BASENAME.FIELD
+  -I, --include=DIR                           aggiunge DIRECTORY al percorso di ricerca
+  -i, --init=FILE                             usa FILE come file di inizializzazione
+  -j, --jail=UTENTE,GRUPPO,GABBIA,DIRECTORY   chroot to JAIL, become USER:GROUP and cd
+                                                into DIR
+  -l, --loglevel=LOGLEVEL                     print log messages according to LOGLEVEL,
+                                                which is either NONE, ERROR, WARN,
+                                                BASIC, PROGRESS, INFO (default), or DEBUG
+  -o, --output=FILE                           scrive l'output su FILE (aggiungendo il suffisso)
+                                                o su CARTELLA, nel qual caso il nome del file verrà
+                                                preso dal file di input.
+      --relocate                              (ignorato)
+  -s, --silent                                nessun progresso, solo messaggi di errore
+                                                (equivalente a --loglevel=ERROR)
+  -v, --version                               mostra il numero di versione ed esce
+  -V, --verbose                               output dettagliato (equivalente a --loglevel=DEBUG)
+  -w, --warranty                              mostra la garanzia e il copyright
+
+Trovato un bug? Visita la pagina https://lilypond.org/bug-reports.html
+
+
+Top-level directory of LilyPond's data tree:
+  '/opt/homebrew/Cellar/lilypond/2.26.0/share/lilypond/2.26.0'
+

@@ -1,0 +1,2 @@
+\version "2.24.0"
+{ \repeat volta 2 { c4 d } \alternat[ive { { e4 f } { g4 a } } \repeat unfo \repeat volta 2 { c4 d } \alternald 2 {  }4cb ' }

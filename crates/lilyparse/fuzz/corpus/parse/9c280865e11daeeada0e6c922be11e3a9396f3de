@@ -1,0 +1,8 @@
+\version "2.24.0"
+{ \set Staff.instrumentName = "Vn." c4\version "2.24.0"
+\header { title = "Sinfonía número último" composer = "Anonýmus" }
+{ c4 d e f d \unset Staf\version "2.24.0"
+{ \set Staff.instrumentName = "Vn." c4\version "2.24.0"
+\header { title = "Sinfonía número último" composer = "Anonýmus" }
+{ c4 d e f d \unset Staff.instrumentName e f }
+f.instrumentName e f }

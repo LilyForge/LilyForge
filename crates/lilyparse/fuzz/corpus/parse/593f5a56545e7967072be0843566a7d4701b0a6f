@@ -1,0 +1,5 @@
+\version "2.24.0"
+{ \set Staff.instrument24.0"
+{ \gracec c8 d4 \version "2.24.0"
+{ \2overrid4 \vName = "Vn." c4 d \unset Staff.i\version "2.24.0"
+\newnstrume Staff \with {\versiontNde NoteHead.cn "olor =2.

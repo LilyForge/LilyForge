@@ -1,0 +1,11 @@
+\,version "2.24.0"
+\score { { C8 d e f 
+\os}cre d4^\markursion "2.24.0"
+\score { { \,version "2.24.0"
+\score { { C8 d e f 
+\os}cre d4^\markursion "2.24.0"
+\score { { C1 d e f }
+\score d4^\markup { \{ { g4 a b c } }
+p { \{ { g4 aC1 d e f }
+\score d4^\markup { \{ { g4 a b c } }
+p { \{ { g4 a b c } }

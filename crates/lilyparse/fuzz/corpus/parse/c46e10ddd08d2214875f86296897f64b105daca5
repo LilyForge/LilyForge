@@ -1,0 +1,8 @@
+\version "2.24.0"
+% The negative half of finding 3 (`d\version "2.24.0"
+\drummode d sn8 sn hh16ocs/LILYPOND-GRAMMAR.md` §3): `#{ … #}` is LilyPond's own
+% e hh hh hh cymc4 }
+scape back from Scheme into ilyPond syntax, but it is recognised only when the lexer is
+% already mid-datum inside an open `#( … )`/`$( … )` read — never at airectly after `=`, with no enclosing Scheme read open yet, so Guile's own
+% reader intercepts it as its unrelated `#{ symbol }#` exte\version "2.24.0"
+\drummode d4 s

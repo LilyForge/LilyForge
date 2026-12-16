@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "SettingsScope": {
+      "description": "The scopes this application can write a setting to.\n\n# Why two and not five\n\n[`ConfigLayer`] models five layers because configuration resolution genuinely has five.\n*Writing* has two: `Default` is compiled in, `Runtime` is a flag on this process, and with one\nproject open per window the project root **is** the workspace root — so a `Project` scope would\nwrite the same file as `Workspace` under a second name. `ConfigLayer::Project` stays available\nin `lilycore` for the day the shell opens several projects at once.",
+      "oneOf": [
+        {
+          "const": "user",
+          "description": "The user's own configuration, in the platform configuration directory.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "The open project's `.lilyforge/config.toml`, shared with collaborators.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `settings/set`: one dotted key, one new value, at one scope.\n\n# Why a write names its scope\n\n`scope` is new. Before it, every write landed in the user layer whatever the settings UI\ndisplayed as the origin, because the handler applied to `state.dirs.config_dir` with no layer\nparameter at all — so \"Reset at this scope\" and any workspace-level setting were not merely\nunimplemented but unexpressible. An absent `scope` still means [`SettingsScope::User`], so a\nrequest written against the older shape means exactly what it used to.\n\n`value` is untyped JSON because the settings UI is schema-driven and does not know at compile\ntime which of [`WorkbenchConfig`]'s fields it is setting. A **`null`** value removes the key at\nthat scope — TOML has no null to write, and \"reset this setting here\" is the operation a user\nactually wants when they clear a field.",
+  "properties": {
+    "key": {
+      "description": "The dotted key, e.g. `log.level`.",
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SettingsScope"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Which layer to write. Absent means [`SettingsScope::User`]."
+    },
+    "value": {
+      "description": "The new value, or `null` to reset the key at this scope."
+    }
+  },
+  "required": [
+    "key",
+    "value"
+  ],
+  "title": "SettingsSetParamsDto",
+  "type": "object"
+}

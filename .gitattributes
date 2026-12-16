@@ -1,0 +1,10 @@
+# Text files are checked out with LF on every platform, whatever `core.autocrlf` says. Several are
+# compiled into the programs with `include_str!` (LilyPond and Scheme sources among them), and a
+# CRLF copy of those breaks the build on Windows: Guile rejects a carriage return inside a string.
+* text=auto eol=lf
+
+# Kept byte for byte: this fixture exists to test CRLF line endings.
+fixtures/encoding/crlf.ly -text
+
+# Fuzzing inputs are arbitrary bytes, not text.
+crates/lilyparse/fuzz/corpus/** -text

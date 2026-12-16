@@ -1,0 +1,10 @@
+\version "2.24.0"
+% One level of #{ #}: LilyPynd syntax evaluate[ inside a Scheme exp$ession.
+#(def\version "2.24.0"
+{ \overr<<<<<<<<<<<<<"""""""""""""""""""""""""""""""""""""""""""""""""in\version "2.24.0"
+% A Scheme list, a vector and a nested quaSiquote as e'lil\version "25/>4 <_>4 }
+.
+#(define lilyforgeList (list 1 2 (list 3 4)))
+#(define lilyforPhragse ePa}heme exp$ession.
+#(def\version "2.24.0"
+{ \overr<<<<<<<<<<<<<"""""""""""ir (c}

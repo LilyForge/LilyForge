@@ -1,0 +1,60 @@
+---
+source: crates/lilyparse/tests/golden_tree.rs
+description: "produced by lilyparse: one golden tree per fixture corpus category"
+expression: rendered
+---
+SourceFile
+  Version
+    CommandWord "\\version"
+    Whitespace " "
+    String "\"2.24.0\""
+  Whitespace "\n"
+  Assignment
+    Word "double"
+    Whitespace " "
+    Punct "="
+    Whitespace "\n"
+    SchemeExpr
+      SchemeOpenList "#("
+      SchemeAtom "define-music-function"
+      Whitespace " "
+      SchemeLParen "("
+      SchemeAtom "note"
+      SchemeRParen ")"
+      Whitespace " "
+      SchemeLParen "("
+      SchemeAtom "ly:music?"
+      SchemeRParen ")"
+      Whitespace "\n   "
+      SchemeSandwichOpen "#{"
+      Whitespace " "
+      SchemeOpenAtom "$"
+      SchemeAtom "note"
+      Whitespace " "
+      SchemeOpenAtom "$"
+      SchemeAtom "note"
+      Whitespace " "
+      SchemeSandwichClose "#}"
+      SchemeRParen ")"
+  Whitespace "\n"
+  SequentialMusic
+    LBrace "{"
+    Whitespace " "
+    MusicFunctionCall
+      CommandWord "\\double"
+    Whitespace " "
+    NoteEvent
+      Word "c"
+      Duration
+        Unsigned "4"
+    Whitespace " "
+    MusicFunctionCall
+      CommandWord "\\double"
+    Whitespace " "
+    NoteEvent
+      Word "d"
+      Duration
+        Unsigned "8"
+    Whitespace " "
+    RBrace "}"
+  Whitespace "\n"

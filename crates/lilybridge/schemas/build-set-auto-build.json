@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `build/set-auto-build`.",
+  "properties": {
+    "enabled": {
+      "description": "Whether a save should enqueue a preview build at watch priority. Defaults off.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "title": "SetAutoBuildParamsDto",
+  "type": "object"
+}

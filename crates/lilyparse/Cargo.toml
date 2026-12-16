@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilyparse"
+description = "The LilyPond language front end: mode-stack lexer, lossless CST, incremental parser and semantic model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+[dependencies]
+# `Text`, `TextSize`/`TextRange`, `Symbol`/`Interner`, `Diagnostic`'s `CodeProducer::LilyParse` /
+# `DiagnosticSource::LilyParse` reservation. `lilyparse` depends on `lilycore` and nothing else —
+# see the crate rustdoc and `docs/LILYPOND-GRAMMAR.md` for why the `lilytool` dependency implied by
+# an earlier draft of `docs/ARCHITECTURE.md` §3.6 does not actually hold.
+lilycore.workspace = true
+# Exact-rational musical time (`crate::music::Moment`/`Duration`/`Pitch`, the semantic model) and the
+# alteration field of `crate::builtins::schema::Pitch` embedded in `BuiltinDb`. See
+# `docs/DEPENDENCIES.md`.
+num-rational.workspace = true
+# Deserialises the embedded `BuiltinDb`. `xtask gen-builtins` is the only
+# serialiser; see `docs/DEPENDENCIES.md` for the choice over `bincode`.
+postcard.workspace = true
+# The green tree's interning table, and the mode-stack's small per-frame vector needs no special
+# hasher — but the interner is per-lex, on the hot path, exactly like `lilycore::id::Interner`'s
+# own justification for `FxHash` over `SipHash`.
+rustc-hash.workspace = true
+serde.workspace = true
+# Edit-distance suggestions for the `LP00xx` catalogue. See the root
+# manifest's own comment on this dependency and `docs/DEPENDENCIES.md`.
+strsim.workspace = true
+thiserror.workspace = true
+# `crate::incremental::reparse`'s own outcome logging (this module's *Logging* section): `debug`
+# events only, never inside the lexer's or parser's hot inner loop — see that module's doc comment.
+tracing.workspace = true
+
+[dev-dependencies]
+# Only `tests/round_trip.rs` and `tests/no_panic.rs` need a `Utf8Path` to hand to
+# `Text::from_bytes`; production code never needs a path at all (`crate::parser`'s own
+# documentation notes this crate touches no filesystem).
+camino.workspace = true
+criterion.workspace = true
+# `tests/golden_tree.rs`'s per-category tree snapshots, following `lilyfixtures::insta_settings`'s
+# naming convention.
+insta.workspace = true
+lilyfixtures.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "lexer"
+harness = false
+
+[[bench]]
+name = "reparse"
+harness = false
+
+[[bench]]
+name = "builtins"
+harness = false
+
+[[bench]]
+name = "analysis"
+harness = false
+
+[lints]
+workspace = true

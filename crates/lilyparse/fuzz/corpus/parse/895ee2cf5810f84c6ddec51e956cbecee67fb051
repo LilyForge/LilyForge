@@ -1,0 +1,3 @@
+\version "banana"
+% A \version whose argu'men%e = #2 c4
+  \override NoteHead.—onize = #5 dd4 sn8\v 

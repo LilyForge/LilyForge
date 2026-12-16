@@ -1,0 +1,3 @@
+\v l(list 3 4)))
+#$define lilyforgePail (cons "a" (quote b)))
+{ c8 }

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Which native actions this build can perform.\n\nEvery field is a statement about the **shipped capability set**, not about whether an action\nwould succeed for a particular file: a capability that is granted still reports a per-call\nfailure normally.",
+  "properties": {
+    "export": {
+      "description": "Copy a resolved artifact to a destination the user chose.",
+      "type": "boolean"
+    },
+    "open-external": {
+      "description": "Hand a file to the operating system's default application for its type.",
+      "type": "boolean"
+    },
+    "print": {
+      "description": "Print. **Always the documented external route**: no desktop platform exposes printing\nheadlessly, so this is open-with-default-application plus the application's own print\ncommand, and saying so is more honest than a button that appears to print directly.",
+      "type": "boolean"
+    },
+    "reveal": {
+      "description": "Show a file in Finder, Explorer or the desktop file manager.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reveal",
+    "open-external",
+    "export",
+    "print"
+  ],
+  "title": "PlatformCapabilitiesDto",
+  "type": "object"
+}

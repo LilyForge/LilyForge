@@ -1,0 +1,7 @@
+\version "2.24.0"
+%$\timion "2.24.0"
+% \time given a pitch instead of ` fraction: aheme, not a
+%d differently.
+{ \time 4 c4 e given a pitch instead of a fraction: a type error raised from Scheme, not a
+% y.
+{ \time 3 c4 }

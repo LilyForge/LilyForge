@@ -1,0 +1,1153 @@
+# The LilyForge fixture corpus.
+#
+# One entry per fixture. See `fixtures/README.md` for what the fields mean, how to add a fixture,
+# and the licensing rule for anything not written for this repository.
+#
+# **Every `expectation` here has been observed**, by compiling the fixture with a real LilyPond.
+# `lilyforge fixtures verify` re-checks the whole corpus and exits non-zero on any disagreement;
+# it also runs as a gated test. A fixture whose declared expectation is wrong is worse than no
+# fixture, because every test that selects on the expectation then asserts something false.
+
+manifest_version = 1
+
+[[fixture]]
+id = "collisions/articulation-on-notehead"
+category = "collisions"
+path = "collisions/articulation-on-notehead.ly"
+description = "Articulations pushed onto the note heads they belong to, by removing their padding."
+expectation = { kind = "compiles" }
+tags = ["collisions", "articulations"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "collisions/dynamics-in-staff"
+category = "collisions"
+path = "collisions/dynamics-in-staff.ly"
+description = "Dynamics driven into the staff by a negative padding on their line spanner."
+expectation = { kind = "compiles" }
+tags = ["collisions", "dynamics"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "collisions/note-column-overlap"
+category = "collisions"
+path = "collisions/note-column-overlap.ly"
+description = "Two voices whose note columns are prevented from shifting apart, so their heads occupy the same space."
+expectation = { kind = "compiles" }
+tags = ["collisions", "polyphony"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "collisions/slur-through-beam"
+category = "collisions"
+path = "collisions/slur-through-beam.ly"
+description = "A slur forced through the beam it would normally avoid, by overriding the positions it would otherwise compute."
+expectation = { kind = "compiles" }
+tags = ["collisions", "slurs"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "collisions/text-script-overlap"
+category = "collisions"
+path = "collisions/text-script-overlap.ly"
+description = "Two long text scripts on adjacent notes, with padding and outside-staff priority removed so they overlap each other."
+expectation = { kind = "compiles" }
+tags = ["collisions", "text"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "collisions/tie-across-ledger-lines"
+category = "collisions"
+path = "collisions/tie-across-ledger-lines.ly"
+description = "A tie forced onto the staff position of the ledger lines it crosses, on a deliberately small staff."
+expectation = { kind = "compiles" }
+tags = ["collisions", "ties", "ledgers"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "encoding/cr"
+category = "encoding"
+path = "encoding/cr.ly"
+description = "Classic Mac line endings: a bare CR, which a line splitter that only knows LF sees as one very long line."
+expectation = { kind = "compiles" }
+tags = ["encoding", "line-endings"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "encoding/crlf"
+category = "encoding"
+path = "encoding/crlf.ly"
+description = "Windows line endings throughout, which is what a file written on Windows and read on Unix looks like."
+expectation = { kind = "compiles" }
+tags = ["encoding", "line-endings"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "encoding/lf"
+category = "encoding"
+path = "encoding/lf.ly"
+description = "Unix line endings, the control against which the other three are read."
+expectation = { kind = "compiles" }
+tags = ["encoding", "line-endings"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "encoding/mixed-line-endings"
+category = "encoding"
+path = "encoding/mixed-line-endings.ly"
+description = "CRLF, LF and CR in one file, which is what a file edited on three machines actually looks like."
+expectation = { kind = "compiles" }
+tags = ["encoding", "line-endings", "mixed"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "encoding/utf8-bom"
+category = "encoding"
+path = "encoding/utf8-bom.ly"
+description = "A UTF-8 byte-order mark before the \\version. LilyPond accepts it; a reader that treats the first three bytes as content does not."
+expectation = { kind = "compiles" }
+tags = ["encoding", "bom"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/bad-duration"
+category = "errors"
+path = "errors/bad-duration.ly"
+description = "A duration that is not a power of two, which the lexer accepts as a number and the parser rejects."
+expectation = { kind = "fails-to-compile", reason = "the duration is not a power of two" }
+tags = ["errors", "durations"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/bad-time-signature"
+category = "errors"
+path = "errors/bad-time-signature.ly"
+description = "\\time given a pitch instead of a fraction: a type error raised from Scheme, reported differently from a syntax error."
+expectation = { kind = "fails-to-compile", reason = "the time signature argument has the wrong type" }
+tags = ["errors", "scheme", "types"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/bad-toplevel"
+category = "errors"
+path = "errors/bad-toplevel.ly"
+description = "An unknown command at the top level rather than inside music."
+expectation = { kind = "fails-to-compile", reason = "the top-level command does not exist" }
+tags = ["errors", "toplevel"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/empty-score"
+category = "errors"
+path = "errors/empty-score.ly"
+description = "A \\score with no music. The diagnostic has no line or column, which is a shape `lilybuild`'s parser must handle as well as the usual one."
+expectation = { kind = "fails-to-compile", reason = "the score contains no music" }
+tags = ["errors", "structure", "no-position"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/header-missing-value"
+category = "errors"
+path = "errors/header-missing-value.ly"
+description = "A \\header assignment with no value after the equals sign, so the block ends mid-assignment."
+expectation = { kind = "fails-to-compile", reason = "the assignment has no value" }
+tags = ["errors", "header"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/invalid-version-string"
+category = "errors"
+path = "errors/invalid-version-string.ly"
+description = "A \\version whose argument is not a version. Note that an obsolete version is accepted without complaint, which is why this is the malformed form."
+expectation = { kind = "fails-to-compile", reason = "the version string is not a version" }
+tags = ["errors", "version"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/override-missing-value"
+category = "errors"
+path = "errors/override-missing-value.ly"
+description = "An \\override with no value after the equals sign, the music-level twin of the header case."
+expectation = { kind = "fails-to-compile", reason = "the override has no value" }
+tags = ["errors", "overrides"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/scheme-runtime-error"
+category = "errors"
+path = "errors/scheme-runtime-error.ly"
+description = "Embedded Scheme that parses and then fails at run time: (car '())."
+expectation = { kind = "fails-to-compile", reason = "Guile raises a wrong-type argument at run time" }
+tags = ["errors", "scheme"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/scheme-unbalanced-parens"
+category = "errors"
+path = "errors/scheme-unbalanced-parens.ly"
+description = "Embedded Scheme whose parentheses never close, so the Scheme reader runs past the end of the expression into the music."
+expectation = { kind = "fails-to-compile", reason = "the Scheme expression is never closed" }
+tags = ["errors", "scheme", "parens"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/scheme-unbound-variable"
+category = "errors"
+path = "errors/scheme-unbound-variable.ly"
+description = "Embedded Scheme calling a procedure that does not exist, which fails inside Guile rather than in the LilyPond parser."
+expectation = { kind = "fails-to-compile", reason = "Guile raises an unbound-variable error" }
+tags = ["errors", "scheme"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unbalanced-brace-in-assignment-cascade"
+category = "errors"
+path = "errors/unbalanced-brace-in-assignment-cascade.ly"
+description = "the parser's second cascading-recovery scenario: an unclosed brace inside an assignment's RHS, followed by a \\score using the never-completed identifier. Real LilyPond produces four cascading, mostly-misattributed diagnostics (verified: unexpected \\score; unknown command: \\music; string outside of text script; unexpected end of input); lilyparse's recovery produces exactly one, naming the missing '}'."
+expectation = { kind = "fails-to-compile", reason = "the assignment's music expression is never closed, and \\music is never bound" }
+tags = ["errors", "braces", "recovery"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unbalanced-brace-toplevel-cascade"
+category = "errors"
+path = "errors/unbalanced-brace-toplevel-cascade.ly"
+description = "the parser's first cascading-recovery scenario: an unclosed top-level \\score brace immediately followed by a second, entirely valid \\score. Real LilyPond reports one diagnostic and then aborts the whole file, never reaching the second score (verified: 'syntax error, unexpected \\score, expecting }', then fatal error); lilyparse's recovery resynchronises at the \\score keyword and parses the second score normally."
+expectation = { kind = "fails-to-compile", reason = "the first \\score's music expression is never closed" }
+tags = ["errors", "braces", "recovery"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unbalanced-close-brace"
+category = "errors"
+path = "errors/unbalanced-close-brace.ly"
+description = "A closing brace with nothing open before it, which is the mirror of the unbalanced-open case."
+expectation = { kind = "fails-to-compile", reason = "a closing brace with nothing to close" }
+tags = ["errors", "braces"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unbalanced-open-brace"
+category = "errors"
+path = "errors/unbalanced-open-brace.ly"
+description = "A music expression that is never closed. The error is reported at end of input, so it has no useful column."
+expectation = { kind = "fails-to-compile", reason = "the music expression is never closed" }
+tags = ["errors", "braces"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unknown-command"
+category = "errors"
+path = "errors/unknown-command.ly"
+description = "A backslash command that does not exist in the installation, the commonest mistake in real files."
+expectation = { kind = "fails-to-compile", reason = "the command does not exist" }
+tags = ["errors", "commands"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unknown-grob"
+category = "errors"
+path = "errors/unknown-grob.ly"
+description = "An \\override naming a grob type that does not exist anywhere in the installation."
+expectation = { kind = "fails-to-compile", reason = "the grob type does not exist" }
+tags = ["errors", "grobs"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unknown-pitch"
+category = "errors"
+path = "errors/unknown-pitch.ly"
+description = "A note name absent from the default input language: h, which is a pitch in German and not in Nederlands."
+expectation = { kind = "fails-to-compile", reason = "the note name does not exist in the current input language" }
+tags = ["errors", "pitches"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unterminated-block-comment"
+category = "errors"
+path = "errors/unterminated-block-comment.ly"
+description = "A block comment that is never closed, so everything after it is swallowed as comment text."
+expectation = { kind = "fails-to-compile", reason = "the block comment is never closed" }
+tags = ["errors", "comments"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unterminated-chord"
+category = "errors"
+path = "errors/unterminated-chord.ly"
+description = "A chord opened with an angle bracket and never closed, so the following notes are swallowed."
+expectation = { kind = "fails-to-compile", reason = "the chord is never closed" }
+tags = ["errors", "chords"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "errors/unterminated-string"
+category = "errors"
+path = "errors/unterminated-string.ly"
+description = "A quoted string that is never closed, so the lexer runs to end of file still inside it."
+expectation = { kind = "fails-to-compile", reason = "the string is never closed" }
+tags = ["errors", "strings"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "includes/cycle-a"
+category = "includes"
+path = "includes/cycle-a.ly"
+description = "A deliberate include cycle: this file includes one that includes itself. Real LilyPond 2.26.0 does NOT detect this and stop — measured empirically, it recurses with no cycle protection of its own, growing resident memory at roughly 1 GiB/s with no sign of ever terminating. Because of that, this fixture is excluded from the automatic, gated real-LilyPond verification sweep in crates/lilyfixtures/tests/corpus.rs (see that test's own comment) rather than left to hit lilyfixtures::verify's compile timeout unattended, since no timeout wide enough for the corpus's genuinely slow fixtures is anywhere near tight enough to keep this one's memory use safe at this growth rate. This fixture exists to prove `lilyproject`'s own `IncludeGraph` cycle detection catches the cycle statically, before ever invoking LilyPond; it is not evidence of what real LilyPond does with one, and the expectation below describes LilyForge's own static detection, not an outcome empirically checked against real LilyPond on every test run."
+expectation = { kind = "fails-to-compile", reason = "an include cycle — LilyForge's own IncludeGraph refuses it statically; real LilyPond, invoked directly, does not detect it at all and is not exercised automatically against this fixture because of that" }
+tags = ["includes", "cycle"]
+includes = ["includes/parts/cycle-b.ily"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "includes/missing-include"
+category = "includes"
+path = "includes/missing-include.ly"
+description = "An \\include naming a file that does not exist."
+expectation = { kind = "fails-to-compile", reason = "the included file does not exist" }
+tags = ["includes", "missing"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "includes/nested-include"
+category = "includes"
+path = "includes/nested-include.ly"
+description = "An include that itself includes another: two levels, which is the smallest case where the resolution base matters."
+expectation = { kind = "compiles" }
+tags = ["includes", "nesting"]
+includes = ["includes/parts/extra.ily", "includes/parts/common.ily"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "includes/relative-include"
+category = "includes"
+path = "includes/relative-include.ly"
+description = "An \\include resolved relative to the including file, which is LilyPond's default."
+expectation = { kind = "compiles" }
+tags = ["includes"]
+includes = ["includes/parts/common.ily"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "includes/search-path-include"
+category = "includes"
+path = "includes/search-path-include.ly"
+description = "An \\include with no directory, resolved through a -I search path rather than relative to the file."
+expectation = { kind = "compiles" }
+tags = ["includes", "search-path"]
+includes = ["includes/parts/common.ily"]
+include_path = ["includes/parts"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "includes/system-include"
+category = "includes"
+path = "includes/system-include.ly"
+description = "An \\include resolved against the LilyPond data tree, which is the third and last resolution base."
+expectation = { kind = "compiles" }
+tags = ["includes", "datadir"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/addlyrics"
+category = "lyrics"
+path = "lyrics/addlyrics.ly"
+description = "\\addlyrics, the positional shorthand that associates syllables with the music before it."
+expectation = { kind = "compiles" }
+tags = ["lyrics"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/awkward-syllables"
+category = "lyrics"
+path = "lyrics/awkward-syllables.ly"
+description = "Syllables that would be note names, durations or commands in note mode: the fixture that proves lyric mode really is a different lexical mode."
+expectation = { kind = "compiles" }
+tags = ["lyrics", "mode", "awkward"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/extenders"
+category = "lyrics"
+path = "lyrics/extenders.ly"
+description = "Extender lines, written __, after syllables that are held across more than one note."
+expectation = { kind = "compiles" }
+tags = ["lyrics", "extenders"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/hyphens"
+category = "lyrics"
+path = "lyrics/hyphens.ly"
+description = "Hyphens between syllables of one word, which are lyric-mode punctuation rather than note names."
+expectation = { kind = "compiles" }
+tags = ["lyrics", "hyphens"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/lyricmode-bare"
+category = "lyrics"
+path = "lyrics/lyricmode-bare.ly"
+description = "\\lyricmode used on its own, with no music to attach to, plus a \\set inside it."
+expectation = { kind = "compiles" }
+tags = ["lyrics", "mode"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/lyricsto"
+category = "lyrics"
+path = "lyrics/lyricsto.ly"
+description = "\\lyricsto bound to a named voice, which associates syllables with notes by the voice's name."
+expectation = { kind = "compiles" }
+tags = ["lyrics"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/melisma"
+category = "lyrics"
+path = "lyrics/melisma.ly"
+description = "A slur over two notes with one syllable: a melisma, where the syllable-to-note mapping is not one to one."
+expectation = { kind = "compiles" }
+tags = ["lyrics", "melisma"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "lyrics/multiple-stanzas"
+category = "lyrics"
+path = "lyrics/multiple-stanzas.ly"
+description = "Two Lyrics contexts attached to one voice, which is how a strophic song is set."
+expectation = { kind = "compiles" }
+tags = ["lyrics", "stanzas"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/in-header"
+category = "markup"
+path = "markup/in-header.ly"
+description = "A \\markup used as a \\header field value rather than attached to a note."
+expectation = { kind = "compiles" }
+tags = ["markup", "header"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/markuplist"
+category = "markup"
+path = "markup/markuplist.ly"
+description = "\\markuplist with \\justified-lines: the list form, whose contents are a sequence rather than a single markup."
+expectation = { kind = "compiles" }
+tags = ["markup", "list"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/music-glyphs"
+category = "markup"
+path = "markup/music-glyphs.ly"
+description = "\\note and \\rest, markup commands that draw music symbols and take a duration argument."
+expectation = { kind = "compiles" }
+tags = ["markup", "glyphs"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/nested"
+category = "markup"
+path = "markup/nested.ly"
+description = "Three markup commands nested, each one taking the next as its single argument."
+expectation = { kind = "compiles" }
+tags = ["markup", "nesting"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/non-ascii"
+category = "markup"
+path = "markup/non-ascii.ly"
+description = "Accented Latin, Greek, and a base letter followed by a combining acute — two code points that render as one glyph, which is where a naive character count and a grapheme count diverge."
+expectation = { kind = "compiles" }
+tags = ["markup", "unicode", "combining"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/override-inside-markup"
+category = "markup"
+path = "markup/override-inside-markup.ly"
+description = "\\override inside a markup, which shares a keyword with the music-level command and means something different."
+expectation = { kind = "compiles" }
+tags = ["markup", "overrides"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/scripts-and-fractions"
+category = "markup"
+path = "markup/scripts-and-fractions.ly"
+description = "\\fraction, \\super, \\sub and \\tiny: markup that changes the baseline and the size."
+expectation = { kind = "compiles" }
+tags = ["markup"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/simple"
+category = "markup"
+path = "markup/simple.ly"
+description = "A \\markup attached above and another below a note: the two commonest forms in real scores."
+expectation = { kind = "compiles" }
+tags = ["markup"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/transforms"
+category = "markup"
+path = "markup/transforms.ly"
+description = "\\translate, \\raise and \\rotate, whose arguments are Scheme pairs and numbers."
+expectation = { kind = "compiles" }
+tags = ["markup", "scheme"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "markup/variable-arity"
+category = "markup"
+path = "markup/variable-arity.ly"
+description = "\\column and \\line take a list; \\bold takes one argument. Variable arity in one expression, which is why markup cannot be parsed with a fixed grammar."
+expectation = { kind = "compiles" }
+tags = ["markup", "arity"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "minimal/bare-note"
+category = "minimal"
+path = "minimal/bare-note.ly"
+description = "The smallest input that produces engraved output: one note, no score block, no header."
+expectation = { kind = "compiles" }
+tags = ["smallest"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "minimal/empty-music"
+category = "minimal"
+path = "minimal/empty-music.ly"
+description = "An empty music expression. Parses, engraves nothing, and warns that it is skipping a zero-duration score \u2014 the boundary case for anything that assumes a score has at least one event."
+expectation = { kind = "compiles-with-warnings" }
+tags = ["smallest", "empty"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "minimal/empty-score"
+category = "minimal"
+path = "minimal/empty-score.ly"
+description = "An explicit \\score wrapping a single note: the smallest input that uses the block structure rather than the top-level shorthand."
+expectation = { kind = "compiles" }
+tags = ["score"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "minimal/single-rest"
+category = "minimal"
+path = "minimal/single-rest.ly"
+description = "A single whole rest: the smallest input whose only event is a rest rather than a note."
+expectation = { kind = "compiles" }
+tags = ["smallest", "rest"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "minimal/version-only"
+category = "minimal"
+path = "minimal/version-only.ly"
+description = "A file containing nothing but a \\version statement. Valid, and produces no output — the degenerate case every stage has to survive."
+expectation = { kind = "compiles" }
+tags = ["smallest", "no-output"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/conflicting-sequence"
+category = "overrides"
+path = "overrides/conflicting-sequence.ly"
+description = "Two overrides of one property in sequence, then a \\revert: the smallest input that exposes the override stack."
+expectation = { kind = "compiles" }
+tags = ["overrides", "conflict", "provenance"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/context-scopes"
+category = "overrides"
+path = "overrides/context-scopes.ly"
+description = "Overrides issued at Staff, Score and Voice level, which is what makes scope resolution non-trivial."
+expectation = { kind = "compiles" }
+tags = ["overrides", "contexts", "scoping"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/layout-versus-music"
+category = "overrides"
+path = "overrides/layout-versus-music.ly"
+description = "The same property set in \\layout and overridden in the music. `grobtrace` has to say which one won and why."
+expectation = { kind = "compiles" }
+tags = ["overrides", "layout", "provenance"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/mis-scoped-override"
+category = "overrides"
+path = "overrides/mis-scoped-override.ly"
+description = "A StaffSymbol override issued inside Voice, one context level too deep to affect it — the commonest real override mistake, which the semantic model's OverrideSite now represents as data for the analysis to diagnose."
+expectation = { kind = "compiles" }
+tags = ["overrides", "contexts", "scoping"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/nested-property-path"
+category = "overrides"
+path = "overrides/nested-property-path.ly"
+description = "An \\override of a nested property path, which is a different shape from a flat one."
+expectation = { kind = "compiles" }
+tags = ["overrides", "nested"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/once-override"
+category = "overrides"
+path = "overrides/once-override.ly"
+description = "\\once \\override, which applies to the next moment only — a scope that is a single instant rather than a region."
+expectation = { kind = "compiles" }
+tags = ["overrides", "once"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/revert"
+category = "overrides"
+path = "overrides/revert.ly"
+description = "\\override followed by \\revert. Because \\revert restores the previous override rather than the default, the chain is a stack."
+expectation = { kind = "compiles" }
+tags = ["overrides", "revert"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/set-and-unset"
+category = "overrides"
+path = "overrides/set-and-unset.ly"
+description = "\\set and \\unset on a context property, which is a different mechanism from \\override on a grob property."
+expectation = { kind = "compiles" }
+tags = ["overrides", "set"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/simple-override"
+category = "overrides"
+path = "overrides/simple-override.ly"
+description = "A plain \\override with no qualifiers: the base case every provenance chain of `grobtrace` starts from."
+expectation = { kind = "compiles" }
+tags = ["overrides"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/tweak"
+category = "overrides"
+path = "overrides/tweak.ly"
+description = "\\tweak, which attaches to the one object that follows it rather than to a context."
+expectation = { kind = "compiles" }
+tags = ["overrides", "tweak"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/spanner-broken-across-line"
+category = "overrides"
+path = "overrides/spanner-broken-across-line.ly"
+description = "A slur, hairpin and tie each forced across a \\break, for the probe's broken-spanner GrobId.piece measurement."
+expectation = { kind = "compiles" }
+tags = ["overrides", "groblens", "spanner"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/tweak-versus-override"
+category = "overrides"
+path = "overrides/tweak-versus-override.ly"
+description = "\\tweak and \\override on the same grob and property, where the more specific one wins."
+expectation = { kind = "compiles" }
+tags = ["overrides", "tweak", "provenance"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "overrides/unknown-property"
+category = "overrides"
+path = "overrides/unknown-property.ly"
+description = "An \\override of a property no grob has. LilyPond warns and carries on, which is the raw material for the analysis's suggestion diagnostic."
+expectation = { kind = "compiles-with-warnings" }
+tags = ["overrides", "warnings"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/awkward-string"
+category = "scheme"
+path = "scheme/awkward-string.ly"
+description = "A Scheme string containing braces, a percent sign, a hash, a backslash and the #{ #} delimiters themselves — every character that means something to the LilyPond lexer, inside a context where none of them do."
+expectation = { kind = "compiles" }
+tags = ["scheme", "strings", "escapes"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/data-literals"
+category = "scheme"
+path = "scheme/data-literals.ly"
+description = "Scheme list, pair and quote literals, whose delimiters the LilyPond lexer must not try to read."
+expectation = { kind = "compiles" }
+tags = ["scheme", "literals"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/define-value"
+category = "scheme"
+path = "scheme/define-value.ly"
+description = "A top-level Scheme definition: the smallest embedded Scheme that has an effect on the module."
+expectation = { kind = "compiles" }
+tags = ["scheme"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/dollar-immediate"
+category = "scheme"
+path = "scheme/dollar-immediate.ly"
+description = "The dollar form rather than the hash form: immediate evaluation at parse time instead of deferred."
+expectation = { kind = "compiles" }
+tags = ["scheme", "dollar"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/global-setting"
+category = "scheme"
+path = "scheme/global-setting.ly"
+description = "#(set-global-staff-size ...): Scheme that changes the output rather than defining anything."
+expectation = { kind = "compiles" }
+tags = ["scheme"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/lily-in-scheme-one-level"
+category = "scheme"
+path = "scheme/lily-in-scheme-one-level.ly"
+description = "One level of #{ #}: LilyPond syntax inside a Scheme expression, which returns to the LilyPond lexer and back."
+expectation = { kind = "compiles" }
+tags = ["scheme", "nesting"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/music-function"
+category = "scheme"
+path = "scheme/music-function.ly"
+description = "A music function taking a music argument and splicing it twice, which is how users extend the language."
+expectation = { kind = "compiles" }
+tags = ["scheme", "music-function"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/nested-three-levels"
+category = "scheme"
+path = "scheme/nested-three-levels.ly"
+description = "LilyPond inside Scheme inside LilyPond inside Scheme: three levels deep, the case the mode-stack lexer exists for."
+expectation = { kind = "compiles" }
+tags = ["scheme", "nesting", "deep"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/scheme-in-markup"
+category = "scheme"
+path = "scheme/scheme-in-markup.ly"
+description = "A Scheme expression evaluated inside a \\markup argument, which nests the Scheme reader inside the markup parser."
+expectation = { kind = "compiles" }
+tags = ["scheme", "markup", "nesting"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "scheme/scheme-valued-override"
+category = "scheme"
+path = "scheme/scheme-valued-override.ly"
+description = "An \\override whose value is a Scheme procedure call rather than a literal datum."
+expectation = { kind = "compiles" }
+tags = ["scheme", "overrides"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/book"
+category = "structure"
+path = "structure/book.ly"
+description = "An explicit \\book wrapping one \\score, rather than the implicit book the top-level shorthand creates."
+expectation = { kind = "compiles" }
+tags = ["structure", "book"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/bookparts"
+category = "structure"
+path = "structure/bookparts.ly"
+description = "Two \\bookpart blocks, each with its own header and its own score."
+expectation = { kind = "compiles" }
+tags = ["structure", "book"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/header-levels"
+category = "structure"
+path = "structure/header-levels.ly"
+description = "\\header at file, book and score level. Which one applies where is a scoping question, and this is the fixture that has an answer."
+expectation = { kind = "compiles" }
+tags = ["structure", "header", "scoping"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/midi-and-layout"
+category = "structure"
+path = "structure/midi-and-layout.ly"
+description = "A \\score with both \\midi and \\layout, which produces two outputs from one music expression."
+expectation = { kind = "compiles" }
+tags = ["structure", "midi"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/multiple-scores"
+category = "structure"
+path = "structure/multiple-scores.ly"
+description = "Three top-level \\score blocks in one file, which produce three movements in one output."
+expectation = { kind = "compiles" }
+tags = ["structure", "score"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/paper"
+category = "structure"
+path = "structure/paper.ly"
+description = "A \\paper block containing both a dimensioned value and a Scheme boolean, which parse differently."
+expectation = { kind = "compiles" }
+tags = ["structure", "paper"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/score-layout"
+category = "structure"
+path = "structure/score-layout.ly"
+description = "A \\layout block inside a \\score, setting a property that applies to that score only."
+expectation = { kind = "compiles" }
+tags = ["structure", "layout"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/staff-group"
+category = "structure"
+path = "structure/staff-group.ly"
+description = "A StaffGroup containing two staves with different clefs, the smallest grouped context."
+expectation = { kind = "compiles" }
+tags = ["structure", "contexts"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "structure/synthesized-grob-no-cause"
+category = "structure"
+path = "structure/synthesized-grob-no-cause.ly"
+description = "Prefatory matter LilyPond synthesises with no direct musical cause, for the probe's GrobId fallback-identity measurement."
+expectation = { kind = "compiles" }
+tags = ["structure", "groblens"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/articulations-and-spanners"
+category = "syntax"
+path = "syntax/articulations-and-spanners.ly"
+description = "Slurs, beams and articulations together, including the explicit direction-prefixed forms."
+expectation = { kind = "compiles" }
+tags = ["articulations", "spanners"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/bar-checks"
+category = "syntax"
+path = "syntax/bar-checks.ly"
+description = "Bar checks that do not hold. LilyPond warns and still produces output, which is the case that distinguishes a warning from a failure."
+expectation = { kind = "compiles-with-warnings" }
+tags = ["warnings", "barcheck"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/chordmode"
+category = "syntax"
+path = "syntax/chordmode.ly"
+description = "\\chordmode, the other lexical mode for chords: qualities, additions, inversions and a slash bass."
+expectation = { kind = "compiles" }
+tags = ["chords", "mode"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/chords-note-mode"
+category = "syntax"
+path = "syntax/chords-note-mode.ly"
+description = "Chord construction with angle brackets in note mode, including string-number indications on chord members."
+expectation = { kind = "compiles" }
+tags = ["chords"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/comments"
+category = "syntax"
+path = "syntax/comments.ly"
+description = "Both comment forms, including a block comment spanning several lines and a line comment after music."
+expectation = { kind = "compiles" }
+tags = ["comments", "lossless"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/context-with-block"
+category = "syntax"
+path = "syntax/context-with-block.ly"
+description = "\\new Staff \\with { ... }, which sets a property on the context at the point it is created."
+expectation = { kind = "compiles" }
+tags = ["contexts"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/drummode"
+category = "syntax"
+path = "syntax/drummode.ly"
+description = "\\drummode, whose note names are drum names rather than pitches — a lexer mode with an entirely different vocabulary."
+expectation = { kind = "compiles" }
+tags = ["mode", "drums"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/durations"
+category = "syntax"
+path = "syntax/durations.ly"
+description = "Every plain duration from breve to demisemihemidemiquaver, plus dots and duration multipliers."
+expectation = { kind = "compiles" }
+tags = ["durations"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/dynamics"
+category = "syntax"
+path = "syntax/dynamics.ly"
+description = "Absolute dynamics, hairpins and their terminator, plus the composite marks."
+expectation = { kind = "compiles" }
+tags = ["dynamics", "spanners"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/figuremode"
+category = "syntax"
+path = "syntax/figuremode.ly"
+description = "\\figures, whose contents are figured-bass numerals with their own alteration syntax."
+expectation = { kind = "compiles" }
+tags = ["mode", "figures"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/grace-note-at-start"
+category = "syntax"
+path = "syntax/grace-note-at-start.ly"
+description = "A grace note before the very first main note, whose measurePosition's grace component reaches exactly zero at the main note — the exact construction the semantic model's Moment oracle probe uses."
+expectation = { kind = "compiles" }
+tags = ["grace", "rhythm", "moment"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/grace-notes"
+category = "syntax"
+path = "syntax/grace-notes.ly"
+description = "All four grace-note forms, whose musical time is outside the ordinary flow."
+expectation = { kind = "compiles" }
+tags = ["grace", "rhythm"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/language-mid-file"
+category = "syntax"
+path = "syntax/language-mid-file.ly"
+description = "A \\language directive partway through the file, with note words resolved correctly both before and after it against the active language's table."
+expectation = { kind = "compiles" }
+tags = ["language", "pitch", "semantics"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/nested-constructs"
+category = "syntax"
+path = "syntax/nested-constructs.ly"
+description = "A tuplet inside a repeat inside simultaneous music: three levels of nesting whose closing delimiters all fall together."
+expectation = { kind = "compiles" }
+tags = ["nesting"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/pitches"
+category = "syntax"
+path = "syntax/pitches.ly"
+description = "Accidentals in the default input language, octave marks in both directions, and the reminder and cautionary forms."
+expectation = { kind = "compiles" }
+tags = ["pitches", "accidentals"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/relative-mode"
+category = "syntax"
+path = "syntax/relative-mode.ly"
+description = "\\relative, where a pitch's octave depends on the pitch before it — the construct that makes a purely local reading of the source wrong."
+expectation = { kind = "compiles" }
+tags = ["pitches", "relative"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/repeats"
+category = "syntax"
+path = "syntax/repeats.ly"
+description = "\\repeat volta with \\alternative endings, and \\repeat unfold, which expands at parse time."
+expectation = { kind = "compiles" }
+tags = ["repeats", "structure"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/scheme-sandwich-bare-rejected"
+category = "syntax"
+path = "syntax/scheme-sandwich-bare-rejected.ly"
+description = "The `#{ … #}` LilyPond-in-Scheme sandwich at a bare assignment RHS, with no enclosing open Scheme read: Guile's own reader intercepts `#{` as its unrelated extended-symbol syntax before LilyPond's lexer can recognise the sandwich, so the file fails to compile."
+expectation = { kind = "fails-to-compile", reason = "Guile's reader intercepts bare `#{` as its own `#{ symbol }#` syntax; LilyPond never sees a sandwich" }
+tags = ["scheme", "errors", "mode-transition"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/settings-commands"
+category = "syntax"
+path = "syntax/settings-commands.ly"
+description = "\\key, \\time, \\clef and \\tempo: the commands that change interpretation rather than adding events."
+expectation = { kind = "compiles" }
+tags = ["settings"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/simultaneous-music"
+category = "syntax"
+path = "syntax/simultaneous-music.ly"
+description = "Two staves in a simultaneous expression, the smallest polyphonic structure."
+expectation = { kind = "compiles" }
+tags = ["polyphony"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/strings-with-escapes"
+category = "syntax"
+path = "syntax/strings-with-escapes.ly"
+description = "A quoted string containing an escaped quotation mark: the case a naive scan for the closing quote gets wrong."
+expectation = { kind = "compiles" }
+tags = ["strings", "escapes"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/stray-tokens-in-sequence"
+category = "syntax"
+path = "syntax/stray-tokens-in-sequence.ly"
+description = "Three illegal '@' characters spliced into an otherwise valid note sequence — the parser's model for token-level recovery. Real LilyPond emits one 'Ignoring non-music expression' warning per stray character and keeps compiling (verified, exit 0); lilyparse wraps each in its own ErrorNode and keeps parsing the surrounding sequence, so 'e4 f4' remain ordinary notes."
+expectation = { kind = "compiles-with-warnings" }
+tags = ["errors", "recovery"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/ties"
+category = "syntax"
+path = "syntax/ties.ly"
+description = "Ties within and across bar lines, including one spanning a whole bar."
+expectation = { kind = "compiles" }
+tags = ["ties"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/tuplets"
+category = "syntax"
+path = "syntax/tuplets.ly"
+description = "Both spellings of a triplet: the historical \\times and the current \\tuplet."
+expectation = { kind = "compiles" }
+tags = ["tuplets", "rhythm"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "syntax/variable-definition"
+category = "syntax"
+path = "syntax/variable-definition.ly"
+description = "A top-level assignment used twice, which is the smallest case of a symbol with a definition and two references."
+expectation = { kind = "compiles" }
+tags = ["variables", "index"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "unicode/accented-header"
+category = "unicode"
+path = "unicode/accented-header.ly"
+description = "Accented Latin characters in \\header fields, which reach the engraved output as text rather than as music."
+expectation = { kind = "compiles" }
+tags = ["unicode", "header"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "unicode/accented-lyrics"
+category = "unicode"
+path = "unicode/accented-lyrics.ly"
+description = "Non-ASCII syllables in lyric mode, which is not string mode: the characters are bare word constituents, so a lexer that only handles them inside quotes fails here."
+expectation = { kind = "compiles" }
+tags = ["unicode", "lyrics"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "unicode/astral-plane"
+category = "unicode"
+path = "unicode/astral-plane.ly"
+description = "U+1D11E MUSICAL SYMBOL G CLEF: four UTF-8 bytes, one code point, two UTF-16 code units. The fixture that catches a byte-offset or a UTF-16 assumption in a column calculation."
+expectation = { kind = "compiles" }
+tags = ["unicode", "astral", "positions"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "unicode/astral-plane-identifier"
+category = "unicode"
+path = "unicode/astral-plane-identifier.ly"
+description = "U+1D11E MUSICAL SYMBOL G CLEF as the first character of an identifier (not inside a string or markup): category `So`, not a Unicode letter, yet accepted — the finding that corrected docs/LILYPOND-GRAMMAR.md §4.1 away from an Alphabetic-property identifier rule."
+expectation = { kind = "compiles" }
+tags = ["unicode", "astral", "identifiers"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "unicode/mixed-scripts"
+category = "unicode"
+path = "unicode/mixed-scripts.ly"
+description = "Greek, Cyrillic, Hebrew (right to left) and CJK in one markup."
+expectation = { kind = "compiles" }
+tags = ["unicode", "markup", "bidi"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "unicode/sinfonía-española"
+category = "unicode"
+path = "unicode/sinfonía-española.ly"
+description = "A non-ASCII **file name**. Verified: LilyPond cannot open this file under LC_ALL=C, and can under C.UTF-8 — which is why nothing in LilyForge compiles a score under a non-UTF-8 locale."
+expectation = { kind = "compiles" }
+tags = ["unicode", "filename", "locale"]
+source = { origin = "original" }
+
+[[fixture]]
+id = "large/dense-orchestral-page"
+category = "large"
+path = "generated/dense-orchestral-page.ly"
+description = "Sixteen staves of continuous semiquavers on one page: the densest input the geometry engine of `groblens` will be asked to index. Produced by the committed generator."
+expectation = { kind = "compiles" }
+tags = ["large", "generated", "orchestral", "slow"]
+generated = true
+source = { origin = "original" }
+
+[[fixture]]
+id = "large/long-file"
+category = "large"
+path = "generated/long-file.ly"
+description = "More than five thousand lines in one compilation unit, one bar per line. Produced by the committed generator."
+expectation = { kind = "compiles" }
+tags = ["large", "generated", "slow"]
+generated = true
+source = { origin = "original" }
+
+[[fixture]]
+id = "large/multi-movement"
+category = "large"
+path = "generated/multi-movement.ly"
+description = "A four-movement string quartet: four bookparts of four staves each. Produced by the committed generator in `lilyfixtures::generate`, not committed."
+expectation = { kind = "compiles" }
+tags = ["large", "generated", "multi-movement", "slow"]
+generated = true
+source = { origin = "original" }

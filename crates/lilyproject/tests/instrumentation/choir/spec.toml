@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# One file holding everything: a divided choir with lyrics over an organ with a pedal staff, in
+# English note names and absolute pitch entry, 6/8 in D minor, with an explicit score order.
+
+spec-version = 1
+layout = "single-file"
+order = ["organ-intro", "choir", "organ"]
+
+[project]
+title = "Motet"
+composer = "Anon."
+
+[music]
+lilypond-version = "2.24.0"
+language = "english"
+pitch-entry = "absolute"
+key-tonic = "d"
+key-mode = "minor"
+time = "6/8"
+
+[targets.full-score]
+enabled = true
+midi = false
+
+[targets.study-score]
+enabled = false
+
+[targets.parts]
+enabled = false
+
+[[instruments]]
+id = "organ-intro"
+name = "Chime"
+short-name = ""
+staff = { type = "percussion", lines = 1 }
+
+[[instruments]]
+id = "soprano"
+name = "Soprano"
+short-name = "S."
+count = 2
+
+[instruments.staff]
+type = "vocal"
+clef = "treble"
+
+[[instruments]]
+id = "alto"
+name = "Alto"
+short-name = "A."
+staff = { type = "vocal", clef = "treble" }
+
+[[instruments]]
+id = "tenor"
+name = "Tenor"
+short-name = "T."
+staff = { type = "vocal", clef = "treble_8" }
+
+[[instruments]]
+id = "bass"
+name = "Bass"
+short-name = "B."
+staff = { type = "vocal", clef = "bass", lyrics = false }
+
+[[instruments]]
+id = "organ"
+name = "Organ"
+short-name = "Org."
+midi-instrument = "church organ"
+staff = { type = "grand", staves = ["treble", "bass", "bass"] }
+
+[[groups]]
+id = "choir"
+kind = "choir"
+name = "Choir"
+members = ["soprano", "alto", "tenor", "bass"]

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilyproject"
+description = "LilyPond projects and workspaces: manifest, include graph, entry points and incremental index"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+# The feature matrix follows `lilycore`'s pattern (`src/lib.rs`'s module map documents the
+# precedent): `serde` the *crate* is a mandatory dependency, because `session` always serialises
+# `SessionState` to JSON, so the `serde` *feature* below gates only the derives on the public
+# domain model (`Manifest` and friends), not the dependency itself. `lilycore`'s `watch` feature is
+# required unconditionally rather than re-exposed, because `ProjectIndex::apply` consumes
+# `lilycore::vfs::FileEvent` as part of its always-present API, not as an optional capability of
+# this crate.
+[features]
+default = []
+# `serde` derives on `Manifest` and the rest of the public data model.
+#
+# No `schema` feature yet: the sketched "`Manifest` is schemars-describable behind a `schema`
+# feature" (`docs/PROJECTS.md`'s "Data models" section) is not implemented in this pass —
+# `Manifest` carries a `lilytool::registry::VersionRequirement`, which does not itself implement
+# `schemars::JsonSchema`, and adding that support belongs to `lilytool`, not here. Recorded as a
+# known limitation rather than a silently absent feature.
+serde = ["lilycore/serde", "lilytool/serde", "camino/serde1"]
+# `schemars::JsonSchema` on the instrumentation specification (`instrumentation`), so the bridge
+# can carry it in its DTOs and `docs/instrumentation-spec.schema.json` is generated from the same
+# model rather than written beside it. Only that module derives it: see the note above for why
+# `Manifest` does not.
+schema = ["dep:schemars"]
+
+[dependencies]
+lilycore = { workspace = true, features = ["watch"] }
+lilytool = { workspace = true }
+lilyparse = { workspace = true }
+
+camino.workspace = true
+gix = { workspace = true, features = ["status", "sha1"] }
+ignore.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars = { workspace = true, optional = true }
+thiserror.workspace = true
+toml.workspace = true
+toml_edit.workspace = true
+tracing.workspace = true
+blake3.workspace = true
+
+[dev-dependencies]
+lilyfixtures = { workspace = true }
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

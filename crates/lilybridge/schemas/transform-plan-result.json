@@ -1,0 +1,455 @@
+{
+  "$defs": {
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "TransformChangeDto": {
+      "description": "The edits to one document.",
+      "properties": {
+        "base-revision": {
+          "description": "The fingerprint of the text the edits apply to; empty for a created file.",
+          "type": "string"
+        },
+        "created": {
+          "description": "Whether the change creates the file.",
+          "type": "boolean"
+        },
+        "edits": {
+          "description": "The edits, sorted, non-overlapping.",
+          "items": {
+            "$ref": "#/$defs/TransformEditDto"
+          },
+          "type": "array"
+        },
+        "new-text": {
+          "description": "The text after the edits.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "created",
+        "base-revision",
+        "edits",
+        "new-text"
+      ],
+      "type": "object"
+    },
+    "TransformDatabaseDto": {
+      "description": "The LilyPond release a transformation's semantics are read against.",
+      "properties": {
+        "entry": {
+          "description": "The entry document the release was read from, project-relative.",
+          "type": "string"
+        },
+        "exact": {
+          "description": "Whether the release used is the one wanted; `false` is an approximation to show.",
+          "type": "boolean"
+        },
+        "requested": {
+          "description": "The release wanted, when one was named.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/TransformDatabaseSourceDto",
+          "description": "Where the wanted release came from."
+        },
+        "version": {
+          "description": "The embedded release used.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "source",
+        "exact",
+        "entry"
+      ],
+      "type": "object"
+    },
+    "TransformDatabaseSourceDto": {
+      "description": "Where a transformation's LilyPond release came from.",
+      "oneOf": [
+        {
+          "const": "entry-directive",
+          "description": "The `\\version` of the compilation unit's entry document.",
+          "type": "string"
+        },
+        {
+          "const": "toolchain",
+          "description": "The entry has no `\\version`: the active LilyPond installation.",
+          "type": "string"
+        },
+        {
+          "const": "newest-embedded",
+          "description": "Neither: the newest release this build embeds.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransformEditDto": {
+      "description": "One edit, against the change's base text.",
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "The range replaced."
+        },
+        "text": {
+          "description": "Its replacement.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "range",
+        "text"
+      ],
+      "type": "object"
+    },
+    "TransformMismatchDto": {
+      "description": "One disagreement verification found.",
+      "properties": {
+        "event": {
+          "description": "The event's position in it.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expected": {
+          "description": "What was claimed.",
+          "type": "string"
+        },
+        "found": {
+          "description": "What the edited source means.",
+          "type": "string"
+        },
+        "root": {
+          "description": "The music it is in.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root",
+        "event",
+        "expected",
+        "found"
+      ],
+      "type": "object"
+    },
+    "TransformNoteDto": {
+      "description": "Something a plan relies on.",
+      "properties": {
+        "code": {
+          "description": "`transform.assumption.<reason>`, for localisation.",
+          "type": "string"
+        },
+        "message": {
+          "description": "English text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "TransformPlanDto": {
+      "description": "A planned transformation.",
+      "properties": {
+        "applicable": {
+          "description": "Whether it may be applied.",
+          "type": "boolean"
+        },
+        "assumptions": {
+          "description": "What it relies on.",
+          "items": {
+            "$ref": "#/$defs/TransformNoteDto"
+          },
+          "type": "array"
+        },
+        "changes": {
+          "description": "The edits.",
+          "items": {
+            "$ref": "#/$defs/TransformChangeDto"
+          },
+          "type": "array"
+        },
+        "diff": {
+          "description": "A unified diff with project-relative paths.",
+          "type": "string"
+        },
+        "operation": {
+          "description": "The operation id.",
+          "type": "string"
+        },
+        "summary": {
+          "description": "One line per fact.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "An English title.",
+          "type": "string"
+        },
+        "unit-revisions": {
+          "description": "Every document the plan was derived from — the changed ones and the ones only read — with\nthe revision of the exact text read (an unsaved buffer included), then every include the\nunit depends on the absence of, with an empty revision. Applying the plan is refused if any\nof them differs now; a changed document's `base-revision` alone does not prove the plan\nstill means what its preview showed.",
+          "items": {
+            "$ref": "#/$defs/TransformUnitRevisionDto"
+          },
+          "type": "array"
+        },
+        "verification": {
+          "$ref": "#/$defs/TransformVerificationDto",
+          "description": "What re-analysis found."
+        }
+      },
+      "required": [
+        "operation",
+        "title",
+        "summary",
+        "assumptions",
+        "changes",
+        "diff",
+        "verification",
+        "applicable",
+        "unit-revisions"
+      ],
+      "type": "object"
+    },
+    "TransformRefusalDto": {
+      "description": "A refusal.",
+      "properties": {
+        "code": {
+          "description": "`transform.refused.<reason>`, for localisation.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/TransformRefusalKindDto",
+          "description": "The category."
+        },
+        "message": {
+          "description": "English text.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The document of the construct responsible.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RangeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its range."
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "TransformRefusalKindDto": {
+      "description": "Why a transformation declined.",
+      "oneOf": [
+        {
+          "const": "unsupported-syntax",
+          "description": "The selection is not a supported region.",
+          "type": "string"
+        },
+        {
+          "const": "ambiguous-semantics",
+          "description": "Its meaning cannot be established.",
+          "type": "string"
+        },
+        {
+          "const": "invalid-parameter",
+          "description": "A parameter is invalid.",
+          "type": "string"
+        },
+        {
+          "const": "nothing-to-change",
+          "description": "Nothing would change.",
+          "type": "string"
+        },
+        {
+          "const": "not-project-owned",
+          "description": "A file to edit is outside the project.",
+          "type": "string"
+        },
+        {
+          "const": "stale-base",
+          "description": "A document changed since planning.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransformUnitRevisionDto": {
+      "description": "One document a plan was derived from.",
+      "properties": {
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "The revision of the text the plan read; empty when the plan depends on it not existing.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "TransformVerificationDto": {
+      "description": "The verification of a plan.",
+      "properties": {
+        "events": {
+          "description": "Events compared.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mismatches": {
+          "description": "The disagreements, for `failed`.",
+          "items": {
+            "$ref": "#/$defs/TransformMismatchDto"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "description": "Why it was inconclusive, or what it changes when not claimed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/TransformVerificationStateDto",
+          "description": "The outcome."
+        }
+      },
+      "required": [
+        "state",
+        "events",
+        "mismatches"
+      ],
+      "type": "object"
+    },
+    "TransformVerificationStateDto": {
+      "description": "What re-analysis said.",
+      "oneOf": [
+        {
+          "const": "verified",
+          "description": "Every compared fact matched the claim.",
+          "type": "string"
+        },
+        {
+          "const": "failed",
+          "description": "A fact did not; the plan is not applied.",
+          "type": "string"
+        },
+        {
+          "const": "inconclusive",
+          "description": "Nothing contradicted it, not everything could be compared.",
+          "type": "string"
+        },
+        {
+          "const": "not-claimed",
+          "description": "The transformation changes meaning deliberately.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/plan`'s result: exactly one of `plan` and `refusal`.",
+  "properties": {
+    "database": {
+      "$ref": "#/$defs/TransformDatabaseDto",
+      "description": "The LilyPond release either was reached with."
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransformPlanDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The plan."
+    },
+    "refusal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransformRefusalDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The refusal."
+    }
+  },
+  "required": [
+    "database"
+  ],
+  "title": "TransformPlanResultDto",
+  "type": "object"
+}

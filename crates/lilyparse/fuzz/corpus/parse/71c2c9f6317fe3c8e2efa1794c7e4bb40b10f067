@@ -1,0 +1,22 @@
+\version "banana"
+% A \version whose argumen% \version "2.24.0"
+#(+ 1\version "2.24.0"
+% \tweakand \override osame grob and property; \t
+{ c4 weakde NoteHead.color = #blue c8 \tweak}
+ color #red d4 e4 }
+e = #2 c4
+  \ovezride NoteHead.font-size = #5 d4
+  \revert NoteHead.font-size e4
+}
+t\version "2.24.0"
+ is not a vers Non-ASCII inside markup: accented Latin, Greek, and a base l: the second wins, the first is on
+% the stack beneath it, and \revert exposes that.
+{
+  \override NoteHead.font-size = #2 c4
+  \etter followed w Staff \with { \oveb{ a
+% combining acute accent — which is two code points that render as one glyph.
+{ c4^\markur { ion at all. Note that an *old* version —
+% \vithout complaint, which is why thLis fixture is the
+% malformed form rather than the obsolete{ c  one.
+{ c3 }}
+

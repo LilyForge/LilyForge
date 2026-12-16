@@ -1,0 +1,462 @@
+{
+  "$defs": {
+    "EvidenceRefDto": {
+      "description": "Mirrors [`EvidenceRef`] — where a provenance claim can be checked again. `Source` is resolved\nto a [`LocationDto`] eagerly (at projection time), the same way `crate::dto::diagnostic`\nresolves every [`lilycore::span::Span`] it carries — a frontend has no\n[`lilycore::vfs::Vfs`] of its own to resolve one later.",
+      "oneOf": [
+        {
+          "description": "[`EvidenceRef::Source`].",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "location": {
+              "$ref": "#/$defs/LocationDto",
+              "description": "Where."
+            }
+          },
+          "required": [
+            "kind",
+            "location"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Trace`].",
+          "properties": {
+            "kind": {
+              "const": "trace",
+              "type": "string"
+            },
+            "sequence": {
+              "description": "The trace record's sequence number.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "sequence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Manifest`].",
+          "properties": {
+            "field": {
+              "description": "Which manifest field.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "manifest",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Builtin`].",
+          "properties": {
+            "kind": {
+              "const": "builtin",
+              "type": "string"
+            },
+            "name": {
+              "description": "The grob type/property name in `BuiltinDb`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Geometry`].",
+          "properties": {
+            "field": {
+              "description": "Which geometric field.",
+              "type": "string"
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "Which grob."
+            },
+            "kind": {
+              "const": "geometry",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "field"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "LocationDto": {
+      "description": "A location in a file: its URI, plus the range within it.",
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "Where in the file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`VfsPath::to_uri`]) — never a bare path string, and never\nthe internal [`FileId`], which means nothing outside the `Vfs` that issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range"
+      ],
+      "type": "object"
+    },
+    "OverrideFormDto": {
+      "description": "Mirrors [`OverrideForm`].",
+      "oneOf": [
+        {
+          "const": "tweak",
+          "description": "[`OverrideForm::Tweak`].",
+          "type": "string"
+        },
+        {
+          "const": "once-override",
+          "description": "[`OverrideForm::OnceOverride`].",
+          "type": "string"
+        },
+        {
+          "const": "scoped-override",
+          "description": "[`OverrideForm::ScopedOverride`].",
+          "type": "string"
+        },
+        {
+          "const": "persistent-override",
+          "description": "[`OverrideForm::PersistentOverride`].",
+          "type": "string"
+        },
+        {
+          "const": "layout-context",
+          "description": "[`OverrideForm::LayoutContext`].",
+          "type": "string"
+        }
+      ]
+    },
+    "OverrideProposalDto": {
+      "description": "The Override Generator's own output (ADR-0004). `diff` is a plain string for **display only** —\n`applyProposal` (the frontend's insertion path) reads `edits` exclusively, never re-parses\n`diff`. This is the one field on this type a caller must never treat as a second source of\ntruth.",
+      "properties": {
+        "base-revision": {
+          "description": "Portable revision checked against the live editor buffer before applying this proposal.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diff": {
+          "description": "The unified diff of the proposed edit, for display only — see this type's own doc.",
+          "type": "string"
+        },
+        "edits": {
+          "description": "The exact edits to apply — the single source of truth for what a confirmed insertion\nwrites.",
+          "items": {
+            "$ref": "#/$defs/TextEditDto"
+          },
+          "type": "array"
+        },
+        "file": {
+          "description": "The file these edits apply to, as a `file://` URI.",
+          "type": "string"
+        },
+        "form": {
+          "$ref": "#/$defs/OverrideFormDto",
+          "description": "The selected override mechanism."
+        },
+        "protected-non-targets": {
+          "description": "Grobs this proposal explicitly does not intend to affect — verification's own protected\nset.",
+          "items": {
+            "$ref": "#/$defs/GrobIdDto"
+          },
+          "type": "array"
+        },
+        "rationale": {
+          "description": "Why this form was selected over the alternatives.",
+          "type": "string"
+        },
+        "source-revision": {
+          "description": "The source revision this proposal was generated against — echo this back unchanged as\n[`OverrideRequestDto::source_revision`] on a later `trace/propose`/`trace/verify` call for\nthe same edit (confirming a preview, or re-verifying), so `grobtrace`'s own staleness check\n(`OverrideError::StaleRevision`) can actually detect an edit to the source in between.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "verification": {
+          "$ref": "#/$defs/VerificationStateDto",
+          "description": "Verification status, rendered honestly."
+        }
+      },
+      "required": [
+        "form",
+        "rationale",
+        "diff",
+        "edits",
+        "file",
+        "protected-non-targets",
+        "verification",
+        "source-revision"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    },
+    "TextEditDto": {
+      "description": "One text replacement — mirrors [`lilycore::text::TextEdit`], resolved to a UTF-16\n[`crate::dto::diagnostic::RangeDto`] the same way every other span-carrying DTO in this crate\nis.",
+      "properties": {
+        "new-text": {
+          "description": "The replacement text. Empty for a pure deletion.",
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "The range being replaced."
+        },
+        "uri": {
+          "description": "The file this edit applies to, as a `file://` URI.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range",
+        "new-text"
+      ],
+      "type": "object"
+    },
+    "VerificationStateDto": {
+      "description": "Mirrors [`VerificationState`] — every case rendered, never collapsed.",
+      "oneOf": [
+        {
+          "description": "[`VerificationState::NotRun`].",
+          "properties": {
+            "kind": {
+              "const": "not-run",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`VerificationState::Passed`].",
+          "properties": {
+            "kind": {
+              "const": "passed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`VerificationState::Failed`].",
+          "properties": {
+            "evidence": {
+              "description": "Evidence for why it failed.",
+              "items": {
+                "$ref": "#/$defs/EvidenceRefDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "failed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`VerificationState::Inconclusive`].",
+          "properties": {
+            "kind": {
+              "const": "inconclusive",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`VerificationState::Unavailable`].",
+          "properties": {
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/propose`'s response.",
+  "properties": {
+    "proposal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OverrideProposalDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The proposal, when one could be generated — `None` for a refused request\n(`crate::envelope::BridgeError` carries the typed reason in that case instead; see\n`crate::handlers`'s own `trace/propose` handler doc)."
+    },
+    "scope-note": {
+      "description": "A statement about the **scope** this answer covers, when it is narrower or more ambiguous\nthan \"the whole compilation unit\".\n\n`None` is the ordinary case: the file belongs to exactly one entry point's include closure\nand the whole of that closure was analysed. A value here means one of two honest admissions\n— no project is open, or the file is included by more than one entry point and a property\nmay resolve differently under the others. Never a reason to withhold the answer; always a\nreason to show it beside the answer.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "ProposeResultDto",
+  "type": "object"
+}

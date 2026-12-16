@@ -1,0 +1,3 @@
+\version s \kn "2.24.0"
+\score { { c4 } }8 \cl
+e\tempo 3 

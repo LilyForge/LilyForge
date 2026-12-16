@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/symbol`'s parameters.",
+  "properties": {
+    "symbol": {
+      "description": "The command or index term, exactly as the manuals index it: `\\fixed`.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "symbol"
+  ],
+  "title": "DocsSymbolParamsDto",
+  "type": "object"
+}

@@ -1,0 +1,223 @@
+{
+  "$defs": {
+    "ConfigLayerDto": {
+      "description": "Mirrors [`ConfigLayer`].",
+      "oneOf": [
+        {
+          "const": "default",
+          "description": "The values compiled in.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "The user's own configuration.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "The workspace's, shared with collaborators.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "The project's, within a workspace.",
+          "type": "string"
+        },
+        {
+          "const": "runtime",
+          "description": "Supplied at run time.",
+          "type": "string"
+        }
+      ]
+    },
+    "CoreConfig": {
+      "additionalProperties": false,
+      "description": "The settings `lilycore` itself needs, and nothing else.\n\nFour settings, as required: the log level, the log file location, the watcher debounce\nand the position-encoding preference. Every later feature adds its own struct rather than growing\nthis one, because a settings type that everything shares is a settings type nothing owns.\n\n# Examples\n\n```\nuse lilycore::config::{ConfigSources, CoreConfig, resolve};\nuse lilycore::text::PositionEncoding;\n\n// No files anywhere: the defaults are a valid resolution.\nlet resolution = resolve::<CoreConfig>(&ConfigSources::new());\nassert!(resolution.log_level().is_default());\nassert_eq!(resolution.position_encoding().value, PositionEncoding::Utf16);\n```",
+      "properties": {
+        "log": {
+          "$ref": "#/$defs/LogConfig",
+          "default": {
+            "file": null,
+            "format": "compact",
+            "level": "info"
+          },
+          "description": "Logging."
+        },
+        "position_encoding": {
+          "$ref": "#/$defs/PositionEncoding",
+          "default": "utf-16",
+          "description": "Which encoding to prefer when negotiating positions with a client.\n\nA *preference*: the LSP client has the final say, and `lilyls` negotiates. UTF-16 by default\nbecause that is what the protocol mandates every client support, and therefore the only value\nthat always works."
+        },
+        "watcher": {
+          "$ref": "#/$defs/WatcherConfig",
+          "default": {
+            "debounce_ms": 200,
+            "queue_capacity": 64
+          },
+          "description": "Filesystem watching."
+        }
+      },
+      "type": "object"
+    },
+    "LogConfig": {
+      "additionalProperties": false,
+      "description": "Logging settings.",
+      "properties": {
+        "file": {
+          "default": null,
+          "description": "Where to write a rotating log file, or `None` to log only to the console.\n\nMust be absolute: a relative path would be resolved against the process's working directory,\nwhich for a language server started by an editor is not a place the user chose. Validation\nsays so rather than guessing.\n\n`camino`'s path types do not implement `JsonSchema`, so the schema describes this as the\nstring it is on the wire.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format": {
+          "$ref": "#/$defs/LogFormat",
+          "default": "compact",
+          "description": "How to render each line."
+        },
+        "level": {
+          "$ref": "#/$defs/LogLevel",
+          "default": "info",
+          "description": "How much to log."
+        }
+      },
+      "type": "object"
+    },
+    "LogFormat": {
+      "description": "How a log line is rendered.",
+      "oneOf": [
+        {
+          "const": "compact",
+          "description": "One line per event, for a human. The default.",
+          "type": "string"
+        },
+        {
+          "const": "pretty",
+          "description": "Multi-line, with fields on their own lines. For reading a hard failure.",
+          "type": "string"
+        },
+        {
+          "const": "json",
+          "description": "One JSON object per event, for a log collector.\n\nRequires the `json` feature; without it [`obs::init`](crate::obs::init) refuses this format\nwith [`CoreError::FeatureNotEnabled`] rather than silently rendering something else. The\nvariant exists either way, so that the settings schema does not change shape depending on how\nthe crate was compiled.",
+          "type": "string"
+        }
+      ]
+    },
+    "LogLevel": {
+      "description": "How much to log.\n\nIts own enum rather than `tracing`'s `LevelFilter`, because it is a *setting*: it is parsed from a\nconfiguration file, appears in the generated JSON Schema, and must keep its spelling across\nreleases regardless of what `tracing` does with its own types.",
+      "oneOf": [
+        {
+          "const": "off",
+          "description": "Log nothing.",
+          "type": "string"
+        },
+        {
+          "const": "error",
+          "description": "Failures needing the user's attention.",
+          "type": "string"
+        },
+        {
+          "const": "warn",
+          "description": "Recoverable anomalies.",
+          "type": "string"
+        },
+        {
+          "const": "info",
+          "description": "Lifecycle events. The default: enough to reconstruct what the user did, and not so much that\nthe file is unreadable.",
+          "type": "string"
+        },
+        {
+          "const": "debug",
+          "description": "Developer-facing flow.",
+          "type": "string"
+        },
+        {
+          "const": "trace",
+          "description": "High-volume detail.",
+          "type": "string"
+        }
+      ]
+    },
+    "PositionEncoding": {
+      "description": "How a column is counted.\n\nThe three encodings LilyForge has to speak, and the reason every conversion in this crate names\none. The variants' `serde` representations are the strings the LSP `positionEncoding` capability\nuses, so that `lilyls` can negotiate with a client without a translation table.\n\nThere is deliberately **no** `Default` implementation. A default would be chosen once, by\nwhoever wrote the type, and then silently applied in the one place where the client had asked for\nsomething else.\n\nIts `serde` representation is **not** behind the `serde` feature: it is a configuration setting\n(`position_encoding` in `config.toml`), and configuration is parsed from TOML by `serde`, so its\nimplementations are load-bearing rather than optional. See the feature matrix in the crate\ndocumentation.",
+      "oneOf": [
+        {
+          "const": "utf-8",
+          "description": "Columns count UTF-8 bytes. LilyForge's internal representation, and what LilyPond reports.",
+          "type": "string"
+        },
+        {
+          "const": "utf-16",
+          "description": "Columns count UTF-16 code units. The LSP default, and what Monaco uses. A character outside\nthe Basic Multilingual Plane counts as two.",
+          "type": "string"
+        },
+        {
+          "const": "utf-32",
+          "description": "Columns count Unicode scalar values. One per `char`.",
+          "type": "string"
+        }
+      ]
+    },
+    "SettingOriginDto": {
+      "description": "One setting's winning layer, by its dotted key.",
+      "properties": {
+        "key": {
+          "description": "The dotted key, e.g. `log.level`.",
+          "type": "string"
+        },
+        "layer": {
+          "$ref": "#/$defs/ConfigLayerDto",
+          "description": "Which layer supplied the winning value."
+        }
+      },
+      "required": [
+        "key",
+        "layer"
+      ],
+      "type": "object"
+    },
+    "WatcherConfig": {
+      "additionalProperties": false,
+      "description": "How a [`FileWatcher`] behaves.\n\nLives here rather than in the `watch` submodule, and derives `serde` unconditionally, because it\nis part of [`CoreConfig`](crate::config::CoreConfig): a build with the `watch` feature off still\nhas to parse a configuration file that mentions the watcher, and the alternative — a setting that\nexists or not depending on a feature — would make the generated JSON Schema depend on how the\ncrate was compiled.",
+      "properties": {
+        "debounce_ms": {
+          "default": 200,
+          "description": "How long to wait, in milliseconds, for a burst to finish before emitting a batch.\n\nA save is several events on every platform, and a `git checkout` is thousands. Too short and\nthe analysis runs on a half-written file; too long and the editor feels stale. The unit is in\nthe name because a bare `debounce = 200` in a configuration file is ambiguous.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "queue_capacity": {
+          "default": 64,
+          "description": "How many batches may be queued before the watcher starts dropping them and reporting\n`possibly_missed_events`.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The resolved configuration, plus which layer supplied each setting anybody set.",
+  "properties": {
+    "origins": {
+      "description": "Every setting anybody set, in key order. A key absent here was never overridden and is\n[`ConfigLayer::Default`], matching [`Resolution::origin`]'s own fallback.",
+      "items": {
+        "$ref": "#/$defs/SettingOriginDto"
+      },
+      "type": "array"
+    },
+    "value": {
+      "$ref": "#/$defs/CoreConfig",
+      "description": "The fully resolved value."
+    }
+  },
+  "required": [
+    "value",
+    "origins"
+  ],
+  "title": "SettingsDto",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+\version "2.24.0"
+% The negative half  fails with an "Unbxund var\version "1.24.0"
+{ c4( d e f) g8[ a] b16-. c'-> }
+mbol }#` extended-symbol @syntax before LilyPond'sn, and the whole thing fails with\version "1.24.0"
+{ c4( d e f) g8[ a] b16-. c'-> }
+mb¦ )`.
+”š“dy = #{ c3 d2 e4 f4 #}
+{ \melody }

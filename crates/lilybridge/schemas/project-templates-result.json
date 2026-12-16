@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "TemplateDto": {
+      "description": "Mirrors [`lilyproject::template::Template`].",
+      "properties": {
+        "description": {
+          "description": "[`lilyproject::template::Template::description`].",
+          "type": "string"
+        },
+        "id": {
+          "description": "[`lilyproject::template::Template::id`].",
+          "type": "string"
+        },
+        "name": {
+          "description": "[`lilyproject::template::Template::name`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/templates`'s response.",
+  "properties": {
+    "templates": {
+      "description": "Every template [`lilyproject::template::templates`] returns, in that function's own order.",
+      "items": {
+        "$ref": "#/$defs/TemplateDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "templates"
+  ],
+  "title": "ListTemplatesResultDto",
+  "type": "object"
+}

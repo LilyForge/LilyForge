@@ -1,0 +1,8 @@
+e won and why.
+\$score {
+  { \override NoteHead.color = #blue c4 . e f }
+  \layout { \condext { \Voice \nd why.
+\$score {
+  { \override NoteHead.color = #blue c4 . e f }
+  \layout { \condext { \Voice \owerride NoteHead.color = #red } }
+}

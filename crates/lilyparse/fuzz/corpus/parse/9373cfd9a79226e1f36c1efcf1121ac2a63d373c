@@ -1,0 +1,2 @@
+\version "2.24.0"
+{ c4 \tweak 2olor #red d4 e f }

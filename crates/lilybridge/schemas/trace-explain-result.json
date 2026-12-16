@@ -1,0 +1,708 @@
+{
+  "$defs": {
+    "AnalysisCompletenessDto": {
+      "description": "Mirrors [`AnalysisCompleteness`] — a *different* type from [`CompletenessDto`]'s own\n[`TraceCompleteness`] (see `grobtrace::analysis`'s own module doc for why the two are not the\nsame enum reused): this one states whether one *analysis result* is trustworthy, not whether one\ntrace stream was fully collected. Carried through to every panel that consumes an analysis\nresult — never summarised away at the DTO boundary.",
+      "oneOf": [
+        {
+          "description": "[`AnalysisCompleteness::Complete`].",
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Partial`] — never empty, matching the real type's own invariant.",
+          "properties": {
+            "gaps": {
+              "description": "Every named gap.",
+              "items": {
+                "$ref": "#/$defs/MissingEvidenceDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "gaps"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unsupported`].",
+          "properties": {
+            "capability": {
+              "description": "The capability this probe/toolchain generation cannot honestly provide.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "capability"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unavailable`].",
+          "properties": {
+            "detail": {
+              "description": "Why no analysis could be produced at all.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ClaimDto": {
+      "description": "Mirrors [`Claim`] — `rule_id` is a plain string (mirroring [`grobtrace::explain::RuleId`]'s own\n`&'static str` payload), a link into `docs/EXPLANATIONS.md`'s rule catalogue table for the\nexplanation display to resolve.",
+      "properties": {
+        "evidence": {
+          "description": "[`Claim::evidence`] — never empty, matching the real type's own construction guarantee.",
+          "items": {
+            "$ref": "#/$defs/EvidenceRefDto"
+          },
+          "type": "array"
+        },
+        "object": {
+          "$ref": "#/$defs/ClaimValueDto",
+          "description": "[`Claim::object`]."
+        },
+        "predicate": {
+          "description": "[`Claim::predicate`].",
+          "type": "string"
+        },
+        "rule-id": {
+          "description": "[`Claim::rule_id`], as text.",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectDto",
+          "description": "[`Claim::subject`]."
+        }
+      },
+      "required": [
+        "rule-id",
+        "subject",
+        "predicate",
+        "object",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "ClaimValueDto": {
+      "description": "Mirrors [`ClaimValue`].",
+      "oneOf": [
+        {
+          "description": "[`ClaimValue::Tag`].",
+          "properties": {
+            "kind": {
+              "const": "tag",
+              "type": "string"
+            },
+            "value": {
+              "description": "The tag.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`ClaimValue::Number`].",
+          "properties": {
+            "kind": {
+              "const": "number",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`ClaimValue::Grob`].",
+          "properties": {
+            "kind": {
+              "const": "grob",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The grob."
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`ClaimValue::Text`].",
+          "properties": {
+            "kind": {
+              "const": "text",
+              "type": "string"
+            },
+            "value": {
+              "description": "The text — informational only, never parsed for meaning; see the real type's own doc.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DocLinkDto": {
+      "description": "Mirrors [`DocLink`].",
+      "properties": {
+        "lilypond-line": {
+          "description": "[`DocLink::lilypond_line`].",
+          "type": "string"
+        },
+        "url": {
+          "description": "[`DocLink::url`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lilypond-line",
+        "url"
+      ],
+      "type": "object"
+    },
+    "EvidenceRefDto": {
+      "description": "Mirrors [`EvidenceRef`] — where a provenance claim can be checked again. `Source` is resolved\nto a [`LocationDto`] eagerly (at projection time), the same way `crate::dto::diagnostic`\nresolves every [`lilycore::span::Span`] it carries — a frontend has no\n[`lilycore::vfs::Vfs`] of its own to resolve one later.",
+      "oneOf": [
+        {
+          "description": "[`EvidenceRef::Source`].",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "location": {
+              "$ref": "#/$defs/LocationDto",
+              "description": "Where."
+            }
+          },
+          "required": [
+            "kind",
+            "location"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Trace`].",
+          "properties": {
+            "kind": {
+              "const": "trace",
+              "type": "string"
+            },
+            "sequence": {
+              "description": "The trace record's sequence number.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "sequence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Manifest`].",
+          "properties": {
+            "field": {
+              "description": "Which manifest field.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "manifest",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Builtin`].",
+          "properties": {
+            "kind": {
+              "const": "builtin",
+              "type": "string"
+            },
+            "name": {
+              "description": "The grob type/property name in `BuiltinDb`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Geometry`].",
+          "properties": {
+            "field": {
+              "description": "Which geometric field.",
+              "type": "string"
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "Which grob."
+            },
+            "kind": {
+              "const": "geometry",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "field"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ExplanationDto": {
+      "description": "Mirrors [`Explanation`].",
+      "properties": {
+        "claims": {
+          "description": "[`Explanation::claims`].",
+          "items": {
+            "$ref": "#/$defs/ClaimDto"
+          },
+          "type": "array"
+        },
+        "completeness": {
+          "$ref": "#/$defs/AnalysisCompletenessDto",
+          "description": "[`Explanation::completeness`]."
+        },
+        "documentation": {
+          "description": "[`Explanation::documentation`].",
+          "items": {
+            "$ref": "#/$defs/DocLinkDto"
+          },
+          "type": "array"
+        },
+        "narrative": {
+          "description": "[`Explanation::narrative`].",
+          "type": "string"
+        },
+        "remedies": {
+          "description": "[`Explanation::remedies`].",
+          "items": {
+            "$ref": "#/$defs/RemedyDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "claims",
+        "remedies",
+        "completeness",
+        "documentation",
+        "narrative"
+      ],
+      "type": "object"
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "LocationDto": {
+      "description": "A location in a file: its URI, plus the range within it.",
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "Where in the file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`VfsPath::to_uri`]) — never a bare path string, and never\nthe internal [`FileId`], which means nothing outside the `Vfs` that issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range"
+      ],
+      "type": "object"
+    },
+    "MissingEvidenceDto": {
+      "description": "One named evidence gap. Mirrors [`MissingEvidence`].",
+      "properties": {
+        "capability": {
+          "description": "[`MissingEvidence::capability`].",
+          "type": "string"
+        },
+        "reason": {
+          "description": "[`MissingEvidence::reason`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    },
+    "RemedyActionDto": {
+      "description": "Mirrors [`RemedyAction`] — never source code: the explanation engine never emits source code\ndirectly (the Override Generator, `crate::dto::trace::OverrideProposalDto`, is the one place\nthat happens, only on explicit request).",
+      "oneOf": [
+        {
+          "description": "[`RemedyAction::InspectExistingOverride`].",
+          "properties": {
+            "kind": {
+              "const": "inspect-existing-override",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`RemedyAction::AdjustProperty`].",
+          "properties": {
+            "kind": {
+              "const": "adjust-property",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`RemedyAction::ChangeBreakPermission`].",
+          "properties": {
+            "kind": {
+              "const": "change-break-permission",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`RemedyAction::RequestOverrideProposal`].",
+          "properties": {
+            "kind": {
+              "const": "request-override-proposal",
+              "type": "string"
+            },
+            "property": {
+              "description": "The property an Override Generator request should target.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "property"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "RemedyDto": {
+      "description": "Mirrors [`Remedy`].",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/RemedyActionDto",
+          "description": "[`Remedy::action`]."
+        },
+        "condition": {
+          "description": "[`Remedy::condition`].",
+          "type": "string"
+        },
+        "documentation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocLinkDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`Remedy::documentation`]."
+        },
+        "risk": {
+          "$ref": "#/$defs/RemedyRiskDto",
+          "description": "[`Remedy::risk`]."
+        }
+      },
+      "required": [
+        "condition",
+        "action",
+        "risk"
+      ],
+      "type": "object"
+    },
+    "RemedyRiskDto": {
+      "description": "Mirrors [`RemedyRisk`], ordered least to most broad/risky, exactly as the real type is.",
+      "oneOf": [
+        {
+          "const": "low",
+          "description": "[`RemedyRisk::Low`].",
+          "type": "string"
+        },
+        {
+          "const": "medium",
+          "description": "[`RemedyRisk::Medium`].",
+          "type": "string"
+        },
+        {
+          "const": "high",
+          "description": "[`RemedyRisk::High`].",
+          "type": "string"
+        }
+      ]
+    },
+    "SubjectDto": {
+      "description": "Mirrors [`Subject`].",
+      "oneOf": [
+        {
+          "description": "[`Subject::Grob`].",
+          "properties": {
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The grob."
+            },
+            "kind": {
+              "const": "grob",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Subject::Pair`].",
+          "properties": {
+            "kind": {
+              "const": "pair",
+              "type": "string"
+            },
+            "left": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The first grob."
+            },
+            "right": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The second grob."
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Subject::Build`].",
+          "properties": {
+            "kind": {
+              "const": "build",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/explain`'s response — `None` when `build` names no indexed build.",
+  "properties": {
+    "explanation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExplanationDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The explanation, when the build was found."
+    }
+  },
+  "title": "ExplainResultDto",
+  "type": "object"
+}

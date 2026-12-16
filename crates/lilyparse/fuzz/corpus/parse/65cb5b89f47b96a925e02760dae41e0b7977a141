@@ -1,0 +1,12 @@
+\version "2.24.0"
+% The same property.
+\score {
+ersion "2.24.0"
+% The same property.
+\score {
+  { \override NoteHead.color = #blue c4 d e f }
+  \layout { \context { \Voice \override NoteHead.colo  { \override NoteHead.color = #blue c4 d e f }
+  \layout { \context { \Voice \override NoteHead.color = #relor = #blue c4 d e f }
+  \layout { \context { \lue c4 d e f }
+  \layout { \context { \Voice \overridVoice \override NoteHead.colo  { \override NoteHead.color = #blue c4 d e fd } }
+}

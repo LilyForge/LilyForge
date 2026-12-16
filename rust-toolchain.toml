@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# Pinned so that every contributor and every CI job compiles with the same compiler. Raising this
+# is a deliberate act with a commit of its own, per `docs/CONVENTIONS.md` §1.1.
+#
+# `targets` is deliberately empty: cross-compilation is introduced in the release process, and listing
+# targets now would make every `rustup` sync download toolchains nothing uses.
+
+[toolchain]
+channel = "1.94.0"
+components = ["rustfmt", "clippy", "rust-src"]
+profile = "minimal"

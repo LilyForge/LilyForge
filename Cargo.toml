@@ -1,0 +1,382 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# LilyForge workspace root.
+#
+# This is a virtual manifest: it has no `[package]` and produces no artefact. It is the single
+# place where the shared package metadata, the third-party dependency versions, the lint policy
+# and the build profiles are declared. A reviewer should be able to read this file alone and know
+# the whole dependency and lint policy of the workspace.
+#
+# The layer policy — which crate may depend on which — lives in `layers.toml` and is enforced by
+# `cargo xtask check-layers`. See `docs/ARCHITECTURE.md` §2.1.
+
+[workspace]
+resolver = "2"
+
+# Explicit membership, never a glob: an accidentally added crate must show up in review as a
+# change to this list.
+#
+# `apps/lilyforge/src-tauri` is a member. Only the Rust half: a Tauri v2 application's
+# frontend bundling step needs Node, but the Rust crate itself is an ordinary workspace member and
+# `cargo build --workspace` resolves and builds it with no Node toolchain present — verified by a
+# dedicated CI job that strips Node from `PATH` before running it. `apps/lilyforge/package.json`
+# and `apps/lilyforge/src/` (the React frontend) stay outside the Cargo workspace, exactly as
+# `packages/lilybridge-client` already does. See `apps/lilyforge/README.md` and
+# `docs/ARCHITECTURE.md` §3.11, §12.2.
+members = [
+    # Foundations
+    "crates/lilycore",
+    "crates/lilytool",
+    "crates/lilyfixtures",
+    # Domain
+    "crates/lilyproject",
+    "crates/lilybuild",
+    "crates/lilyparse",
+    "crates/lilyplay",
+    # Services
+    "crates/lilyls",
+    "crates/groblens",
+    "crates/grobtrace",
+    # Boundary
+    "crates/lilybridge",
+    # Applications
+    "apps/lilyforge-cli",
+    "apps/lilyls-server",
+    "apps/lilyforge/src-tauri",
+    # Automation
+    "xtask",
+]
+
+[workspace.package]
+# The one product version. `cargo xtask release set-version` changes it and everything that
+# cannot inherit it; `cargo xtask release check` verifies them in CI.
+version = "0.0.0"
+edition = "2021"
+# MSRV. Equal to the pinned toolchain in `rust-toolchain.toml`; see `docs/DEPENDENCIES.md` for why
+# no margin is claimed and when the policy is revisited.
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/LilyForge/LilyForge"
+homepage = "https://github.com/LilyForge/LilyForge"
+authors = ["The LilyForge authors"]
+categories = ["development-tools", "multimedia"]
+keywords = ["lilypond", "music", "engraving", "notation"]
+
+# The single source of truth for every third-party version. Crates declare `dep.workspace = true`
+# and never name a version. Each entry is justified in `docs/DEPENDENCIES.md`, including which
+# prompt first consumes it.
+[workspace.dependencies]
+# The ecosystem's own crates. Declared here, with a version as well as a path, for the same reason
+# every third-party crate is: the version lives in one place. It is also what `deny.toml`'s
+# `allow-wildcard-paths = false` requires — a path dependency with no version is a wildcard, and an
+# unbounded requirement is exactly what that rule refuses. Every consumer writes `dep.workspace =
+# true` and adds only its features.
+lilycore = { path = "crates/lilycore", version = "0.0.0" }
+lilytool = { path = "crates/lilytool", version = "0.0.0" }
+lilyfixtures = { path = "crates/lilyfixtures", version = "0.0.0" }
+lilyproject = { path = "crates/lilyproject", version = "0.0.0" }
+lilybuild = { path = "crates/lilybuild", version = "0.0.0" }
+lilyparse = { path = "crates/lilyparse", version = "0.0.0" }
+lilyplay = { path = "crates/lilyplay", version = "0.0.0" }
+lilyls = { path = "crates/lilyls", version = "0.0.0" }
+lilybridge = { path = "crates/lilybridge", version = "0.0.0" }
+groblens = { path = "crates/groblens", version = "0.0.0" }
+grobtrace = { path = "crates/grobtrace", version = "0.0.0" }
+
+# Error handling — `thiserror` in libraries, `anyhow` in binaries only (CONVENTIONS.md §1.2).
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Async runtime for I/O-bound work only. No crate enables the `full` feature; each consumer opts
+# into the features it needs. See `docs/ARCHITECTURE.md` §8.
+tokio = { version = "1.53", default-features = false }
+# `Stream` and `ReceiverStream`, behind `lilybuild::watch`: the official
+# `tokio`-project crate for exactly this, rather than hand-rolling `poll_next` or pulling in the
+# much larger `futures` crate for one trait and one wrapper.
+tokio-stream = { version = "0.1", default-features = false }
+
+# Observability.
+tracing = "0.1"
+tracing-subscriber = "0.3"
+tracing-appender = "0.2"
+
+# Serialisation and configuration formats.
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "1.1"
+# The editable, span-preserving TOML document model behind `lilyproject::manifest`. Plain `toml`
+# deserialises into Rust types but discards comments, key order and per-value byte spans on the
+# way; `lilyforge.toml` needs all three — `lilyproject` requires positional diagnostics on
+# a malformed manifest and a `Manifest::write` that round-trips a hand-edited file without
+# destroying what a human put in it. See `docs/DEPENDENCIES.md` §3.10.
+toml_edit = "0.23"
+# JSON Schema generated from the Rust types. See `docs/DEPENDENCIES.md` §3.6.
+schemars = "1.2"
+
+# Text. `ropey` is the rope backing `lilycore::text`; the evaluation is in `docs/DEPENDENCIES.md`.
+ropey = "1.6"
+# The hasher behind `lilycore::id`'s interner and the sparse tables in its line index.
+rustc-hash = "2.1"
+# The content hash behind `lilybuild::cache::BuildCacheKey`. `rustc-hash` is
+# explicitly for the interner, not for this: a cache key needs a real, collision-resistant content
+# hash, and BLAKE3 is the one the wider ecosystem (Cargo's own registry cache, Bazel's remote cache,
+# Nix) already uses for exactly this purpose. See `docs/DEPENDENCIES.md` §3.14.
+blake3 = "1.5"
+# The SHA-256 of a release's lockfiles and artifacts, used only by `xtask`.
+sha2 = "0.10"
+
+# Filesystem.
+camino = "1.2"
+# `file://` URI percent-encoding. See `docs/DEPENDENCIES.md` §3.7.
+percent-encoding = "2.3"
+notify = "8.0"
+# OpenType tables — `name`, `post`, `GSUB` — for the installed fonts `lilycore::fonts` lists. Part of
+# Google Fonts' maintained `fontations`; chosen over `fontdb`, whose `ttf-parser` is unmaintained
+# (RUSTSEC-2026-0192). See `docs/DEPENDENCIES.md`.
+read-fonts = { version = "0.44", default-features = false, features = ["std"] }
+notify-debouncer-full = "0.7"
+directories = "6.0"
+# `.gitignore`-aware directory walking for `lilyproject::scan`. See
+# `docs/DEPENDENCIES.md` §3.11.
+ignore = "0.4"
+# Read-only git status for `lilyproject::vcs`, pure Rust with no `git`
+# binary required. See `docs/DEPENDENCIES.md` §3.12.
+gix = { version = "0.87", default-features = false }
+
+# Command-line surfaces.
+clap = { version = "4.6", features = ["derive"] }
+
+# Process-tree termination for `lilybuild`'s process manager: a process
+# group and `SIGTERM`/`SIGKILL` on Unix, a kill-on-close job object on Windows. Encapsulates both
+# platform calls behind one safe API, which is what `docs/CONVENTIONS.md`'s ADR-for-`unsafe`
+# requirement is written to make unnecessary — see `docs/DEPENDENCIES.md` §3.13.
+command-group = { version = "5.0", features = ["with-tokio"] }
+
+# Workspace introspection, used by `xtask check-layers`.
+cargo_metadata = "0.23"
+
+# Test and benchmark support.
+insta = "1.48"
+proptest = "1.11"
+criterion = "0.8"
+tempfile = "3.27"
+# Counting allocations in `lilyplay`'s real-time tests (`crates/lilyplay/tests/realtime.rs`): the
+# claim that nothing on the render path allocates is measured, not asserted by reading the code. A
+# dev-dependency linked into that one test binary only. See `docs/DEPENDENCIES.md` §3.31.
+allocation-counter = "0.8.1"
+
+# Exact-rational musical time (`lilyparse::music::Moment`/`Duration`, the semantic model). `serde`
+# is needed because a resolved `Pitch`'s alteration (a `Rational`) is embedded in `BuiltinDb`. See
+# `docs/DEPENDENCIES.md` for the justification against a hand-rolled rational type.
+num-rational = { version = "0.4", features = ["serde"] }
+# The embedded `BuiltinDb`'s wire format: `xtask gen-builtins` serialises
+# with it, `lilyparse` deserialises the `include_bytes!`-embedded result. `default-features = false`
+# because the default `heapless-cas` feature pulls in `heapless` purely for no_std fixed-size
+# buffers this workspace never uses, duplicating the `heapless` version already in the graph via
+# `gix` — `use-std` alone (`serde/std` plus `alloc`) is everything `to_allocvec`/`from_bytes` need.
+# See `docs/DEPENDENCIES.md` for the justification against `bincode`.
+postcard = { version = "1.1", default-features = false, features = ["use-std"] }
+# Edit-distance suggestions for `lilyparse::diagnostics`: "did you mean
+# `NoteHead`?" against `BuiltinDb`'s known names and against the cross-file `Index`'s own
+# definitions. Levenshtein distance, `strsim`'s `levenshtein`, was chosen over Damerau-Levenshtein
+# or Jaro-Winkler: a misspelled grob/property/context/command name is overwhelmingly a single
+# insertion/deletion/substitution typo (`docs/PROJECTS.md`'s own `manifest::closest_match` already
+# hand-rolls exactly this metric for the same reason), and `lilyproject`'s hand-rolled copy is not
+# reused here because `lilyparse` must not depend on `lilyproject` (`docs/ARCHITECTURE.md` §3.6) —
+# a shared crate is the right fix for the duplication, not a new inter-crate dependency edge. See
+# `docs/DEPENDENCIES.md`.
+strsim = "0.11"
+
+# The Language Server Protocol's wire types: `lilyls` is transport-agnostic and
+# needs the LSP 3.17 request/response/notification structures without importing an opinion about
+# how they travel. See `docs/DEPENDENCIES.md` §3.19.
+lsp-types = "0.97"
+
+# The synchronous, thread-and-channel LSP transport: confined to
+# `apps/lilyls-server` alone, never `lilyls` itself — see `docs/DEPENDENCIES.md` §3.20 for the
+# synchronous-over-async justification (rust-analyzer's own `lsp-server`, matching
+# `docs/ARCHITECTURE.md` §8's rule that CPU-bound work never runs on an async executor).
+lsp-server = "0.10"
+# `lsp-server`'s own channel type, used directly by `apps/lilyls-server`'s bounded worker pool
+# rather than introducing a second channel implementation alongside it.
+crossbeam-channel = "0.5"
+
+# `lilybridge`'s WebSocket transport, one of ADR-0008 §10's named extension
+# points ("alternative frontends, over stdio or WebSocket"). `tokio-tungstenite` wraps
+# `tungstenite` in `lilybridge`'s own `tokio` runtime rather than requiring a second, blocking I/O
+# model alongside the async one every other transport already uses. See `docs/DEPENDENCIES.md`.
+tokio-tungstenite = "0.28"
+# `.split()`/`.next()`/`.send()` on a `tokio-tungstenite` `WebSocketStream`: the crate implements
+# `Stream`/`Sink` but does not itself re-export the traits needed to drive them, and `futures-util`
+# is where `tokio-tungstenite`'s own examples and the wider ecosystem get them from. Already present
+# many times over transitively (`tokio`, `gix`, `tauri`); `default-features = false` with only
+# `std` keeps this crate from pulling in the parts of `futures` `lilybridge` does not use (async-
+# await macros, `futures-executor`).
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink"] }
+
+# `lilybridge`'s optional Tauri IPC transport, behind the `tauri-ipc` feature
+# and never in the default feature set — see `lilybridge`'s analysis for why
+# the **Rust** crate compiles without Node even though a full Tauri application does not. Kept at
+# `default-features = false`: `lilybridge` needs only the IPC/event types, never the windowing or
+# bundler machinery a full application pulls in. See `docs/DEPENDENCIES.md`.
+tauri = { version = "2", default-features = false }
+# `apps/lilyforge/src-tauri`'s build script: generates the code Tauri's own macros
+# need from `tauri.conf.json` (window/bundle metadata, the capabilities ACL). Version-matched to
+# the `tauri` crate above; `config-json` because this workspace's `tauri.conf.json` is plain JSON,
+# never the optional TOML or JSON5 dialects.
+tauri-build = { version = "2", default-features = false }
+# The native "Open Folder"/"Open File" picker the editor requires
+# ("Open/save: through Tauri's native file dialogs") — a first-party Tauri plugin, not a bespoke
+# file-chooser: it returns a path string the user picked through the OS's own dialog and touches
+# no project/domain state itself, matching the same "well-established library, not hand-built"
+# preference the shell states for the design-system/docking choices. See
+# `docs/DEPENDENCIES.md`.
+tauri-plugin-dialog = "2"
+# Only for `webview_version`, which `tauri` does not re-export; the version `tauri` itself uses.
+wry = { version = "0.55", default-features = false }
+# The signed, opt-in updater. Its signatures are checked against the public key in
+# `tauri.conf.json`; the private key never enters this repository.
+# Without the default `zip` feature: it only reads the legacy v1 update archives, which this
+# project never produces, and it is what brought `zip` (RUSTSEC-2026-0367/0368/0369/0429) in.
+tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls"] }
+# Dedicated WebdriverIO embedded server. Optional and reachable only from the desktop crate's
+# `e2e` feature; default and production bundles do not register it. Crash recovery selected it because
+# Tauri's current official route drives WKWebView, WebView2 and WebKitGTK through one provider.
+tauri-plugin-wdio-webdriver = { version = "1.3.0", default-features = false }
+
+# AppKit termination barrier in the desktop shell only (ADR-0014). Already used by Tauri;
+# these direct dependencies expose its typed Objective-C boundary without another runtime.
+objc2 = "0.6.4"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication"] }
+
+# Read-only SVG parsing for `groblens::svg`: borrows from the source string
+# rather than building an owning DOM, which is what "index a 100-page score's worth of SVG" needs
+# to stay fast, and this work never writes SVG, only reads what LilyPond already produced. See
+# `docs/DEPENDENCIES.md` for the justification against `quick-xml` and `xml-rs`.
+roxmltree = "0.20"
+
+# `build/fetch-artifact`'s protocol-generic fallback response shape: an
+# artifact's bytes, base64-encoded so they fit inside the JSON envelope every `lilybridge`
+# transport (Tauri IPC, stdio, WebSocket) already speaks. `default-features = false` with only
+# `std`: `lilybridge` needs the `STANDARD` engine's `encode`/`decode`, nothing else — no `alloc`-
+# only build (this is not a `no_std` consumer) and none of the crate's optional serde support,
+# which nothing here needs since `ArtifactBytesDto` carries a plain `String`, not a `Vec<u8>` with
+# a custom (de)serialisation. The real Tauri desktop hot path never encodes at all — see
+# `apps/lilyforge/README.md`'s "Preview architecture" section for the custom-protocol mechanism
+# that serves raw bytes instead, and `docs/DEPENDENCIES.md` §3.26 for the fuller comparison.
+base64 = { version = "0.22", default-features = false, features = ["std"] }
+
+# The R-tree spatial index for `groblens::query`: `hit_test` and
+# `OverlayScene::culled` share one per-page index over every grob's absolute bounding box. A
+# well-established, pure-Rust, actively maintained R-tree with no `unsafe` in its own public API
+# surface beyond what a spatial index inherently needs — see `docs/DEPENDENCIES.md` for the
+# justification against hand-rolling one or using a grid-based alternative.
+rstar = "0.12"
+
+# Regex search across a workspace's own source files (`lilyls::search`, the debugger): the
+# one general-purpose regex engine in this workspace, added here rather than hand-rolling a
+# pattern matcher because "regex search" is the feature the design names — there is no smaller,
+# more specific crate to reach for the way `strsim` or `rstar` are for their own narrow jobs. See
+# `docs/DEPENDENCIES.md`.
+regex = "1.11"
+
+# MIDI proofreading playback (`lilyplay`, the authoring tools, ADR-0012). All three sit behind
+# `lilyplay`'s non-default features, so nothing that only parses, builds or serves the language
+# links an audio stack. See `docs/DEPENDENCIES.md` §3.31.
+#
+# The platform audio output: CoreAudio, WASAPI, ALSA. Held at 0.17: 0.18 requires `windows` 0.62,
+# which would duplicate Tauri's 0.61 and which `deny.toml`'s `multiple-versions = "deny"` refuses.
+cpal = { version = "0.17.3", default-features = false }
+# Platform MIDI output ports: CoreMIDI, WinMM, the ALSA sequencer. An additional backend, never the
+# default one (ADR-0012 §5).
+midir = { version = "0.11.0", default-features = false }
+# SoundFont 2 synthesis from a file the user supplies. Pure Rust with no dependencies of its own;
+# measured allocation-free in steady-state rendering (docs/MIDI-PLAYBACK.md §8).
+rustysynth = { version = "1.3.6", default-features = false }
+
+# Rendering LilyForge's own manual inside the IDE (`lilytool::docs::manual`, the authoring tools'
+# *Open LilyForge Manual*): the CommonMark parser `mdbook` itself uses to build the same pages, so
+# the book renders the way its authors already see it. Without the `getopts` command-line feature.
+# Behind `lilytool`'s optional `manual` feature. See `docs/DEPENDENCIES.md` §3.30.
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+
+# ---------------------------------------------------------------------------------------------
+# Lint policy
+#
+# Declared once here and inherited by every unit with `lints.workspace = true`, so that ten crates
+# cannot drift apart. This is the mechanical form of `docs/CONVENTIONS.md` §§1.1, 1.4, 4 and 5.
+#
+# Group lints carry `priority = -1` so that the individual lints below them win.
+# ---------------------------------------------------------------------------------------------
+
+[workspace.lints.rust]
+rust_2018_idioms = { level = "deny", priority = -1 }
+unsafe_code = "deny"
+missing_docs = "deny"
+missing_debug_implementations = "deny"
+unreachable_pub = "deny"
+unused_qualifications = "deny"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+# CONVENTIONS.md §1.4 — no panicking constructs outside tests.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+# CONVENTIONS.md §8 — prohibited outright.
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+# CONVENTIONS.md §4 — `tracing` is the only logging facility. `apps/lilyforge-cli` and `xtask`
+# carry documented per-crate carve-outs.
+print_stdout = "deny"
+print_stderr = "deny"
+# CONVENTIONS.md §5 — documentation of failure modes is part of the public contract.
+undocumented_unsafe_blocks = "deny"
+missing_panics_doc = "deny"
+missing_errors_doc = "deny"
+# `multiple_crate_versions` is a property of the resolved graph, not of any one crate's source,
+# and `deny.toml`'s `bans` section is where duplication is actually adjudicated. Leaving it
+# on would make every crate in the workspace warn about a decision none of them can take.
+multiple_crate_versions = "allow"
+
+# ---------------------------------------------------------------------------------------------
+# Profiles
+# ---------------------------------------------------------------------------------------------
+
+[profile.dev]
+# The default, made explicit because `[profile.dev.package."*"]` below modifies this profile and a
+# reader should not have to know the default to understand the pair.
+debug = true
+
+[profile.dev.package."*"]
+# Optimise third-party dependencies even in debug builds. A workspace of this size spends most of
+# a debug build inside its dependencies, and they are rarely what is being debugged.
+opt-level = 2
+
+[profile.release]
+# Symbols without full debug info. The performance budget profiles release builds; without this it would
+# have to define a third profile and rebuild the world to use it.
+debug = 1
+
+[profile.dist]
+# What a distributed package is built with: `cargo xtask release` and the release workflows pass
+# `--profile dist`. Whole-crate optimisation for a smaller, faster binary, and debug information
+# kept beside it rather than inside it, so symbols can be archived privately for crash analysis
+# without shipping them.
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+debug = "line-tables-only"
+split-debuginfo = "packed"
+# The packed debug information already holds what the binary's own debug map points at, so the
+# map — which names every intermediate object file by its absolute local path — is stripped.
+strip = "debuginfo"
+
+[profile.bench]
+inherits = "release"
+# Same reason: a profile is only useful if the symbols survive into it.
+debug = 1

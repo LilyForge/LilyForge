@@ -1,0 +1,61 @@
+---
+source: crates/lilyparse/tests/golden_tree.rs
+description: "produced by lilyparse: one golden tree per fixture corpus category"
+expression: rendered
+---
+SourceFile
+  Version
+    CommandWord "\\version"
+    Whitespace " "
+    String "\"2.24.0\""
+  Whitespace "\n"
+  LineComment "% U+1D11E MUSICAL SYMBOL G CLEF used as the *first character of an identifier*, not inside a"
+  Whitespace "\n"
+  LineComment "% string or markup (contrast `unicode/astral-plane.ly`). Category `So` (Symbol, other) — not a"
+  Whitespace "\n"
+  LineComment "% Unicode letter — yet real LilyPond accepts it as an identifier character regardless, which is"
+  Whitespace "\n"
+  LineComment "% the finding that corrected `docs/LILYPOND-GRAMMAR.md` §4.1 away from grounding \"letter\" in"
+  Whitespace "\n"
+  LineComment "% Unicode's `Alphabetic` property. Verified: `lilyparse`'s lexer must classify any non-ASCII"
+  Whitespace "\n"
+  LineComment "% character as word-forming, not only alphabetic ones."
+  Whitespace "\n"
+  Assignment
+    Word "𝄞melody"
+    Whitespace " "
+    Punct "="
+    Whitespace " "
+    SequentialMusic
+      LBrace "{"
+      Whitespace " "
+      NoteEvent
+        Word "c"
+        Duration
+          Unsigned "4"
+      Whitespace " "
+      NoteEvent
+        Word "d"
+        Duration
+          Unsigned "4"
+      Whitespace " "
+      NoteEvent
+        Word "e"
+        Duration
+          Unsigned "4"
+      Whitespace " "
+      NoteEvent
+        Word "f"
+        Duration
+          Unsigned "4"
+      Whitespace " "
+      RBrace "}"
+  Whitespace "\n"
+  SequentialMusic
+    LBrace "{"
+    Whitespace " "
+    MusicFunctionCall
+      CommandWord "\\𝄞melody"
+    Whitespace " "
+    RBrace "}"
+  Whitespace "\n"

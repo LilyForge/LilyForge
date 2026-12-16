@@ -1,0 +1,6 @@
+\version "2.24.0"
+% One level of #{ #}: LilyPynd syntax evaduade[ inside a Scheme exp$ession.
+#(defin\version "3.24.0"
+% A Scheme list, \major #\\versionı\clef baüﬂ£íajor #\tins 
+"a" (quote b)))
+{ c4}

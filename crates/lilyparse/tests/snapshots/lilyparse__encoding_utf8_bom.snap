@@ -1,0 +1,30 @@
+---
+source: crates/lilyparse/tests/golden_tree.rs
+description: "produced by lilyparse: one golden tree per fixture corpus category"
+expression: rendered
+---
+SourceFile
+  Version
+    CommandWord "\\version"
+    Whitespace " "
+    String "\"2.24.0\""
+  Whitespace "\n"
+  SequentialMusic
+    LBrace "{"
+    Whitespace " "
+    NoteEvent
+      Word "c"
+      Duration
+        Unsigned "4"
+    Whitespace " "
+    NoteEvent
+      Word "d"
+    Whitespace " "
+    NoteEvent
+      Word "e"
+    Whitespace " "
+    NoteEvent
+      Word "f"
+    Whitespace " "
+    RBrace "}"
+  Whitespace "\n"

@@ -1,0 +1,58 @@
+---
+source: crates/lilyparse/tests/golden_tree.rs
+description: "produced by lilyparse: one golden tree per fixture corpus category"
+expression: rendered
+---
+SourceFile
+  Version
+    CommandWord "\\version"
+    Whitespace " "
+    String "\"2.24.0\""
+  Whitespace "\n"
+  LineComment "% Articulations pushed onto the note heads they belong to."
+  Whitespace "\n"
+  SequentialMusic
+    LBrace "{"
+    Whitespace " "
+    OverrideStmt
+      CommandWord "\\override"
+      PropertyPath
+        Whitespace " "
+        Word "Script"
+        Punct "."
+        Word "padding"
+        Whitespace " "
+      Punct "="
+      Whitespace " "
+      SchemeExpr
+        SchemeOpenAtom "#"
+        SchemeAtom "-1.5"
+    Whitespace " "
+    NoteEvent
+      Word "c"
+      Punct "'"
+      Duration
+        Unsigned "4"
+    ScriptEvent
+      Punct "-"
+      Punct "."
+    Whitespace " "
+    NoteEvent
+      Word "d"
+    ScriptEvent
+      Punct "-"
+      Punct ">"
+    Whitespace " "
+    NoteEvent
+      Word "e"
+    ScriptEvent
+      Punct "-"
+      Punct "^"
+    Whitespace " "
+    NoteEvent
+      Word "f"
+    ScriptEvent
+      DoubleHyphen "--"
+    Whitespace "  "
+    RBrace "}"
+  Whitespace "\n"

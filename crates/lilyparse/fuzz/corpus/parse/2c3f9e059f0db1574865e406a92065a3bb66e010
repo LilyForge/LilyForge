@@ -1,0 +1,2 @@
+\version sion "2.24.0"
+{ \ke \clef bad \major #\time 6/8 \cle\teclef bad \major #\time 6/8 \cle\tempo 4 = 120 c4time 6/8 \cle\tempo 4 = 120 c4 mpo 4 clef bad \major #\time 6/8 \cle\tempo 4 = 120 c4time 6/8 \cle\tempo 4 = 120 c4 d e }

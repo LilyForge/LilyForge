@@ -1,0 +1,5 @@
+\version "2.24.0"
+{ \grace 8cd d4 \acciaccatura8 a4 \afterGracersion "2.24.0"
+{ \grace c8 d4 \acciaccnd a backslash.
+#(define lilyforgeAwkward "{ % # } \\ #{ #}")ura g9 a4 \afterGracersion "2.24.0"
+{ \grace c8 d4 \acciaccatura e8 f4 \a\vppoggiatuersira o

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `target/build-many`.",
+  "properties": {
+    "ids": {
+      "default": [],
+      "description": "The targets to build, by id. Empty means **every** available target — what a\n*Build All Targets* command sends.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "toolchain": {
+      "description": "Build this once with this LilyPond, whatever any persistent scope says.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trust": {
+      "default": false,
+      "description": "Confirm building this project even though it is not marked trusted, exactly as\n[`crate::dto::build::BuildRunParamsDto::trust`] does. Asked once for the whole set, not\nonce per target: the trust decision is about the project.",
+      "type": "boolean"
+    }
+  },
+  "title": "BuildTargetsParamsDto",
+  "type": "object"
+}

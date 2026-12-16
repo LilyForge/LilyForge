@@ -1,0 +1,27 @@
+{
+  "schema-version": 1,
+  "id": "nord",
+  "name": "Nord",
+  "author": "Arctic Ice Studio",
+  "themes": [
+    {
+      "id": "dark",
+      "name": "Nord Dark",
+      "base": "dark",
+      "colors": {
+        "surface-content": "#2e3440",
+        "element-hover": "#eceff40f",
+        "accent": "#88c0d0",
+        "syntax-keyword": "#b48ead"
+      }
+    },
+    {
+      "id": "light",
+      "name": "Nord Light",
+      "base": "light",
+      "colors": {
+        "accent": "#5e81ac"
+      }
+    }
+  ]
+}

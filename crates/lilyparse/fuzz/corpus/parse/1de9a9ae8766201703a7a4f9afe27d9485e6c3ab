@@ -1,0 +1,9 @@
+\,versi#n "2.24.0"
+\score { { C4
+\score d4^\mlarku }
+\score d4^\markursaon #"2.24.0"
+ { C4 ,d e f }
+\score d7^\mark  up{\ionversion "2.24.0"
+\score { {C4 d e f }
+\score d4^\mlarku }
+\score4^d \markur c } }

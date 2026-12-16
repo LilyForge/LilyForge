@@ -1,0 +1,217 @@
+{
+  "$defs": {
+    "IncludeNodeDto": {
+      "description": "One node of the include tree: a file, and how the `\\include` that reached it was written.\n\nThe tree is the *walk* of the include graph from one entry point, so the same file appears once\nper include site that reaches it — which is what a navigation surface needs, since each of those\nsites is a real place in a real file the user can jump to. Re-expansion is what is suppressed\n(`Repeated`/`Cycle`), never the row itself.",
+      "properties": {
+        "confident": {
+          "description": "Whether the spelling was found beside a construct the scanner could not fully follow.",
+          "type": "boolean"
+        },
+        "from": {
+          "description": "The file the `\\include` is written in, relative to the project root. `None` at the root.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "includes": {
+          "description": "The includes written in this file, in source order. Always empty unless `status` is\n`resolved`.",
+          "items": {
+            "$ref": "#/$defs/IncludeNodeDto"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The included file, relative to the project root when it is under it. For an `unresolved`\nnode this is the spelling itself: there is no file to name.",
+          "type": "string"
+        },
+        "searched": {
+          "description": "Every directory searched, in LilyPond's own order. Non-empty only for `unresolved`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "site": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RangeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the string literal is, in `from` — a real source span, so the row is a jump target\nand not only a label. `None` at the root."
+        },
+        "spelling": {
+          "description": "The `\\include \"…\"` spelling that reached this node, exactly as written. `None` at the root,\nwhich no `\\include` reached.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/IncludeNodeStatusDto",
+          "description": "What this node is."
+        }
+      },
+      "required": [
+        "path",
+        "confident",
+        "status",
+        "searched",
+        "includes"
+      ],
+      "type": "object"
+    },
+    "IncludeNodeStatusDto": {
+      "description": "What one [`IncludeNodeDto`] is.",
+      "oneOf": [
+        {
+          "const": "resolved",
+          "description": "A file inside the project, expanded here.",
+          "type": "string"
+        },
+        {
+          "const": "system",
+          "description": "Resolved into the LilyPond data tree rather than the project. Never expanded: the data\ntree is not the user's to navigate, and walking it would bury the project's own structure.",
+          "type": "string"
+        },
+        {
+          "const": "unresolved",
+          "description": "The spelling resolved to nothing. `searched` says where LilyPond looked.",
+          "type": "string"
+        },
+        {
+          "const": "cycle",
+          "description": "This file is already an ancestor of itself here: the edge that closes a cycle. Not expanded\n— expanding it is what \"cycle\" means — and it is here so that a cycle is *visible* rather\nthan merely survived.",
+          "type": "string"
+        },
+        {
+          "const": "repeated",
+          "description": "Already expanded elsewhere in this tree. A diamond, not a cycle: two files including one\nthird is ordinary and correct. Not expanded again, so the tree stays the size of the graph\nrather than of its path count.",
+          "type": "string"
+        }
+      ]
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "UnresolvedIncludeDto": {
+      "description": "One `\\include` that did not resolve. Mirrors [`UnresolvedInclude`].",
+      "properties": {
+        "from": {
+          "description": "The including file, relative to the project root when it is under it.",
+          "type": "string"
+        },
+        "searched": {
+          "description": "Every directory that was searched, in LilyPond's own order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "spelling": {
+          "description": "The spelling that did not resolve.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "spelling",
+        "searched"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "An entry point's include structure: the transitive closure of [`CompilationUnit`], plus the\nnavigable tree the include navigator needs on top of it.\n\n[`CompilationUnit`]: lilyproject::include::CompilationUnit",
+  "properties": {
+    "cycles": {
+      "description": "Every detected cycle, as the files it runs through in walk order — the whole-project\nanswer, which the tree's own `cycle` nodes show one closing edge of each.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "entry": {
+      "description": "The entry point this unit was built from.",
+      "type": "string"
+    },
+    "files": {
+      "description": "Every file in the unit, entry first, in deterministic order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "system-includes": {
+      "description": "Every `\\include` resolved into the LilyPond data tree.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "tree": {
+      "$ref": "#/$defs/IncludeNodeDto",
+      "description": "The walk of the graph from `entry`, one node per include site."
+    },
+    "unresolved": {
+      "description": "Every `\\include` that did not resolve.",
+      "items": {
+        "$ref": "#/$defs/UnresolvedIncludeDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "entry",
+    "files",
+    "system-includes",
+    "unresolved",
+    "tree",
+    "cycles"
+  ],
+  "title": "IncludeGraphDto",
+  "type": "object"
+}

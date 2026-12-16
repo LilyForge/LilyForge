@@ -1,0 +1,17 @@
+# Build output for this standalone `cargo-fuzz` workspace — not the root `/target/` this
+# repository's own `.gitignore` already ignores, since `[workspace]` in this crate's own
+# `Cargo.toml` makes it a separate workspace with its own build directory.
+/target/
+
+# Crash/timeout/OOM artefacts `cargo fuzz run` writes here on a failure. Per this crate's own
+# README, a real crash found here is fixed and its minimised input is committed under
+# `corpus/parse/` deliberately, rather than this directory accumulating un-triaged repro files.
+/artifacts/
+
+# This standalone workspace's own lock file is not pinned the way the root workspace's is
+# (docs/DEPENDENCIES.md's "Cargo.lock is committed" policy is about the main dependency graph);
+# `cargo-fuzz`'s own generated `.gitignore` omits it for the same reason.
+Cargo.lock
+
+# `corpus/parse/` is deliberately NOT ignored here — see this crate's README for why it is
+# committed test data rather than the usual `.gitignore`d scratch directory.

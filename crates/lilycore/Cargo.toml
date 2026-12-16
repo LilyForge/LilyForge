@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilycore"
+description = "Shared foundations for the LilyForge ecosystem: diagnostics, spans, text, VFS, configuration and tracing setup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+# The feature matrix is documented in `src/lib.rs` and in `README.md`. The principle: the default
+# surface pulls in neither an async runtime nor a filesystem watcher, because `lilyparse` is
+# synchronous and uses neither.
+[features]
+default = []
+# `serde` derives on the public data types. The `serde` *crate* is a mandatory dependency — the
+# `config` module parses TOML — so this feature gates only the derives, not the dependency. Cargo
+# permits a feature and a non-optional dependency to share a name.
+serde = []
+# The awaiting half of `CancellationToken` and the `tokio` driver that turns watcher events into an
+# async receiver.
+async = ["dep:tokio"]
+# The `notify`-based `FileWatcher`.
+watch = ["dep:notify", "dep:notify-debouncer-full"]
+# JSON Schema generation for the configuration types. Implies `serde`: a schema describes a
+# serialisable type.
+schema = ["serde", "dep:schemars", "dep:serde_json"]
+# The machine-readable `tracing` layer (`LogFormat::Json`). Required by `lilycore`;
+# without it `obs::init` refuses that format with a typed error rather than silently downgrading.
+json = ["dep:serde_json", "tracing-subscriber/json"]
+# `fonts::installed_families`: the fonts installed on this computer, read with `read-fonts`.
+fonts = ["dep:read-fonts"]
+
+[dependencies]
+# `serde1` because the configuration types carry paths and are parsed from TOML.
+camino = { workspace = true, features = ["serde1"] }
+directories.workspace = true
+percent-encoding.workspace = true
+ropey.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+# `env-filter` is not one of `tracing-subscriber`'s default features and `obs` requires it: the design
+# asks for per-module level filtering configurable at runtime.
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+
+read-fonts = { workspace = true, optional = true }
+notify = { workspace = true, optional = true }
+notify-debouncer-full = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+# `sync` for `Notify`, `rt` for the `spawn_blocking` that drives the watcher. Never `full`
+# (`docs/DEPENDENCIES.md` §3.5).
+tokio = { workspace = true, optional = true, features = ["rt", "sync"] }
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+# The tests round-trip the `serde` derives through a concrete format, which is JSON because that is
+# the format `lilybridge` and the LSP actually use.
+serde_json.workspace = true
+# The async half is exercised by tests, which therefore need a runtime to exercise it in.
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+
+[[bench]]
+name = "core"
+harness = false
+
+[lints]
+workspace = true

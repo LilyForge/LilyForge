@@ -1,0 +1,7 @@
+\version "2.24.0"
+% One level of #{ #}: LilyPynd syntax evaluate[ inside a Scheme exp$ession.
+#(defin\version "2.24.0"
+% A Scheme list, a vector and a nested quasiquote as e lilyforgePhra\version "2.24.0"
+{ \key d \major #\time 6/8 \clef baüﬂ£íajPa}ir (cons 
+"a" (quote b)))
+{ c4 }

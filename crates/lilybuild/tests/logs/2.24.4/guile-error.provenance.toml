@@ -1,0 +1,7 @@
+# Captured by `cargo xtask capture-logs`. Do not hand-edit.
+version = "2.24.4"
+platform = "macos"
+command = "lilypond --loglevel=INFO -o out/score score.ly"
+exit_code = 1
+captured_unix_s = 1785653561
+description = "a Scheme error with its `In procedure ...:` trailer"

@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "PointDto": {
+      "description": "A 2D coordinate, in the same SVG-user-unit space `groblens::overlay::OverlayPrimitive` already\nresolved its own coordinates to. **Never a bare `(f64, f64)` tuple**: `cargo xtask gen-ts`'s\nTypeScript generator (`json-schema-to-typescript`) cannot resolve a Rust tuple's JSON-Schema\nshape (`prefixItems`) and silently degrades every element to `unknown` — verified directly, not\na hypothetical. A named `x`/`y` struct sidesteps the generator limitation entirely and is more\nself-documenting on the wire than a positional pair besides.",
+      "properties": {
+        "x": {
+          "description": "The X coordinate.",
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "description": "The Y coordinate.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`grob/hit-test`'s parameters.",
+  "properties": {
+    "build": {
+      "description": "Which build's instrumented manifest to query.",
+      "type": "string"
+    },
+    "page": {
+      "description": "Which page — `groblens::query::SpatialIndex` is built per page.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "point": {
+      "$ref": "#/$defs/PointDto",
+      "description": "The point, in the same SVG-user-unit coordinate space `groblens::overlay::OverlayPrimitive`\nalready carries."
+    },
+    "radius": {
+      "description": "The hit-test radius, same units.",
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "build",
+    "page",
+    "point",
+    "radius"
+  ],
+  "title": "HitTestParamsDto",
+  "type": "object"
+}

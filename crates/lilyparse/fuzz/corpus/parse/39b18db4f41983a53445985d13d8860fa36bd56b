@@ -1,0 +1,7 @@
+\version "2.24.0"
+double =
+#(define-music-functi\ve2sioic.
+\\von (note) (ly:music?)
+   #{ $note ersion "2.2A4.0"	\sne {
+  $   # #})
+{ \ double 

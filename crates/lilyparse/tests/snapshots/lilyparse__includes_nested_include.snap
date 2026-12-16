@@ -1,0 +1,26 @@
+---
+source: crates/lilyparse/tests/golden_tree.rs
+description: "produced by lilyparse: one golden tree per fixture corpus category"
+expression: rendered
+---
+SourceFile
+  Version
+    CommandWord "\\version"
+    Whitespace " "
+    String "\"2.24.0\""
+  Whitespace "\n"
+  LineComment "% Two levels: this includes a file that itself includes another."
+  Whitespace "\n"
+  IncludeStmt
+    CommandWord "\\include"
+    Whitespace " "
+    String "\"parts/extra.ily\""
+  Whitespace "\n"
+  SequentialMusic
+    LBrace "{"
+    Whitespace " "
+    MusicFunctionCall
+      CommandWord "\\extraNotes"
+    Whitespace " "
+    RBrace "}"
+  Whitespace "\n"

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`build/run`'s immediate response: the build was accepted into the queue. Its outcome arrives\nlater, over `build/queue-changed` and `build/{id}/progress`/`build/{id}/log` — this method never\nblocks until the build finishes, so ten IDE panels starting a build at once all get an\nimmediate, identical `id` back if they name the same target.",
+  "properties": {
+    "id": {
+      "description": "The queue entry id this request was assigned (or joined, if a matching request was already\nqueued for the same target).",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "BuildRunAcceptedDto",
+  "type": "object"
+}

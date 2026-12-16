@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilybuild"
+description = "Compilation of LilyPond sources: process management, diagnostic parsing, artifact cache and scheduling"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+[features]
+default = []
+# `BuildOutcome` and its parts behind `serde`, for the CLI's `--json` and `lilybridge`'s DTOs.
+# `serde` and `serde_json` themselves are unconditional dependencies as of `lilybuild` — the
+# artifact cache persists `BuildOutcome`-derived data to disk on every build regardless of
+# this feature, following the precedent `lilytool`'s crate documentation already states for its own
+# capability cache: "the `serde` crate is therefore a mandatory dependency and the `serde` feature
+# gates only the derives that need `lilycore`'s own". This feature now gates only
+# `lilycore`'s and `lilytool`'s own derives, which `crate::outcome::BuildOutcome`'s public
+# `Serialize` impl needs for the CLI's `--json`.
+serde = ["lilycore/serde", "lilytool/serde"]
+
+[dependencies]
+# `async` for `CancellationToken::cancelled()`, which the process manager races against the
+# child's own completion (contract AC-3). `watch` for `FileWatcher`.
+lilycore = { workspace = true, features = ["async", "watch"] }
+lilytool.workspace = true
+lilyproject.workspace = true
+
+thiserror.workspace = true
+tracing.workspace = true
+camino.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+# The cache's on-disk metadata format and the scheduler's nothing else needs this crate for.
+serde_json.workspace = true
+# The content hash behind `BuildCacheKey`. See the workspace manifest for the evaluation.
+blake3.workspace = true
+# Percent-decoding a `textedit:` URI's file path.
+percent-encoding.workspace = true
+# `watch`'s `impl Stream`. See the workspace manifest for the evaluation.
+tokio-stream.workspace = true
+
+# The process manager: asynchronous spawn, concurrent stream reading.
+tokio = { workspace = true, features = ["process", "time", "io-util", "sync", "rt"] }
+# Process-tree termination on both platforms; see the workspace manifest for the justification.
+command-group = { workspace = true, features = ["with-tokio"] }
+
+[dev-dependencies]
+lilyfixtures.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+insta.workspace = true
+proptest.workspace = true
+# `async_tokio`: `crates/lilybuild/benches/pipeline.rs` benchmarks the scheduler's own `async`
+# admission path, which needs criterion's Tokio integration to await inside `iter`.
+criterion = { workspace = true, features = ["async_tokio"] }
+tempfile.workspace = true
+
+[[bench]]
+name = "parse"
+harness = false
+
+[[bench]]
+name = "pipeline"
+harness = false
+
+[lints]
+workspace = true

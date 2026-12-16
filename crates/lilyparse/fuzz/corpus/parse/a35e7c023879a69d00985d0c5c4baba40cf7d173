@@ -1,0 +1,2 @@
+\version "2.24.0"
+\new Staff\with { instrument¶am { 4 d ce f4 d

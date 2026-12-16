@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "ManifestDto": {
+      "description": "The whole manifest, structured.",
+      "properties": {
+        "composer": {
+          "description": "`project.composer`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "default-profile": {
+          "description": "`build.default-profile`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "`project.description`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entries": {
+          "default": [],
+          "description": "Every `[[entry]]`, in manifest order.",
+          "items": {
+            "$ref": "#/$defs/ManifestEntryDto"
+          },
+          "type": "array"
+        },
+        "exclude": {
+          "default": [],
+          "description": "`files.exclude`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "include-hidden": {
+          "default": false,
+          "description": "`files.include-hidden`.",
+          "type": "boolean"
+        },
+        "include-paths": {
+          "default": [],
+          "description": "`include.paths`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "lilypond-version": {
+          "description": "`lilypond.version`, as its own spelling (`newest`, `2.26.0`, `>=2.24`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "`project.name`.",
+          "type": "string"
+        },
+        "output-dir": {
+          "description": "`build.output-dir`.",
+          "type": "string"
+        },
+        "profiles": {
+          "default": [],
+          "description": "Every `[build.profiles.<name>]`, in name order.",
+          "items": {
+            "$ref": "#/$defs/ProfileSpecDto"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "default": [],
+          "description": "`project.tags`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "`project.title`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "output-dir"
+      ],
+      "type": "object"
+    },
+    "ManifestEntryDto": {
+      "description": "One `[[entry]]` table. Mirrors [`ManifestEntry`].",
+      "properties": {
+        "default": {
+          "default": false,
+          "description": "Whether this is the project's default entry point.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Its display name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "Where the entry file is, relative to the project root.",
+          "type": "string"
+        },
+        "role": {
+          "description": "What kind of output it produces. A **manifest version 2** key: writing one raises the file's\ndeclared version, and leaving it absent does not.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "ProfileSpecDto": {
+      "description": "One `[build.profiles.<name>]` table. Mirrors [`ProfileSpec`].",
+      "properties": {
+        "backend": {
+          "description": "The backend, when the manifest names one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formats": {
+          "default": [],
+          "description": "Output formats requested, e.g. `[\"svg\"]`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The profile's name — the table key, carried inside the value so that a client can render a\nlist without turning a map into pairs.",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": true,
+          "default": {},
+          "description": "`-d` options, as the TOML scalars the manifest wrote. Untyped JSON, because the set of\noptions is whatever the installed LilyPond accepts and `lilyproject` deliberately does not\nvalidate them — `lilybuild::BuildProfile::from_spec` does, against a real toolchain.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `manifest/write`.",
+  "properties": {
+    "base-text": {
+      "description": "The text the client's structured view was built from, for conflict detection. When it does\nnot match what is on disk now, the write is refused and the caller re-reads — the same\nexternal-change model an editor buffer already uses. Absent skips the check, which is what\na headless caller writing a fresh manifest does.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manifest": {
+      "$ref": "#/$defs/ManifestDto",
+      "description": "The structured form to write."
+    }
+  },
+  "required": [
+    "manifest"
+  ],
+  "title": "ManifestWriteParamsDto",
+  "type": "object"
+}

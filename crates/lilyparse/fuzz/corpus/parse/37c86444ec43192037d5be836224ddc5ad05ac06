@@ -1,0 +1,6 @@
+\version c'4 d }
+  \new = #2 } { c'4 d }
+  \new Staff { \ovtaffSymbol.line-count = #2 } { c'4 d }
+  \new = #2 } {erride Score.BarNumber.color = #red \overritaffSymbol.line-count = #2 } { c'4 d }
+  \new = #2 } {erride Score.BarNumber.color = #red \override Voice.Stem.thickness = #4 c4 d }
+>>

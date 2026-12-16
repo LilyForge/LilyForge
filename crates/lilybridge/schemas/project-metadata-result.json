@@ -1,0 +1,397 @@
+{
+  "$defs": {
+    "BookMetadataDto": {
+      "description": "One `\\book { … }`'s own metadata, its bookparts, and any scores directly inside it (not\nwrapped in a `\\bookpart`) — [`lilyparse::ast::Book`] exposes both `scores()` and\n`book_parts()` as independent accessors, so both are projected independently here too.",
+      "properties": {
+        "book-parts": {
+          "description": "Every `\\bookpart` directly inside this book, in source order.",
+          "items": {
+            "$ref": "#/$defs/BookPartMetadataDto"
+          },
+          "type": "array"
+        },
+        "header": {
+          "description": "This book's own `\\header` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "layout": {
+          "description": "This book's own `\\layout` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "paper": {
+          "description": "This book's own `\\paper` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "scores": {
+          "description": "Every `\\score` directly inside this book (outside any `\\bookpart`), in source order.",
+          "items": {
+            "$ref": "#/$defs/ScoreMetadataDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "header",
+        "paper",
+        "layout",
+        "book-parts",
+        "scores"
+      ],
+      "type": "object"
+    },
+    "BookPartMetadataDto": {
+      "description": "One `\\bookpart { … }`'s own metadata and the scores directly inside it.",
+      "properties": {
+        "header": {
+          "description": "This bookpart's own `\\header` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "layout": {
+          "description": "This bookpart's own `\\layout` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "paper": {
+          "description": "This bookpart's own `\\paper` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "scores": {
+          "description": "Every `\\score` directly inside this bookpart, in source order.",
+          "items": {
+            "$ref": "#/$defs/ScoreMetadataDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "header",
+        "paper",
+        "layout",
+        "scores"
+      ],
+      "type": "object"
+    },
+    "ContextNestingDto": {
+      "description": "Mirrors [`Nesting`] — every variant, none collapsed, per this module's own doc on the context\ntree being a static approximation.",
+      "oneOf": [
+        {
+          "description": "[`Nesting::NoParentToCheck`].",
+          "properties": {
+            "kind": {
+              "const": "no-parent-to-check",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Nesting::Accepted`].",
+          "properties": {
+            "kind": {
+              "const": "accepted",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Nesting::Unexpected`].",
+          "properties": {
+            "kind": {
+              "const": "unexpected",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Nesting::UnknownContextType`].",
+          "properties": {
+            "context_type": {
+              "description": "The unrecognised context type name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unknown-context-type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "context_type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`Nesting::ParentTypeUnknown`].",
+          "properties": {
+            "context_type": {
+              "description": "The parent's own unrecognised context type name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "parent-type-unknown",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "context_type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ContextNodeDto": {
+      "description": "One node in the statically inferred context tree. Mirrors\n[`lilyparse::semantic::context_tree::ContextNode`].",
+      "properties": {
+        "context-type": {
+          "description": "The context type, e.g. `\"Staff\"`, when known.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/LocationDto",
+          "description": "Where in the source this context was introduced."
+        },
+        "name": {
+          "description": "The context's own name (`\\context Staff = \"name\"`), when given.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nesting": {
+          "$ref": "#/$defs/ContextNestingDto",
+          "description": "Whether this nesting was statically confirmed valid, and if not, why not."
+        },
+        "parent": {
+          "description": "Index into [`ContextTreeDto::nodes`] of this node's parent, `None` at the root.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "location",
+        "nesting"
+      ],
+      "type": "object"
+    },
+    "ContextTreeDto": {
+      "description": "The statically inferred context tree for one file — see this module's own doc for why \"static\napproximation\" is load-bearing, not decorative, language.",
+      "properties": {
+        "nodes": {
+          "description": "Every node, flat and parent-indexed, in source order — mirrors\n[`ContextTree::nodes`] exactly.",
+          "items": {
+            "$ref": "#/$defs/ContextNodeDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "type": "object"
+    },
+    "HeaderFieldDto": {
+      "description": "One `identifier = value` field, raw and unparsed. Mirrors [`Assignment`] — `value` is the\nright-hand side's exact source text, never interpreted (a string is not unquoted, a number is\nnot parsed, a compound value's structure is not resolved), so the panel can never show a value\nthis crate does not actually understand as if it understood it.",
+      "properties": {
+        "name": {
+          "description": "[`Assignment::name`].",
+          "type": "string"
+        },
+        "value": {
+          "description": "[`Assignment::value`]'s exact source text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "type": "object"
+    },
+    "LocationDto": {
+      "description": "A location in a file: its URI, plus the range within it.",
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "Where in the file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`VfsPath::to_uri`]) — never a bare path string, and never\nthe internal [`FileId`], which means nothing outside the `Vfs` that issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "ProjectMetadataDto": {
+      "description": "The full read-only projection, over one source file.",
+      "properties": {
+        "books": {
+          "description": "Every `\\book`, in source order.",
+          "items": {
+            "$ref": "#/$defs/BookMetadataDto"
+          },
+          "type": "array"
+        },
+        "context-tree": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContextTreeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The statically inferred context hierarchy, when the file's own `\\version` names a\nsupported LilyPond line this crate has a committed `BuiltinDb` for; `None` otherwise —\nnever a guessed or empty-but-claimed-complete tree."
+        },
+        "file-assignments": {
+          "description": "Every top-level (file-scope) `identifier = value` assignment — includes a file-level\n`\\header`'s own fields (`SourceFile` has no dedicated `header()` accessor; a bare\nfile-level `\\header` block's fields surface here alongside any other top-level assignment,\nexactly as `lilyparse::ast::SourceFile::assignments()` reports them).",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "top-level-scores": {
+          "description": "Every `\\score` at the top level (outside any `\\book`), in source order.",
+          "items": {
+            "$ref": "#/$defs/ScoreMetadataDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "file-assignments",
+        "books",
+        "top-level-scores"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "ScoreMetadataDto": {
+      "description": "One `\\score { … }`'s own metadata — never its music.",
+      "properties": {
+        "header": {
+          "description": "This score's own `\\header` fields, when it has one.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "layout": {
+          "description": "This score's own `\\layout` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        },
+        "paper": {
+          "description": "This score's own `\\paper` fields.",
+          "items": {
+            "$ref": "#/$defs/HeaderFieldDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "header",
+        "paper",
+        "layout"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/metadata`'s response — `None` when `source` cannot be read or parsed.",
+  "properties": {
+    "metadata": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProjectMetadataDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The projection, when the file was found and parsed."
+    }
+  },
+  "title": "ProjectMetadataResultDto",
+  "type": "object"
+}

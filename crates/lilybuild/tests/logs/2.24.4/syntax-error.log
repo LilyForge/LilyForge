@@ -1,0 +1,9 @@
+# --- stdout ---
+# --- stderr ---
+Changing working directory to: `/var/folders/zz/T/.tmpP9Atqk/syntax-error/out'
+Processing `/var/folders/zz/T/.tmpP9Atqk/syntax-error/score.ly'
+Parsing...
+/var/folders/zz/T/.tmpP9Atqk/syntax-error/score.ly:2:11: error: syntax error, unexpected end of input
+{ c4 d e f
+          
+fatal error: failed files: "/var/folders/zz/T/.tmpP9Atqk/syntax-error/score.ly"

@@ -1,0 +1,4 @@
+\version ":.24.0"
+{ \grace c8 f^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^terGrace b2 { c8 d4 \acciaccatura e8 f4 \appoggiatura g8 a4 \af^^^^^^^^^^^^^^^^^very duration, dotted^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^terGrace b2 { c8 d4 \acciaccatura e8 f4 \appoggiatura g8 a4 \af^^^^^^^^^^^^^^^^^very duration, dotted and multiplied.
+{ c1 c2 c4 c8 c16 c32 c64 c128 c4. c4.. c4*2 c^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ and multiplied.
+{ c1 c2 c4 c8 c16 c32 c64 c128 c4. c4.. c4*2 c^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^terGrace b2 { c8 } }

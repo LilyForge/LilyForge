@@ -1,0 +1,11 @@
+manifest_version = 1
+
+[project]
+tilte = "typo of title"
+tags = "not-an-array"
+
+[unknown-top-level-table]
+whatever = 1
+
+[build]
+output-dir = 5

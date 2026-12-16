@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# `cargo-fuzz`'s own standard layout: a separate, unpublished crate with its
+# own `[workspace]` table so it never joins the root workspace `Cargo.toml`'s `members` list, never
+# needs an entry in `layers.toml`, and never affects the main workspace's dependency resolution or
+# lock file — the same exclusion `xtask` already has, confirmed for this crate the same way:
+# `cargo metadata` run from the repository root does not mention it at all, and
+# `cargo xtask check-layers` passes with no awareness this directory exists.
+#
+# `arbitrary`, for `libfuzzer-sys`'s `&str`-typed `fuzz_target!` and `lilyparse`'s own workspace
+# dependency-discipline exemption for fuzz-only crates: neither
+# counts against `lilyparse`'s documented "depends on `lilycore` only".
+
+[package]
+name = "lilyparse-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.lilycore]
+path = "../../lilycore"
+
+[dependencies.lilyparse]
+path = ".."
+
+# The root workspace's `[workspace.lints]` policy, replicated by hand rather than inherited: this
+# crate's own `[workspace]` table (above) is what keeps it out of the root workspace in the first
+# place, and a standalone workspace cannot set `lints.workspace = true` against a table it is not
+# a member of. Replicated verbatim except `missing_docs`, relaxed to `allow`: `cargo-fuzz`'s own
+# generated binary shape (`fuzz_targets/parse.rs`, one `fuzz_target!` invocation, `#![no_main]`)
+# has no public API for rustdoc to document, and every other crate's `missing_docs = "deny"`
+# exists to keep a *library's* public surface documented — a distinction this file states
+# precisely, rather than exempting
+# the whole lint table silently.
+[lints.rust]
+rust_2018_idioms = { level = "deny", priority = -1 }
+unsafe_code = "deny"
+missing_docs = "allow"
+missing_debug_implementations = "deny"
+unreachable_pub = "deny"
+unused_qualifications = "deny"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+
+[[bin]]
+name = "parse"
+path = "fuzz_targets/parse.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

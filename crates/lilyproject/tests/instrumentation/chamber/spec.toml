@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# A trio in E-flat major, 3/4, in Italian note names with `\fixed` entry: two transposing
+# instruments of different kinds, a concert-pitch full score on landscape paper, a study score,
+# one shared music file and a generated house style.
+
+spec-version = 1
+layout = "shared-music"
+
+[project]
+title = "Trio \"La Quaglia\""
+subtitle = "for clarinet, horn and piano"
+composer = "A. Composer"
+
+[music]
+lilypond-version = "2.24.0"
+language = "italiano"
+pitch-entry = "fixed"
+key-tonic = "ees"
+time = "3/4"
+
+[house-style]
+kind = "generate"
+
+[targets.full-score]
+enabled = true
+pitch = "concert"
+midi = true
+paper = { size = "a4", orientation = "landscape" }
+
+[targets.study-score]
+enabled = true
+pitch = "transposed"
+staff-size = 16
+
+[targets.parts]
+enabled = true
+compress-rests = false
+
+[[instruments]]
+id = "clarinet"
+kind = "clarinet-a"
+name = "Clarinet in A"
+short-name = "Cl."
+transposition = "a"
+doubles = ["Clarinet in B♭"]
+midi-instrument = "clarinet"
+
+[[instruments]]
+id = "horn"
+kind = "horn-f"
+name = "Horn in F"
+short-name = "Hn."
+transposition = "f"
+midi-instrument = "french horn"
+
+[[instruments]]
+id = "piano"
+name = "Piano"
+short-name = "Pno."
+midi-instrument = "acoustic grand"
+staff = { type = "grand", staves = ["treble", "bass"] }

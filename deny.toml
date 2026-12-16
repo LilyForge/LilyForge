@@ -1,0 +1,277 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# `cargo-deny` configuration: the mechanical enforcement of the licensing analysis in
+# `docs/LICENSING.md` and of the dependency policy in `docs/DEPENDENCIES.md`.
+#
+# Run every section with `cargo deny check`. It is a CI gate, not advisory.
+#
+# Note what this file does *not* cover. `crates/groblens/probe/*.scm` is Scheme source licensed
+# `GPL-3.0-or-later`; it is loaded by LilyPond's own Guile interpreter and never enters Cargo's
+# dependency graph, so `cargo-deny` cannot see it. The probe, which creates those files, is
+# responsible for their headers and their directory README.
+
+[graph]
+# Check every platform we build for, not merely the host: a dependency can pull a differently
+# licensed crate in on Windows only, and a gate that runs on Linux alone would never see it.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+]
+all-features = true
+
+[licenses]
+# Permissive licences only. LilyForge's library crates are distributed as `MIT OR Apache-2.0`
+# (`docs/LICENSING.md` §1.1) and a copyleft dependency would contaminate that.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+]
+# High, because a misidentified licence is exactly the failure this gate exists to prevent. A
+# crate whose licence text cannot be matched with confidence needs a human decision, not a lower
+# threshold.
+confidence-threshold = 0.93
+
+# The list above is a policy — the set of licences a dependency of LilyForge may carry — not an
+# inventory of what the current graph happens to contain. Most entries are unused on an empty
+# workspace, and warning about each of them every run would train reviewers to ignore the output
+# of this gate.
+unused-allowed-license = "allow"
+
+# Per-crate exceptions, each naming the crate, its licence, and why it is acceptable despite not
+# being on the list above. Adding one is a reviewable event rather than a quiet edit to `allow`.
+exceptions = [
+    # The applications themselves are `GPL-3.0-or-later` (ADR-0015). These entries name our own
+    # binaries, the only crates allowed that licence; a copyleft dependency is still refused.
+    { crate = "lilyforge", allow = ["GPL-3.0-or-later"] },
+    { crate = "lilyforge-cli", allow = ["GPL-3.0-or-later"] },
+    { crate = "lilyls-server", allow = ["GPL-3.0-or-later"] },
+
+    # `MPL-2.0`, reached through `directories` → `dirs-sys` → `option-ext`. Added by `lilycore`,
+    # which is the first consumer of `directories`.
+    #
+    # Why it is acceptable: the MPL is *file-level* copyleft. Its obligations attach to the files of
+    # `option-ext` itself — anyone distributing a modified `option-ext` must publish those files —
+    # and do not reach a work that merely links it. LilyForge does not modify it, links it
+    # unmodified from crates.io, and distributes it in binary form with its licence text intact,
+    # which is exactly the case §3.3 of the MPL permits. Our own crates stay `MIT OR Apache-2.0`.
+    #
+    # Why it is not on the `allow` list: admitting `MPL-2.0` in general would let the next MPL
+    # dependency in without anyone noticing. This entry names one crate, so a second one is a
+    # reviewable change to this file.
+    #
+    # Revisit if: `directories` drops the dependency, or a maintained alternative appears that
+    # resolves platform directories without it. `option-ext` exists to add two combinators to
+    # `Option`, so this is a large licence question for a very small amount of code.
+    { crate = "option-ext", allow = ["MPL-2.0"] },
+
+    # Four crates, one reason, added by `lilybridge` through `tauri-ipc` and reached, from the shell
+    # onward, through `apps/lilyforge`'s own non-optional dependency on `tauri` too
+    # (`tauri-utils`'s CSS/URL handling, via `dom_query`) — see the matching `[[advisories.ignore]]`
+    # block above for the fuller account of that transition.
+    #
+    # The same MPL-2.0 file-level-copyleft reasoning as `option-ext` applies to all four: LilyForge
+    # does not modify any of them, links them unmodified from crates.io, and distributes them in
+    # binary form with their licence text intact, which §3.3 of the MPL permits. Revisit if
+    # `tauri-utils` drops `dom_query`/`cssparser`.
+    { crate = "cssparser", allow = ["MPL-2.0"] },
+    { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+    { crate = "dtoa-short", allow = ["MPL-2.0"] },
+    { crate = "selectors", allow = ["MPL-2.0"] },
+]
+
+# `MPL-2.0` is deliberately absent from `allow`. It is file-level copyleft and would be tolerable
+# in principle, but nothing in the graph needs it today, and admitting a licence in advance is how
+# an allow-list stops meaning anything. If a genuinely necessary dependency brings it, add it as
+# an `exceptions` entry naming that crate.
+
+[advisories]
+# Vulnerabilities and unsound crates are denied by cargo-deny's own defaults; the settings below
+# are the ones where we differ from, or want to pin, the default.
+yanked = "deny"
+unmaintained = "all"
+# Advisories acknowledged and deliberately tolerated, each with a comment saying why and when it is
+# revisited.
+#
+# The first thirteen entries below were added by `lilybridge`, reached then only through the
+# optional, off-by-default `tauri-ipc` feature and invisible to a default-feature build. The shell
+#  is exactly the point that comment named as where this trade-off would have to be faced for
+# real: `apps/lilyforge` depends on `tauri` with `wry` and `x11` enabled unconditionally (a real,
+# windowed application has no optional way around a windowing backend), so on Linux
+# `tauri-runtime-wry`'s legacy GTK3 bindings and `tauri-utils`'s URL-pattern validation are now
+# reachable by an ordinary `cargo build --workspace` on that platform, not only under
+# `--all-features`. Three more GTK3 X11/Wayland bindings (`gdkwayland-sys`, `gdkx11`,
+# `gdkx11-sys`) entered the graph for the first time here, for the same reason: `lilybridge`'s own
+# minimal `tauri-ipc` feature test never requested `wry`/`x11`, so they were never resolved before
+# a real windowed consumer asked for them. No newer Tauri release has migrated off GTK3 at the time
+# of writing; accepted as the cost of a native Linux window with today's Tauri v2, revisited
+# whenever `tauri`'s own dependency tree drops these.
+ignore = [
+    { id = "RUSTSEC-2024-0413", reason = "gtk-rs GTK3 `atk` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0416", reason = "gtk-rs GTK3 `atk-sys` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0412", reason = "gtk-rs GTK3 `gdk` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0418", reason = "gtk-rs GTK3 `gdk-sys` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0415", reason = "gtk-rs GTK3 `gtk` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0420", reason = "gtk-rs GTK3 `gtk-sys` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0419", reason = "gtk-rs GTK3 `gtk3-macros` binding, via apps/lilyforge's Tauri windowing backend" },
+    { id = "RUSTSEC-2024-0370", reason = "`proc-macro-error`, an old build-time macro dependency several levels inside tauri's graph" },
+    { id = "RUSTSEC-2025-0081", reason = "`unic-char-property`, via tauri-utils's `urlpattern`" },
+    { id = "RUSTSEC-2025-0075", reason = "`unic-char-range`, via tauri-utils's `urlpattern`" },
+    { id = "RUSTSEC-2025-0080", reason = "`unic-common`, via tauri-utils's `urlpattern`" },
+    { id = "RUSTSEC-2025-0100", reason = "`unic-ucd-ident`, via tauri-utils's `urlpattern`" },
+    { id = "RUSTSEC-2025-0098", reason = "`unic-ucd-version`, via tauri-utils's `urlpattern`" },
+    { id = "RUSTSEC-2024-0411", reason = "gtk-rs GTK3 `gdkwayland-sys` binding, via apps/lilyforge's Tauri windowing backend (tao)" },
+    { id = "RUSTSEC-2024-0417", reason = "gtk-rs GTK3 `gdkx11` binding, via apps/lilyforge's Tauri windowing backend (wry)" },
+    { id = "RUSTSEC-2024-0414", reason = "gtk-rs GTK3 `gdkx11-sys` binding, via apps/lilyforge's Tauri windowing backend" },
+]
+
+[bans]
+# One version of each crate. Duplication is not merely bloat: two versions of a type crate mean
+# two incompatible types with the same name, and a confusing compiler error much later.
+multiple-versions = "deny"
+# A wildcard requirement is an unbounded promise to accept whatever is published next.
+wildcards = "deny"
+allow-wildcard-paths = false
+
+# Narrow, commented relaxations where the ecosystem genuinely forces duplication. Each entry names
+# the crate and the reason. Both entries below were added by `lilycore` and are duplications no
+# decision of ours can resolve: they exist because two upstream crates depend on different major
+# versions of the same crate, and the only alternatives are to drop one of them or to wait.
+skip = [
+    # `syn` 2 and 3. `syn` is a **compile-time-only** dependency: it parses Rust source inside a
+    # procedural macro and no part of it is linked into any artefact LilyForge ships. The duplication
+    # costs build time and nothing else. `serde_derive`, `schemars_derive` and `clap_derive` have
+    # moved to 3; `tokio-macros`, `tracing-attributes` and `zerocopy-derive` have not. There is no
+    # version of this workspace's dependency set in which both groups agree, and the reason the
+    # `multiple-versions` rule exists — two incompatible types with the same name reaching our own
+    # code — cannot arise for a crate our code never names.
+    { crate = "syn@2", reason = "compile-time-only; `syn` 2 and 3 are both in the proc-macro ecosystem's transition" },
+    # `windows-sys` 0.60 and 0.61. Platform bindings, and again never a type that crosses into our
+    # own code: `notify` and `file-id` are on 0.60, while `clap`'s colour support and `dirs-sys` are
+    # on 0.61. Each is generated from the same Windows headers, so the two versions describe the same
+    # operating system; the duplication is a release-cadence artefact.
+    { crate = "windows-sys@0.60", reason = "platform bindings; `notify` 8 is on 0.60 while `clap` and `dirs-sys` are on 0.61" },
+    # Added by `lilyproject`, which introduced `toml_edit` (`docs/DEPENDENCIES.md` §3.10) alongside
+    # the already-declared `toml`. Both are maintained by the same author as a deliberately split
+    # pair — `toml` for plain deserialisation, `toml_edit` for the span-preserving editable
+    # document `lilyproject::manifest` needs — and each carries its own compatible range of the
+    # small parsing crates underneath it. Neither `toml_datetime::Datetime` nor a `winnow` type
+    # crosses into our own code: `lilyproject` sees `toml::Value` from one family and
+    # `toml_edit::Item`/`Value` from the other, never a value that has to be the same type across
+    # both.
+    { crate = "toml_datetime@0.7", reason = "`toml_edit` 0.23's own datetime crate, distinct from `toml` 1.1's `toml_datetime` 1.x" },
+    { crate = "winnow@0.7", reason = "`toml_edit` 0.23's parser-combinator version, distinct from the one `toml`/`toml_parser` 1.1 use" },
+    # Added by `lilyproject`, which introduced `gix` (`docs/DEPENDENCIES.md` §3.12). The three
+    # `hashbrown` versions are internal to `gix`'s own dependency graph — `dashmap` (used by
+    # `gix-tempfile`'s registry), `gix-pack`'s LRU cache via `clru`, and `gix-hashtable` each pin a
+    # different major version — and `indexmap` (via `toml_edit`) pulls a fourth consumer of the
+    # newest one. No `hashbrown` type is named anywhere in `lilyproject`'s own code; it is a hash
+    # map implementation three layers below anything we call.
+    { crate = "hashbrown@0.14", reason = "pulled in by `dashmap`, itself pulled in by `gix-tempfile`'s lock registry" },
+    { crate = "hashbrown@0.16", reason = "pulled in by `clru` (`gix-pack`'s LRU cache) and by `gix-status`" },
+    # Added by `lilybuild`, which introduced `blake3` (`docs/DEPENDENCIES.md` §3.14).
+    # `cpufeatures` is a tiny, private, runtime-CPU-detection helper `RustCrypto` crates use to pick
+    # a SIMD implementation; it exposes no type either dependency chain passes to the other, let
+    # alone to our own code. `gix`'s `sha1`/`sha1-checked` chain pins `0.2`; `blake3` pins `0.3`.
+    { crate = "cpufeatures@0.2", reason = "`gix`'s `sha1` chain; `blake3` independently pins 0.3 of the same helper" },
+    # Added by `lilyls`, which introduced `lsp-types` (`docs/DEPENDENCIES.md` §3.19).
+    # `fluent-uri` (`lsp-types`'s own `Uri` type) pins `bitflags` 1.3, while `gix`'s dependency tree
+    # (`gix-config-value` and others) is on 2.13. No `bitflags` type crosses from one chain into the
+    # other, let alone into `lilyls`'s own code, which never names `bitflags` at all.
+    { crate = "bitflags@1", reason = "`lsp-types` → `fluent-uri`; `gix`'s tree independently pins bitflags 2" },
+
+    # Everything below is added by `lilybridge`, reached only through the optional, off-by-default
+    # `tauri-ipc` feature (`crates/lilybridge`) — see the matching comment in `[advisories.ignore]`
+    # for why `[graph] all-features = true` makes an unused feature's graph show up in this gate at
+    # all. Two distinct causes, both ordinary consequences of vendoring a large, independently
+    # versioned crate family rather than anything specific to LilyForge's own code:
+    #
+    # 1. Tauri's *own* sub-crates have not converged on one generation of a shared dependency —
+    #    `tauri-build` (a build-time-only crate) still pulls an older `cargo_metadata`/`toml`/
+    #    `windows-sys`/`syn` than `tauri`/`tauri-utils`/`tauri-runtime` use at run time.
+    # 2. Tauri's newest generation collides in minor version with a crate this workspace already
+    #    pins for its own reasons (`schemars`, `windows-sys`, `syn`, `toml`/`toml_edit`, `winnow`,
+    #    `hashbrown` — each already discussed above for a different upstream cause).
+    #
+    # None of these types ever crosses into `lilybridge`'s own code, which never names any of them
+    # directly; `tauri`'s public API is the only surface the `tauri-ipc` adapter touches.
+    { crate = "base64@0.21", reason = "tauri-ipc's older asset/IPC encoding chain; the workspace's own consumers are on 0.22" },
+    { crate = "cargo-platform@0.1", reason = "tauri-build's own `cargo_metadata` 0.19, distinct from xtask's pinned 0.23" },
+    { crate = "cargo_metadata@0.19", reason = "tauri-build's build-time-only dependency; xtask pins 0.23 for its own use" },
+    { crate = "getrandom@0.3", reason = "tauri-ipc's `rand` chain; a newer generation reaches 0.4 by a different path" },
+    { crate = "getrandom@0.2", reason = "`ring`, the TLS crypto behind the opt-in updater's HTTPS client, is on 0.2; it is that crate's private entropy source and no `getrandom` type reaches our code" },
+    { crate = "hashbrown@0.12", reason = "tauri-ipc's older `indexmap` 1.x chain, alongside the two `gix`-internal versions above" },
+    { crate = "hashbrown@0.17", reason = "tauri-ipc's newest `indexmap` 2.x chain, alongside the two `gix`-internal versions above" },
+    { crate = "heck@0.4", reason = "tauri-build's older case-conversion dependency; tauri-ipc's newer crates use 0.5" },
+    { crate = "indexmap@1", reason = "tauri-ipc's older dependency chain; the newer one and `toml_edit` both use `indexmap` 2" },
+    { crate = "png@0.17", reason = "tauri-ipc's icon-embedding chain; a newer consumer in the same chain uses 0.18" },
+    { crate = "proc-macro-crate@1", reason = "tauri-ipc's older macro-support chain; a newer one uses `proc-macro-crate` 2" },
+    { crate = "schemars@0.8", reason = "tauri-build's own schema generation, entirely unrelated to `lilybridge`'s own `schemars` 1.2" },
+    { crate = "schemars_derive@0.8", reason = "the derive half of the entry above" },
+    { crate = "serde_derive_internals@0.29", reason = "tauri-codegen's older `serde`-adjacent macro support; a newer chain uses 0.30" },
+    { crate = "serde_spanned@0.6", reason = "tauri-build's own `toml` 0.8 chain; the workspace's `toml_edit` 0.23 uses `serde_spanned` 1.x" },
+    { crate = "syn@1", reason = "a legacy macro dependency several levels inside tauri-ipc's graph; `syn@2` above already documents the wider transition" },
+    { crate = "thiserror@1", reason = "tauri-ipc's older error-handling chain; the workspace itself, and tauri's newer crates, use `thiserror` 2" },
+    { crate = "thiserror-impl@1", reason = "the derive half of the entry above" },
+    { crate = "toml@0.8", reason = "tauri-build's own `toml` dependency, distinct from the workspace's pinned `toml` 1.1" },
+    { crate = "toml@0.9", reason = "an intermediate generation inside tauri-ipc's graph, between tauri-build's 0.8 and the workspace's 1.1" },
+    { crate = "toml_datetime@0.6", reason = "tauri-build's own `toml` 0.8 chain, alongside the `toml_edit`-internal 0.7 documented above" },
+    { crate = "toml_edit@0.19", reason = "tauri-build's own `toml` 0.8 chain, distinct from the workspace's pinned `toml_edit` 0.23" },
+    { crate = "toml_edit@0.20", reason = "an intermediate generation inside tauri-ipc's graph, between tauri-build's 0.19 and the workspace's 0.23" },
+    { crate = "windows-link@0.1", reason = "tauri-ipc's older Windows-bindings generation; a newer one uses `windows-link` 0.2" },
+    { crate = "windows-sys@0.59", reason = "tauri-ipc's oldest Windows-bindings generation, alongside the 0.60/0.61 pair documented above" },
+    { crate = "windows-targets@0.52", reason = "tauri-ipc's older Windows-bindings generation; a newer one uses `windows-targets` 0.53" },
+    { crate = "windows_x86_64_gnu@0.52", reason = "the platform-specific half of the `windows-targets@0.52` entry above" },
+    { crate = "windows_x86_64_msvc@0.52", reason = "the platform-specific half of the `windows-targets@0.52` entry above" },
+    { crate = "winnow@0.5", reason = "tauri-build's own `toml_edit` 0.19 chain, alongside the `toml_edit`-internal 0.7 documented above" },
+
+    # Everything below arrives through a single dependency: `tauri-plugin-wdio-webdriver`, added by
+    # desktop testing behind `apps/lilyforge`'s optional, off-by-default `e2e` feature. It is in this
+    # gate's view for the same reason `tauri-ipc` is — `[graph] all-features = true`, see that
+    # comment above — and it brings the *modern* `glib` 0.21 family alongside the `glib` 0.18 that
+    # Tauri's own GTK3 windowing backend pins. One cause, two generations, ten crates.
+    #
+    # The 0.21 generation is the one skipped, leaving 0.18: 0.18 is what an ordinary
+    # `cargo build --workspace` on Linux resolves (the `[advisories.ignore]` block above documents
+    # that transition), whereas 0.21 is reachable only with `e2e` on. None of these types crosses
+    # into LilyForge's own code, which names none of them: the plugin's surface is a Tauri plugin
+    # registration, and the `glib` family sits underneath `wry`/`tao`, not beside anything we call.
+    #
+    # Revisit if: Tauri's own stack migrates off GTK3 (which would retire the 0.18 half), or the
+    # `e2e` harness stops needing this plugin.
+    { crate = "gio-sys@0.21", reason = "tauri-plugin-wdio-webdriver's modern glib family; Tauri's GTK3 backend pins 0.18" },
+    { crate = "glib@0.21", reason = "tauri-plugin-wdio-webdriver's modern glib family; Tauri's GTK3 backend pins 0.18" },
+    { crate = "glib-macros@0.21", reason = "the derive half of the entry above" },
+    { crate = "glib-sys@0.21", reason = "tauri-plugin-wdio-webdriver's modern glib family; Tauri's GTK3 backend pins 0.18" },
+    { crate = "gobject-sys@0.21", reason = "tauri-plugin-wdio-webdriver's modern glib family; Tauri's GTK3 backend pins 0.18" },
+    # The build-time chain that same family pulls behind it: `system-deps` locates the C libraries,
+    # `cfg-expr` evaluates its target predicates, `target-lexicon` parses the triples.
+    { crate = "system-deps@7", reason = "glib 0.21's build-time `pkg-config` driver; glib 0.18's is 6.x" },
+    { crate = "cfg-expr@0.20", reason = "`system-deps` 7's target-predicate evaluator; `system-deps` 6's is 0.15" },
+    { crate = "target-lexicon@0.13", reason = "`cfg-expr` 0.20's triple parser; `cfg-expr` 0.15's is 0.12" },
+    # `glib-macros` 0.21 reads its caller's crate name through `proc-macro-crate` 3, which parses
+    # manifests with `toml_edit` 0.25 — one generation past the 0.23 this workspace pins for
+    # `lilyproject::manifest`. Both are compile-time only and neither type reaches our own code.
+    { crate = "proc-macro-crate@2", reason = "tauri's macro-support generation, between the `@1` skipped above and the 3.x `glib-macros` 0.21 uses" },
+    { crate = "toml_edit@0.25", reason = "`proc-macro-crate` 3's manifest parser; the workspace itself pins `toml_edit` 0.23" },
+]
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+# crates.io and nothing else. A git dependency is an unversioned, unauditable, unyanked-able
+# dependency on someone's branch; if one ever becomes necessary it requires an ADR, and this list
+# is where that ADR's decision would be recorded.
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

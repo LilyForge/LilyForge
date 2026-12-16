@@ -1,0 +1,6 @@
+\version "2.24.0"
+% The same property setnd why.
+\3core {
+  { \override NoteHead.color = #blue c4 d e,f }
+  \layout { \con{ C4 d e f text { \Voice \override NoteHead.color = #red } }
+}

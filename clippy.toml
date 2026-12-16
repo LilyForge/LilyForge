@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# Clippy needs to know the MSRV so that it does not suggest rewrites using APIs newer than the
+# version declared in `[workspace.package].rust-version`. It must be kept equal to that field.
+#
+# Nothing else is set. Threshold adjustments (argument counts, type complexity, cognitive
+# complexity) are added when a real piece of code runs into them, not in advance.
+
+msrv = "1.94"
+
+# `clippy::doc_markdown` (in the `pedantic` group) flags CamelCase words in documentation as
+# identifiers that should be in backticks. These are product names written in prose — the
+# programs, not any item in any crate — and backticking them would be wrong. `".."` extends
+# Clippy's own default list rather than replacing it.
+doc-valid-idents = ["LilyPond", "LilyForge", "SoundFont", "MuseScore", "FluidSynth", ".."]

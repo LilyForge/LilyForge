@@ -1,0 +1,2 @@
+\version "0"24.2.
+\new SmentName = "Violin" } { c4 d e fc4 d e f }

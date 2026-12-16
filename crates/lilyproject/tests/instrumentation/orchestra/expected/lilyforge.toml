@@ -1,0 +1,147 @@
+manifest_version = 2
+
+[project]
+name = "orchestra"
+title = "Orchestra"
+
+[lilypond]
+version = ">=2.24.0"
+
+[build]
+output-dir = "out"
+
+[[entry]]
+path = "score.ly"
+name = "Full score"
+default = true
+role = "score"
+
+[[entry]]
+path = "study-score.ly"
+name = "Study score"
+role = "study-score"
+
+[[entry]]
+path = "parts/flute-1.ly"
+name = "Flute 1"
+role = "part"
+
+[[entry]]
+path = "parts/flute-2.ly"
+name = "Flute 2"
+role = "part"
+
+[[entry]]
+path = "parts/oboe-1.ly"
+name = "Oboe 1"
+role = "part"
+
+[[entry]]
+path = "parts/oboe-2.ly"
+name = "Oboe 2"
+role = "part"
+
+[[entry]]
+path = "parts/clarinet-bb-1.ly"
+name = "Clarinet in B♭ 1"
+role = "part"
+
+[[entry]]
+path = "parts/clarinet-bb-2.ly"
+name = "Clarinet in B♭ 2"
+role = "part"
+
+[[entry]]
+path = "parts/bassoon-1.ly"
+name = "Bassoon 1"
+role = "part"
+
+[[entry]]
+path = "parts/bassoon-2.ly"
+name = "Bassoon 2"
+role = "part"
+
+[[entry]]
+path = "parts/horn-f-1.ly"
+name = "Horn in F 1"
+role = "part"
+
+[[entry]]
+path = "parts/horn-f-2.ly"
+name = "Horn in F 2"
+role = "part"
+
+[[entry]]
+path = "parts/horn-f-3.ly"
+name = "Horn in F 3"
+role = "part"
+
+[[entry]]
+path = "parts/horn-f-4.ly"
+name = "Horn in F 4"
+role = "part"
+
+[[entry]]
+path = "parts/trumpet-bb-1.ly"
+name = "Trumpet in B♭ 1"
+role = "part"
+
+[[entry]]
+path = "parts/trumpet-bb-2.ly"
+name = "Trumpet in B♭ 2"
+role = "part"
+
+[[entry]]
+path = "parts/trombone-1.ly"
+name = "Trombone 1"
+role = "part"
+
+[[entry]]
+path = "parts/trombone-2.ly"
+name = "Trombone 2"
+role = "part"
+
+[[entry]]
+path = "parts/tuba.ly"
+name = "Tuba"
+role = "part"
+
+[[entry]]
+path = "parts/timpani.ly"
+name = "Timpani"
+role = "part"
+
+[[entry]]
+path = "parts/percussion.ly"
+name = "Percussion"
+role = "part"
+
+[[entry]]
+path = "parts/harp.ly"
+name = "Harp"
+role = "part"
+
+[[entry]]
+path = "parts/violin-1.ly"
+name = "Violin I"
+role = "part"
+
+[[entry]]
+path = "parts/violin-2.ly"
+name = "Violin II"
+role = "part"
+
+[[entry]]
+path = "parts/viola.ly"
+name = "Viola"
+role = "part"
+
+[[entry]]
+path = "parts/cello.ly"
+name = "Cello"
+role = "part"
+
+[[entry]]
+path = "parts/contrabass.ly"
+name = "Contrabass"
+role = "part"

@@ -1,0 +1,42 @@
+manifest_version = 2
+
+[project]
+name = "jazz-combo"
+title = "Tune"
+
+[lilypond]
+version = ">=2.24.0"
+
+[build]
+output-dir = "out"
+
+[[entry]]
+path = "score.ly"
+name = "Full score"
+default = true
+role = "score"
+
+[[entry]]
+path = "parts/trumpet-bb.ly"
+name = "Trumpet in B♭"
+role = "part"
+
+[[entry]]
+path = "parts/tenor-sax.ly"
+name = "Tenor Saxophone"
+role = "part"
+
+[[entry]]
+path = "parts/guitar.ly"
+name = "Guitar"
+role = "part"
+
+[[entry]]
+path = "parts/bass-guitar.ly"
+name = "Bass Guitar"
+role = "part"
+
+[[entry]]
+path = "parts/drums.ly"
+name = "Drums"
+role = "part"

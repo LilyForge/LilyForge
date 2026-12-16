@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`platform/resolve`'s response: an absolute path the *backend* produced, for the one call that\nis about to use it.\n\nReturned to the application's own Tauri command layer, never rendered: it exists so that the\nnative side has a validated path without the webview having supplied one.",
+  "properties": {
+    "exists": {
+      "description": "Whether it exists right now. A recorded artifact that has been cleaned resolves to a path\nthat is not there, and saying so lets the caller report \"no longer available; rebuild to\nview it\" rather than handing the operating system a missing file.",
+      "type": "boolean"
+    },
+    "is-directory": {
+      "description": "Whether it is a directory, so a caller can choose between revealing a file and opening a\nfolder.",
+      "type": "boolean"
+    },
+    "path": {
+      "description": "The absolute path.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "exists",
+    "is-directory"
+  ],
+  "title": "ResolvedPathDto",
+  "type": "object"
+}

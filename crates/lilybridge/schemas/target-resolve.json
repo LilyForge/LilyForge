@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `target/resolve`: one target id, or one (entry, profile) pair.",
+  "properties": {
+    "entry": {
+      "description": "The entry point, relative to the project root. Used with `profile` when `id` is absent.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "A [`lilyproject::target::BuildTargetId::key`].",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profile": {
+      "description": "The profile. Used with `entry` when `id` is absent; the project's default otherwise.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "ResolveTargetParamsDto",
+  "type": "object"
+}

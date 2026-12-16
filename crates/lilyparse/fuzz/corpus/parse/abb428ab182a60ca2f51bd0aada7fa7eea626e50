@@ -1,0 +1,6 @@
+\version "2.24.0"
+% The same property.
+\score {
+  { \override NoteHead.color = #blue c4 d e f }
+  \layout { \context { \Voice \override NoteHead.color = #red } }
+}

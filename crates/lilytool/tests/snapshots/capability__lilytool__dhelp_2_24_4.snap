@@ -1,0 +1,55 @@
+---
+source: crates/lilytool/tests/capability.rs
+expression: rendered(&capabilities_224())
+---
+anti-alias-factor = 1
+aux-files = #f
+backend = 'ps
+clip-systems = #f
+compile-scheme-code = #f
+crop = #f
+datadir = "/opt/lilypond-2.24.4/share/lilypond/2.24.4"
+debug-eval = #f
+debug-skylines = #f
+delete-intermediate-files = #t
+embed-source-code = #f
+eps-box-padding = #f
+font-export-dir = #f
+font-ps-resdir = #f
+gs-api = #f
+gs-load-fonts = #f
+gs-load-lily-fonts = #f
+gs-never-embed-fonts = #f
+help = #t
+help-internal = #f
+include-book-title-preview = #t
+include-eps-fonts = #t
+include-settings = #f
+job-count = #f
+log-file = #f
+max-markup-depth = 1024
+midi-extension = "midi"
+music-font-encodings = #f
+music-strings-to-paths = #f
+outline-bookmarks = #t
+paper-size = "a4"
+pixmap-format = "png16m"
+png-height = 0
+png-width = 0
+point-and-click = #t
+preview = #f
+print-pages = #t
+protected-scheme-parsing = #t
+relative-includes = #t
+resolution = 101
+safe = #f
+separate-log-files = #f
+separate-page-formats = #f
+show-available-fonts = #f
+strip-output-dir = #t
+strokeadjust = #f
+svg-woff = #f
+tall-page-formats = #f
+use-paper-size-for-page = #t
+verbose = #f
+warning-as-error = #f

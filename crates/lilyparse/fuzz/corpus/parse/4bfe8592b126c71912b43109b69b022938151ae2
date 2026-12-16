@@ -1,0 +1,3 @@
+\versioperty set in \ shla to say which one won #blue c4 d e f }
+  \layout { \condext { \Voice \owerride Note»ead.color = #red } }
+}

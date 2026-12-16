@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `toolchain/forget`, `toolchain/label` and `toolchain/validate`.",
+  "properties": {
+    "binary": {
+      "description": "The installation's executable path.",
+      "type": "string"
+    },
+    "label": {
+      "description": "The new label, for `toolchain/label`. Absent clears it.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "binary"
+  ],
+  "title": "ToolchainBinaryParamsDto",
+  "type": "object"
+}

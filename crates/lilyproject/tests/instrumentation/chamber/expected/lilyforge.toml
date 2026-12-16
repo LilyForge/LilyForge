@@ -1,0 +1,38 @@
+manifest_version = 2
+
+[project]
+name = "chamber"
+title = 'Trio "La Quaglia"'
+composer = "A. Composer"
+
+[lilypond]
+version = ">=2.24.0"
+
+[build]
+output-dir = "out"
+
+[[entry]]
+path = "score.ly"
+name = "Full score"
+default = true
+role = "score"
+
+[[entry]]
+path = "study-score.ly"
+name = "Study score"
+role = "study-score"
+
+[[entry]]
+path = "parts/clarinet.ly"
+name = "Clarinet in A"
+role = "part"
+
+[[entry]]
+path = "parts/horn.ly"
+name = "Horn in F"
+role = "part"
+
+[[entry]]
+path = "parts/piano.ly"
+name = "Piano"
+role = "part"

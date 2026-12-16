@@ -1,0 +1,4 @@
+\version "2.24.0"
+{ \grace c8 d\version "2.24.0"
+{ \grace c8 d4 \acciaccatura e4 8 f4 \acciaccatura e8 f4 \appoggia\appoggiatura g8 a4 \afterGrace btura g8 a4 \afterGrace 2 {b2 { c8 } c8  }
+} }

@@ -1,0 +1,6 @@
+\,version "2.24.0"
+\sco#rd c4 d e f<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< C4 d e f }
+\scose d4^\markursion "2.24"
+\score { { C4 d e f }
+\score d4^\marku<<<<<<<<<<<<<<<<"
+{ \overr<<<<<<<<<<<<<<rsion "2.<<<<

@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "BindingScopeDto": {
+      "description": "Where a binding was expressed. Mirrors [`BindingScope`].",
+      "oneOf": [
+        {
+          "const": "session",
+          "description": "One build only.",
+          "type": "string"
+        },
+        {
+          "const": "target",
+          "description": "One build target within the open project.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "The open project's own configuration.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "The user's default.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `toolchain/bind` and `toolchain/unbind`.",
+  "properties": {
+    "binary": {
+      "description": "The installation to bind. Absent for `toolchain/unbind`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/BindingScopeDto",
+      "description": "Which scope to write. [`BindingScopeDto::Session`] is refused: a session override is passed\nto one build, never persisted, so binding it would be a write with nowhere to go."
+    },
+    "target": {
+      "description": "Which target, for [`BindingScopeDto::Target`]. A\n[`lilyproject::target::BuildTargetId::key`].",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "scope"
+  ],
+  "title": "BindToolchainParamsDto",
+  "type": "object"
+}

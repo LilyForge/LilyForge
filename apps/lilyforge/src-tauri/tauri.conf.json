@@ -1,0 +1,92 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LilyForge",
+  "identifier": "io.github.lilyforge.ide",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "LilyForge",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 480,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' data:",
+        "font-src": "'self'",
+        "worker-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost lilyforge-artifact: lilyforge-artifact://localhost http://lilyforge-artifact.localhost",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "frame-ancestors": "'none'",
+        "form-action": "'none'",
+        "frame-src": "lilyforge-docs: lilyforge-docs://localhost http://lilyforge-docs.localhost"
+      },
+      "freezePrototype": false,
+      "capabilities": [
+        "default"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg",
+      "nsis",
+      "appimage",
+      "deb"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Francesco Vitucci",
+    "copyright": "Copyright © 2026 Francesco Vitucci",
+    "category": "Music",
+    "shortDescription": "An integrated development environment for GNU LilyPond",
+    "longDescription": "LilyForge edits, builds, previews and inspects GNU LilyPond scores. It works offline and uses the LilyPond already installed on the computer.",
+    "homepage": "https://github.com/LilyForge/LilyForge",
+    "macOS": {
+      "minimumSystemVersion": "14.0",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlGQjdGQTZDMEQ5MjU1RkEKUldUNlZaSU5iUHEzbjRtWUdsd0JZU0RBemRrYlM3Zlo1bzhhQzRpVHJ5bWNXeXdRT1ZiWS8yNWUK",
+      "endpoints": [
+        "https://github.com/LilyForge/LilyForge/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

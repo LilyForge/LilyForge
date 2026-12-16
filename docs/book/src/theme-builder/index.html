@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme builder — LilyForge</title>
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+  <header class="tb-header">
+    <div class="tb-brand">
+      <a class="tb-back" href="../user-guide/themes.html">LilyForge manual</a>
+      <h1>Theme builder</h1>
+    </div>
+    <div class="tb-actions">
+      <button type="button" id="import">Import…</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+      <button type="button" id="copy">Copy JSON</button>
+      <button type="button" id="download" class="tb-primary">Download theme</button>
+    </div>
+  </header>
+
+  <p class="tb-notice" id="notice" role="status" hidden></p>
+
+  <main class="tb-main">
+    <section class="tb-editor" aria-label="Theme">
+      <fieldset class="tb-family">
+        <legend>Family</legend>
+        <label>Name <input type="text" id="family-name" autocomplete="off"></label>
+        <label>Id <input type="text" id="family-id" autocomplete="off" spellcheck="false"
+          aria-describedby="family-id-help"></label>
+        <label>Author <input type="text" id="family-author" autocomplete="off"
+          placeholder="optional"></label>
+        <p class="tb-help" id="family-id-help">The id is the installed file's name. Installing a
+          theme with the same id again replaces it, which is how you update one.</p>
+      </fieldset>
+
+      <div class="tb-variants">
+        <div class="tb-tabs" role="tablist" aria-label="Variants" id="variant-tabs"></div>
+        <div class="tb-variant-actions">
+          <button type="button" id="variant-add">Add variant</button>
+          <button type="button" id="variant-duplicate">Duplicate</button>
+          <button type="button" id="variant-remove">Remove</button>
+        </div>
+      </div>
+
+      <div class="tb-variant" role="tabpanel" id="variant-panel">
+        <div class="tb-variant-fields">
+          <label>Name <input type="text" id="variant-name" autocomplete="off"></label>
+          <label>Id <input type="text" id="variant-id" autocomplete="off" spellcheck="false"></label>
+          <label>Base
+            <select id="variant-base">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="high-contrast">High contrast</option>
+            </select>
+          </label>
+        </div>
+        <p class="tb-help">Every colour you leave empty is the base theme's. Set only what should
+          differ; the rest follows LilyForge's own theme, including tokens added in later
+          versions.</p>
+        <div class="tb-colours" id="colours"></div>
+      </div>
+    </section>
+
+    <aside class="tb-side">
+      <section aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Preview</h2>
+        <div class="pv" id="preview" aria-hidden="true">
+          <div class="pv-rail">
+            <span class="pv-rail-icon is-active"></span>
+            <span class="pv-rail-icon"></span>
+            <span class="pv-rail-icon"></span>
+            <span class="pv-rail-icon"></span>
+          </div>
+          <div class="pv-explorer">
+            <div class="pv-heading">Explorer</div>
+            <div class="pv-row pv-strong">brahms-op118</div>
+            <div class="pv-row is-hover">include</div>
+            <div class="pv-row is-selected">intermezzo-a.ly <span class="pv-dot"></span></div>
+            <div class="pv-row">romanze-f.ly</div>
+            <div class="pv-row pv-disabled">out</div>
+          </div>
+          <div class="pv-main">
+            <div class="pv-tabs">
+              <span class="pv-tab is-active">intermezzo-a.ly</span>
+              <span class="pv-tab">global-layout.ily</span>
+            </div>
+            <div class="pv-editor">
+              <div class="pv-gutter"><span>1</span><span>2</span><span>3</span><span>4</span><span class="is-active">5</span><span>6</span><span>7</span><span>8</span></div>
+              <div class="pv-code"><div class="pv-line"><span class="sx-comment">% Brahms, Op. 118 No. 2</span></div><div class="pv-line"><span class="sx-keyword">\version</span> <span class="sx-string">"2.24.4"</span></div><div class="pv-line"> </div><div class="pv-line"><span class="sx-variable">rightHand</span> <span class="sx-punctuation">=</span> <span class="sx-keyword">\relative</span> <span class="sx-variable">c''</span> <span class="sx-punctuation">{</span></div><div class="pv-line is-current">  <span class="sx-keyword">\time</span> <span class="sx-number">3/4</span> <span class="pv-selection"><span class="sx-variable">cis4</span></span><span class="pv-cursor"></span><span class="sx-punctuation">(</span> <span class="sx-variable">b8</span> <span class="pv-find"><span class="sx-variable">a</span></span> <span class="sx-variable">b</span></div><div class="pv-line">  <span class="sx-keyword">\tempo</span> <span class="sx-string">"Andante"</span> <span class="sx-number">4</span> <span class="sx-punctuation">=</span> <span class="sx-number">66</span></div><div class="pv-line">  <span class="sx-variable pv-error">e4</span> <span class="sx-variable">d8</span> <span class="sx-variable pv-warning">cis</span> <span class="sx-punctuation">|</span></div><div class="pv-line"><span class="sx-punctuation">}</span></div></div>
+              <div class="pv-scrollbar"><span></span></div>
+              <div class="pv-hover">
+                <div class="pv-hover-title">Unterminated slur</div>
+                <div class="pv-hover-body">The slur opened here is never closed.</div>
+              </div>
+            </div>
+            <div class="pv-panel">
+              <div class="pv-panel-tabs"><span class="is-active">Problems</span><span>Output</span><span>Build</span></div>
+              <div class="pv-problem"><span class="pv-chip pv-chip--danger">error</span><span>Unterminated slur</span><span class="pv-tertiary">intermezzo-a.ly:6</span></div>
+              <div class="pv-problem"><span class="pv-chip pv-chip--warning">warning</span><span>Bar check failed</span><span class="pv-tertiary">intermezzo-a.ly:7</span></div>
+              <div class="pv-problem"><span class="pv-chip pv-chip--success">built</span><span class="pv-secondary">score.pdf in 1.2 s</span></div>
+              <div class="pv-chips">
+                <span class="pv-chip pv-chip--accent">observed</span>
+                <span class="pv-chip pv-chip--inferred">inferred</span>
+                <span class="pv-chip pv-chip--unresolved">unresolved</span>
+                <span class="pv-chip pv-chip--proposed">proposed</span>
+              </div>
+              <div class="pv-controls">
+                <span class="pv-button pv-button--primary">Start Build</span>
+                <span class="pv-button">Cancel</span>
+                <span class="pv-button is-focused">Focused</span>
+                <span class="pv-checkbox"></span>
+                <span class="pv-secondary">Auto-build</span>
+              </div>
+            </div>
+          </div>
+          <div class="pv-status">
+            <span class="pv-status-dot"></span><span>LilyPond 2.24.4</span><span class="pv-spacer"></span><span>Ln 5, Col 12</span><span>UTF-8</span>
+          </div>
+          <div class="pv-dialog-demo">
+            <div class="pv-overlay"></div>
+            <div class="pv-dialog">
+              <div class="pv-dialog-title">Settings</div>
+              <div class="pv-input">JetBrains Mono</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contrast-heading">
+        <h2 id="contrast-heading">Contrast</h2>
+        <p class="tb-help" id="contrast-summary"></p>
+        <ul class="tb-contrast" id="contrast"></ul>
+      </section>
+
+      <section aria-labelledby="problems-heading">
+        <h2 id="problems-heading">Problems</h2>
+        <ul class="tb-problems" id="problems"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="theme-data.js"></script>
+  <script src="theme-core.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

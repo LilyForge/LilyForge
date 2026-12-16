@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "lilyforge-cli"
+description = "The headless LilyForge command-line interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "GPL-3.0-or-later"
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+# The binary is `lilyforge`; the package is `lilyforge-cli`, because what a package contains and
+# what a user types are different questions.
+[[bin]]
+name = "lilyforge"
+path = "src/main.rs"
+
+[features]
+default = []
+# The `fixtures` command group, and with it the only dependency in the workspace that `layers.toml`
+# would otherwise refuse.
+#
+# `lilyfixtures` is test support: `docs/ARCHITECTURE.md` §2.1(6) says it appears only under
+# `[dev-dependencies]`, and `cargo xtask check-layers` enforces that. But `lilytool`
+# requires `lilyforge fixtures list|verify`, which needs it at run time.
+#
+# The resolution is this feature, and it is not a loophole. What rule 2.1(6) protects is that test
+# support never ships in a product, and an **optional, non-default** dependency does not: a plain
+# `cargo build` produces a `lilyforge` with no fixture code in it at all. The corpus is located
+# relative to the workspace, so the command is only meaningful inside a checkout — which is exactly
+# when a contributor turns the feature on. `layers.toml` permits the edge on precisely those terms,
+# optional and outside the default set, and `cargo xtask check-layers` checks both.
+fixtures = ["dep:lilyfixtures"]
+
+[dependencies]
+lilycore = { workspace = true, features = ["schema", "fonts"] }
+lilytool = { workspace = true, features = ["serde", "manual"] }
+lilyproject.workspace = true
+lilybuild = { workspace = true, features = ["serde"] }
+# `cmd::build`'s `--instrumented` flag and `cmd::grob`: grob geometry/model/query
+# built directly on `groblens`, an `applications`-layer dependency `layers.toml`'s rank ordering
+# permits with no `[[permitted]]` entry needed, the same reasoning already covers `lilyparse`.
+groblens.workspace = true
+# `cmd::grob`'s `why`/`override` subcommands: property provenance and the Override
+# Generator, built directly on `grobtrace`. Same `applications`-above-`services` rank permission as
+# `groblens` above, no `[[permitted]]` entry needed.
+grobtrace.workspace = true
+# The `toolchain` command group's `--json` output is now built from
+# `lilybridge::dto::build::ToolchainDto` rather than a locally duplicated projection of
+# `lilytool::Toolchain`. Already this crate's declared end-state dependency
+# (`docs/ARCHITECTURE.md` §3.13); `layers.toml`'s rank ordering (`applications` above `boundary`)
+# permits the edge with no `[[permitted]]` entry needed.
+lilybridge.workspace = true
+# `cmd::fmt`/`cmd::check`: the first CLI surface built directly on `lilyparse`'s
+# static analysis rather than on a real LilyPond invocation. `lilyparse` is a `domain`-layer crate
+# and this is an `applications`-layer one, so `layers.toml`'s rank ordering permits the edge with
+# no `[[permitted]]` entry needed.
+lilyparse.workspace = true
+# `cmd::midi`/`cmd::playback`: the playback backends headlessly, through
+# the same session the IDE uses. `native` because `playback play` is the per-platform qualification
+# of the audio and MIDI-port outputs; on Linux it brings the `libasound2-dev` build requirement.
+lilyplay = { workspace = true, features = ["native", "serde"] }
+lilyfixtures = { workspace = true, optional = true }
+
+# `docs/CONVENTIONS.md` §1.2 permits `anyhow` in binaries only. This is one.
+anyhow.workspace = true
+camino.workspace = true
+clap.workspace = true
+# `cmd::search`: the headless equivalent of the IDE's workspace search/replace.
+# See `docs/DEPENDENCIES.md` §3.28 — independently re-implemented against `regex` directly here
+# rather than depending on `lilyls`, per this crate's established CLI/bridge duplication
+# convention (`cmd::grob::build_static_analysis`, `cmd::project::metadata` being the precedent).
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tracing.workspace = true
+# `cmd::grob`'s `eval` subcommand: a scratch working/output directory for the
+# dedicated Scheme-evaluation wrapper `grobtrace::scheme::eval` writes into — the same purpose
+# `grobtrace::override_gen::verify`'s own `tempfile` dependency already serves for its temporary-
+# overlay rebuild.
+tempfile.workspace = true
+# `StreamExt::next`, for consuming `lilybuild::watch::watch`'s stream in `cmd::build`'s `--watch`
+#.
+tokio-stream.workspace = true
+
+# Only the features this binary uses. `signal` is what makes Ctrl-C cancel the root token;
+# `rt-multi-thread` and `macros` run the futures that wait on it. `process` and `time` are `lilybuild`
+# 's: `lilybuild::Builder::run` is driven from `cmd::build` via
+# `tokio::runtime::Handle::current().block_on(..)` from inside the `spawn_blocking` the command
+# already runs on, which needs the same runtime to carry those features.
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "process", "time"] }
+
+[dev-dependencies]
+# The integration tests parse the binary's own `--json` output back, which is the only way to
+# check the declared shapes against what is actually printed.
+serde_json.workspace = true
+tempfile.workspace = true
+
+# The whole workspace policy applies here. The one carve-out `docs/CONVENTIONS.md` §4 grants this
+# crate — writing to standard output — is taken in `src/main.rs` as a crate-root `#![allow(...)]`,
+# because Cargo refuses to mix `lints.workspace = true` with per-package overrides: adding a
+# `[lints.clippy]` table here would silently drop the entire inherited policy.
+[lints]
+workspace = true

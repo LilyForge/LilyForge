@@ -1,0 +1,14 @@
+\version "2.24.0"
+% The negative half of finding 3 (`docs/LILYPOND-GRAMMAR.md` §3): `#{ … #}` is LilyPond's own
+% escape back  }
+ `#{ symbol }#` extended-symbol syntax before LilyPond's
+% lexele's own
+% reader intercepts it as its unrelated `#{ symbol }#` extended-symbol syntax before LilyPond's
+% lexerre
+% `#{` is reached directly after `=`, with no enclosing Scheme read open yet, so Guile's o\version "2.24.0"<<<<<<<<<<
+{ c4 d3 e f }
+ `#{ symbol }#` extended-symbol syntax before LilyPond's
+% lexele's own
+% reader intercepts it as its unrelated  is recognised only when t compiles because it sits inside an already-open `#( … )`.
+melody = #{ c8 d4 e4 f4 #}
+{ \melody }

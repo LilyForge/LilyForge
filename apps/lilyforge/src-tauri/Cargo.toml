@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "lilyforge"
+description = "The LilyForge desktop IDE: a Tauri v2 shell coordinating the domain crates through lilybridge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "GPL-3.0-or-later"
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+# Not published: an application, not a library (docs/ARCHITECTURE.md §2.1(4), applications are
+# leaves). Matches `apps/lilyforge-cli` and `apps/lilyls-server`'s own manifests.
+publish = false
+
+# The Rust half of a Tauri v2 application is an ordinary
+# crate. `cargo build --workspace` must resolve and build this crate with no Node toolchain on
+# `PATH`; only `apps/lilyforge`'s frontend (`package.json`, outside this manifest and outside the
+# Cargo workspace) needs Node, and only for its own `npm run build`/`tauri build` step.
+#
+# Named explicitly, distinct from the package name: `apps/lilyforge-cli` already ships the
+# binary a user types as `lilyforge` (`docs/CLI.md`), and Cargo defaults an unnamed `[[bin]]` to
+# the package name, which would collide with it in `target/debug/`. `tauri.conf.json`'s
+# `productName` — "LilyForge" — is the name a user actually sees; this is only the executable's
+# file name on disk.
+[[bin]]
+name = "lilyforge-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { workspace = true, features = ["config-json"] }
+
+[dependencies]
+# The **only** two workspace crates this application may depend on
+# (`layers.toml`'s `[[forbidden]]` entries for `lilyforge` enforce the rest mechanically). Every
+# domain capability this shell exposes crosses through `lilybridge::dispatch`; see
+lilybridge = { workspace = true, features = ["tauri-ipc"] }
+# `lilyls`: the one named, charter-permitted exception (the editor,
+# `docs/ARCHITECTURE.md` §3.11) — `src/ls_domain/` is a thin translation from LSP-shaped JSON to
+# `LanguageServer`'s own typed methods, never a second implementation of LSP behaviour.
+lilyls = { workspace = true }
+# `lsp_types`' own request/response types, shared with `lilyls` itself — the editor's
+# own *Data models*: no LilyForge-specific LSP DTO is invented.
+lsp-types.workspace = true
+# Shared vocabulary types only (`VfsPath`, `CancellationToken`, the `tracing` setup every Rust
+# binary in the workspace uses) — never a domain crate. `docs/ARCHITECTURE.md` AC-2 treats
+# `lilycore` as common currency every layer depends on directly; it is deliberately outside the
+# `layers.toml` `[[forbidden]]` entries that restrict this crate to `lilybridge` for everything
+# else, exactly as `apps/lilyforge-cli` and `xtask` already depend on it directly.
+lilycore = { workspace = true, features = ["schema"] }
+
+# `default-features = false` at the workspace level (`docs/DEPENDENCIES.md` §3.22) keeps
+# `lilybridge`'s optional `tauri-ipc` feature from pulling in the windowing/bundler machinery a
+# library has no business needing. This is the one crate in the workspace that actually runs a
+# window, so it restores exactly `tauri`'s own default feature set
+# (`wry`, `compression`, `common-controls-v6`, `dynamic-acl`, `x11`, `dbus`) by naming each
+# explicitly, plus `tracing` to route Tauri's internal logging through the same facility every
+# other Rust binary in the workspace uses (docs/CONVENTIONS.md §4).
+tauri = { workspace = true, features = [
+    "wry",
+    "compression",
+    "common-controls-v6",
+    "dynamic-acl",
+    "x11",
+    "dbus",
+    "tracing",
+] }
+# The native project/file-open dialog. See the workspace
+# `Cargo.toml`'s own entry for why a plugin, not a hand-rolled chooser.
+tauri-plugin-dialog = { workspace = true }
+tauri-plugin-updater = { workspace = true }
+wry = { workspace = true }
+tauri-plugin-wdio-webdriver = { workspace = true, optional = true }
+
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+camino.workspace = true
+
+# Application-only crash context (`docs/CONVENTIONS.md` §1.2: "`anyhow` is permitted only in
+# binaries"), for the same reason `apps/lilyforge-cli` and `xtask` already declare it: start-up
+# failures (a corrupt platform directory, a session file that will not even open) need context a
+# typed library error does not by itself carry all the way to a log line.
+anyhow.workspace = true
+
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-app-kit.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+serde_json.workspace = true
+# `tauri::test`'s mock runtime (tests: "command-handler tests proving each is a thin
+# adapter"), additive to the `[dependencies]` feature set above for exactly this crate's own test
+# binaries — Cargo unions the two rather than requiring a second, separately-versioned `tauri` entry.
+tauri = { workspace = true, features = ["test"] }
+
+# `devtools` is deliberately **not** in the default feature set: the shell
+# the design asks for a restrictive posture by default, and the webview inspector is a debugging
+# convenience a contributor opts into locally (`cargo tauri dev --features devtools`), never a
+# property of a shipped or reviewed build.
+[features]
+default = []
+devtools = ["tauri/devtools"]
+# Tauri's CLI enables this for built/bundled applications so frontend assets use the embedded
+# `tauri://` protocol instead of the development server. The E2E binary is a built application,
+# not `tauri dev`, and therefore enables it explicitly as well.
+custom-protocol = ["tauri/custom-protocol"]
+# The automation server is compiled only into the dedicated binary used by `e2e/`.
+e2e = ["custom-protocol", "dep:tauri-plugin-wdio-webdriver"]
+
+[lints]
+workspace = true

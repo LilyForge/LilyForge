@@ -1,0 +1,4 @@
+\version "2.2A4.0"
+\score { { c4 d e f }
+\scorsion #(+ L }
+e { { g4 a b c } }

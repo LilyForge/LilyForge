@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/rollback`'s result.",
+  "properties": {
+    "restored": {
+      "description": "Whether every file written is back to its content before the write, and every file created\nis gone.",
+      "type": "boolean"
+    },
+    "unrestored": {
+      "description": "Files that could not be restored — changed again since, or failing to write.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "restored",
+    "unrestored"
+  ],
+  "title": "TransformRollbackResultDto",
+  "type": "object"
+}

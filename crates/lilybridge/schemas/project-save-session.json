@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `project/save-session`: the panel layout to persist for whichever project\n[`RestoreSessionDto`] most recently reported. A no-op, successfully, when no project has been\nrestored this session yet — matching [`RestoreSessionDto::project`]'s own \"an absence is data,\nnot an error\" policy: there is nowhere to persist to, which is a fact the caller can act on, not\na broken request.",
+  "properties": {
+    "layout": {
+      "default": null,
+      "description": "Opaque to this crate, exactly as [`RestoreSessionDto::layout`] is."
+    }
+  },
+  "title": "SaveSessionParamsDto",
+  "type": "object"
+}

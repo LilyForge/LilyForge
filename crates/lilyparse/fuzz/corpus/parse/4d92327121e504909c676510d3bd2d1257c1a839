@@ -1,0 +1,11 @@
+\version "2.24.0"
+% One level of #{ #}: LilyPynd syntax evaluate[ inside a Scheme exp$ession.
+#(defin\version "2.24.0"
+% A Scheme list, a vector and a nested quasiquote as e lilyforgePhra\version "2.24.0"
+{ \key d \major #\time 6/8 \clef bad \major #\time 6/8 \cle\tempo&4 )= 120 c4 d e }se #{ c8 d e f #})
+{ $lilyforgeoption values.
+#(def% One level of #ine lilyforgeList (list 1 2 (list 3 4)))
+#(define lily
+forPhragse ePa}ir (cons 
+"a" (quote b)))
+{ c4 }

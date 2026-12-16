@@ -1,0 +1,6 @@
+\version "2.24.0"
+% U+1D11E MUS CLEF: four UTF-8 bytes, one code point, two UTF-16 code
+% units. Prompt `030te-offset or a UTF-16 assumption.
+{ c4^\markup { "𝄞 astral" } ICAL SYMBOL G CLEF: four UTF-8 bytes, one code point, two UTF-16 code
+% units. Prompt `030te-mption.
+{ c4^\markup { "𝄞 astral" } d4 }

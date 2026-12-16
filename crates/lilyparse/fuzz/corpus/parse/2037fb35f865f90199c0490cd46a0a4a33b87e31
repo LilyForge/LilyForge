@@ -1,0 +1,5 @@
+\version strumentName = "Violin" } { c4 d e 4 d e f"2.24.0"
+\new Staff \with { instrumentName = "Violin" } { cion "2.24.0"
+\new Staff \with { insersion strumentName = "Violin" } { c4 d e 4 d e f"2.24.0"
+\new Staff \with { instrumentName = "Violin" } { cion "2.24.0"
+\new Staff \with { instrumentName = "Violin" } { c4 d e trumentName = "Violin" } { c4 d e 4 d e f }

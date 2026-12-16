@@ -1,0 +1,6 @@
+\version "2.24.0"
+#(
+efine 
+#(
+efineGreeting "hello")
+{ c4 }

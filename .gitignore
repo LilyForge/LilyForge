@@ -1,0 +1,64 @@
+# Rust build output. `Cargo.lock` is NOT ignored — see docs/DEPENDENCIES.md.
+/target/
+**/*.rs.bk
+
+# mdBook render output (docs/book/book.toml sets build-dir to `book`).
+/docs/book/book/
+
+# Node artefacts, produced by apps/lilyforge and packages/lilybridge-client.
+node_modules/
+dist/
+.vite/
+
+# Snapshot testing: `insta` writes rejected snapshots next to the accepted ones.
+**/*.snap.new
+
+# What a *real* build leaves inside a fixture project when one is run against it — the score
+# artifacts (`build.output-dir`, `out/` by default), the per-project session file `lilybridge`
+# writes, and `grobtrace`'s Scheme-eval result file (`scheme/process.rs::RESULT_FILE_NAME`). The
+# fixture projects themselves are committed inputs; everything a build derives from them is not
+# (`docs/CONVENTIONS.md` §8).
+/fixtures/projects/*/out/
+/fixtures/projects/*/.lilyforge/
+/fixtures/projects/*/_lilyforge_eval_result.sexpr
+
+# The `large` fixtures. About a megabyte of `.ly` that says the same thing four thousand times,
+# produced deterministically by the committed generator in `crates/lilyfixtures/src/generate.rs`
+# and written on first use by `Corpus::load`. `docs/CONVENTIONS.md` §8 forbids committing what the
+# build can produce; `fixtures/README.md` says how to regenerate them by hand.
+/fixtures/generated/
+
+# Editors and IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+
+# Operating system artefacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# `proptest`'s saved failure seeds. Upstream recommends committing these; LilyForge does not, and
+# the reason is `docs/CONVENTIONS.md` §6 rather than §8. When a property test finds a failure, the
+# case is fixed *and pinned as a named unit test* asserting the behaviour it revealed — which is
+# readable, is not a hash, and does not silently stop testing anything if the property later grows
+# a `prop_assume!` that filters that very case out. A committed seed file that no longer reaches
+# an assertion is worse than no seed file: it looks like coverage.
+*.proptest-regressions
+
+# Per-agent/editor local tooling config — not tracked, not part of the shared build.
+
+# The Playwright visual-regression harness: run output/traces/reports, regenerated on every
+# `test:visual` run. The baseline PNGs themselves (`tests/visual/**/*.spec.ts-snapshots/`) are
+# committed — only this ephemeral run output is ignored.
+apps/lilyforge/test-results/
+e2e/results/
+apps/lilyforge/playwright-report/
+apps/lilyforge/blob-report/
+
+# Local browser QA captures and logs.
+/output/playwright/

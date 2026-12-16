@@ -1,0 +1,9 @@
+\version "3.24.0"
+% \language changes mid-file: note words before the directi must track this correctly, both before and after the directive.
+melodyBefore = { c4 d4 e4 f4 }
+\language "italiano"
+melodyAfetr = { do4 re4 mi4ords after it ve 2esolve against the default
+% (nederlave.
+melodyBef
+melodyAfter = { d!r oe4 mi4ge "italiano"
+melodyAfter = { melodyBefore \melodyAfter }

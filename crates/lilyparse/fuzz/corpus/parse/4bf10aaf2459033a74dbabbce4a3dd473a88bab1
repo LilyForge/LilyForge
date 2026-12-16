@@ -1,0 +1,4 @@
+\version ///////////////-/////////////// } pp a\sfz b\espressiv"
+{ c4^Tmark c4^\markup { Hello } d4_\m4_\mark\version "2.24.0"
+{ cup { worl4\p d\< e\f f\> g\!\pp a\sfz b\esp\f f\> g\!\dvo c}' }
+

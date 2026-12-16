@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The catalogue of project-tree fixtures under `fixtures/projects/`, parsed by
+# `lilyfixtures::projects::all`. Each `[[project]]` entry names a directory of the same name
+# under this one; `lilyfixtures` never interprets what is inside it — see `fixtures/README.md`.
+
+[[project]]
+id = "manifest-full"
+description = "Every lilyforge.toml key populated"
+
+[[project]]
+id = "manifest-broken"
+description = "Unknown keys, wrong types, a missing project.name"
+
+[[project]]
+id = "manifest-future"
+description = "manifest_version newer than this build understands"
+
+[[project]]
+id = "manifest-less"
+description = ".ly files and no lilyforge.toml at all"
+
+[[project]]
+id = "includes-deep"
+description = "A four-level include hierarchy with a shared leaf"
+
+[[project]]
+id = "includes-cycle"
+description = "A genuine include cycle"
+
+[[project]]
+id = "includes-missing"
+description = "An \\include of a file that does not exist"
+
+[[project]]
+id = "includes-shadowed"
+description = "A local file with the same name as a data-tree file"
+
+[[project]]
+id = "includes-system"
+description = "\\include \"english.ly\" from the LilyPond data tree"
+
+[[project]]
+id = "parts"
+description = "A score plus three part entry points sharing lib/"
+
+[[project]]
+id = "gitignored"
+description = "Files excluded by .gitignore and by files.exclude"
+
+[[project]]
+id = "unicode-tree"
+description = "Non-ASCII directory and file names"
+
+[[project]]
+id = "outdated-version"
+description = "An entry point declaring a \\version below the newest installed toolchain"
+
+[[project]]
+id = "page-break"
+description = "A single score forcing a mid-piece \\pageBreak, for the one-to-many SourceMap case"

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lilyforge.dev/schemas/snippet-format-v1.json",
+  "title": "LilyForge portable snippet file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema-version", "snippets"],
+  "properties": {
+    "schema-version": { "const": 1 },
+    "snippets": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/snippet" }
+    }
+  },
+  "$defs": {
+    "snippet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "description", "body", "modes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "body": {
+          "type": "string",
+          "description": "Monaco snippet text; LilyForge additionally enforces a 64 KiB UTF-8 limit and placeholder validity."
+        },
+        "modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["music", "markup", "lyrics", "chordmode", "scheme", "top-level"]
+          }
+        },
+        "lilypond-version": { "type": "string", "minLength": 1 },
+        "enabled": { "type": "boolean", "default": true },
+        "quick-insert": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "articulations-dynamics",
+              "spanners",
+              "structure",
+              "text",
+              "contexts-voices",
+              "layout-overrides"
+            ]
+          }
+        },
+        "follow-up": {
+          "enum": ["catalog", "override-generator"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+\version "2."
+{ c4^\markup { Hello } d4_\m4_\mald } }

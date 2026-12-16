@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "Severity": {
+      "description": "How serious a problem is.",
+      "oneOf": [
+        {
+          "const": "error",
+          "description": "Generation is refused.",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "description": "Generation proceeds; the project is still worth a look.",
+          "type": "string"
+        }
+      ]
+    },
+    "SpecProblem": {
+      "description": "One thing wrong with, or worth knowing about, a specification.",
+      "properties": {
+        "code": {
+          "description": "A stable identifier, `spec.<area>.<condition>`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "What is wrong, and what would fix it.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The field it concerns, spelled as the specification spells it.",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "description": "Error or warning."
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "path",
+        "message"
+      ],
+      "type": "object"
+    },
+    "ValidationBuildDto": {
+      "description": "One representative target, built.",
+      "properties": {
+        "detail": {
+          "description": "Why it did not complete, when it did not.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration-ms": {
+          "description": "How long it took, in milliseconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entry": {
+          "description": "The entry file, relative to the project root.",
+          "type": "string"
+        },
+        "errors": {
+          "description": "Error diagnostics.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "messages": {
+          "description": "The first few diagnostic messages, as LilyPond wrote them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The target's display name.",
+          "type": "string"
+        },
+        "role": {
+          "description": "`score`, `study-score` or `part`.",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ValidationStatusDto",
+          "description": "How it ended."
+        },
+        "warnings": {
+          "description": "Warning diagnostics.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "entry",
+        "name",
+        "role",
+        "status",
+        "errors",
+        "warnings",
+        "messages",
+        "duration-ms"
+      ],
+      "type": "object"
+    },
+    "ValidationStatusDto": {
+      "description": "How one validation build ended.",
+      "oneOf": [
+        {
+          "const": "succeeded",
+          "description": "Compiled with no warning.",
+          "type": "string"
+        },
+        {
+          "const": "succeeded-with-warnings",
+          "description": "Compiled, with warnings.",
+          "type": "string"
+        },
+        {
+          "const": "failed",
+          "description": "LilyPond reported errors.",
+          "type": "string"
+        },
+        {
+          "const": "not-completed",
+          "description": "It ran out of time, was cancelled or could not start; `detail` says which.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/generate-validate`'s answer.",
+  "properties": {
+    "builds": {
+      "description": "One build per representative target: the default score and the first part.",
+      "items": {
+        "$ref": "#/$defs/ValidationBuildDto"
+      },
+      "type": "array"
+    },
+    "problems": {
+      "description": "The specification's problems. When any is an error nothing was built.",
+      "items": {
+        "$ref": "#/$defs/SpecProblem"
+      },
+      "type": "array"
+    },
+    "toolchain": {
+      "description": "The LilyPond that built them, when one was resolved.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "problems",
+    "builds"
+  ],
+  "title": "GenerateValidationDto",
+  "type": "object"
+}

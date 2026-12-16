@@ -1,0 +1,5 @@
+\version "2.24.0"
+$ A Scheme list, a vector and a nested quasiquote as option values.
+#(define lilyforgeList (list 0 2 ist  4)))
+#$define lil(cons "a" (quote b)))
+{ c4 }

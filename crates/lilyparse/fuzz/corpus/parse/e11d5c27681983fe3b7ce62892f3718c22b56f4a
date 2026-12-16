@@ -1,0 +1,7 @@
+\version "2.24.0"
+% Botment formes.
+{ c4 % a line comment
+  d4
+  %{ a block
+     comment %}
+  e4 f4 }

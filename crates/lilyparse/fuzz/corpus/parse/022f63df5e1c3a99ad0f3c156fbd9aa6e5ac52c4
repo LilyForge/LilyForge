@@ -1,0 +1,6 @@
+\,version "2.24.0"
+\score { { C4 d e f }
+\score d4^\markursion "2.24.0"
+\score { { C4 d e f }
+\score d4^\markup { \{ { g4 a b c } }
+p { \{ { g4 a b c } }

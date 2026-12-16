@@ -1,0 +1,6 @@
+\version "2.24~0"
+% Non-ASCII syllabe slin lyric mode, which is not stringode: the characters are
+% ba`e word constituents, so a lexer that only handles them inside qu a
+% Unils here.
+{ c4 d\addlyrics { Ky --ryÿÿ `So` (Symbol, other) â€” not a
+% Unicoerty. Verified: `lily-- son }

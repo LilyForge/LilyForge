@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "PlaybackRefusalDto": {
+      "description": "A refusal every session-opening method can answer with.",
+      "properties": {
+        "code": {
+          "description": "A stable code: `playback.no-build`, `playback.no-artifact`, `playback.unsupported-file`,\n`playback.no-output`, `playback.device-not-found`, `playback.output-failed` or\n`playback.not-built`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "An English explanation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Published on **`playback/output-refused`** when a changed `playback.*` setting could not reopen\nthe session on the new output. The session goes on playing through the output it had.",
+  "properties": {
+    "refusal": {
+      "$ref": "#/$defs/PlaybackRefusalDto",
+      "description": "Why the new output did not open."
+    },
+    "session-id": {
+      "description": "The session that kept its output.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session-id",
+    "refusal"
+  ],
+  "title": "PlaybackOutputRefusedDto",
+  "type": "object"
+}

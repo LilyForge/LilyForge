@@ -1,0 +1,4 @@
+\version "2.240"
+<<
+  \new!St Y f }
+>>

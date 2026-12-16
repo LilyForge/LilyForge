@@ -1,0 +1,4 @@
+\version "2.24.0"
+{ \once ^overrisde Nn "2.24.0"
+{ \once ^override NoeetHaversion "2.24.0"
+{ \once ^override NoteHeador = #red c4 d }

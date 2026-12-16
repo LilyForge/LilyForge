@@ -1,0 +1,307 @@
+{
+  "$defs": {
+    "Applicability": {
+      "description": "How confident a [`SuggestedFix`] is.\n\nThe distinction is load-bearing, not decorative: `lilyls` may offer any fix as a code action, but\nmay only apply one automatically — on save, or through \"fix all\" — if it is\n[`Applicability::MachineApplicable`]. Silently rewriting a user's score with a guess is worse than\nleaving the problem alone.",
+      "oneOf": [
+        {
+          "const": "machine-applicable",
+          "description": "Certainly correct. Safe to apply without the user reading it.",
+          "type": "string"
+        },
+        {
+          "const": "maybe-incorrect",
+          "description": "Probably what was meant, but a guess. Offer it; never apply it unasked.",
+          "type": "string"
+        },
+        {
+          "const": "has-placeholders",
+          "description": "Contains placeholders the user must fill in. Insert it and put the cursor in the first one.",
+          "type": "string"
+        }
+      ]
+    },
+    "DiagnosticCode": {
+      "description": "A stable, namespaced identifier for one class of problem: `LP0001`.\n\n# Why this is a type and not a string\n\nCodes appear in user-facing output, in `--json` output, in `docs/DIAGNOSTICS.md`, and in the\nscripts users write against them. A code, once assigned, is never reused for a different meaning\n([`docs/GLOSSARY.md`][glossary]). A free-form string would let a producer emit `parse-error`,\n`LP-1`, `lp0001` and `LP0001` for the same problem across four releases, and nothing would\nnotice. This type makes an unstructured code impossible to construct: there is no constructor\nthat takes a whole string without validating it, and the namespace is a variant of\n[`CodeProducer`] rather than two characters someone typed.\n\n[glossary]: https://github.com/LilyForge/LilyForge/blob/main/docs/GLOSSARY.md\n\n# The number\n\n[`DiagnosticCode::new`] is `const` and total, so a catalogue is a list of `const` items:\n\n```\nuse lilycore::diagnostic::{CodeProducer, DiagnosticCode};\n\nconst MISSING_VERSION: DiagnosticCode =\n    DiagnosticCode::new(CodeProducer::LilyParse, 1);\n\nassert_eq!(MISSING_VERSION.to_string(), \"LP0001\");\n```\n\nNumbers are rendered with at least four digits, which is the form `docs/DIAGNOSTICS.md`'s\ncatalogue uses. The type accepts any `u16`, and a number above `9999` simply renders with five\ndigits; a fallible constructor would have forced every catalogue entry to either unwrap — which\n[`docs/CONVENTIONS.md`][conv] §1.4 forbids — or stop being a `const`.\n\n[conv]: https://github.com/LilyForge/LilyForge/blob/main/docs/CONVENTIONS.md",
+      "type": "string"
+    },
+    "DiagnosticSource": {
+      "description": "Which component raised a diagnostic, with the provenance needed to attribute it.\n\nUsed for filtering — \"hide compiler warnings\" — and for attribution — \"LilyPond 2.24.4 said\nthis, and you are now building with 2.26.0\". **Not** for deciding how to render: a consumer that\nbranches on this to display a diagnostic has reintroduced the translation layer this type exists\nto remove.\n\nThe version on [`DiagnosticSource::LilyBuild`] is the one architectural exception to `lilycore`\nknowing nothing about LilyPond. It is a provenance label — a string this crate never interprets —\nand not domain knowledge.",
+      "oneOf": [
+        {
+          "const": "LilyCore",
+          "description": "The foundations themselves: a problem in a configuration file.",
+          "type": "string"
+        },
+        {
+          "const": "LilyParse",
+          "description": "Static analysis of the source text: the lexer, the parser or the semantic model.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A real LilyPond invocation, by the version named.",
+          "properties": {
+            "LilyBuild": {
+              "properties": {
+                "lilypond_version": {
+                  "description": "The LilyPond version whose output this was parsed from, as that version reports itself.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "lilypond_version"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "LilyBuild"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "LilyLs",
+          "description": "The language server itself: a malformed request, an unreadable workspace file.",
+          "type": "string"
+        },
+        {
+          "const": "GrobLens",
+          "description": "Grob and geometry inspection.",
+          "type": "string"
+        },
+        {
+          "const": "GrobTrace",
+          "description": "Provenance, collision and spacing analysis.",
+          "type": "string"
+        },
+        {
+          "const": "LilyProject",
+          "description": "Projects and workspaces: the manifest, the include graph, entry-point inference.",
+          "type": "string"
+        }
+      ]
+    },
+    "DiagnosticTag": {
+      "description": "A hint to the editor about how to render a diagnostic, matching LSP `DiagnosticTag`.",
+      "oneOf": [
+        {
+          "const": "unnecessary",
+          "description": "The code is unnecessary: an unused variable, a redundant `\\override`. Editors fade it out.",
+          "type": "string"
+        },
+        {
+          "const": "deprecated",
+          "description": "The construct is deprecated. Editors strike it through.",
+          "type": "string"
+        }
+      ]
+    },
+    "FileEditDto": {
+      "description": "One text replacement within a fix, at a location.",
+      "properties": {
+        "new-text": {
+          "description": "The replacement text. Empty for a pure deletion.",
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "The range being replaced."
+        },
+        "uri": {
+          "description": "Which file.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range",
+        "new-text"
+      ],
+      "type": "object"
+    },
+    "LocationDto": {
+      "description": "A location in a file: its URI, plus the range within it.",
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "Where in the file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`VfsPath::to_uri`]) — never a bare path string, and never\nthe internal [`FileId`], which means nothing outside the `Vfs` that issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "RelatedInformationDto": {
+      "description": "A second place the reader needs to look, with its own message.",
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/LocationDto",
+          "description": "Where."
+        },
+        "message": {
+          "description": "Why.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "location",
+        "message"
+      ],
+      "type": "object"
+    },
+    "Severity": {
+      "description": "How bad a problem is.\n\n# The LSP mapping, defined here and nowhere else\n\n| `Severity` | LSP `DiagnosticSeverity` | Meaning |\n|---|---|---|\n| [`Severity::Error`] | `1` | The score will not compile, or is certainly wrong |\n| [`Severity::Warning`] | `2` | It compiles, and something is probably wrong |\n| [`Severity::Information`] | `3` | Worth knowing, not a defect |\n| [`Severity::Hint`] | `4` | An available improvement; editors render these unobtrusively |\n\n`lilyls` uses [`Severity::to_lsp`] rather than inventing this table again. It is here, in the\ncrate every producer already depends on, because two components disagreeing about whether a\nmissing `\\version` is a warning or a hint is a user-visible inconsistency that no single\ncomponent can detect.",
+      "oneOf": [
+        {
+          "const": "error",
+          "description": "The score will not compile, or is certainly wrong.",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "description": "It compiles, and something is probably wrong.",
+          "type": "string"
+        },
+        {
+          "const": "information",
+          "description": "Worth knowing, and not a defect.",
+          "type": "string"
+        },
+        {
+          "const": "hint",
+          "description": "An available improvement.",
+          "type": "string"
+        }
+      ]
+    },
+    "SuggestedFixDto": {
+      "description": "A concrete change that would resolve a diagnostic, possibly spanning several files.",
+      "properties": {
+        "applicability": {
+          "$ref": "#/$defs/Applicability",
+          "description": "Whether it is safe to apply without the user reading it."
+        },
+        "edits": {
+          "description": "The edits. Order is not significant, matching\n[`lilycore::diagnostic::SuggestedFix::edits`].",
+          "items": {
+            "$ref": "#/$defs/FileEditDto"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "What the fix does, as an editor's code-action menu would show it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "edits",
+        "applicability"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One problem, wherever it was found, with every location resolved to a URI a frontend with no\n[`Vfs`](lilycore::vfs::Vfs) can actually use.",
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/DiagnosticCode",
+      "description": "The stable, namespaced code — `LP0001` and the like."
+    },
+    "fixes": {
+      "description": "Changes that would resolve it.",
+      "items": {
+        "$ref": "#/$defs/SuggestedFixDto"
+      },
+      "type": "array"
+    },
+    "message": {
+      "description": "What to tell the user.",
+      "type": "string"
+    },
+    "primary": {
+      "$ref": "#/$defs/LocationDto",
+      "description": "Where the problem is."
+    },
+    "related": {
+      "description": "Other places the reader needs to look.",
+      "items": {
+        "$ref": "#/$defs/RelatedInformationDto"
+      },
+      "type": "array"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity",
+      "description": "How bad it is."
+    },
+    "source": {
+      "$ref": "#/$defs/DiagnosticSource",
+      "description": "Which component found it."
+    },
+    "tags": {
+      "description": "Rendering hints.",
+      "items": {
+        "$ref": "#/$defs/DiagnosticTag"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "severity",
+    "code",
+    "message",
+    "primary",
+    "related",
+    "source",
+    "fixes",
+    "tags"
+  ],
+  "title": "DiagnosticDto",
+  "type": "object"
+}

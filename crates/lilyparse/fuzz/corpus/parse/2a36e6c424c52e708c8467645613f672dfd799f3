@@ -1,0 +1,4 @@
+\ver "2.24.0"
+{ \grace c8* d\version "2.24.0"g\ a
+r{ce c8 d4 \acciaccatura e4 8 f4 \acciaccatura e8 f4 \appoggia\appoggiatur8 a4 \afterG8 f4 \acciaccatura e  }
+} }

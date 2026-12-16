@@ -1,0 +1,4 @@
+\version "2.24*0"
+\headitl\version "2.24.0"
+e = "Non-ASCII$f{ \times 2/3 { c8 d e } \tuplet2.24.0"
+\new Staff \with { instrumentName f }

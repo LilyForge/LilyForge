@@ -1,0 +1,8 @@
+\version ///////////////////////////////////////////////////////////////////"2."
+{version "2."
+{ c4^\mark c4^\markup { Hello } d4_\m4_\mark\version "2.24.0"
+{ cup { worl4\p d\< e\f f\> g\!\pp a\sfz b\esp\f f\> g\!\d } pp \p d\< e\f f\> g\!\pp a\sfz b\esp\f f\> g\!\///////////-//(///////////////////////////////////////////////////////////////"2."
+{version "2."
+{ c4^\mark c4^\markup { Hello } d4_\m4_\mark\sion "2.24.0"
+{ cup { worl4\p d\< e\f f\> g\!\pp a\sfz b\espf>\\ f g\!\d } pp \p d\< e\f f\> g\!\pp a\sfz b\esp\f f\> g\!\d } pp a\sfz b\espressivo c}' }
+

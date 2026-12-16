@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[book]
+title = "LilyForge"
+description = "The manual for the LilyForge ecosystem: user guide, developer guide and architecture."
+authors = ["The LilyForge authors"]
+language = "en"
+src = "src"
+
+[build]
+# Relative to this directory, so the output is `docs/book/book/`, which `.gitignore` excludes.
+build-dir = "book"
+# A dead link in the manual is a defect in the manual.
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/LilyForge/LilyForge"
+edit-url-template = "https://github.com/LilyForge/LilyForge/edit/main/docs/book/{path}"

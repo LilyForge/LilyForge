@@ -1,0 +1,5 @@
+\version "2.24.0"
+#(+ 1\version "2.24.0"
+% \tweakand \override osame grob and property; \t
+{ c4 weakde NoteHead.color = #blue c8 \tweak}
+ color #red d4 e4 }

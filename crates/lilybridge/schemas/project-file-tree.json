@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "FileRoleDto": {
+      "description": "A file's primary classification. Mirrors [`FileRole`].",
+      "oneOf": [
+        {
+          "const": "score",
+          "description": "A `.ly` file that is an entry point and is not reached by any `\\include` in this project.",
+          "type": "string"
+        },
+        {
+          "const": "included",
+          "description": "Reached only through an `\\include` from another file in this project.",
+          "type": "string"
+        },
+        {
+          "const": "standalone",
+          "description": "A `.ly`/`.ily` file that is neither included nor a plausible entry point.",
+          "type": "string"
+        },
+        {
+          "const": "output",
+          "description": "Inside the configured output directory, or a build product recognised by extension.",
+          "type": "string"
+        },
+        {
+          "const": "asset",
+          "description": "A non-LilyPond file that is part of the project: images, `.md`, fonts.",
+          "type": "string"
+        },
+        {
+          "const": "excluded",
+          "description": "Matched by `files.exclude` or by `.gitignore`.",
+          "type": "string"
+        }
+      ]
+    },
+    "ProjectFileDto": {
+      "description": "One file inside a project's index. Mirrors [`ProjectFile`], adding nothing the domain model does\nnot already compute.",
+      "properties": {
+        "is-entry-point": {
+          "description": "Whether the manifest declares it, or entry-point inference selected it.",
+          "type": "boolean"
+        },
+        "is-included": {
+          "description": "Whether some other file in the project `\\include`s it.",
+          "type": "boolean"
+        },
+        "path": {
+          "description": "Its path, relative to the project root when it is under it, absolute otherwise — the same\nconvention [`EntryPointDto::path`] uses.",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/FileRoleDto",
+          "description": "Its primary classification."
+        },
+        "vcs-status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VcsFileStatusDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its VCS status, when the project is inside a usable repository and git reported anything\nother than [`FileStatus::Clean`] for it. `None` both when there is no repository and when\nthe file is clean — [`RepositoryStatus::files`]'s own \"only the interesting ones\" contract."
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "is-entry-point",
+        "is-included"
+      ],
+      "type": "object"
+    },
+    "VcsFileStatusDto": {
+      "description": "One file's VCS status. Mirrors [`FileStatus`].",
+      "oneOf": [
+        {
+          "const": "untracked",
+          "description": "Not tracked by git at all.",
+          "type": "string"
+        },
+        {
+          "const": "modified",
+          "description": "Tracked, and its content differs from the index.",
+          "type": "string"
+        },
+        {
+          "const": "staged",
+          "description": "Staged for the next commit.",
+          "type": "string"
+        },
+        {
+          "const": "clean",
+          "description": "Tracked and unchanged.",
+          "type": "string"
+        },
+        {
+          "const": "ignored",
+          "description": "Matched by an exclude rule.",
+          "type": "string"
+        },
+        {
+          "const": "conflicted",
+          "description": "In a conflicted merge state.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A project's full file list, flat: the Project Explorer's own virtualised tree primitive builds\nhierarchy from `path`, so this DTO does not nest.",
+  "properties": {
+    "files": {
+      "description": "Every file in the project's index, in the index's own order.",
+      "items": {
+        "$ref": "#/$defs/ProjectFileDto"
+      },
+      "type": "array"
+    },
+    "root": {
+      "description": "The project root, absolute — matches [`ProjectSummaryDto::root`].",
+      "type": "string"
+    }
+  },
+  "required": [
+    "root",
+    "files"
+  ],
+  "title": "FileTreeDto",
+  "type": "object"
+}

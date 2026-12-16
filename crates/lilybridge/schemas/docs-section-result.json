@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "DocsCatalogTargetDto": {
+      "description": "A catalogue entry an Internals Reference link names.",
+      "properties": {
+        "kind": {
+          "description": "`grob`, `interface`, `context` or `property` — the catalogue's own closed set.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name exactly as the catalogue holds it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "DocsCorpusDto": {
+      "description": "Which body of documentation an answer comes from.\n\nThe two are labelled apart everywhere, because they answer different questions: LilyPond's\nmanuals describe a *release* of LilyPond and are found beside an installation, while\nLilyForge's manual describes this build of LilyForge and travels inside it.",
+      "oneOf": [
+        {
+          "const": "lilypond",
+          "description": "The installed LilyPond manuals; `page` is relative to their `Documentation` directory.",
+          "type": "string"
+        },
+        {
+          "const": "lilyforge",
+          "description": "LilyForge's own manual; `page` is relative to the manual.",
+          "type": "string"
+        }
+      ]
+    },
+    "DocsReferenceDto": {
+      "description": "One link from a manual section into the Internals Reference.",
+      "properties": {
+        "catalog": {
+          "description": "Every catalogue entry holding exactly that name — usually one, none for an engraver or a\nmusic type the catalogue does not cover, and more than one only when two kinds share a name,\nwhich is left for the reader rather than guessed.",
+          "items": {
+            "$ref": "#/$defs/DocsCatalogTargetDto"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The link's text, which is the Internals Reference's name for the thing.",
+          "type": "string"
+        },
+        "page": {
+          "description": "The Internals Reference page, relative to the manuals directory.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "page",
+        "catalog"
+      ],
+      "type": "object"
+    },
+    "DocsSectionDto": {
+      "description": "One section, with what the browser offers beside it.",
+      "properties": {
+        "anchor": {
+          "description": "Its own anchor — which may differ from the one asked for, when that named no section.",
+          "type": "string"
+        },
+        "corpus": {
+          "$ref": "#/$defs/DocsCorpusDto",
+          "description": "Which corpus it is in."
+        },
+        "examples": {
+          "description": "The source of every verbatim example it prints: what *Insert example* inserts.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "manual": {
+          "description": "Its manual.",
+          "type": "string"
+        },
+        "page": {
+          "description": "Its page.",
+          "type": "string"
+        },
+        "references": {
+          "description": "Its links into the Internals Reference.",
+          "items": {
+            "$ref": "#/$defs/DocsReferenceDto"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Its heading.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "corpus",
+        "manual",
+        "title",
+        "page",
+        "anchor",
+        "examples",
+        "references"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/section`'s answer.",
+  "properties": {
+    "catalog-exact-version": {
+      "description": "Whether that is the release the documentation describes, rather than the nearest one this\nbuild embeds.",
+      "type": "boolean"
+    },
+    "catalog-version": {
+      "description": "The catalogue release references were resolved against.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "documentation-version": {
+      "description": "The release the documentation describes, for a LilyPond section, when it states one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DocsSectionDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The section, or `null` when the page is not one the index covers — an Internals Reference\npage reached by following a link, say."
+    }
+  },
+  "required": [
+    "catalog-exact-version"
+  ],
+  "title": "DocsSectionResultDto",
+  "type": "object"
+}

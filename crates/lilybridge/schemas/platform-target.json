@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "PlatformTargetDto": {
+      "description": "What a native action is being asked to act on.\n\nDeliberately not a path. See this module's own documentation.",
+      "oneOf": [
+        {
+          "description": "A build artifact, by the opaque handle\n[`crate::dto::build::ArtifactHandleDto::id`] carries.",
+          "properties": {
+            "id": {
+              "description": "The handle.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "artifact",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A file inside the open project, by its project-relative path.",
+          "properties": {
+            "kind": {
+              "const": "project-file",
+              "type": "string"
+            },
+            "path": {
+              "description": "Relative to the project root. A path that escapes the root is refused.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The open project's output directory.",
+          "properties": {
+            "kind": {
+              "const": "output-dir",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The open project's root.",
+          "properties": {
+            "kind": {
+              "const": "project-root",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `platform/resolve` and `platform/export`.",
+  "properties": {
+    "destination": {
+      "description": "For `platform/export`: the absolute destination the user chose in the native save dialog.\n\nThe one absolute path a client does supply, and the only one it can: it names a file the\nuser themselves picked a moment ago, in a dialog the operating system drew. Copying *to* it\nmutates nothing LilyForge owns — in particular it never touches the build cache.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target": {
+      "$ref": "#/$defs/PlatformTargetDto",
+      "description": "What to act on."
+    }
+  },
+  "required": [
+    "target"
+  ],
+  "title": "PlatformTargetParamsDto",
+  "type": "object"
+}

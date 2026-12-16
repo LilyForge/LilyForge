@@ -1,0 +1,5 @@
+\verand ue c4  d e f }
+  \layout { \context { \Voice \overs to say which one won and ue c4 d e f }
+  \layout { \context { \Voice \oerride NoteHea
+  \layout { \context { \Voice \override NoteHeadoclo.r = #red } }
+}

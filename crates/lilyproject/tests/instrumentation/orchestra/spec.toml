@@ -1,0 +1,286 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# The preset of the same name, as `lilyforge project generate --preset` starts from it.
+
+spec-version = 1
+layout = "per-instrument"
+
+[project]
+title = "Orchestra"
+
+[music]
+lilypond-version = "2.24.0"
+language = "nederlands"
+pitch-entry = "relative"
+key-tonic = "c"
+key-mode = "major"
+time = "4/4"
+
+[targets.full-score]
+enabled = true
+pitch = "transposed"
+midi = true
+
+[targets.full-score.paper]
+size = "a3"
+orientation = "portrait"
+
+[targets.study-score]
+enabled = true
+pitch = "concert"
+midi = false
+staff-size = 14
+
+[targets.study-score.paper]
+size = "a4"
+orientation = "portrait"
+
+[targets.parts]
+enabled = true
+compress-rests = true
+
+[targets.parts.paper]
+size = "a4"
+orientation = "portrait"
+
+[[instruments]]
+id = "flute"
+kind = "flute"
+name = "Flute"
+short-name = "Fl."
+count = 2
+combine = "part-combine"
+midi-instrument = "flute"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "oboe"
+kind = "oboe"
+name = "Oboe"
+short-name = "Ob."
+count = 2
+combine = "part-combine"
+midi-instrument = "oboe"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "clarinet-bb"
+kind = "clarinet-bb"
+name = "Clarinet in B♭"
+short-name = "Cl."
+count = 2
+combine = "part-combine"
+transposition = "bes"
+midi-instrument = "clarinet"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "bassoon"
+kind = "bassoon"
+name = "Bassoon"
+short-name = "Bsn."
+count = 2
+combine = "part-combine"
+midi-instrument = "bassoon"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "bass"
+
+[[instruments]]
+id = "horn-f"
+kind = "horn-f"
+name = "Horn in F"
+short-name = "Hn."
+count = 4
+transposition = "f"
+midi-instrument = "french horn"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "trumpet-bb"
+kind = "trumpet-bb"
+name = "Trumpet in B♭"
+short-name = "Tpt."
+count = 2
+combine = "part-combine"
+transposition = "bes"
+midi-instrument = "trumpet"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "trombone"
+kind = "trombone"
+name = "Trombone"
+short-name = "Tbn."
+count = 2
+midi-instrument = "trombone"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "bass"
+
+[[instruments]]
+id = "tuba"
+kind = "tuba"
+name = "Tuba"
+short-name = "Tba."
+count = 1
+midi-instrument = "tuba"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "bass"
+
+[[instruments]]
+id = "timpani"
+kind = "timpani"
+name = "Timpani"
+short-name = "Timp."
+count = 1
+midi-instrument = "timpani"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "bass"
+
+[[instruments]]
+id = "percussion"
+kind = "percussion"
+name = "Percussion"
+short-name = "Perc."
+count = 1
+part = true
+
+[instruments.staff]
+type = "percussion"
+lines = 5
+
+[[instruments]]
+id = "harp"
+kind = "harp"
+name = "Harp"
+short-name = "Hp."
+count = 1
+midi-instrument = "orchestral harp"
+part = true
+
+[instruments.staff]
+type = "grand"
+staves = ["treble", "bass"]
+
+[[instruments]]
+id = "violin-1"
+kind = "violin"
+name = "Violin I"
+short-name = "Vln. I"
+count = 1
+role = "section"
+divisi = 2
+midi-instrument = "violin"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "violin-2"
+kind = "violin"
+name = "Violin II"
+short-name = "Vln. II"
+count = 1
+role = "section"
+midi-instrument = "violin"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "treble"
+
+[[instruments]]
+id = "viola"
+kind = "viola"
+name = "Viola"
+short-name = "Vla."
+count = 1
+role = "section"
+midi-instrument = "viola"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "alto"
+
+[[instruments]]
+id = "cello"
+kind = "cello"
+name = "Cello"
+short-name = "Vc."
+count = 1
+role = "section"
+midi-instrument = "cello"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "bass"
+
+[[instruments]]
+id = "contrabass"
+kind = "contrabass"
+name = "Contrabass"
+short-name = "Cb."
+count = 1
+role = "section"
+transposition = "c"
+midi-instrument = "contrabass"
+part = true
+
+[instruments.staff]
+type = "single"
+clef = "bass"
+
+[[groups]]
+id = "woodwinds"
+kind = "bracket"
+members = ["flute", "oboe", "clarinet-bb", "bassoon"]
+
+[[groups]]
+id = "brass"
+kind = "bracket"
+members = ["horn-f", "trumpet-bb", "trombone", "tuba"]
+
+[[groups]]
+id = "violins"
+kind = "brace"
+members = ["violin-1", "violin-2"]
+
+[[groups]]
+id = "strings"
+kind = "bracket"
+members = ["violins", "viola", "cello", "contrabass"]

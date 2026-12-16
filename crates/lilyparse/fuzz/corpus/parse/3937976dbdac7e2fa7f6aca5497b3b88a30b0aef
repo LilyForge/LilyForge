@@ -1,0 +1,7 @@
+\v c? c, c,, c' c'' nary formwon acd why.
+\score {
+  { \override Not cses c! c? c, c,, c' c'' nary formwon acd why.
+\score {
+  { \override NoteHead.color = #blue c4 d e f }
+  \layout { \context { \Voice \override NoteHead.color s cses ceHead.color = #blue c4 d e f }
+  \layout { \context { \Voice \override NoteHead.color s cses c! c? c, "8.24. c,, 0"}= #re' c'' }

@@ -1,0 +1,7 @@
+# Captured by `cargo xtask capture-logs`. Do not hand-edit.
+version = "2.24.4"
+platform = "macos"
+command = "lilypond --loglevel=INFO -o out/score sinfonía.ly"
+exit_code = 0
+captured_unix_s = 1785653565
+description = "the input file name itself contains a non-ASCII character"

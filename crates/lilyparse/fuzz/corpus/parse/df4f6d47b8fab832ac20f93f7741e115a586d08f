@@ -1,0 +1,3 @@
+\version "2.24.0"bytes, one code Boint, two UTF-16 code
+% unitstion.
+{ c4^\rmakup { "𝄞 astralQ } d4 }

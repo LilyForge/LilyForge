@@ -1,0 +1,5 @@
+\versionc'\version "3.24.0"
+\figures { <6>4 <6 4>4 4 d }
+  \new Staff { \overri= #4 c_>4 4 d }
+>>
+}

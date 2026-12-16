@@ -1,0 +1,15 @@
+# --- stdout ---
+# --- stderr ---
+Changing working directory to: `/var/folders/zz/T/.tmpqQ3ezv/syntax-error/out'
+Processing `/var/folders/zz/T/.tmpqQ3ezv/syntax-error/score.ly'
+Parsing...
+/var/folders/zz/T/.tmpqQ3ezv/syntax-error/score.ly:2:11: error: syntax error, unexpected end of input
+{ c4 d e f
+          
+
+Note: compilation failed and \version outdated, did you
+update input syntax with convert-ly?
+
+  https://lilypond.org/doc/v2.26/Documentation/usage/updating-files-with-convert_002dly
+
+fatal error: failed files: "/var/folders/zz/T/.tmpqQ3ezv/syntax-error/score.ly"

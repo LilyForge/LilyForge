@@ -1,0 +1,24 @@
+# --- stdout ---
+# --- stderr ---
+Changing working directory to: `/var/folders/zz/T/.tmpqQ3ezv/astral-plane/out'
+Processing `/var/folders/zz/T/.tmpqQ3ezv/astral-plane/score.ly'
+Parsing...
+/var/folders/zz/T/.tmpqQ3ezv/astral-plane/score.ly:2:19: error: unknown command: `\bogus'
+{ c4^\markup "𝄞é" 
+                  \bogus d }
+/var/folders/zz/T/.tmpqQ3ezv/astral-plane/score.ly:2:19: error: string outside of text script or \lyricmode
+{ c4^\markup "𝄞é" 
+                  \bogus d }
+
+Note: compilation failed and \version outdated, did you
+update input syntax with convert-ly?
+
+  https://lilypond.org/doc/v2.26/Documentation/usage/updating-files-with-convert_002dly
+
+Interpreting music...
+Preprocessing graphical objects...
+Finding the ideal number of pages...
+Fitting music on 1 page...
+Drawing systems...
+Converting to `score.pdf'...
+fatal error: failed files: "/var/folders/zz/T/.tmpqQ3ezv/astral-plane/score.ly"

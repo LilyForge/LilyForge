@@ -1,0 +1,8 @@
+manifest_version = 99
+
+[project]
+name = "from-the-future"
+a-key-this-build-does-not-understand = "keep me on write"
+
+[lilypond]
+version = ">=2.24"

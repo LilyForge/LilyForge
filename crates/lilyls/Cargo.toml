@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+[package]
+name = "lilyls"
+description = "The LilyPond Language Server Protocol implementation, as a transport-agnostic library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+categories.workspace = true
+keywords.workspace = true
+
+[dependencies]
+# `Text`, `Vfs`/`FileEvent` (behind `watch`, already unconditionally required transitively by
+# `lilyproject`), `PositionEncoding`/`LineIndex`, `diagnostic::{sort, dedup}`, `CancellationToken`.
+# See `docs/ARCHITECTURE.md` §3.7 and the crate rustdoc.
+lilycore = { workspace = true, features = ["watch"] }
+# `AnalysisHost`/`Snapshot`, `BuiltinDb`, `ContextTree`/`OverrideSite`, the cross-file `Index`, the
+# `LP0001…` diagnostic catalogue, the semantic model used by hover and semantic tokens.
+lilyparse.workspace = true
+# `BuildOutcome`, `Scheduler`, `watch`, `TrustLevel` — the compiled-diagnostic half of the design, and the
+# first real caller of the watch-mode API outside a test.
+lilybuild.workspace = true
+# `Workspace`, `Project`, `IncludeGraph`, `ProjectIndex::apply`, `IndexDelta` — the wiring seam.
+lilyproject.workspace = true
+
+# The LSP 3.17 wire types. See `docs/DEPENDENCIES.md` §3.19.
+lsp-types.workspace = true
+
+# The `lilyforge/*` extension DTOs: every extension type crosses the wire as
+# JSON inside a custom LSP request, which needs `Serialize`/`Deserialize`, not `lsp_types`' own
+# vocabulary. Deliberately not used for anything standard-LSP shaped — those go through
+# `lsp_types`, which already brings its own serde impls.
+serde.workspace = true
+# `lsp_types::Command::arguments` is `Vec<serde_json::Value>` — the convert-ly code action's own
+# command arguments (`actions::convert`).
+serde_json.workspace = true
+
+thiserror.workspace = true
+tracing.workspace = true
+# Workspace-wide regex search. See
+# `docs/DEPENDENCIES.md` §3.28.
+regex.workspace = true
+# The per-document maps this crate's session state is built from (open documents, retained build
+# diagnostics, the semantic-tokens delta cache) — the same hasher `lilycore::id`'s interner and
+# `lilyparse`'s own internal tables use, for the same reason: none of these keys are attacker
+# controlled, so a faster non-cryptographic hash is the right default.
+rustc-hash.workspace = true
+
+[dev-dependencies]
+lilyfixtures.workspace = true
+# Only to construct a `lilytool::LilyPondVersion` for a synthetic `lilybuild::BuildOutcome` in
+# tests — `lilytool` is a foundations-layer crate, strictly below `lilyls`'s own `services` rank,
+# so this is an ordinary downward dependency, not an exemption.
+lilytool.workspace = true
+criterion.workspace = true
+# `Utf8PathBuf`, to hold the `parts` project fixture's materialised root in `tests/fake_client.rs`.
+camino.workspace = true
+# A real on-disk SVG fixture for `extensions::point_and_click`'s `SourceMap::build` round-trip
+# test — `SourceMap::build` reads real files, so an in-memory `Vfs` alone cannot exercise it.
+tempfile.workspace = true
+
+[[bench]]
+name = "lilyls"
+harness = false
+
+[lints]
+workspace = true

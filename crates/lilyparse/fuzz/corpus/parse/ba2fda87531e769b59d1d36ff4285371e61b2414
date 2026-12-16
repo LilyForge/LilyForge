@@ -1,0 +1,2 @@
+\version "2.24.0"
+{ \once \overrize NoteHead.color = #red c2 d e f }

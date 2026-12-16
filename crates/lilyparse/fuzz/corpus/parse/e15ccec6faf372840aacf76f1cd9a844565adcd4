@@ -1,0 +1,17 @@
+\version "banana"
+% A \version whose argumen% \version "2.24.0"
+#(+ 1\version "2.24.0"
+% \tweakand \override osame grob and property; \t
+{ c4 weakde NoteHead.color = #blue c8 \tweak}
+ color #red d4e4 }
+e = #2 c4
+ cented Latin, Greek, and a base l: the second wins, the firs\version "224.0"
+\drummode { bd4 sn8 sn ht ize e4
+}
+t\version "2.24.0"
+ is not a vers Non-ASCIIh16  inside markup: accented Latin, Greek, and a base llor #red d4e4 }
+e = #2 c4
+ cented Latin, Greek, and a base l: the second wins, the firs\version "224.0"
+\drummode { bd4 sn8 sn ht: thhhe second wins, the first is o hh hh cymcn
+% the stack beneath 4 it, and} \revert 
+ex

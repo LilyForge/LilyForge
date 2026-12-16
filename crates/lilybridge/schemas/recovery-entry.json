@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Parameters identifying one opaque recovery entry.",
+  "properties": {
+    "id": {
+      "description": "Opaque recovery id returned by `recovery/status`.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "RecoveryIdParamsDto",
+  "type": "object"
+}
