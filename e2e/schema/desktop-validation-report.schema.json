@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lilyforge.dev/schema/desktop-validation-report-v1.json",
+  "title": "LilyForge desktop validation report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "platform",
+    "architecture",
+    "suite",
+    "startedAt",
+    "finishedAt",
+    "status",
+    "exitCode",
+    "applicationBinary",
+    "driverProvider"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "platform": { "enum": ["darwin", "win32", "linux"] },
+    "architecture": { "type": "string", "minLength": 1 },
+    "suite": { "enum": ["smoke", "recovery", "project", "safe-mode", "authoring", "full"] },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["pass", "fail", "environment-error"] },
+    "exitCode": { "type": "integer", "minimum": 0 },
+    "applicationBinary": { "type": "string", "minLength": 1 },
+    "driverProvider": { "const": "embedded" }
+  }
+}
