@@ -83,7 +83,7 @@ animation of its own at all, so there was nothing to guard there).
 ### 2.5 Locale completeness
 
 `npm run i18n:status` (`i18next-cli status`,
-[`apps/lilyforge/package.json`](../apps/lilyforge/package.json)) reports **100% (1237/1237 keys)**
+[`apps/lilyforge/package.json`](../apps/lilyforge/package.json)) reports **100% (1370/1370 keys)**
 translated for `it` against the `en` primary locale — every string extracted, has a real Italian
 translation, not a machine-translated stub. `apps/lilyforge/i18next.config.ts`'s own
 `locales: ['en', 'it']`. A `LocaleSwitcher` in the status bar (next to the existing theme switcher)
@@ -134,8 +134,8 @@ screen reader speaks them. The spoken-announcement procedure in §4 remains requ
 For every debugger panel and dialog: the automated checks in §2 above, plus interactive verification
 in a real Chromium-based browser preview — clicking through each panel's own controls, reading its
 live accessibility tree (role, name, state per element, not just visual appearance), and switching
-theme/language/viewport size to confirm nothing breaks. This is a real, if AI-driven rather than
-human-driven, pass — not a claim of automated-only coverage.
+theme/language/viewport size to confirm nothing breaks. This is not a pass by a person who uses
+assistive technology, and does not stand in for one: see §4.
 
 ## 4. What was **not** verified, disclosed rather than silently skipped
 
@@ -160,12 +160,12 @@ been performed and cannot be performed here. This is a genuine, material gap, no
 Anyone with access to the relevant hardware/OS combination (macOS+VoiceOver, Windows+NVDA or JAWS,
 Linux+Orca) doing that pass should start from the automated coverage in §2 as a floor — every
 structural defect that coverage could catch has already been caught — and focus specifically on:
-live-region announcements (build status changes, search result counts, notification toasts),
-  custom widget verbosity (the `Tree`/`Table` primitives' own virtualised rows), and dialog-open
-  announcements. The Recovery Centre and safe-mode startup belong to this required pass too; its
-  state is *not performed*: no VoiceOver pass has been completed for macOS. This procedure remains ready below for whenever it is picked up (at the
-  latest, the public beta's own accessibility validation gate, the same gate NVDA and Orca are
-  deferred to).
+live-region announcements (build status changes, search result counts, notification toasts), custom
+widget verbosity (the `Tree`/`Table` primitives' own virtualised rows), and dialog-open
+announcements. The Recovery Centre and safe-mode startup belong to this required pass too; its state
+is *not performed*: no VoiceOver pass has been completed for macOS, and none with NVDA or Orca. The
+procedure is ready below, and 1.0 waits for it. A report from anyone who follows it is welcome
+through the **Accessibility** form ([SUPPORT.md](SUPPORT.md)).
 
 ### 4.1 Why the macOS qualification did not attempt this itself
 

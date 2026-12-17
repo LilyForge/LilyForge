@@ -26,6 +26,14 @@ also runs in CI, fails if any of them disagree.
 | `beta` | `X.Y.Z-beta.N` and `X.Y.Z-rc.N` |
 | `stable` | `X.Y.Z` only |
 
+Write the release notes in `docs/releases/<version>.md`. They become the text of the GitHub release
+and of the update dialog, which shows them as plain text: keep them short, with full links. The
+release workflow refuses to build a release without them. Bring [KNOWN-ISSUES.md](KNOWN-ISSUES.md)
+up to date in the same change.
+
+In the changelogs, the heading of the version is followed by *Unreleased* until the release is
+published, and by the date after that.
+
 Commit the version change, then write the plan:
 
 ```bash
@@ -153,3 +161,39 @@ statuses, builds without an updater signature, and test builds unless `--test` i
    pre-release with this release's, so beta users are offered it.
 
 Keep each release's debug-symbol archive with the maintainer's own records.
+
+### The beta channel's fixed release
+
+Installed copies that follow the beta channel read one address, which never changes: the
+`latest.json` attached to a pre-release tagged `updater-beta`. Until it exists, a check on that
+channel fails with an error and changes nothing. Create it once, after the first beta is published:
+
+```bash
+gh release download v0.9.0-beta.1 --pattern latest.json --dir target/updater-beta
+gh release create updater-beta target/updater-beta/latest.json --prerelease --title "Beta update channel" --notes "Read by LilyForge itself. Download a beta from its own release."
+```
+
+For each later beta or release candidate, download that release's `latest.json` in the same way and
+replace the file:
+
+```bash
+gh release upload updater-beta target/updater-beta/latest.json --clobber
+```
+
+The stable channel needs no such step: GitHub serves the latest release that is not a pre-release.
+
+## 6. Withdraw a release
+
+When a published version loses work, runs code without trust, or cannot be opened:
+
+1. **Stop offering it.** Beta: put the previous release's `latest.json` back on `updater-beta`, or
+   delete the asset if there is none. Stable: mark the previous release as the latest one.
+2. **Say so.** Put a warning at the top of the release's notes, with what happens and what to do,
+   and add the problem to [KNOWN-ISSUES.md](KNOWN-ISSUES.md). Use a security advisory if it is a
+   vulnerability.
+3. **Keep the packages and the tag**, unless the files themselves are harmful: somebody may need
+   them to get their work back. A tag is never moved and a version is never built twice.
+4. **Publish a fixed version with a higher number.** The updater never goes back, so this is what
+   reaches the copies already installed.
+
+Nobody is moved back automatically. [UPDATES.md](UPDATES.md) tells users how to go back by hand.

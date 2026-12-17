@@ -47,10 +47,9 @@ also how to update a computer that is never online.
 
 The updater only ever offers newer versions. To go back, uninstall LilyForge as described in
 [UNINSTALL.md](UNINSTALL.md), keeping your data, and install the earlier package from its release
-page. A newer version may have written settings or project metadata that an older one does not
-understand; such a key is reported as unknown rather than silently dropped. Switching from the beta
-channel to stable does not downgrade: you keep the beta until a stable release newer than it
-appears.
+page. [COMPATIBILITY.md](COMPATIBILITY.md) §5 lists what an older version does with each file a
+newer one wrote. Save your work and empty the Recovery Centre first. Switching from the beta channel
+to stable does not downgrade: you keep the beta until a stable release newer than it appears.
 
 ## For the maintainer
 

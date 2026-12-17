@@ -3,8 +3,8 @@
 > **Purpose**: explain how work happens in this repository and how to take part.
 > **Audience**: anyone considering a contribution.
 
-Thank you for looking. LilyForge has no release yet, so please read the section on how work is planned
-before opening a large pull request.
+Thank you for looking. LilyForge is preparing its first beta, so please read the section on how work
+is planned before opening a large pull request.
 
 ## Before anything else
 
@@ -71,7 +71,9 @@ apps/lilyforge/src-tauri/gen/schemas/` afterwards.
 
 ## How work is planned
 
-[docs/ROADMAP.md](docs/ROADMAP.md) summarises where the project stands.
+[docs/ROADMAP.md](docs/ROADMAP.md) summarises where the project stands. From the first beta to 1.0
+no new feature area is added, and a change that breaks a contract in
+[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) needs the steps its §7 lists.
 
 1. **Open an issue before starting a large contribution**, so we can work out where it fits.
 2. **Work that fits what already exists is straightforward**: bug fixes, test coverage,
@@ -160,8 +162,8 @@ are editing. The reasoning is in [docs/LICENSING.md](docs/LICENSING.md) and
 
 ## Reporting bugs
 
-Open an issue with the **Bug** form. A useful report includes your operating system, your LilyForge and LilyPond
-versions, a minimal `.ly` file that reproduces the problem, what you expected and what happened.
+Open an issue and choose the form that fits. [docs/SUPPORT.md](docs/SUPPORT.md) says what makes a
+report useful, what not to attach, and how it is handled.
 
 **Please do not attach scores you are not free to share.** A minimal reproduction is more useful
 anyway.

@@ -68,6 +68,10 @@ Writes are atomic. If a stored file is malformed or invalid, LilyForge preserves
 timestamped `.broken-*` sibling, recovers only that scope as empty and reports the preserved path
 and exact reason. Five broken siblings per scope are retained.
 
+A file written by a newer LilyForge is not damaged. That scope is shown as empty, with the reason,
+and the file is neither moved nor changed: creating, editing or importing a snippet in that scope is
+refused until LilyForge is updated.
+
 ## 4. Desktop surfaces
 
 **Snippet Manager** searches and filters the Rust-owned registry, shows scope and shadowing,

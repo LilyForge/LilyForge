@@ -35,8 +35,10 @@ changed them (never their values), the recovery state as counts, and the recent 
 warnings this session raised. It never contains score source or recovered text.
 
 Paths are shortened to their last component unless the user ticks **Include full paths** after
-seeing the preview. **Help → Copy System Information** copies only the build, platform and
-LilyPond version lines.
+seeing the preview. The home folder's own name, which is usually the user's, is left out. A folder
+that is mentioned without a path, such as a project's name inside a message, is not recognised: read
+the preview before sharing it. **Help → Copy System Information** copies only the build, platform
+and LilyPond version lines.
 
 ## Update checks
 

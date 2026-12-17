@@ -29,7 +29,7 @@ bridge, editor, normal file operations and recovery status available.
 
 | Resource | Location | Owner | Failure isolation |
 |---|---|---|---|
-| Recovery entries | app data `recovery/entries/<opaque-id>.json` | `lilyproject::recovery` | entry quarantined independently |
+| Recovery entries | app data `recovery/entries/<opaque-id>.json` | `lilyproject::recovery` | entry quarantined independently; one of a newer schema is left in place, unlisted |
 | Lifecycle marker | app data `recovery/session.json` | `lilyproject::recovery` | marker quarantined, state becomes unknown |
 | Recent projects | app data `recent-projects.json` | `lilyproject::session` | file quarantined, empty fallback |
 | Project session/layout | project `.lilyforge/session.json` | `lilyproject::session` | file quarantined, default session |
@@ -44,7 +44,8 @@ source is outside every reset or quarantine scope.
 Schema 1 stores one full UTF-8 snapshot per buffer: opaque stable BLAKE3-derived id, project root,
 relative/canonical/display paths, BLAKE3 base-byte fingerprint, model generation, BOM and line
 ending, capture time, application version, full text and disposition. Full snapshots avoid delta
-reconstruction failure.
+reconstruction failure. A field added to the entry raises the schema number: an older build refuses
+unknown fields, and only the number tells it that the entry is newer rather than damaged.
 
 - per entry: 8 MiB;
 - total retained bytes: 128 MiB;
@@ -164,7 +165,9 @@ findings, each fixed separately:
    wrong for a single-window utility IDE with no Dock/menu-bar presence to reopen from. Fix:
    `main.rs`'s `on_window_event` now ends the process itself once the window is actually
    `Destroyed`.
-2. **`Cmd+Q` does not reach any of `CloseRequested`, `Destroyed` or `ExitRequested`** in this Rust
+2. *(Closed since, by the native termination barrier described above and in
+   [ADR-0014](adr/0014-native-termination-barrier.md). What follows is the finding as it was made.)*
+   **`Cmd+Q` does not reach any of `CloseRequested`, `Destroyed` or `ExitRequested`** in this Rust
    event loop at all — a real trace of every `RunEvent` this app receives, captured across a full
    `Cmd+Q` from a real build, went straight from ordinary input events to a bare `RunEvent::Exit`
    with none of the three in between. macOS routes `Cmd+Q` through a native termination path this

@@ -51,6 +51,10 @@ Needs a previous signed package of the same channel and a staged update.
       leaves the old version working.
 - [ ] Install, quit and reopen: the new version runs, and the settings, recent project, snippet and
       recovery entry are all still there.
+- [ ] Going back: uninstall, install the previous version again, and open the same project. It
+      opens, and nothing in [COMPATIBILITY.md](COMPATIBILITY.md) §5 is contradicted.
+- [ ] Linux `.deb`, from a beta to the final version it led to: record what `apt` says about the
+      order of the two versions, and that the final version is the one installed afterwards.
 - [ ] A manifest whose signature does not match is refused with an error, and the old version keeps
       working.
 
