@@ -2708,7 +2708,7 @@ dependencies = [
 
 [[package]]
 name = "groblens"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "criterion",
@@ -2728,7 +2728,7 @@ dependencies = [
 
 [[package]]
 name = "grobtrace"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "criterion",
@@ -3556,7 +3556,7 @@ dependencies = [
 
 [[package]]
 name = "lilybridge"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -3589,7 +3589,7 @@ dependencies = [
 
 [[package]]
 name = "lilybuild"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "blake3",
  "camino",
@@ -3614,7 +3614,7 @@ dependencies = [
 
 [[package]]
 name = "lilycore"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "criterion",
@@ -3640,7 +3640,7 @@ dependencies = [
 
 [[package]]
 name = "lilyfixtures"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "insta",
@@ -3655,7 +3655,7 @@ dependencies = [
 
 [[package]]
 name = "lilyforge"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "anyhow",
  "camino",
@@ -3682,7 +3682,7 @@ dependencies = [
 
 [[package]]
 name = "lilyforge-cli"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "anyhow",
  "camino",
@@ -3710,7 +3710,7 @@ dependencies = [
 
 [[package]]
 name = "lilyls"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "criterion",
@@ -3733,7 +3733,7 @@ dependencies = [
 
 [[package]]
 name = "lilyls-server"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "anyhow",
  "camino",
@@ -3755,7 +3755,7 @@ dependencies = [
 
 [[package]]
 name = "lilyparse"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "criterion",
@@ -3774,7 +3774,7 @@ dependencies = [
 
 [[package]]
 name = "lilyplay"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "allocation-counter",
  "cpal",
@@ -3791,7 +3791,7 @@ dependencies = [
 
 [[package]]
 name = "lilyproject"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "blake3",
  "camino",
@@ -3814,7 +3814,7 @@ dependencies = [
 
 [[package]]
 name = "lilytool"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "camino",
  "criterion",
@@ -7876,7 +7876,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.0.0"
+version = "0.9.0-beta.1"
 dependencies = [
  "anyhow",
  "camino",

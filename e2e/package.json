@@ -1,6 +1,6 @@
 {
   "name": "@lilyforge/e2e",
-  "version": "0.0.0",
+  "version": "0.9.0-beta.1",
   "private": true,
   "description": "Cross-platform real-Tauri WebdriverIO suite using the embedded provider.",
   "license": "MIT OR Apache-2.0",
