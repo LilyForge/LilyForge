@@ -80,7 +80,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNEQzIxRUM1OUM5ODE5RTUKUldUbEdaaWN4UjdDUGNyRmF0cEsvZVREb29DMEplUUJWdFhHSjA1YmRnN24veUVqYWZWQk15S0QK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDcyRERGQ0ZCQzc4RUU4NTAKUldSUTZJN0grL3pkY3NhYXVmU3dZOUZKZHlJUUlVSkM5a0crcFZwQzNqUGxpVXg2bnV3b0ZMUUkK",
       "endpoints": [
         "https://github.com/LilyForge/LilyForge/releases/latest/download/latest.json"
       ],
