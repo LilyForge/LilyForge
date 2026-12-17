@@ -734,7 +734,12 @@ than attempts to interpret) a request whose major does not match what was negoti
 1. A field may be **added** if it is optional.
 2. A field may **not** be removed, and may not be **narrowed** (its type no longer a superset of
    what it accepted before).
-3. An enum variant may be **added**, but may **not** be **removed**.
+3. A field that was optional may **not** become required.
+4. An enum variant may be **added**, but may **not** be **removed**.
+
+The comparison follows references, lists, maps and unions, so a change deep inside a payload counts.
+It does not report a field that stops being required, because a schema does not say which side
+writes it: that one is for the review. The archive holds every schema of protocol `1.0`.
 
 ---
 

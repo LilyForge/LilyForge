@@ -8,8 +8,14 @@ installers and its update channel exist and are usable. The README lists what is
 
 What remains, in order:
 
-1. **Public beta and release candidate**: the first published packages, wider platform coverage and
-   community feedback.
-2. **1.0**: a stable project format and protocol, with a stated compatibility policy.
+1. **Public beta**: the first published packages, used on machines and scores other than the
+   maintainer's. From the first beta no new feature area is added, and the contracts in
+   [COMPATIBILITY.md](COMPATIBILITY.md) hold.
+2. **Release candidate**: only fixes for the defects that block the release, once an update from one
+   published version to the next has been made on every platform, and the interface has been used
+   with a real screen reader.
+3. **1.0**: the same contracts, kept for the whole major version.
+
+[KNOWN-ISSUES.md](KNOWN-ISSUES.md) lists what is not right yet.
 
 Larger changes to this plan go through an RFC; see [CONTRIBUTING.md](../CONTRIBUTING.md).

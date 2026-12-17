@@ -40,11 +40,6 @@ on:
         required: true
         default: false
         type: boolean
-      notes:
-        description: Release notes for the update manifest and the draft
-        required: false
-        default: ""
-        type: string
 
 permissions:
   contents: read
@@ -85,6 +80,12 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
+      # The notes are reviewed with the code they describe. A test build may do without them.
+      - name: the release has notes
+        if: ${{ !inputs.test }}
+        run: |
+          test -s "docs/releases/$VERSION.md" || {
+            echo "::error::write docs/releases/$VERSION.md first"; exit 1; }
       - run: rustup show
       - uses: ./.github/actions/xtask-build-env
       - run: cargo xtask release check
@@ -203,7 +204,7 @@ jobs:
     env:
       SIGNED: ${{ inputs.sign }}
       TEST: ${{ inputs.test && '--test' || '' }}
-      NOTES: ${{ inputs.notes }}
+      VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -222,7 +223,13 @@ jobs:
       - name: checksums, build records and one commit
         run: .github/scripts/stage-release.sh staging
       - name: release notes
-        run: printf '%s\n' "$NOTES" > staging/RELEASE-NOTES.md
+        run: |
+          set -euo pipefail
+          if [ -s "docs/releases/$VERSION.md" ]; then
+            cp "docs/releases/$VERSION.md" staging/RELEASE-NOTES.md
+          else
+            echo "Test build of $VERSION." > staging/RELEASE-NOTES.md
+          fi
       - if: ${{ inputs.sign }}
         uses: ./.github/actions/xtask-build-env
       - name: update manifest

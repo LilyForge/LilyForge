@@ -189,7 +189,7 @@ silent.
   ```text
   feat(lilyparse): add mode-stack lexer for markup mode
   fix(lilybuild): kill process tree on Windows cancellation
-  docs(000): record ADR-0006 fallback strategy
+  docs(adr): record ADR-0006 fallback strategy
   ```
 
   Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`.

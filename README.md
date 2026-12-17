@@ -28,7 +28,7 @@ explicable and controllable.
 release — the editor and language server, builds and the score preview, the grob tools and the
 typographic debugger, authoring and proofreading tools (offline documentation, snippets, semantic
 transformations, generated projects, and MIDI playback that plays articulation, ornaments and
-fermatas as written), data recovery — qualified on macOS, Windows and Linux, with measured
+fermatas as written), data recovery — tested on macOS, Windows and Linux, with measured
 performance and bounded in-process reliability.
 
 Installers for the three platforms, a signed update channel and the release tooling exist too, and

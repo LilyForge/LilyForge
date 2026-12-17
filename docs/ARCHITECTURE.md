@@ -636,15 +636,17 @@ Numbers belong in `docs/PERFORMANCE.md`; the doctrine binds everywhere.
 ## 10. Extension points
 
 LilyForge is infrastructure, so these are contracts, not conveniences.
+[COMPATIBILITY.md](COMPATIBILITY.md) says which of them are stable, and what a version may change.
 
 **The crates as libraries.** For tool builders who want a LilyPond parser, a project model or a
-build driver without the IDE. *Stability*: SemVer per crate, from the first public release.
+build driver without the IDE. *Stability*: provisional until 1.0, under the product's single
+version.
 
 **`apps/lilyls-server`.** For any LSP-capable editor; standard LSP works with no knowledge of
 LilyForge. *Stability*: LSP as specified, with the `lilyforge/*` extensions versioned and optional.
 
 **`apps/lilyforge-cli`.** For scripting, CI and automation, with `--json` output on every
-subcommand. *Stability*: normalised exit codes; JSON shapes versioned with the protocol.
+subcommand. *Stability*: normalised exit codes; JSON shapes versioned with the product.
 
 **The `lilybridge` protocol.** For alternative frontends, over stdio or WebSocket. *Stability*: a
 versioned envelope, negotiated at handshake.

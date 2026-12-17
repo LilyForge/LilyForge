@@ -48,6 +48,11 @@ wins, and the disagreement is a bug to be fixed.
 | [DATA-RECOVERY.md](DATA-RECOVERY.md) | Recovery Centre and safe-mode user/developer guidance |
 | [DESKTOP-SUPPORT.md](DESKTOP-SUPPORT.md) | The platform qualification matrix |
 | [PRIVACY.md](PRIVACY.md) | Local data and recovery privacy |
+| [COMPATIBILITY.md](COMPATIBILITY.md) | Which contracts are stable, what a version may change, upgrading, going back and deprecation |
+| [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | What is known not to work or not to have been checked |
+| [SUPPORT.md](SUPPORT.md) | Where to ask and report, what to include, and how a report is handled |
+| [INSTALLATION.md](INSTALLATION.md), [UPDATES.md](UPDATES.md), [UNINSTALL.md](UNINSTALL.md) | Installing, updating, going back and removing |
+| [releases/](releases/) | The notes of each release |
 | [LSP-EXTENSIONS.md](LSP-EXTENSIONS.md) | The namespaced `lilyforge/*` protocol extensions |
 | [EDITORS.md](EDITORS.md) | Setting up `lilyls-server` in third-party editors |
 | [BRIDGE-PROTOCOL.md](BRIDGE-PROTOCOL.md) | The versioned Rust↔TypeScript wire protocol |
@@ -66,7 +71,7 @@ built from `book/src/`, and its rendered output is git-ignored.
 | Document | Authoritative for |
 |---|---|
 | [adr/README.md](adr/README.md) | The ADR index, format, and the immutability rule |
-| [adr/0001](adr/0001-lossless-cst.md) – [0013](adr/0013-expressive-midi.md) | Each decision |
+| [adr/0001](adr/0001-lossless-cst.md) – [0015](adr/0015-gpl-applications.md) | Each decision |
 
 An ADR is authoritative for its own decision. Where [ARCHITECTURE.md](ARCHITECTURE.md) summarises a
 decision, the ADR carries the reasoning and the ARCHITECTURE entry is a pointer.
@@ -90,8 +95,8 @@ Referenced elsewhere as forthcoming, and **not yet present**:
 
 | Document | Created by | Subject |
 |---|---|---|
-| `GOVERNANCE.md` | the public beta | Project governance |
-| `RELEASE-1.0-CHECKLIST.md` | the public beta | Verification of everything 1.0 must satisfy |
+| `GOVERNANCE.md` | 1.0 | Project governance |
+| `RELEASE-1.0-CHECKLIST.md` | 1.0 | Verification of everything 1.0 must satisfy |
 | `rfc/` | the RFC process | The RFC process and templates |
 
 [SECURITY.md](../SECURITY.md) and the issue and pull request templates live at the repository root

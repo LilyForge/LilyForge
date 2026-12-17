@@ -53,6 +53,8 @@ or written to ordinary logs. A snapshot is limited to 8 MiB; the journal is limi
 and 128 MiB. Deferred entries are retained for 30 days.
 
 Malformed local state is renamed with `.broken-<timestamp>` where practical, with at most five
-diagnostic siblings retained per resource, so it remains
-available for diagnosis while the affected resource falls back independently. Deleting or
-resetting local application state must never include project directories.
+diagnostic siblings retained per resource, so it remains available for diagnosis while the affected
+resource falls back independently. Text recovered by a newer LilyForge than the one running is not
+damaged: it stays where it is, unlisted, until the newer version runs again
+([COMPATIBILITY.md](COMPATIBILITY.md) §5). Deleting or resetting local application state must never
+include project directories.
