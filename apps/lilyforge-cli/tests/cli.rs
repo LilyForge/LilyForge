@@ -602,6 +602,48 @@ fn toolchain_check_exits_zero_or_three_and_says_which() {
 }
 
 #[test]
+fn a_binding_for_one_target_is_the_one_that_target_resolves_to_until_it_is_cleared() {
+    let sandbox = Sandbox::new();
+    let project = sandbox.path("project");
+    std::fs::create_dir(&project).expect("can create the project");
+    // A target key names its entry file, so it always holds a dot.
+    let target = "parts/violin 1.ly::draft";
+    let scope = [
+        "--scope",
+        "workspace",
+        "--project",
+        &project,
+        "--target",
+        target,
+    ];
+    let bound = |target: &str| {
+        let run = sandbox.run(&[
+            "toolchain",
+            "resolve",
+            &project,
+            "--target",
+            target,
+            "--json",
+        ]);
+        run.json()["steps"]
+            .as_array()
+            .expect("the steps")
+            .iter()
+            .find(|step| step["scope"] == "target")
+            .and_then(|step| step["binary"].as_str().map(str::to_owned))
+    };
+
+    let run = sandbox.run(&[&["toolchain", "use", "/opt/one/bin/lilypond"], &scope[..]].concat());
+    assert_eq!(run.code(), 0, "stderr:\n{}", run.stderr);
+    assert_eq!(bound(target).as_deref(), Some("/opt/one/bin/lilypond"));
+    assert_eq!(bound("parts/violin 2.ly::draft"), None);
+
+    let run = sandbox.run(&[&["toolchain", "unset"], &scope[..]].concat());
+    assert_eq!(run.code(), 0, "stderr:\n{}", run.stderr);
+    assert_eq!(bound(target), None);
+}
+
+#[test]
 fn toolchain_refresh_clears_the_cache_and_probes_again() {
     let sandbox = Sandbox::new();
     if !has_lilypond(&sandbox) {

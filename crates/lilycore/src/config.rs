@@ -637,18 +637,57 @@ pub fn is_or_is_below(key: &str, ancestor: &str) -> bool {
         .is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))
 }
 
+/// `parent` and one more `part`, as one dotted key. A part that is not a bare TOML key, such as a file
+/// name with its dot, is quoted as TOML quotes it, so that [`key_parts`] can tell it from two.
+#[must_use]
+pub fn join_key(parent: &str, part: &str) -> String {
+    let bare = !part.is_empty()
+        && part
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'));
+    let part = if bare {
+        part.to_owned()
+    } else {
+        format!("\"{}\"", part.replace('\\', "\\\\").replace('"', "\\\""))
+    };
+    if parent.is_empty() {
+        part
+    } else {
+        format!("{parent}.{part}")
+    }
+}
+
+/// The parts of a dotted key: the inverse of [`join_key`].
+#[must_use]
+pub fn key_parts(dotted_key: &str) -> Vec<String> {
+    let mut parts = Vec::new();
+    let mut part = String::new();
+    let mut quoted = false;
+    let mut characters = dotted_key.chars();
+    while let Some(character) = characters.next() {
+        match character {
+            '"' => quoted = !quoted,
+            '\\' if quoted => part.extend(characters.next()),
+            '.' if !quoted => parts.push(std::mem::take(&mut part)),
+            _ => part.push(character),
+        }
+    }
+    parts.push(part);
+    parts
+}
+
 /// Set a dotted key in a table, creating intermediate tables and replacing non-tables in the way.
 fn set_dotted(table: &mut toml::Table, dotted_key: &str, value: toml::Value) {
-    let mut parts = dotted_key.split('.').peekable();
+    let mut parts = key_parts(dotted_key).into_iter().peekable();
     let mut current = table;
 
     while let Some(part) = parts.next() {
         if parts.peek().is_none() {
-            current.insert(part.to_owned(), value);
+            current.insert(part, value);
             return;
         }
         let entry = current
-            .entry(part.to_owned())
+            .entry(part)
             .or_insert_with(|| toml::Value::Table(toml::Table::new()));
         if !entry.is_table() {
             *entry = toml::Value::Table(toml::Table::new());
