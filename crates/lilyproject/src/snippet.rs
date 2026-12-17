@@ -251,6 +251,19 @@ pub enum SnippetError {
         /// Requested scope.
         scope: SnippetScope,
     },
+    /// The scope file was written by a newer LilyForge. It is left exactly as it is.
+    #[error(
+        "{path} was written by a newer LilyForge (format {found}; this one reads {supported}), so it \
+         is neither read nor changed; update LilyForge to use it"
+    )]
+    NewerFormat {
+        /// File involved.
+        path: VfsPath,
+        /// The version the file names.
+        found: u64,
+        /// The version this build reads.
+        supported: u32,
+    },
     /// The scope file could not be read or written.
     #[error("cannot {operation} the snippet file at {path}: {source}")]
     Io {
@@ -269,9 +282,10 @@ pub enum SnippetError {
 pub struct LoadedSnippetFile {
     /// Valid content, or an empty file after recovery.
     pub file: SnippetFile,
-    /// Where the invalid original was preserved, if recovery was necessary.
+    /// Where the invalid original was preserved, if recovery was necessary; for a file of a newer
+    /// LilyForge, where it still is.
     pub recovered_from: Option<VfsPath>,
-    /// Exact reason the original was invalid.
+    /// Exact reason the original could not be used.
     pub recovery_problem: Option<String>,
 }
 
@@ -655,7 +669,8 @@ impl SnippetRegistry {
 ///
 /// # Errors
 ///
-/// An I/O failure reading or quarantining the file.
+/// An I/O failure reading or quarantining the file, or [`SnippetError::NewerFormat`] for a file of a
+/// newer LilyForge: that one is not damaged, and whoever is about to write must not replace it.
 pub fn load_scope_file(path: &VfsPath) -> Result<LoadedSnippetFile, SnippetError> {
     if !path.as_std_path().exists() {
         return Ok(LoadedSnippetFile {
@@ -669,6 +684,13 @@ pub fn load_scope_file(path: &VfsPath) -> Result<LoadedSnippetFile, SnippetError
         path: path.clone(),
         source,
     })?;
+    if let Some(found) = newer_format(&text) {
+        return Err(SnippetError::NewerFormat {
+            path: path.clone(),
+            found,
+            supported: SNIPPET_SCHEMA_VERSION,
+        });
+    }
     match SnippetFile::parse(&text) {
         Ok(file) => Ok(LoadedSnippetFile {
             file,
@@ -690,6 +712,32 @@ pub fn load_scope_file(path: &VfsPath) -> Result<LoadedSnippetFile, SnippetError
             })
         }
     }
+}
+
+/// [`load_scope_file`] for showing a scope rather than changing it: a file of a newer LilyForge counts
+/// as empty, and is reported in the same place as a damaged one, so that the other scopes still show.
+///
+/// # Errors
+///
+/// An I/O failure reading or quarantining the file.
+pub fn read_scope_file(path: &VfsPath) -> Result<LoadedSnippetFile, SnippetError> {
+    match load_scope_file(path) {
+        Err(error @ SnippetError::NewerFormat { .. }) => Ok(LoadedSnippetFile {
+            file: SnippetFile::default(),
+            recovered_from: Some(path.clone()),
+            recovery_problem: Some(error.to_string()),
+        }),
+        loaded => loaded,
+    }
+}
+
+/// The format version `text` names, when it is later than this build's.
+fn newer_format(text: &str) -> Option<u64> {
+    serde_json::from_str::<serde_json::Value>(text)
+        .ok()?
+        .get("schema-version")?
+        .as_u64()
+        .filter(|version| *version > u64::from(SNIPPET_SCHEMA_VERSION))
 }
 
 /// Persist an editable scope file atomically.
@@ -1463,6 +1511,28 @@ mod tests {
         let preserved = loaded.recovered_from.unwrap();
         assert!(preserved.as_std_path().exists());
         assert!(!path.as_std_path().exists());
+    }
+
+    #[test]
+    fn a_file_of_a_newer_version_is_shown_as_empty_and_never_moved_or_replaced() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = VfsPath::new(
+            camino::Utf8PathBuf::from_path_buf(directory.path().join("snippets.json")).unwrap(),
+        )
+        .unwrap();
+        let text = r#"{ "schema-version": 2, "snippets": [], "a-later-field": true }"#;
+        std::fs::write(path.as_std_path(), text).unwrap();
+
+        // What a caller about to write gets.
+        assert!(matches!(
+            load_scope_file(&path),
+            Err(SnippetError::NewerFormat { found: 2, .. })
+        ));
+        let shown = read_scope_file(&path).unwrap();
+        assert!(shown.file.snippets.is_empty());
+        assert_eq!(shown.recovered_from.as_ref(), Some(&path));
+        assert!(shown.recovery_problem.unwrap().contains("newer LilyForge"));
+        assert_eq!(std::fs::read_to_string(path.as_std_path()).unwrap(), text);
     }
 
     #[test]

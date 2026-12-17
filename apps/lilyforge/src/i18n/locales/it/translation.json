@@ -1763,7 +1763,7 @@
     "quickGroups": "Gruppi Inserimento rapido",
     "quickInsert": "Inserimento rapido",
     "quickTruncated": "Mostrati i primi {{shown}} di {{total}} in questo gruppo. Trovi gli altri nella Gestione snippet.",
-    "recovered": "Un file di snippet non valido è stato isolato e l'ambito è stato ripristinato vuoto.",
+    "recovered": "Gli snippet dell'ambito {{scope}} non sono leggibili e l'elenco appare vuoto. Il file è conservato in {{path}}. {{reason}}",
     "save": "Salva",
     "scope": "Ambito",
     "scopes": {
