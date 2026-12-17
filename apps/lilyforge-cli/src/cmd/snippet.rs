@@ -9,8 +9,8 @@ use camino::Utf8PathBuf;
 use clap::{Args, Subcommand, ValueEnum};
 use lilycore::vfs::VfsPath;
 use lilyproject::snippet::{
-    load_scope_file, render_body, save_scope_file, SnippetError, SnippetFile, SnippetId,
-    SnippetMode, SnippetQuery, SnippetRegistry, SnippetScope,
+    load_scope_file, read_scope_file, render_body, save_scope_file, SnippetError, SnippetFile,
+    SnippetId, SnippetMode, SnippetQuery, SnippetRegistry, SnippetScope,
 };
 
 use crate::ctx::Context;
@@ -406,7 +406,7 @@ fn open_registry(context: &Context, roots: &RootArgs) -> Result<OpenedRegistry> 
     let mut recoveries = Vec::new();
     for scope in scopes {
         let path = scope_path(context, roots, scope)?;
-        let loaded = load_scope_file(&path)?;
+        let loaded = read_scope_file(&path)?;
         if let (Some(preserved), Some(reason)) = (
             loaded.recovered_from.as_ref(),
             loaded.recovery_problem.as_ref(),

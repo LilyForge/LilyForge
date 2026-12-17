@@ -6,6 +6,11 @@
 //! is one independently replaceable JSON file, so malformed state for one score cannot prevent
 //! the remaining entries from loading. Full snapshots are intentionally used: reconstruction has
 //! no delta chain that can be broken by a missing checkpoint.
+//!
+//! An entry of a newer [`RECOVERY_JOURNAL_VERSION`] belongs to a newer LilyForge that was replaced by
+//! this one. It is not shown, because it cannot be read for certain, and it is neither moved nor
+//! deleted, so the newer version finds it again. A field added to [`RecoveredBuffer`] raises the
+//! version: this is what tells an older build to leave the entry alone.
 
 use std::collections::HashMap;
 use std::io::ErrorKind;
@@ -437,6 +442,10 @@ impl RecoveryService {
         }
 
         let entry_path = self.entry_path(&id)?;
+        // The buffer being typed into now needs the place. The other text is kept beside it.
+        if is_newer_entry(&entry_path) {
+            quarantine(&entry_path);
+        }
         let existing = read_entry(&entry_path).ok();
         if existing
             .as_ref()
@@ -489,7 +498,7 @@ impl RecoveryService {
     }
 
     /// Load every valid entry independently, quarantining malformed files and reporting their
-    /// relationship with disk at call time.
+    /// relationship with disk at call time. An entry of a newer version is left where it is.
     ///
     /// # Errors
     ///
@@ -521,6 +530,11 @@ impl RecoveryService {
                         buffer,
                         disk_relationship,
                     });
+                }
+                Ok(_) | Err(_) if is_newer_entry(&path) => {
+                    tracing::warn!(
+                        "a recovery entry was written by a newer LilyForge; it is kept for it"
+                    );
                 }
                 Ok(_) | Err(_) => quarantine(&path),
             }
@@ -650,9 +664,10 @@ impl RecoveryService {
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         self.advance_tombstone(&id, generation);
         let path = self.entry_path(&id)?;
-        if read_entry(&path)
-            .ok()
-            .is_some_and(|buffer| buffer.generation > generation)
+        if is_newer_entry(&path)
+            || read_entry(&path)
+                .ok()
+                .is_some_and(|buffer| buffer.generation > generation)
         {
             return Ok(());
         }
@@ -825,6 +840,16 @@ fn read_entry(path: &VfsPath) -> Result<RecoveredBuffer, RecoveryError> {
         id: path.file_name().unwrap_or("unknown").to_owned(),
         source,
     })
+}
+
+/// Whether the entry at `path` says it was written to a later version of the journal's format. Asked
+/// of the bare JSON, since the entry's other fields may have changed in any way.
+fn is_newer_entry(path: &VfsPath) -> bool {
+    std::fs::read_to_string(path.as_std_path())
+        .ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .and_then(|entry| entry.get("schema_version")?.as_u64())
+        .is_some_and(|version| version > u64::from(RECOVERY_JOURNAL_VERSION))
 }
 
 fn disk_relationship(buffer: &RecoveredBuffer) -> DiskRelationship {
@@ -1134,24 +1159,44 @@ mod tests {
             .any(|name| name.starts_with("corrupt.json.broken-")));
     }
 
-    #[test]
-    fn an_unknown_schema_is_preserved_in_quarantine() {
-        let (_temp, root, service) = service();
-        let id = service.record(record(&root, 1, "future")).unwrap();
-        let path = service.entry_path(&id).unwrap();
+    /// Rewrite the entry as a later version would: another schema number and a field unknown here.
+    fn make_newer(service: &RecoveryService, id: &RecoveryEntryId) -> (VfsPath, String) {
+        let path = service.entry_path(id).unwrap();
         let mut json: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(path.as_std_path()).unwrap()).unwrap();
         json["schema_version"] = serde_json::json!(RECOVERY_JOURNAL_VERSION + 1);
-        std::fs::write(path.as_std_path(), serde_json::to_vec(&json).unwrap()).unwrap();
+        json["a_later_field"] = serde_json::json!(true);
+        let text = json.to_string();
+        std::fs::write(path.as_std_path(), &text).unwrap();
+        (path, text)
+    }
+
+    #[test]
+    fn an_entry_of_a_newer_version_is_left_for_that_version() {
+        let (_temp, root, service) = service();
+        let id = service.record(record(&root, 1, "future")).unwrap();
+        let (path, text) = make_newer(&service, &id);
 
         assert!(service.list().unwrap().is_empty());
-        assert!(std::fs::read_dir(service.entries.as_std_path())
+        // Saving the file here says nothing about text this version never showed.
+        service.mark_saved(&root, "score.ly", 9).unwrap();
+        assert_eq!(std::fs::read_to_string(path.as_std_path()).unwrap(), text);
+    }
+
+    #[test]
+    fn editing_the_same_file_sets_a_newer_versions_entry_aside_and_keeps_it() {
+        let (_temp, root, service) = service();
+        let id = service.record(record(&root, 1, "future")).unwrap();
+        let (_, text) = make_newer(&service, &id);
+
+        service.record(record(&root, 2, "now")).unwrap();
+        assert_eq!(service.list().unwrap()[0].buffer.text, "now");
+        let kept = std::fs::read_dir(service.entries.as_std_path())
             .unwrap()
             .flatten()
-            .any(|entry| entry
-                .file_name()
-                .to_string_lossy()
-                .starts_with(&format!("{}.json.broken-", id.as_str()))));
+            .find(|entry| entry.file_name().to_string_lossy().contains(".broken-"))
+            .expect("the newer entry is kept");
+        assert_eq!(std::fs::read_to_string(kept.path()).unwrap(), text);
     }
 
     #[test]

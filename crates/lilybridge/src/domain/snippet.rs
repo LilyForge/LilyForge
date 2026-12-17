@@ -8,8 +8,8 @@ use std::sync::Arc;
 use lilycore::cancel::CancellationToken;
 use lilycore::vfs::VfsPath;
 use lilyproject::snippet::{
-    load_scope_file, render_body, save_scope_file, LoadedSnippetFile, SnippetError, SnippetFile,
-    SnippetId, SnippetQuery, SnippetRegistry, SnippetScope,
+    load_scope_file, read_scope_file, render_body, save_scope_file, LoadedSnippetFile,
+    SnippetError, SnippetFile, SnippetId, SnippetQuery, SnippetRegistry, SnippetScope,
 };
 use serde_json::Value;
 
@@ -430,7 +430,7 @@ fn export_definitions(
 
 fn load(roots: &SnippetRoots, scope: SnippetScope) -> Result<LoadedSnippetFile, BridgeError> {
     match scope_path_optional(roots, scope)? {
-        Some(path) => load_scope_file(&path).map_err(input_error),
+        Some(path) => read_scope_file(&path).map_err(input_error),
         None => Ok(LoadedSnippetFile {
             file: SnippetFile::default(),
             recovered_from: None,

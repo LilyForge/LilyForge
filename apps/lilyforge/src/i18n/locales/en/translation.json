@@ -1745,7 +1745,7 @@
     "quickGroups": "Quick Insert groups",
     "quickInsert": "Quick Insert",
     "quickTruncated": "Showing the first {{shown}} of {{total}} in this group. Find the rest in the Snippet Manager.",
-    "recovered": "An invalid snippet file was quarantined and an empty scope was recovered.",
+    "recovered": "The {{scope}} snippets could not be read and are shown as empty. The file is kept at {{path}}. {{reason}}",
     "save": "Save",
     "scope": "Scope",
     "scopes": {
