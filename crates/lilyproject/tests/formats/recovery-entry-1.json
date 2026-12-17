@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "0123456789abcdef0123456789abcdef",
+  "project_root": "/scores/quartet",
+  "relative_path": "parts/violin.ly",
+  "canonical_path": "/scores/quartet/parts/violin.ly",
+  "display_path": "parts/violin.ly",
+  "base_fingerprint": "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "base_disk_state": "present",
+  "generation": 42,
+  "encoding": "utf8",
+  "has_bom": false,
+  "line_ending": "lf",
+  "captured_unix_ms": 1767225600000,
+  "application_version": "0.9.0-beta.1",
+  "text": "violin = \\relative { c'4 d é }\n",
+  "disposition": "pending"
+}

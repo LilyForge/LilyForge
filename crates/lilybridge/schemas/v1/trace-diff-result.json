@@ -1,0 +1,564 @@
+{
+  "$defs": {
+    "AggregateDto": {
+      "description": "Mirrors [`Aggregate`].",
+      "properties": {
+        "added": {
+          "description": "[`Aggregate::added`].",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "break-changes": {
+          "description": "[`Aggregate::break_changes`].",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "moved": {
+          "description": "[`Aggregate::moved`].",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "removed": {
+          "description": "[`Aggregate::removed`].",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "added",
+        "removed",
+        "moved",
+        "break-changes"
+      ],
+      "type": "object"
+    },
+    "AnalysisCompletenessDto": {
+      "description": "Mirrors [`AnalysisCompleteness`] — a *different* type from [`CompletenessDto`]'s own\n[`TraceCompleteness`] (see `grobtrace::analysis`'s own module doc for why the two are not the\nsame enum reused): this one states whether one *analysis result* is trustworthy, not whether one\ntrace stream was fully collected. Carried through to every panel that consumes an analysis\nresult — never summarised away at the DTO boundary.",
+      "oneOf": [
+        {
+          "description": "[`AnalysisCompleteness::Complete`].",
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Partial`] — never empty, matching the real type's own invariant.",
+          "properties": {
+            "gaps": {
+              "description": "Every named gap.",
+              "items": {
+                "$ref": "#/$defs/MissingEvidenceDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "gaps"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unsupported`].",
+          "properties": {
+            "capability": {
+              "description": "The capability this probe/toolchain generation cannot honestly provide.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "capability"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unavailable`].",
+          "properties": {
+            "detail": {
+              "description": "Why no analysis could be produced at all.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Delta2Dto": {
+      "description": "Mirrors [`Delta2`].",
+      "properties": {
+        "dx": {
+          "description": "[`Delta2::dx`].",
+          "format": "double",
+          "type": "number"
+        },
+        "dy": {
+          "description": "[`Delta2::dy`].",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dx",
+        "dy"
+      ],
+      "type": "object"
+    },
+    "GeometricChangeKindDto": {
+      "description": "Mirrors [`GeometricChangeKind`].",
+      "oneOf": [
+        {
+          "description": "[`GeometricChangeKind::Added`].",
+          "properties": {
+            "kind": {
+              "const": "added",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::Removed`].",
+          "properties": {
+            "kind": {
+              "const": "removed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::Moved`].",
+          "properties": {
+            "delta": {
+              "$ref": "#/$defs/Delta2Dto",
+              "description": "The displacement."
+            },
+            "kind": {
+              "const": "moved",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::ExtentChanged`].",
+          "properties": {
+            "kind": {
+              "const": "extent-changed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::SkylineChanged`].",
+          "properties": {
+            "kind": {
+              "const": "skyline-changed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::Reparented`].",
+          "properties": {
+            "kind": {
+              "const": "reparented",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::SystemChanged`].",
+          "properties": {
+            "kind": {
+              "const": "system-changed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::PageChanged`].",
+          "properties": {
+            "kind": {
+              "const": "page-changed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::BreakChanged`].",
+          "properties": {
+            "after_pieces": {
+              "description": "Pieces after.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "before_pieces": {
+              "description": "Pieces before.",
+              "format": "uint",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "const": "break-changed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "before_pieces",
+            "after_pieces"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`GeometricChangeKind::UnmatchedAmbiguous`].",
+          "properties": {
+            "before_side": {
+              "description": "Whether the enclosing change's grob is the `before`-side or `after`-side member.",
+              "type": "boolean"
+            },
+            "candidates": {
+              "description": "Every equally-plausible candidate.",
+              "items": {
+                "$ref": "#/$defs/GrobIdDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "unmatched-ambiguous",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "before_side",
+            "candidates"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "GeometryChangeDto": {
+      "description": "Mirrors [`GeometryChange`].",
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrobIdDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`GeometryChange::after`]."
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrobIdDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`GeometryChange::before`]."
+        },
+        "kind": {
+          "$ref": "#/$defs/GeometricChangeKindDto",
+          "description": "[`GeometryChange::kind`]."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MatchTierDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`GeometryChange::tier`]."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "GeometryDiffDto": {
+      "description": "Mirrors [`GeometryDiff`].",
+      "properties": {
+        "by-page": {
+          "additionalProperties": false,
+          "description": "[`GeometryDiff::by_page`].",
+          "patternProperties": {
+            "^\\d+$": {
+              "$ref": "#/$defs/AggregateDto"
+            }
+          },
+          "type": "object"
+        },
+        "changes": {
+          "description": "[`GeometryDiff::changes`].",
+          "items": {
+            "$ref": "#/$defs/GeometryChangeDto"
+          },
+          "type": "array"
+        },
+        "completeness": {
+          "$ref": "#/$defs/AnalysisCompletenessDto",
+          "description": "[`GeometryDiff::completeness`]."
+        },
+        "policy-result": {
+          "$ref": "#/$defs/PolicyResultDto",
+          "description": "[`GeometryDiff::policy_result`]."
+        }
+      },
+      "required": [
+        "changes",
+        "by-page",
+        "completeness",
+        "policy-result"
+      ],
+      "type": "object"
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "MatchTierDto": {
+      "description": "Mirrors [`MatchTier`], most to least confident, exactly as the real type is.",
+      "oneOf": [
+        {
+          "const": "exact",
+          "description": "[`MatchTier::Exact`].",
+          "type": "string"
+        },
+        {
+          "const": "logical",
+          "description": "[`MatchTier::Logical`].",
+          "type": "string"
+        },
+        {
+          "const": "type-context-moment",
+          "description": "[`MatchTier::TypeContextMoment`].",
+          "type": "string"
+        },
+        {
+          "const": "structural",
+          "description": "[`MatchTier::Structural`].",
+          "type": "string"
+        }
+      ]
+    },
+    "MissingEvidenceDto": {
+      "description": "One named evidence gap. Mirrors [`MissingEvidence`].",
+      "properties": {
+        "capability": {
+          "description": "[`MissingEvidence::capability`].",
+          "type": "string"
+        },
+        "reason": {
+          "description": "[`MissingEvidence::reason`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "PolicyResultDto": {
+      "description": "Mirrors [`PolicyResult`].",
+      "properties": {
+        "passed": {
+          "description": "[`PolicyResult::passed`] — a computed convenience, not a decision: `true` exactly when\n`violations` is empty.",
+          "type": "boolean"
+        },
+        "violations": {
+          "description": "[`PolicyResult::violations`].",
+          "items": {
+            "$ref": "#/$defs/PolicyViolationDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "violations",
+        "passed"
+      ],
+      "type": "object"
+    },
+    "PolicyViolationDto": {
+      "description": "Mirrors [`PolicyViolation`].",
+      "properties": {
+        "change": {
+          "$ref": "#/$defs/GeometryChangeDto",
+          "description": "[`PolicyViolation::change`]."
+        },
+        "reason": {
+          "description": "[`PolicyViolation::reason`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "change",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/diff`'s response — `None` when either build names no indexed build. A genuine refusal\n(mismatched staff size, [`grobtrace::diff::DiffError::StaffSizeMismatch`]) is a real\n[`crate::envelope::BridgeError`] instead, per this crate's own EH-4 convention for a refusal\nversus an absence.",
+  "properties": {
+    "diff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeometryDiffDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The diff, when both builds were found."
+    }
+  },
+  "title": "DiffResultDto",
+  "type": "object"
+}

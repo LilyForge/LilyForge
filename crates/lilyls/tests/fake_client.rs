@@ -85,6 +85,15 @@ fn a_client_offering_only_utf32_negotiates_utf32() {
     );
 }
 
+/// What editors are told the server can do. A line that disappears here takes a feature away from
+/// every editor, so a change to the snapshot is a change to a contract: see `docs/COMPATIBILITY.md`.
+#[test]
+fn the_advertised_capabilities_are_the_recorded_ones() {
+    let (mut server, _path, _fs) = new_server();
+    let result = server.initialize(fake_initialize_params()).unwrap();
+    insta::assert_snapshot!(serde_json::to_string_pretty(&result.capabilities).unwrap());
+}
+
 #[test]
 fn initialize_twice_is_refused() {
     let (mut server, _path, _fs) = new_server();
@@ -94,7 +103,7 @@ fn initialize_twice_is_refused() {
 }
 
 #[test]
-fn prompt_130_capabilities_are_all_advertised() {
+fn the_editing_capabilities_are_all_advertised() {
     let (mut server, _path, _fs) = new_server();
     let result = server.initialize(fake_initialize_params()).unwrap();
     let capabilities = result.capabilities;

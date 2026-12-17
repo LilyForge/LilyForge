@@ -1,0 +1,67 @@
+{
+  "$defs": {
+    "LogLineDto": {
+      "description": "Mirrors [`lilybuild::process::LogLine`].",
+      "properties": {
+        "seq": {
+          "description": "Arrival order, across both streams.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stream": {
+          "$ref": "#/$defs/StreamDto",
+          "description": "Which stream it came from."
+        },
+        "text": {
+          "description": "Its text, without a trailing line terminator.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "stream",
+        "text"
+      ],
+      "type": "object"
+    },
+    "StreamDto": {
+      "description": "Mirrors [`lilybuild::process::Stream`].",
+      "oneOf": [
+        {
+          "const": "stdout",
+          "description": "Standard output.",
+          "type": "string"
+        },
+        {
+          "const": "stderr",
+          "description": "Standard error.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A running build's log so far — mirrors [`lilybuild::outcome::RawLog`]'s own wire shape (its\n`Serialize` impl), so the Output panel's elision notice is the same one `RawLog::render` would\nhave produced, never a second truncation policy.\n\nPublished as a full snapshot on every new line (`build/{id}/log`), not a delta: the event bus's\nown adjacent-same-topic coalescing (`crate::bus`) then does the right thing under backpressure\n— a coalesced-away snapshot is always a strict subset of the one that replaced it, so nothing is\nlost, only redundant intermediate deliveries are skipped.",
+  "properties": {
+    "elided": {
+      "description": "How many lines were elided from the middle to stay within `RawLog`'s capacity.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "lines": {
+      "description": "The kept lines, in arrival order.",
+      "items": {
+        "$ref": "#/$defs/LogLineDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "lines",
+    "elided"
+  ],
+  "title": "BuildLogDto",
+  "type": "object"
+}

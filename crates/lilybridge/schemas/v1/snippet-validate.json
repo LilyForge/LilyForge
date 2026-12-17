@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "QuickInsertGroupDto": {
+      "description": "A Quick Insert group.",
+      "oneOf": [
+        {
+          "const": "articulations-dynamics",
+          "description": "Articulations and dynamics.",
+          "type": "string"
+        },
+        {
+          "const": "spanners",
+          "description": "Slurs, hairpins and other spanners.",
+          "type": "string"
+        },
+        {
+          "const": "structure",
+          "description": "Clefs, keys, time and tuplets.",
+          "type": "string"
+        },
+        {
+          "const": "text",
+          "description": "Lyrics, chords and markup.",
+          "type": "string"
+        },
+        {
+          "const": "contexts-voices",
+          "description": "Contexts and voices.",
+          "type": "string"
+        },
+        {
+          "const": "layout-overrides",
+          "description": "Layout and overrides.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetDto": {
+      "description": "One inert snippet template.",
+      "properties": {
+        "body": {
+          "description": "Monaco snippet body.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Purpose.",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Whether insertion is enabled.",
+          "type": "boolean"
+        },
+        "follow-up": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnippetFollowUpDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional authoring handoff."
+        },
+        "id": {
+          "description": "Stable id.",
+          "type": "string"
+        },
+        "lilypond-version": {
+          "description": "Optional version requirement.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modes": {
+          "description": "Applicable modes.",
+          "items": {
+            "$ref": "#/$defs/SnippetModeDto"
+          },
+          "type": "array"
+        },
+        "quick-insert": {
+          "description": "Quick Insert groups.",
+          "items": {
+            "$ref": "#/$defs/QuickInsertGroupDto"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Display title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "tags",
+        "body",
+        "modes",
+        "enabled",
+        "quick-insert"
+      ],
+      "type": "object"
+    },
+    "SnippetFollowUpDto": {
+      "description": "Optional IDE follow-up carried by snippet data.",
+      "oneOf": [
+        {
+          "const": "catalog",
+          "description": "Version-aware catalogue.",
+          "type": "string"
+        },
+        {
+          "const": "override-generator",
+          "description": "Verified Override Generator.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetModeDto": {
+      "description": "A snippet applicability mode.",
+      "oneOf": [
+        {
+          "const": "music",
+          "description": "Music expression.",
+          "type": "string"
+        },
+        {
+          "const": "markup",
+          "description": "Markup expression.",
+          "type": "string"
+        },
+        {
+          "const": "lyrics",
+          "description": "Lyrics.",
+          "type": "string"
+        },
+        {
+          "const": "chordmode",
+          "description": "Chord mode.",
+          "type": "string"
+        },
+        {
+          "const": "scheme",
+          "description": "Scheme.",
+          "type": "string"
+        },
+        {
+          "const": "top-level",
+          "description": "File top level.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`snippets/validate` request.",
+  "properties": {
+    "snippet": {
+      "$ref": "#/$defs/SnippetDto",
+      "description": "Candidate definition."
+    }
+  },
+  "required": [
+    "snippet"
+  ],
+  "title": "SnippetValidateParamsDto",
+  "type": "object"
+}

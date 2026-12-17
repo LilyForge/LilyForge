@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `artifact/clean`.\n\nScoped and confirmed, never blanket: `apply` defaults to `false`, so the first call is always a\npreview and a client has something concrete to confirm against.",
+  "properties": {
+    "apply": {
+      "default": false,
+      "description": "Actually delete. `false` previews.",
+      "type": "boolean"
+    },
+    "target-id": {
+      "description": "Restrict to one target's outputs. Absent cleans every artifact this session recorded.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "ArtifactCleanParamsDto",
+  "type": "object"
+}

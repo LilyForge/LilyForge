@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "RecoveryLineEndingDto": {
+      "description": "Line-ending metadata on the wire.",
+      "oneOf": [
+        {
+          "const": "lf",
+          "description": "Line feed.",
+          "type": "string"
+        },
+        {
+          "const": "cr-lf",
+          "description": "Carriage return plus line feed.",
+          "type": "string"
+        },
+        {
+          "const": "cr",
+          "description": "Legacy carriage-return terminators.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Parameters for `recovery/record`.",
+  "properties": {
+    "generation": {
+      "description": "Monaco model generation.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "has-bom": {
+      "description": "Whether the disk source carried a UTF-8 BOM.",
+      "type": "boolean"
+    },
+    "line-ending": {
+      "$ref": "#/$defs/RecoveryLineEndingDto",
+      "description": "Source line ending."
+    },
+    "path": {
+      "description": "Project-relative source path.",
+      "type": "string"
+    },
+    "text": {
+      "description": "Complete current editor text.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "generation",
+    "has-bom",
+    "line-ending",
+    "text"
+  ],
+  "title": "RecoveryRecordParamsDto",
+  "type": "object"
+}

@@ -1,0 +1,247 @@
+{
+  "$defs": {
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "TransformCheckReportDto": {
+      "description": "One document's check.",
+      "properties": {
+        "errors-after": {
+          "description": "Syntax errors in the planned text.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "errors-before": {
+          "description": "Syntax errors in the base text; `0` for a created file.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "introduced": {
+          "description": "The messages of errors in the planned text that were not in the base, at most twenty.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "errors-before",
+        "errors-after",
+        "introduced"
+      ],
+      "type": "object"
+    },
+    "TransformDatabaseDto": {
+      "description": "The LilyPond release a transformation's semantics are read against.",
+      "properties": {
+        "entry": {
+          "description": "The entry document the release was read from, project-relative.",
+          "type": "string"
+        },
+        "exact": {
+          "description": "Whether the release used is the one wanted; `false` is an approximation to show.",
+          "type": "boolean"
+        },
+        "requested": {
+          "description": "The release wanted, when one was named.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/TransformDatabaseSourceDto",
+          "description": "Where the wanted release came from."
+        },
+        "version": {
+          "description": "The embedded release used.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "source",
+        "exact",
+        "entry"
+      ],
+      "type": "object"
+    },
+    "TransformDatabaseSourceDto": {
+      "description": "Where a transformation's LilyPond release came from.",
+      "oneOf": [
+        {
+          "const": "entry-directive",
+          "description": "The `\\version` of the compilation unit's entry document.",
+          "type": "string"
+        },
+        {
+          "const": "toolchain",
+          "description": "The entry has no `\\version`: the active LilyPond installation.",
+          "type": "string"
+        },
+        {
+          "const": "newest-embedded",
+          "description": "Neither: the newest release this build embeds.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransformRefusalDto": {
+      "description": "A refusal.",
+      "properties": {
+        "code": {
+          "description": "`transform.refused.<reason>`, for localisation.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/TransformRefusalKindDto",
+          "description": "The category."
+        },
+        "message": {
+          "description": "English text.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The document of the construct responsible.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RangeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its range."
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "TransformRefusalKindDto": {
+      "description": "Why a transformation declined.",
+      "oneOf": [
+        {
+          "const": "unsupported-syntax",
+          "description": "The selection is not a supported region.",
+          "type": "string"
+        },
+        {
+          "const": "ambiguous-semantics",
+          "description": "Its meaning cannot be established.",
+          "type": "string"
+        },
+        {
+          "const": "invalid-parameter",
+          "description": "A parameter is invalid.",
+          "type": "string"
+        },
+        {
+          "const": "nothing-to-change",
+          "description": "Nothing would change.",
+          "type": "string"
+        },
+        {
+          "const": "not-project-owned",
+          "description": "A file to edit is outside the project.",
+          "type": "string"
+        },
+        {
+          "const": "stale-base",
+          "description": "A document changed since planning.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/check`'s result: syntax errors the edit would introduce, each document's planned\ntext compared with the exact base text the plan was made from. A clean check is not a claim of\nmusical equivalence — that is the plan's own verification.",
+  "properties": {
+    "database": {
+      "$ref": "#/$defs/TransformDatabaseDto",
+      "description": "The LilyPond release the texts were parsed with."
+    },
+    "documents": {
+      "description": "Per changed document; empty when `stale`.",
+      "items": {
+        "$ref": "#/$defs/TransformCheckReportDto"
+      },
+      "type": "array"
+    },
+    "refusal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransformRefusalDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Why no plan could be checked: the request is now refused."
+    },
+    "stale": {
+      "description": "The sources no longer produce the plan that was shown: preview again.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "documents",
+    "stale",
+    "database"
+  ],
+  "title": "TransformCheckResultDto",
+  "type": "object"
+}

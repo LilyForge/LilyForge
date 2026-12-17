@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/replace-in-files`'s response.",
+  "properties": {
+    "files-changed": {
+      "description": "Every file actually written, as `file://` URIs, in the same order `params.edits` named\nthem. Empty, with every file left untouched, if any one edit could not be applied (an\nout-of-range position, an unreadable file) — see\n`handlers::handle_replace_in_files`'s own doc for why this is all-or-nothing.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "files-changed"
+  ],
+  "title": "ReplaceInFilesResultDto",
+  "type": "object"
+}

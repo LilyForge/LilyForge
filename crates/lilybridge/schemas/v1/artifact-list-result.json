@@ -1,0 +1,380 @@
+{
+  "$defs": {
+    "ArtifactKindDto": {
+      "description": "Mirrors [`ArtifactKind`].",
+      "oneOf": [
+        {
+          "description": "The main output.",
+          "properties": {
+            "kind": {
+              "const": "score",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`-dcrop`'s output.",
+          "properties": {
+            "kind": {
+              "const": "cropped",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`-dpreview`'s output.",
+          "properties": {
+            "kind": {
+              "const": "preview",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One page of a multi-page score. `number` is 1-based, as LilyPond names it.",
+          "properties": {
+            "kind": {
+              "const": "page",
+              "type": "string"
+            },
+            "number": {
+              "description": "The page number.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "number"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`-dseparate-log-files`'s per-build log file.",
+          "properties": {
+            "kind": {
+              "const": "log",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A MIDI file alongside the visual output.",
+          "properties": {
+            "kind": {
+              "const": "midi",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`groblens`'s grob manifest, written by the probe on an instrumented build.",
+          "properties": {
+            "kind": {
+              "const": "manifest",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`grobtrace`'s filtered trace stream, written by the extended probe on a build that requested\ntrace collection. This arm keeps this mirror exhaustive; the trace itself is read through\nthe `trace` domain.",
+          "properties": {
+            "kind": {
+              "const": "trace",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`lilyplay`'s performance trace, the evidence behind score following.",
+          "properties": {
+            "kind": {
+              "const": "performance",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Anything else this build's profile could plausibly produce.",
+          "properties": {
+            "kind": {
+              "const": "other",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ArtifactRecordDto": {
+      "description": "One artifact, with everything needed to identify, judge and act on it.",
+      "properties": {
+        "build-id": {
+          "description": "Which build produced it.",
+          "type": "string"
+        },
+        "built-at-unix-ms": {
+          "description": "When that build started, in milliseconds since the Unix epoch.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "diagnostic-count": {
+          "description": "How many diagnostics the producing build reported, so a row can link to them without the\nclient re-deriving the count.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "entry-name": {
+          "description": "The entry point's declared name.",
+          "type": "string"
+        },
+        "format": {
+          "description": "Its format, e.g. `svg`.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The opaque handle — the same token [`crate::dto::build::ArtifactHandleDto::id`] carries, so\nan artifact listed here can be previewed with the machinery the preview already uses.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKindDto",
+          "description": "What kind of artifact it is."
+        },
+        "name": {
+          "description": "Its file name. Never the absolute path: a client that needs one asks\n`platform/reveal`/`platform/open`/`platform/export` to act on the handle instead.",
+          "type": "string"
+        },
+        "profile": {
+          "description": "The profile the build used.",
+          "type": "string"
+        },
+        "role": {
+          "description": "The output role the manifest declares for the entry point, when it declares one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "description": "Its size in bytes, as the build recorded it.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/$defs/ArtifactStateDto",
+          "description": "Whether it is current, superseded or gone."
+        },
+        "status": {
+          "$ref": "#/$defs/BuildStatusDto",
+          "description": "How that build ended."
+        },
+        "target-id": {
+          "description": "The target it belongs to, as a [`lilyproject::target::BuildTargetId::key`].",
+          "type": "string"
+        },
+        "toolchain-binary": {
+          "description": "That LilyPond's executable.",
+          "type": "string"
+        },
+        "toolchain-version": {
+          "description": "The LilyPond that produced it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "format",
+        "size",
+        "state",
+        "build-id",
+        "built-at-unix-ms",
+        "status",
+        "target-id",
+        "entry-name",
+        "profile",
+        "toolchain-version",
+        "toolchain-binary",
+        "diagnostic-count"
+      ],
+      "type": "object"
+    },
+    "ArtifactStateDto": {
+      "description": "How an artifact stands relative to the build history.",
+      "oneOf": [
+        {
+          "const": "current",
+          "description": "Produced by this target's most recent build, and still on disk.",
+          "type": "string"
+        },
+        {
+          "const": "superseded",
+          "description": "Produced by an earlier build of the same target, which has since been rebuilt.",
+          "type": "string"
+        },
+        {
+          "const": "missing",
+          "description": "Recorded by a build but no longer on disk — cleaned, or removed outside LilyForge.",
+          "type": "string"
+        }
+      ]
+    },
+    "BuildStatusDto": {
+      "description": "Mirrors [`BuildStatus`], collapsing its diagnostic-mutating `derive` (a decision, not a\nprojection) into a plain read of the value already computed.",
+      "oneOf": [
+        {
+          "description": "Exit `0`, no diagnostics.",
+          "properties": {
+            "status": {
+              "const": "succeeded",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Exit `0`, with diagnostics — still a success (EH-4).",
+          "properties": {
+            "status": {
+              "const": "succeeded-with-warnings",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A non-zero exit, or an error-severity diagnostic.",
+          "properties": {
+            "status": {
+              "const": "failed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The build exceeded its timeout and was killed.",
+          "properties": {
+            "status": {
+              "const": "timed-out",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The build was cancelled.",
+          "properties": {
+            "status": {
+              "const": "cancelled",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The build did not run at all.",
+          "properties": {
+            "reason": {
+              "description": "Why not.",
+              "type": "string"
+            },
+            "status": {
+              "const": "not-run",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`artifact/list`'s response.",
+  "properties": {
+    "artifacts": {
+      "description": "The artifacts, newest build first.",
+      "items": {
+        "$ref": "#/$defs/ArtifactRecordDto"
+      },
+      "type": "array"
+    },
+    "output-dir": {
+      "description": "The project's output directory, so a client can name it in a \"clean this\" confirmation\nwithout guessing.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "total": {
+      "description": "How many matched before `limit` truncated the list.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "artifacts",
+    "total"
+  ],
+  "title": "ArtifactListDto",
+  "type": "object"
+}

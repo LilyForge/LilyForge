@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "LineEndingDto": {
+      "description": "A document's line ending. Mirrors [`LineEnding`].",
+      "oneOf": [
+        {
+          "const": "lf",
+          "description": "`\\n`.",
+          "type": "string"
+        },
+        {
+          "const": "cr-lf",
+          "description": "`\\r\\n`.",
+          "type": "string"
+        },
+        {
+          "const": "cr",
+          "description": "`\\r`.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `project/save-file`. `path` is relative to the open project's root, the same\nconvention [`ProjectFileDto::path`] reports it in. `content` is the buffer's exact current text\n— the editor's own `did_change` stream already keeps `lilyls`'s analysis in sync, so this is a\nsecond, explicit channel for \"write this to disk now,\" not a duplicate of the first.",
+  "properties": {
+    "content": {
+      "description": "Its exact content.",
+      "type": "string"
+    },
+    "has-bom": {
+      "description": "Explicit BOM preference; older clients preserve the existing file's BOM.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "line-ending": {
+      "$ref": "#/$defs/LineEndingDto",
+      "description": "The line ending to normalise every terminator to on write (`lilycore::text::\nconvert_line_endings`) — never the frontend splitting and rejoining lines itself."
+    },
+    "model-generation": {
+      "description": "Monaco generation durably saved. Present desktop clients use it to retire the matching\nrecovery entry without allowing a late debounce to recreate it; absent for older clients.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "path": {
+      "description": "The file to write, relative to the project root.",
+      "type": "string"
+    },
+    "project-root": {
+      "description": "Reject a queued save if a different project has since been opened.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "path",
+    "content",
+    "line-ending"
+  ],
+  "title": "SaveFileParamsDto",
+  "type": "object"
+}

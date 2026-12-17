@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/create-from-template`'s response.",
+  "properties": {
+    "files": {
+      "description": "Every file [`lilyproject::template::instantiate`] wrote, absolute.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "files"
+  ],
+  "title": "CreateFromTemplateResultDto",
+  "type": "object"
+}

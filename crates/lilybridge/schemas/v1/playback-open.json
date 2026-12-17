@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "PlaybackBackendDto": {
+      "description": "The two playback backends.",
+      "oneOf": [
+        {
+          "const": "synthesizer",
+          "description": "LilyForge's synthesizer on an audio device.",
+          "type": "string"
+        },
+        {
+          "const": "midi-port",
+          "description": "A platform MIDI output port.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackOutputChoiceDto": {
+      "description": "Which output to open.",
+      "properties": {
+        "backend": {
+          "$ref": "#/$defs/PlaybackBackendDto",
+          "description": "The backend."
+        },
+        "device-id": {
+          "description": "The device, by id; absent for the platform default.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "soundfont": {
+          "description": "For the synthesizer, a SoundFont 2 file to render with instead of the proofreading voice.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "backend"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/open`'s parameters.",
+  "properties": {
+    "build-id": {
+      "description": "The build whose MIDI artifact to play, as the build history names it.",
+      "type": "string"
+    },
+    "output": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaybackOutputChoiceDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The output. Absent to use the `playback.*` settings — backend, device, SoundFont and\nstarting speed."
+    },
+    "score": {
+      "default": 0,
+      "description": "Which MIDI-producing `\\score` of that build: `0` for `stem.midi`, `N` for `stem-N.midi`.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "build-id"
+  ],
+  "title": "PlaybackOpenParamsDto",
+  "type": "object"
+}

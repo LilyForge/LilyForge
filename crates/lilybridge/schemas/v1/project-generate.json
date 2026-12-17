@@ -1,0 +1,764 @@
+{
+  "$defs": {
+    "Combine": {
+      "description": "How several players of one instrument share the score.",
+      "oneOf": [
+        {
+          "const": "separate",
+          "description": "One staff per player.",
+          "type": "string"
+        },
+        {
+          "const": "part-combine",
+          "description": "Two players on one staff, merged by `\\partCombine`, which prints \"a2\", \"Solo\" and\ndivided stems itself. Exactly two players.",
+          "type": "string"
+        }
+      ]
+    },
+    "EnsembleSpec": {
+      "additionalProperties": false,
+      "description": "A whole generated project, described.",
+      "properties": {
+        "groups": {
+          "description": "Staff groups, each naming its members.",
+          "items": {
+            "$ref": "#/$defs/GroupSpec"
+          },
+          "type": "array"
+        },
+        "house-style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HouseStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "An optional house-style include, read by every entry file."
+        },
+        "instruments": {
+          "default": [],
+          "description": "The instruments, in declaration order.",
+          "items": {
+            "$ref": "#/$defs/InstrumentSpec"
+          },
+          "type": "array"
+        },
+        "layout": {
+          "$ref": "#/$defs/FileLayout",
+          "default": "per-instrument",
+          "description": "How the generated source is distributed over files."
+        },
+        "music": {
+          "$ref": "#/$defs/MusicSettings",
+          "default": {
+            "key-mode": "major",
+            "key-tonic": "c",
+            "language": "nederlands",
+            "lilypond-version": "2.24.0",
+            "pitch-entry": "relative",
+            "time": "4/4"
+          },
+          "description": "Musical settings shared by every file."
+        },
+        "order": {
+          "description": "The top-level score order: instrument and group ids. Empty means \"declaration order\", with\neach group placed where its first member was declared (see\n[`crate::instrumentation::validate`]).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "project": {
+          "$ref": "#/$defs/ProjectInfo",
+          "default": {},
+          "description": "Names written into the manifest and every `\\header`."
+        },
+        "spec-version": {
+          "description": "The format version; see [`ENSEMBLE_SPEC_VERSION`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "targets": {
+          "$ref": "#/$defs/TargetsSpec",
+          "default": {
+            "full-score": {
+              "enabled": true,
+              "midi": true,
+              "paper": {
+                "orientation": "portrait",
+                "size": "a4"
+              },
+              "pitch": "transposed"
+            },
+            "parts": {
+              "compress-rests": true,
+              "enabled": true,
+              "paper": {
+                "orientation": "portrait",
+                "size": "a4"
+              }
+            },
+            "study-score": {
+              "enabled": false,
+              "midi": false,
+              "paper": {
+                "orientation": "portrait",
+                "size": "a4"
+              },
+              "pitch": "concert",
+              "staff-size": 14
+            }
+          },
+          "description": "Which outputs the project builds."
+        }
+      },
+      "required": [
+        "spec-version"
+      ],
+      "type": "object"
+    },
+    "FileLayout": {
+      "description": "How generated source is distributed over files.",
+      "oneOf": [
+        {
+          "const": "per-instrument",
+          "description": "`music/global.ily`, one `music/<instrument>.ily` per instrument, entry files at the root\nand in `parts/`.",
+          "type": "string"
+        },
+        {
+          "const": "shared-music",
+          "description": "One `music.ily` holding every variable, entry files at the root and in `parts/`.",
+          "type": "string"
+        },
+        {
+          "const": "single-file",
+          "description": "Everything in `score.ly`. Refused with parts or a study score, which need a second entry\nfile reading the same music.",
+          "type": "string"
+        }
+      ]
+    },
+    "GroupKind": {
+      "description": "A staff group's delimiter, and the LilyPond context that draws it.",
+      "oneOf": [
+        {
+          "const": "bracket",
+          "description": "`StaffGroup`: a bracket, bar lines connected.",
+          "type": "string"
+        },
+        {
+          "const": "brace",
+          "description": "`GrandStaff`: a brace, bar lines connected.",
+          "type": "string"
+        },
+        {
+          "const": "choir",
+          "description": "`ChoirStaff`: a bracket, bar lines not connected.",
+          "type": "string"
+        },
+        {
+          "const": "square",
+          "description": "`StaffGroup` with `SystemStartSquare`.",
+          "type": "string"
+        },
+        {
+          "const": "none",
+          "description": "Simultaneous music with no delimiter: only an ordering.",
+          "type": "string"
+        }
+      ]
+    },
+    "GroupSpec": {
+      "additionalProperties": false,
+      "description": "A staff group: a bracket, a brace, a choir bracket, a square or no delimiter at all.",
+      "properties": {
+        "id": {
+          "description": "A stable id, in the same alphabet as an instrument's and never equal to one.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/GroupKind",
+          "default": "bracket",
+          "description": "The delimiter."
+        },
+        "members": {
+          "description": "Instrument and group ids, in score order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "`instrumentName` for the group, when it has one (\"Strings\").",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "members"
+      ],
+      "type": "object"
+    },
+    "HouseStyle": {
+      "description": "A house-style include every entry file reads after its `\\language`.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Generate `style/house-style.ily` with commented `\\paper` and `\\layout` blocks to fill in.",
+          "properties": {
+            "kind": {
+              "const": "generate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Include a file the user already has. A relative path is relative to the project root and\nis rewritten relative to each entry file.",
+          "properties": {
+            "kind": {
+              "const": "include",
+              "type": "string"
+            },
+            "path": {
+              "description": "The path, relative to the project root, or absolute.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "path"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "InstrumentSpec": {
+      "additionalProperties": false,
+      "description": "One instrument of the ensemble: possibly several numbered players.",
+      "properties": {
+        "combine": {
+          "$ref": "#/$defs/Combine",
+          "description": "How several players share the score."
+        },
+        "count": {
+          "default": 1,
+          "description": "How many numbered players: `2` makes \"Flute 1\" and \"Flute 2\", each with a variable and a\npart of its own.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "divisi": {
+          "description": "`0`, or how many divisi staves (2–4) a section may split into. Each divisi staff has its\nown variable and is hidden by `\\RemoveAllEmptyStaves` until it has music.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "doubles": {
+          "description": "The instruments a player doubles on, by display name: named in the part's header.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "A stable id: lowercase ASCII letters, digits and single hyphens, starting with a letter.\nNames files, staves and — spelled in camel case, digits as words — variables.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "The catalogue entry this instrument started from, when it did. Informational only: the\ngenerator reads nothing but the fields below.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "midi-instrument": {
+          "description": "`midiInstrument`, a General MIDI name LilyPond knows (`\"flute\"`, `\"french horn\"`).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "`instrumentName`, and the part's `instrument` header.",
+          "type": "string"
+        },
+        "part": {
+          "default": true,
+          "description": "Whether each player gets an extracted part.",
+          "type": "boolean"
+        },
+        "reference": {
+          "description": "The `\\relative`/`\\fixed` reference pitch, as a nederlands absolute pitch. `None` derives it\nfrom the (first) clef.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/Role",
+          "description": "A soloist or a section. Only a section may be divided."
+        },
+        "short-name": {
+          "description": "`shortInstrumentName`.",
+          "type": "string"
+        },
+        "staff": {
+          "$ref": "#/$defs/StaffSpec",
+          "default": {
+            "clef": "treble",
+            "type": "single"
+          },
+          "description": "The staff or staves the instrument is written on."
+        },
+        "transposition": {
+          "description": "The sounding pitch of a written `c'`, as a nederlands absolute pitch (`bes` for a B-flat\nclarinet, `f` for a horn in F, `c''` for a piccolo). `None` is a concert-pitch instrument.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "KeyMode": {
+      "description": "A `\\key` mode LilyPond predefines.",
+      "enum": [
+        "major",
+        "minor",
+        "ionian",
+        "dorian",
+        "phrygian",
+        "lydian",
+        "mixolydian",
+        "aeolian",
+        "locrian"
+      ],
+      "type": "string"
+    },
+    "MusicSettings": {
+      "additionalProperties": false,
+      "description": "Settings every generated file shares.",
+      "properties": {
+        "key-mode": {
+          "$ref": "#/$defs/KeyMode",
+          "default": "major",
+          "description": "The key's mode."
+        },
+        "key-tonic": {
+          "default": "c",
+          "description": "The concert key, as a nederlands pitch name (`c`, `ees`, `fis`).",
+          "type": "string"
+        },
+        "language": {
+          "default": "nederlands",
+          "description": "The note-name language written in every `\\language` and used to spell every pitch.",
+          "type": "string"
+        },
+        "lilypond-version": {
+          "default": "2.24.0",
+          "description": "The release written in every `\\version`, and the manifest's `>=` requirement.",
+          "type": "string"
+        },
+        "pitch-entry": {
+          "$ref": "#/$defs/PitchEntry",
+          "default": "relative",
+          "description": "How music variables enter pitches."
+        },
+        "time": {
+          "default": "4/4",
+          "description": "The time signature, `n/d`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Orientation": {
+      "description": "A page orientation.",
+      "oneOf": [
+        {
+          "const": "portrait",
+          "description": "Taller than wide.",
+          "type": "string"
+        },
+        {
+          "const": "landscape",
+          "description": "Wider than tall — written as LilyPond's `\"<size>landscape\"` name, which turns the page\nrather than rotating the printed output.",
+          "type": "string"
+        }
+      ]
+    },
+    "Paper": {
+      "additionalProperties": false,
+      "description": "A paper size and orientation.",
+      "properties": {
+        "orientation": {
+          "$ref": "#/$defs/Orientation",
+          "default": "portrait",
+          "description": "Its orientation."
+        },
+        "size": {
+          "default": "a4",
+          "description": "A name from LilyPond's `paper-alist`: `a4`, `a3`, `letter`, `tabloid`, …",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PartsTarget": {
+      "additionalProperties": false,
+      "description": "Every extracted part.",
+      "properties": {
+        "compress-rests": {
+          "default": true,
+          "description": "Whether consecutive empty bars print as one multi-measure rest (`skipBars = ##t`\nin the part's `\\layout`, which is what `\\compressMMRests` sets).",
+          "type": "boolean"
+        },
+        "enabled": {
+          "description": "Whether parts are generated at all.",
+          "type": "boolean"
+        },
+        "paper": {
+          "$ref": "#/$defs/Paper",
+          "default": {
+            "orientation": "portrait",
+            "size": "a4"
+          },
+          "description": "Their paper."
+        },
+        "staff-size": {
+          "description": "`set-global-staff-size`, in points. `None` keeps LilyPond's default.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "PitchEntry": {
+      "description": "How a music variable enters pitches.",
+      "oneOf": [
+        {
+          "const": "relative",
+          "description": "`\\relative <reference> { … }`.",
+          "type": "string"
+        },
+        {
+          "const": "fixed",
+          "description": "`\\fixed <reference> { … }`.",
+          "type": "string"
+        },
+        {
+          "const": "absolute",
+          "description": "Absolute pitches, `{ … }`.",
+          "type": "string"
+        }
+      ]
+    },
+    "ProjectInfo": {
+      "additionalProperties": false,
+      "description": "The names a project carries.",
+      "properties": {
+        "composer": {
+          "description": "`composer` in every `\\header`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "`project.name` in the manifest. Empty means \"the destination directory's name\".",
+          "type": "string"
+        },
+        "subtitle": {
+          "description": "`subtitle` in the scores' `\\header`.",
+          "type": "string"
+        },
+        "title": {
+          "description": "`title` in every `\\header`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Role": {
+      "description": "Whether an instrument is a soloist or a section.",
+      "oneOf": [
+        {
+          "const": "solo",
+          "description": "One player per staff.",
+          "type": "string"
+        },
+        {
+          "const": "section",
+          "description": "A section, which may be divided.",
+          "type": "string"
+        }
+      ]
+    },
+    "ScorePitch": {
+      "description": "Whether a score shows written or sounding pitch.",
+      "oneOf": [
+        {
+          "const": "transposed",
+          "description": "Every instrument at its written pitch, as its player reads it.",
+          "type": "string"
+        },
+        {
+          "const": "concert",
+          "description": "Every instrument at sounding pitch, except the octave-transposing ones, which by convention\nstay written.",
+          "type": "string"
+        }
+      ]
+    },
+    "ScoreTarget": {
+      "additionalProperties": false,
+      "description": "A score target: the full score or the study score.",
+      "properties": {
+        "enabled": {
+          "description": "Whether the entry file is generated at all.",
+          "type": "boolean"
+        },
+        "midi": {
+          "default": false,
+          "description": "Whether the `\\score` also carries a `\\midi` block.",
+          "type": "boolean"
+        },
+        "paper": {
+          "$ref": "#/$defs/Paper",
+          "default": {
+            "orientation": "portrait",
+            "size": "a4"
+          },
+          "description": "Its paper."
+        },
+        "pitch": {
+          "$ref": "#/$defs/ScorePitch",
+          "default": "transposed",
+          "description": "Written (transposed) or sounding (concert) pitch."
+        },
+        "staff-size": {
+          "description": "`set-global-staff-size`, in points. `None` keeps LilyPond's default (20).",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "type": "object"
+    },
+    "StaffSpec": {
+      "description": "The staff or staves an instrument is written on.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "One ordinary staff.",
+          "properties": {
+            "clef": {
+              "default": "treble",
+              "description": "The clef, spelled as `\\clef` takes it.",
+              "type": "string"
+            },
+            "type": {
+              "const": "single",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A keyboard or harp: two staves in a `PianoStaff`, or three, the third (a pedal staff)\nbeside it.",
+          "properties": {
+            "staves": {
+              "description": "One clef per staff, top first.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "grand",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "staves"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A `DrumStaff` entered in `\\drummode`.",
+          "properties": {
+            "lines": {
+              "default": 5,
+              "description": "`5` for a drum kit, `1` for a single untuned instrument.",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": {
+              "const": "percussion",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A fretted instrument: a `TabStaff`, under an ordinary staff when `notation` is set.",
+          "properties": {
+            "clef": {
+              "default": "treble_8",
+              "description": "The notation staff's clef.",
+              "type": "string"
+            },
+            "notation": {
+              "default": true,
+              "description": "Whether a notation staff is shown above the tablature.",
+              "type": "boolean"
+            },
+            "tuning": {
+              "default": "guitar",
+              "description": "A predefined LilyPond string tuning, without its `-tuning` suffix: `guitar`, `bass`,\n`ukulele`, …",
+              "type": "string"
+            },
+            "type": {
+              "const": "tablature",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A voice: a staff with a named `Voice` and, optionally, `Lyrics` set to it.",
+          "properties": {
+            "clef": {
+              "default": "treble",
+              "description": "The clef.",
+              "type": "string"
+            },
+            "lyrics": {
+              "default": true,
+              "description": "Whether a `\\lyricmode` variable and a `Lyrics` context are generated.",
+              "type": "boolean"
+            },
+            "type": {
+              "const": "vocal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TargetsSpec": {
+      "additionalProperties": false,
+      "description": "Which outputs the project builds.",
+      "properties": {
+        "full-score": {
+          "$ref": "#/$defs/ScoreTarget",
+          "default": {
+            "enabled": true,
+            "midi": true,
+            "paper": {
+              "orientation": "portrait",
+              "size": "a4"
+            },
+            "pitch": "transposed"
+          },
+          "description": "`score.ly`, the conductor's score. The project's default target when enabled."
+        },
+        "parts": {
+          "$ref": "#/$defs/PartsTarget",
+          "default": {
+            "compress-rests": true,
+            "enabled": true,
+            "paper": {
+              "orientation": "portrait",
+              "size": "a4"
+            }
+          },
+          "description": "One `parts/<player>.ly` per player whose instrument has `part = true`."
+        },
+        "study-score": {
+          "$ref": "#/$defs/ScoreTarget",
+          "default": {
+            "enabled": false,
+            "midi": false,
+            "paper": {
+              "orientation": "portrait",
+              "size": "a4"
+            },
+            "pitch": "concert",
+            "staff-size": 14
+          },
+          "description": "`study-score.ly`, the same score at a smaller staff size."
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/generate-preview`, `project/generate` and `project/generate-validate`'s params.",
+  "properties": {
+    "into": {
+      "description": "The destination folder, absolute. Optional for a preview and a validation; required to\ncreate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "save-spec": {
+      "default": false,
+      "description": "Whether to write the specification into the project as `instrumentation.toml`.",
+      "type": "boolean"
+    },
+    "spec": {
+      "$ref": "#/$defs/EnsembleSpec",
+      "description": "The specification."
+    }
+  },
+  "required": [
+    "spec"
+  ],
+  "title": "GenerateParamsDto",
+  "type": "object"
+}

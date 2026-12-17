@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/undo-replace`'s response — no parameters: there is exactly one pending replace to undo,\nthe most recent [`ReplaceInFilesParamsDto`] this session applied, never a deeper history\n(reversible in a single action, not arbitrarily reversible).",
+  "properties": {
+    "files-restored": {
+      "description": "Every file restored to its pre-replace content, as `file://` URIs. Empty if there was\nnothing pending to undo (already undone, or nothing has been replaced this session).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "files-restored"
+  ],
+  "title": "UndoReplaceResultDto",
+  "type": "object"
+}

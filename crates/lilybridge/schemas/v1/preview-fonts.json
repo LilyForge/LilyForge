@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `preview/fonts`.",
+  "properties": {
+    "families": {
+      "description": "`font-family` values as they appear in a score's SVG output: font names, `LilyPond`'s\nlogical families such as `LilyPond Serif`, or comma-separated lists of them.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "families"
+  ],
+  "title": "PreviewFontsParamsDto",
+  "type": "object"
+}

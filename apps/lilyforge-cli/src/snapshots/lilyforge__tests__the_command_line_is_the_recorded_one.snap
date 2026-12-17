@@ -1,0 +1,420 @@
+---
+source: apps/lilyforge-cli/src/main.rs
+expression: "lines.join(\"\\n\")"
+---
+lilyforge
+lilyforge -V, --version
+lilyforge --config = value
+lilyforge --lilypond = value
+lilyforge --log-level = value
+lilyforge --log-file = value
+lilyforge --json
+lilyforge --no-color
+lilyforge -v, --verbose, repeatable
+lilyforge -q, --quiet
+lilyforge toolchain
+lilyforge toolchain list
+lilyforge toolchain info
+lilyforge toolchain info --path = value
+lilyforge toolchain check
+lilyforge toolchain refresh
+lilyforge toolchain add
+lilyforge toolchain add <path> = value, required
+lilyforge toolchain add --label = value
+lilyforge toolchain forget
+lilyforge toolchain forget <path> = value, required
+lilyforge toolchain label
+lilyforge toolchain label <path> = value, required
+lilyforge toolchain label <label> = value
+lilyforge toolchain resolve
+lilyforge toolchain resolve <path> = value
+lilyforge toolchain resolve --target = value
+lilyforge toolchain use
+lilyforge toolchain use <path> = value, required
+lilyforge toolchain use --scope = value, default user
+lilyforge toolchain use --target = value
+lilyforge toolchain use --project = value
+lilyforge toolchain unset
+lilyforge toolchain unset --scope = value, default user
+lilyforge toolchain unset --target = value
+lilyforge toolchain unset --project = value
+lilyforge config
+lilyforge config show
+lilyforge config path
+lilyforge config schema
+lilyforge config set
+lilyforge config set <key> = value, required
+lilyforge config set <value> = value, required
+lilyforge config set --scope = value, default user
+lilyforge config set --project = value
+lilyforge config unset
+lilyforge config unset <key> = value, required
+lilyforge config unset --scope = value, default user
+lilyforge config unset --project = value
+lilyforge config fonts
+lilyforge config fonts --all
+lilyforge project
+lilyforge project init
+lilyforge project init <path> = value
+lilyforge project init --force
+lilyforge project init --dry-run
+lilyforge project new
+lilyforge project new <path> = value, required
+lilyforge project new --template = value, required
+lilyforge project new --title = value
+lilyforge project new --composer = value
+lilyforge project new --instrument = value
+lilyforge project info
+lilyforge project info <path> = value
+lilyforge project files
+lilyforge project files <path> = value
+lilyforge project files --role = value
+lilyforge project files --include-excluded
+lilyforge project includes
+lilyforge project includes <path> = value
+lilyforge project includes --entry = value
+lilyforge project includes --tree
+lilyforge project includes --flat
+lilyforge project templates
+lilyforge project generate
+lilyforge project generate <path> = value
+lilyforge project generate --spec = value
+lilyforge project generate --preset = value
+lilyforge project generate --dry-run
+lilyforge project generate --print
+lilyforge project generate --emit-spec
+lilyforge project generate --save-spec
+lilyforge project instruments
+lilyforge project metadata
+lilyforge project metadata <file> = value, required
+lilyforge build
+lilyforge build <path> = value
+lilyforge build --entry = value
+lilyforge build --profile = value
+lilyforge build --target = value
+lilyforge build --output-dir = value
+lilyforge build --format = value
+lilyforge build --timeout = value
+lilyforge build --dry-run
+lilyforge build --watch
+lilyforge build --trust
+lilyforge build --no-cache
+lilyforge build --instrumented
+lilyforge build --expressive
+lilyforge build cache
+lilyforge build cache list
+lilyforge build cache gc
+lilyforge build cache gc --max-bytes = value
+lilyforge build cache gc --max-age-secs = value
+lilyforge build cache clear
+lilyforge build cache clear --yes
+lilyforge convert
+lilyforge convert <path> = value
+lilyforge convert --entry = value
+lilyforge convert --apply
+lilyforge fmt
+lilyforge fmt <path> = value
+lilyforge fmt --range = value
+lilyforge fmt --check
+lilyforge fmt --write
+lilyforge check
+lilyforge check <path> = value
+lilyforge check --filter = value
+lilyforge grob
+lilyforge grob inspect
+lilyforge grob inspect --manifest = value, required
+lilyforge grob inspect --id = value, required
+lilyforge grob inspect --svg = value, repeatable
+lilyforge grob query
+lilyforge grob query --manifest = value, required
+lilyforge grob query --type = value
+lilyforge grob query --interface = value
+lilyforge grob query --page = value
+lilyforge grob query --measure = value
+lilyforge grob query --moment = value
+lilyforge grob query --svg = value, repeatable
+lilyforge grob why
+lilyforge grob why --manifest = value, required
+lilyforge grob why --trace = value
+lilyforge grob why --source = value, required
+lilyforge grob why --id = value, required
+lilyforge grob why --property = value, required
+lilyforge grob override
+lilyforge grob override --source = value, required
+lilyforge grob override --id = value, required
+lilyforge grob override --property = value, required
+lilyforge grob override --value = value, required
+lilyforge grob override --intent = single-object|single-moment|range|context-remainder|context-definition, required
+lilyforge grob override --verify
+lilyforge grob collisions
+lilyforge grob collisions --manifest = value, required
+lilyforge grob collisions --page = value
+lilyforge grob collisions --proximity = value, default 0.5
+lilyforge grob collisions --svg = value, repeatable
+lilyforge grob spacing
+lilyforge grob spacing --manifest = value, required
+lilyforge grob spacing --trace = value
+lilyforge grob spacing --system = value
+lilyforge grob spacing --breaks
+lilyforge grob spacing --pages
+lilyforge grob explain
+lilyforge grob explain --manifest = value, required
+lilyforge grob explain --trace = value
+lilyforge grob explain --proximity = value, default 0.5
+lilyforge grob explain --svg = value, repeatable
+lilyforge grob eval
+lilyforge grob eval --source = value, required
+lilyforge grob eval --expr = value
+lilyforge grob eval --expr-file = value
+lilyforge grob eval --timeout = value, default 10
+lilyforge grob eval --trust
+lilyforge grob diff
+lilyforge grob diff --before = value, required
+lilyforge grob diff --after = value, required
+lilyforge grob diff --tolerance = value, default 0.01
+lilyforge grob diff --ignore-type = value, repeatable
+lilyforge grob diff --reflow-is-failure
+lilyforge search
+lilyforge search <pattern> = value
+lilyforge search <path> = value
+lilyforge search --regex
+lilyforge search --case-sensitive
+lilyforge search --replace = value
+lilyforge search --apply
+lilyforge search --undo
+lilyforge target
+lilyforge target list
+lilyforge target list <path> = value
+lilyforge target list --profile = value
+lilyforge catalog
+lilyforge catalog search
+lilyforge catalog search <text> = value, default 
+lilyforge catalog search --kind = value
+lilyforge catalog search --grob = value
+lilyforge catalog search --limit = value
+lilyforge catalog search --version = value
+lilyforge catalog grob
+lilyforge catalog grob <name> = value, required
+lilyforge catalog grob --version = value
+lilyforge catalog property
+lilyforge catalog property <name> = value, required
+lilyforge catalog property --version = value
+lilyforge catalog interface
+lilyforge catalog interface <name> = value, required
+lilyforge catalog interface --version = value
+lilyforge catalog context
+lilyforge catalog context <name> = value, required
+lilyforge catalog context --version = value
+lilyforge docs
+lilyforge docs status
+lilyforge docs status --root = value
+lilyforge docs search
+lilyforge docs search <text> = value, required
+lilyforge docs search --manual = value
+lilyforge docs search --limit = value, default 20
+lilyforge docs search --root = value
+lilyforge docs show
+lilyforge docs show <symbol> = value, required
+lilyforge docs show --root = value
+lilyforge docs section
+lilyforge docs section <link> = value, required
+lilyforge docs section --manual = value
+lilyforge docs section --root = value
+lilyforge snippet
+lilyforge snippet list
+lilyforge snippet list --text = value
+lilyforge snippet list --tag = value
+lilyforge snippet list --mode = music|markup|lyrics|chordmode|scheme|top-level
+lilyforge snippet list --scope = builtin|user|workspace|project
+lilyforge snippet list --lilypond-version = value
+lilyforge snippet list --include-disabled
+lilyforge snippet list --all-definitions
+lilyforge snippet list --workspace = value
+lilyforge snippet list --project = value
+lilyforge snippet render
+lilyforge snippet render <id> = value, required
+lilyforge snippet render --value = value, repeatable
+lilyforge snippet render --workspace = value
+lilyforge snippet render --project = value
+lilyforge snippet validate
+lilyforge snippet validate <path> = value, required
+lilyforge snippet import
+lilyforge snippet import <path> = value, required
+lilyforge snippet import --scope = user|workspace|project, required
+lilyforge snippet import --replace
+lilyforge snippet import --workspace = value
+lilyforge snippet import --project = value
+lilyforge snippet export
+lilyforge snippet export <path> = value, required
+lilyforge snippet export --scope = user|workspace|project, required
+lilyforge snippet export --id = value, repeatable
+lilyforge snippet export --workspace = value
+lilyforge snippet export --project = value
+lilyforge artifact
+lilyforge artifact list
+lilyforge artifact list <path> = value
+lilyforge artifact list --format = value
+lilyforge artifact export
+lilyforge artifact export <file> = value, required
+lilyforge artifact export <destination> = value, required
+lilyforge artifact export --path = value
+lilyforge artifact clean
+lilyforge artifact clean <path> = value
+lilyforge artifact clean --format = value
+lilyforge artifact clean --yes
+lilyforge transform
+lilyforge transform list
+lilyforge transform transpose
+lilyforge transform transpose <path> = value, required
+lilyforge transform transpose --at = value
+lilyforge transform transpose --range = value
+lilyforge transform transpose --entry = value
+lilyforge transform transpose --project = value
+lilyforge transform transpose --write
+lilyforge transform transpose --from = value, required
+lilyforge transform transpose --to = value, required
+lilyforge transform transpose-interval
+lilyforge transform transpose-interval <path> = value, required
+lilyforge transform transpose-interval --at = value
+lilyforge transform transpose-interval --range = value
+lilyforge transform transpose-interval --entry = value
+lilyforge transform transpose-interval --project = value
+lilyforge transform transpose-interval --write
+lilyforge transform transpose-interval --interval = value, required
+lilyforge transform to-absolute
+lilyforge transform to-absolute <path> = value, required
+lilyforge transform to-absolute --at = value
+lilyforge transform to-absolute --range = value
+lilyforge transform to-absolute --entry = value
+lilyforge transform to-absolute --project = value
+lilyforge transform to-absolute --write
+lilyforge transform to-relative
+lilyforge transform to-relative <path> = value, required
+lilyforge transform to-relative --at = value
+lilyforge transform to-relative --range = value
+lilyforge transform to-relative --entry = value
+lilyforge transform to-relative --project = value
+lilyforge transform to-relative --write
+lilyforge transform to-relative --reference = value
+lilyforge transform change-language
+lilyforge transform change-language <path> = value, required
+lilyforge transform change-language --at = value
+lilyforge transform change-language --range = value
+lilyforge transform change-language --entry = value
+lilyforge transform change-language --project = value
+lilyforge transform change-language --write
+lilyforge transform change-language --language = value, required
+lilyforge transform respell
+lilyforge transform respell <path> = value, required
+lilyforge transform respell --at = value
+lilyforge transform respell --range = value
+lilyforge transform respell --entry = value
+lilyforge transform respell --project = value
+lilyforge transform respell --write
+lilyforge transform respell --policy = sharps|flats|simplest, required
+lilyforge transform scale-durations
+lilyforge transform scale-durations <path> = value, required
+lilyforge transform scale-durations --at = value
+lilyforge transform scale-durations --range = value
+lilyforge transform scale-durations --entry = value
+lilyforge transform scale-durations --project = value
+lilyforge transform scale-durations --write
+lilyforge transform scale-durations --factor = value, required
+lilyforge transform make-durations-explicit
+lilyforge transform make-durations-explicit <path> = value, required
+lilyforge transform make-durations-explicit --at = value
+lilyforge transform make-durations-explicit --range = value
+lilyforge transform make-durations-explicit --entry = value
+lilyforge transform make-durations-explicit --project = value
+lilyforge transform make-durations-explicit --write
+lilyforge transform remove-redundant-durations
+lilyforge transform remove-redundant-durations <path> = value, required
+lilyforge transform remove-redundant-durations --at = value
+lilyforge transform remove-redundant-durations --range = value
+lilyforge transform remove-redundant-durations --entry = value
+lilyforge transform remove-redundant-durations --project = value
+lilyforge transform remove-redundant-durations --write
+lilyforge transform wrap-tuplet
+lilyforge transform wrap-tuplet <path> = value, required
+lilyforge transform wrap-tuplet --at = value
+lilyforge transform wrap-tuplet --range = value
+lilyforge transform wrap-tuplet --entry = value
+lilyforge transform wrap-tuplet --project = value
+lilyforge transform wrap-tuplet --write
+lilyforge transform wrap-tuplet --ratio = value, required
+lilyforge transform wrap-tuplet --form = tuplet|times, default tuplet
+lilyforge transform unwrap-tuplet
+lilyforge transform unwrap-tuplet <path> = value, required
+lilyforge transform unwrap-tuplet --at = value
+lilyforge transform unwrap-tuplet --range = value
+lilyforge transform unwrap-tuplet --entry = value
+lilyforge transform unwrap-tuplet --project = value
+lilyforge transform unwrap-tuplet --write
+lilyforge transform join-tied-notes
+lilyforge transform join-tied-notes <path> = value, required
+lilyforge transform join-tied-notes --at = value
+lilyforge transform join-tied-notes --range = value
+lilyforge transform join-tied-notes --entry = value
+lilyforge transform join-tied-notes --project = value
+lilyforge transform join-tied-notes --write
+lilyforge transform split-dotted-notes
+lilyforge transform split-dotted-notes <path> = value, required
+lilyforge transform split-dotted-notes --at = value
+lilyforge transform split-dotted-notes --range = value
+lilyforge transform split-dotted-notes --entry = value
+lilyforge transform split-dotted-notes --project = value
+lilyforge transform split-dotted-notes --write
+lilyforge transform extract-variable
+lilyforge transform extract-variable <path> = value, required
+lilyforge transform extract-variable --at = value
+lilyforge transform extract-variable --range = value
+lilyforge transform extract-variable --entry = value
+lilyforge transform extract-variable --project = value
+lilyforge transform extract-variable --write
+lilyforge transform extract-variable --name = value, required
+lilyforge transform inline-variable
+lilyforge transform inline-variable <path> = value, required
+lilyforge transform inline-variable --at = value
+lilyforge transform inline-variable --range = value
+lilyforge transform inline-variable --entry = value
+lilyforge transform inline-variable --project = value
+lilyforge transform inline-variable --write
+lilyforge transform inline-variable --remove-definition
+lilyforge transform move-definition
+lilyforge transform move-definition <path> = value, required
+lilyforge transform move-definition --at = value
+lilyforge transform move-definition --range = value
+lilyforge transform move-definition --entry = value
+lilyforge transform move-definition --project = value
+lilyforge transform move-definition --write
+lilyforge transform move-definition --include = value, required
+lilyforge transform wrap
+lilyforge transform wrap <path> = value, required
+lilyforge transform wrap --at = value
+lilyforge transform wrap --range = value
+lilyforge transform wrap --entry = value
+lilyforge transform wrap --project = value
+lilyforge transform wrap --write
+lilyforge transform wrap --relative = value
+lilyforge transform wrap --transpose = value, repeatable
+lilyforge transform wrap --repeat = value, repeatable
+lilyforge transform wrap --tag = value
+lilyforge transform wrap --voice = value
+lilyforge transform wrap --context = value
+lilyforge transform wrap --name = value
+lilyforge midi
+lilyforge midi inspect
+lilyforge midi inspect <file> = value, required
+lilyforge playback
+lilyforge playback devices
+lilyforge playback play
+lilyforge playback play <file> = value, required
+lilyforge playback play --backend = synthesizer|midi-port, default synthesizer
+lilyforge playback play --device = value
+lilyforge playback play --soundfont = value
+lilyforge playback play --from = value, default 0
+lilyforge playback play --until = value
+lilyforge playback play --speed = value, default 100
+lilyforge playback play --volume = value, default 0
+lilyforge playback play --mute = value, repeatable
+lilyforge playback play --solo = value, repeatable

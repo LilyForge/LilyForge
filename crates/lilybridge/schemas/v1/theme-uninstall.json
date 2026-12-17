@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`themes/uninstall` request.",
+  "properties": {
+    "id": {
+      "description": "The family's id, or a problem file's [`ThemeProblemDto::id`].",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "ThemeUninstallParamsDto",
+  "type": "object"
+}

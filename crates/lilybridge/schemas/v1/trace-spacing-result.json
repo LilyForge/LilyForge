@@ -1,0 +1,319 @@
+{
+  "$defs": {
+    "AnalysisCompletenessDto": {
+      "description": "Mirrors [`AnalysisCompleteness`] — a *different* type from [`CompletenessDto`]'s own\n[`TraceCompleteness`] (see `grobtrace::analysis`'s own module doc for why the two are not the\nsame enum reused): this one states whether one *analysis result* is trustworthy, not whether one\ntrace stream was fully collected. Carried through to every panel that consumes an analysis\nresult — never summarised away at the DTO boundary.",
+      "oneOf": [
+        {
+          "description": "[`AnalysisCompleteness::Complete`].",
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Partial`] — never empty, matching the real type's own invariant.",
+          "properties": {
+            "gaps": {
+              "description": "Every named gap.",
+              "items": {
+                "$ref": "#/$defs/MissingEvidenceDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "gaps"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unsupported`].",
+          "properties": {
+            "capability": {
+              "description": "The capability this probe/toolchain generation cannot honestly provide.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "capability"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unavailable`].",
+          "properties": {
+            "detail": {
+              "description": "Why no analysis could be produced at all.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ColumnKindDto": {
+      "description": "Mirrors [`ColumnKind`].",
+      "oneOf": [
+        {
+          "const": "musical",
+          "description": "[`ColumnKind::Musical`].",
+          "type": "string"
+        },
+        {
+          "const": "non-musical",
+          "description": "[`ColumnKind::NonMusical`].",
+          "type": "string"
+        }
+      ]
+    },
+    "ColumnSpacingDto": {
+      "description": "Mirrors [`ColumnSpacing`].",
+      "properties": {
+        "actual-distance": {
+          "description": "[`ColumnSpacing::actual_distance`].",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "attached": {
+          "description": "[`ColumnSpacing::attached`].",
+          "items": {
+            "$ref": "#/$defs/GrobIdDto"
+          },
+          "type": "array"
+        },
+        "column": {
+          "$ref": "#/$defs/GrobIdDto",
+          "description": "[`ColumnSpacing::column`]."
+        },
+        "ideal-distance": {
+          "description": "[`ColumnSpacing::ideal_distance`] — always `None` in this probe generation; see the real\ntype's own module doc.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/ColumnKindDto",
+          "description": "[`ColumnSpacing::kind`]."
+        },
+        "minimum-distance": {
+          "description": "[`ColumnSpacing::minimum_distance`] — always `None`, same reason.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "column",
+        "kind",
+        "attached"
+      ],
+      "type": "object"
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "MissingEvidenceDto": {
+      "description": "One named evidence gap. Mirrors [`MissingEvidence`].",
+      "properties": {
+        "capability": {
+          "description": "[`MissingEvidence::capability`].",
+          "type": "string"
+        },
+        "reason": {
+          "description": "[`MissingEvidence::reason`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    },
+    "SpacingAnalysisDto": {
+      "description": "Mirrors [`SpacingAnalysis`].",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/SpacingClassificationDto",
+          "description": "[`SpacingAnalysis::classification`]."
+        },
+        "columns": {
+          "description": "[`SpacingAnalysis::columns`].",
+          "items": {
+            "$ref": "#/$defs/ColumnSpacingDto"
+          },
+          "type": "array"
+        },
+        "completeness": {
+          "$ref": "#/$defs/AnalysisCompletenessDto",
+          "description": "[`SpacingAnalysis::completeness`]."
+        },
+        "system": {
+          "description": "[`SpacingAnalysis::system`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "columns",
+        "classification",
+        "completeness"
+      ],
+      "type": "object"
+    },
+    "SpacingClassificationDto": {
+      "description": "Mirrors [`SpacingClassification`].",
+      "oneOf": [
+        {
+          "const": "compressed",
+          "description": "[`SpacingClassification::Compressed`].",
+          "type": "string"
+        },
+        {
+          "const": "balanced",
+          "description": "[`SpacingClassification::Balanced`].",
+          "type": "string"
+        },
+        {
+          "const": "loose",
+          "description": "[`SpacingClassification::Loose`].",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "[`SpacingClassification::Unknown`] — never guessed from actual distance alone; see the\nreal type's own doc.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/spacing`'s response — `None` when `build` names no indexed build.",
+  "properties": {
+    "analysis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpacingAnalysisDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The analysis, when the build was found."
+    }
+  },
+  "title": "SpacingResultDto",
+  "type": "object"
+}

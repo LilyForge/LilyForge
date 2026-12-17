@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `project/open`: a path the user picked through the native file/folder dialog.\n`path` may name either a project directory or a standalone `.ly` file — see\n[`OpenProjectResultDto::active_file`] for how the latter is resolved; this crate never opens a\nbare file as a project root itself (`lilyproject::model::Project::open` requires a directory),\nso a file path's *parent* directory becomes the opened project, exactly as if the user had\nopened that folder and then clicked the file.",
+  "properties": {
+    "path": {
+      "description": "An absolute path to a project directory or a standalone `.ly` file within one, exactly as\nreturned by the native dialog.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "OpenProjectParamsDto",
+  "type": "object"
+}

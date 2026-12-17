@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "DocsCorpusDto": {
+      "description": "Which body of documentation an answer comes from.\n\nThe two are labelled apart everywhere, because they answer different questions: LilyPond's\nmanuals describe a *release* of LilyPond and are found beside an installation, while\nLilyForge's manual describes this build of LilyForge and travels inside it.",
+      "oneOf": [
+        {
+          "const": "lilypond",
+          "description": "The installed LilyPond manuals; `page` is relative to their `Documentation` directory.",
+          "type": "string"
+        },
+        {
+          "const": "lilyforge",
+          "description": "LilyForge's own manual; `page` is relative to the manual.",
+          "type": "string"
+        }
+      ]
+    },
+    "DocsFormatDto": {
+      "description": "Which form a documentation tree is in. Mirrors [`DocumentationFormat`].",
+      "oneOf": [
+        {
+          "const": "html",
+          "description": "The HTML manuals — the form the browser renders and the only one that is indexed.",
+          "type": "string"
+        },
+        {
+          "const": "info",
+          "description": "The Info manuals, which are found and reported but not indexed.",
+          "type": "string"
+        }
+      ]
+    },
+    "DocsManualDto": {
+      "description": "One manual a reader can open at its table of contents.",
+      "properties": {
+        "contents-page": {
+          "description": "Its own table of contents page, when it has one on disk.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "corpus": {
+          "$ref": "#/$defs/DocsCorpusDto",
+          "description": "Which corpus it belongs to."
+        },
+        "name": {
+          "description": "Its short name, as hits carry it: `notation`, `lilyforge`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "corpus"
+      ],
+      "type": "object"
+    },
+    "DocsRefusalDto": {
+      "description": "A candidate that was looked at and refused. Mirrors [`RejectedRoot`].\n\nCarried so an empty panel can answer \"why did it find nothing?\" with the paths it tried rather\nthan with silence.",
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/DocsFormatDto",
+          "description": "The form it would have been."
+        },
+        "path": {
+          "description": "The path that was probed.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "What was wrong with it.",
+          "type": "string"
+        },
+        "source": {
+          "description": "The layer that produced it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "format",
+        "source",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "DocsRootDto": {
+      "description": "One documentation tree that was found. Mirrors [`DocumentationRoot`].",
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/DocsFormatDto",
+          "description": "Which form it is in."
+        },
+        "matches-toolchain": {
+          "description": "The same fact as a boolean, so a UI branches on this and shows the sentence.",
+          "type": "boolean"
+        },
+        "path": {
+          "description": "Where it is.",
+          "type": "string"
+        },
+        "source": {
+          "description": "Which precedence layer found it.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The release it states, when it states one. An Info tree never does.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version-match": {
+          "description": "How that relates to the toolchain, in words a panel can show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "path",
+        "version-match",
+        "matches-toolchain",
+        "source"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/status`' answer.",
+  "properties": {
+    "advice": {
+      "description": "What to tell the user when there is nothing — empty when there is something.\n\nThe text comes from [`lilytool::MISSING_DOCUMENTATION_ADVICE`], so the IDE and the CLI say\nthe same thing.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "entries": {
+      "description": "How many sections it holds.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "from-cache": {
+      "description": "Whether it was restored from the cache rather than built now.",
+      "type": "boolean"
+    },
+    "indexed": {
+      "description": "Whether there is an index to search.",
+      "type": "boolean"
+    },
+    "manuals": {
+      "description": "Every manual that can be opened at its contents: the indexed LilyPond manuals present in\nthe open root, and LilyForge's own, which is always present.",
+      "items": {
+        "$ref": "#/$defs/DocsManualDto"
+      },
+      "type": "array"
+    },
+    "open-root": {
+      "description": "The HTML root the index describes and the documentation scheme serves, when one is open.\nOne of `roots`; which one is what `docs/select-root` chooses.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "refused": {
+      "description": "Candidates that were refused.",
+      "items": {
+        "$ref": "#/$defs/DocsRefusalDto"
+      },
+      "type": "array"
+    },
+    "roots": {
+      "description": "Every tree found, best first.",
+      "items": {
+        "$ref": "#/$defs/DocsRootDto"
+      },
+      "type": "array"
+    },
+    "terms": {
+      "description": "How many distinct index terms the manuals carry.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "toolchain-version": {
+      "description": "The release of the LilyPond the manuals were looked for beside, when there is one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "roots",
+    "indexed",
+    "from-cache",
+    "entries",
+    "terms",
+    "refused",
+    "manuals"
+  ],
+  "title": "DocsStatusResultDto",
+  "type": "object"
+}

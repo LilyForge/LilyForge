@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "LineEndingDto": {
+      "description": "A document's line ending. Mirrors [`LineEnding`].",
+      "oneOf": [
+        {
+          "const": "lf",
+          "description": "`\\n`.",
+          "type": "string"
+        },
+        {
+          "const": "cr-lf",
+          "description": "`\\r\\n`.",
+          "type": "string"
+        },
+        {
+          "const": "cr",
+          "description": "`\\r`.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of `project/read-file`: a file's content plus the two facts the status bar's encoding\nand line-ending indicators need, both detected by `lilycore::text::Text` from the raw bytes\nrather than assumed.",
+  "properties": {
+    "content": {
+      "description": "The file's content, decoded as UTF-8, with any byte-order mark already stripped (see\n`has_bom`) — exactly what `Text::from_bytes` reports it as, never re-decoded here.",
+      "type": "string"
+    },
+    "has-bom": {
+      "description": "Whether the file had a UTF-8 byte order mark.",
+      "type": "boolean"
+    },
+    "line-ending": {
+      "$ref": "#/$defs/LineEndingDto",
+      "description": "The line ending `lilycore::text::Text::dominant_line_ending` detected — mixed documents\nreport their dominant ending; the frontend does not need to know they were mixed to open\none, only what to default a fresh save to."
+    }
+  },
+  "required": [
+    "content",
+    "line-ending",
+    "has-bom"
+  ],
+  "title": "ReadFileResultDto",
+  "type": "object"
+}

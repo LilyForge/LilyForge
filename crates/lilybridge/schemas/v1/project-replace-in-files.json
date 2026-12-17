@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "FileEditDto": {
+      "description": "Every edit for one file — a multi-file replace is applied as one `WorkspaceEdit`-shaped\noperation, mirroring `lsp_types::WorkspaceEdit`'s own per-file grouping without depending on\n`lsp_types` itself (`apps/lilyforge/src-tauri` reaches `lsp_types` only through the separate\n`ls` domain, never through `lilybridge`'s own DTOs).",
+      "properties": {
+        "base-revision": {
+          "description": "Revision of the complete text searched. Missing or stale bases are refused on apply.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edits": {
+          "description": "Every edit to apply to it, in any order — `handlers::handle_replace_in_files` applies them\nfrom the end of the file backwards, so the caller need not pre-sort them itself to keep\nearlier ranges from shifting under later ones.",
+          "items": {
+            "$ref": "#/$defs/WorkspaceTextEditDto"
+          },
+          "type": "array"
+        },
+        "uri": {
+          "description": "The file being edited, as a `file://` URI.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "edits"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "WorkspaceTextEditDto": {
+      "description": "One text replacement within a file, in the same UTF-16 `range`/`new-text` shape LSP's own\n`TextEdit` uses (`crate::dto::diagnostic::RangeDto` — Monaco's own convention, matching every\nother cross-boundary range in this crate).",
+      "properties": {
+        "new-text": {
+          "description": "The text to put in its place — empty for a pure deletion.",
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "The range being replaced."
+        }
+      },
+      "required": [
+        "range",
+        "new-text"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/replace-in-files`'s parameters: one atomic multi-file edit.",
+  "properties": {
+    "edits": {
+      "description": "Every file's own edits.",
+      "items": {
+        "$ref": "#/$defs/FileEditDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "edits"
+  ],
+  "title": "ReplaceInFilesParamsDto",
+  "type": "object"
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/control`'s parameters.",
+  "oneOf": [
+    {
+      "description": "Play from the current position.",
+      "properties": {
+        "action": {
+          "const": "play",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Pause.",
+      "properties": {
+        "action": {
+          "const": "pause",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Stop and return to the start.",
+      "properties": {
+        "action": {
+          "const": "stop",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Move the playhead.",
+      "properties": {
+        "action": {
+          "const": "seek",
+          "type": "string"
+        },
+        "micros": {
+          "description": "Where, in microseconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "micros"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Set the proofreading speed.",
+      "properties": {
+        "action": {
+          "const": "speed",
+          "type": "string"
+        },
+        "percent": {
+          "description": "25–200.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "percent"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Set the synthesizer's output volume.",
+      "properties": {
+        "action": {
+          "const": "volume",
+          "type": "string"
+        },
+        "db": {
+          "description": "Decibels, −30 to +12; clamped.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "db"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Mute or unmute a track.",
+      "properties": {
+        "action": {
+          "const": "mute",
+          "type": "string"
+        },
+        "muted": {
+          "description": "Whether muted.",
+          "type": "boolean"
+        },
+        "track": {
+          "description": "The track.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "track",
+        "muted"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Solo or unsolo a track.",
+      "properties": {
+        "action": {
+          "const": "solo",
+          "type": "string"
+        },
+        "soloed": {
+          "description": "Whether soloed.",
+          "type": "boolean"
+        },
+        "track": {
+          "description": "The track.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "track",
+        "soloed"
+      ],
+      "type": "object"
+    }
+  ],
+  "properties": {
+    "session-id": {
+      "description": "The session.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session-id"
+  ],
+  "title": "PlaybackControlParamsDto",
+  "type": "object"
+}

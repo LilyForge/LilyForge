@@ -1,0 +1,778 @@
+{
+  "$defs": {
+    "EvidenceDto": {
+      "description": "The evidence behind one highlighted origin.",
+      "oneOf": [
+        {
+          "description": "Key, tick and origin agree.",
+          "properties": {
+            "kind": {
+              "const": "exact",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Supported with a limitation.",
+          "properties": {
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/PartialReasonDto",
+              "description": "Which."
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "One of several equally supported origins.",
+          "properties": {
+            "kind": {
+              "const": "ambiguous",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "FollowStateDto": {
+      "description": "The state of score following, for a position, a location or a whole session.",
+      "oneOf": [
+        {
+          "const": "exact",
+          "description": "Everything relevant maps to one source origin.",
+          "type": "string"
+        },
+        {
+          "const": "partial",
+          "description": "Some of it maps, or maps with a stated limitation.",
+          "type": "string"
+        },
+        {
+          "const": "ambiguous",
+          "description": "It maps to more than one origin, or a location sounds at more than one time.",
+          "type": "string"
+        },
+        {
+          "const": "unavailable",
+          "description": "Nothing relevant maps: no trace, or no evidence here.",
+          "type": "string"
+        }
+      ]
+    },
+    "FollowedOriginDto": {
+      "description": "One origin following highlights.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceDto",
+          "description": "The evidence."
+        },
+        "position": {
+          "$ref": "#/$defs/SourcePositionDto",
+          "description": "Where."
+        },
+        "track": {
+          "description": "The track whose note it wrote.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position",
+        "track",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "FollowingNowDto": {
+      "description": "What following highlights now.",
+      "properties": {
+        "origins": {
+          "description": "The origins of the notes sounding, or of the latest onset in a rest.",
+          "items": {
+            "$ref": "#/$defs/FollowedOriginDto"
+          },
+          "type": "array"
+        },
+        "state": {
+          "$ref": "#/$defs/FollowStateDto",
+          "description": "The state at the playhead."
+        },
+        "unmapped": {
+          "description": "Unmapped notes sounding.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state",
+        "origins",
+        "unmapped"
+      ],
+      "type": "object"
+    },
+    "FollowingSummaryDto": {
+      "description": "Whether a session can follow at all, and how completely.",
+      "properties": {
+        "mapped": {
+          "description": "Note-ons paired with a source.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reason": {
+          "description": "Why following is unavailable, when it is.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/FollowStateDto",
+          "description": "The mapping's overall state."
+        },
+        "total": {
+          "description": "Note-ons in the artifact.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state",
+        "mapped",
+        "total"
+      ],
+      "type": "object"
+    },
+    "InterpretationDto": {
+      "description": "Which reading of the score a session is playing (ADR-0013).\n\nA **session** property: it is never persisted into the user's source or manifest, and nothing is\ninterpreted unless the proofreader asks.",
+      "oneOf": [
+        {
+          "const": "as-written",
+          "description": "The MIDI LilyPond writes unaided. The default.",
+          "type": "string"
+        },
+        {
+          "const": "interpreted",
+          "description": "The MIDI LilyPond writes with LilyForge's interpretation loaded: articulation, slurs,\nornaments, tremolos, glissandi and fermatas — and **every repeat unfolded**, so what is heard\nis longer than what is printed.",
+          "type": "string"
+        }
+      ]
+    },
+    "PartialReasonDto": {
+      "description": "Why a pairing is only partially supported.",
+      "oneOf": [
+        {
+          "const": "grace",
+          "description": "A grace note.",
+          "type": "string"
+        },
+        {
+          "const": "no-origin",
+          "description": "LilyPond reported no origin.",
+          "type": "string"
+        },
+        {
+          "const": "scheme",
+          "description": "The origin is a Scheme expression, not a note written in LilyPond syntax.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackActiveOutputDto": {
+      "description": "The output a session plays through.",
+      "properties": {
+        "backend": {
+          "$ref": "#/$defs/PlaybackBackendDto",
+          "description": "The backend."
+        },
+        "device-id": {
+          "description": "The device id.",
+          "type": "string"
+        },
+        "device-name": {
+          "description": "The device name.",
+          "type": "string"
+        },
+        "sample-rate": {
+          "description": "The synthesizer's sample rate.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "voice": {
+          "$ref": "#/$defs/PlaybackVoiceDto",
+          "description": "The voice."
+        }
+      },
+      "required": [
+        "backend",
+        "device-id",
+        "device-name",
+        "voice"
+      ],
+      "type": "object"
+    },
+    "PlaybackBackendDto": {
+      "description": "The two playback backends.",
+      "oneOf": [
+        {
+          "const": "synthesizer",
+          "description": "LilyForge's synthesizer on an audio device.",
+          "type": "string"
+        },
+        {
+          "const": "midi-port",
+          "description": "A platform MIDI output port.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackFaultDto": {
+      "description": "Why a session stopped working.",
+      "oneOf": [
+        {
+          "const": "device-lost",
+          "description": "The output device was lost.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackInterpretationDto": {
+      "description": "What a session's interpretation mode means for the proofreader, in the words the panel shows.",
+      "properties": {
+        "caveat": {
+          "description": "Present when the build said something about the interpretation that the panel must repeat:\n`articulate.ly` was unavailable, or the interpretation could not be written.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/InterpretationDto",
+          "description": "The mode this session is playing."
+        },
+        "notice": {
+          "description": "A sentence a proofreader reads, not a tooltip: what this mode is, and — in the interpreted\nmode — that repeats are unfolded, so what is heard is longer than what is printed.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "notice"
+      ],
+      "type": "object"
+    },
+    "PlaybackRefusalDto": {
+      "description": "A refusal every session-opening method can answer with.",
+      "properties": {
+        "code": {
+          "description": "A stable code: `playback.no-build`, `playback.no-artifact`, `playback.unsupported-file`,\n`playback.no-output`, `playback.device-not-found`, `playback.output-failed` or\n`playback.not-built`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "An English explanation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "PlaybackRemapDto": {
+      "description": "How a resumed session chose its position.",
+      "oneOf": [
+        {
+          "const": "anchor",
+          "description": "The anchor sounds exactly once in the new artifact.",
+          "type": "string"
+        },
+        {
+          "const": "anchor-nearest",
+          "description": "The anchor sounds several times; the occurrence nearest the old position was chosen.",
+          "type": "string"
+        },
+        {
+          "const": "nearest-verified",
+          "description": "The anchor did not map; the latest verified onset at or before the old position was chosen.",
+          "type": "string"
+        },
+        {
+          "const": "start",
+          "description": "Nothing verified precedes the old position; playback starts at the beginning.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackSessionDto": {
+      "description": "An open session.",
+      "properties": {
+        "artifact-id": {
+          "description": "The MIDI artifact's handle, for the Artifact Manager.",
+          "type": "string"
+        },
+        "build-id": {
+          "description": "The build it plays.",
+          "type": "string"
+        },
+        "following": {
+          "$ref": "#/$defs/FollowingSummaryDto",
+          "description": "Whether and how completely the session can follow."
+        },
+        "interpretation": {
+          "$ref": "#/$defs/PlaybackInterpretationDto",
+          "description": "Which reading of the score is playing, and what that means."
+        },
+        "output": {
+          "$ref": "#/$defs/PlaybackActiveOutputDto",
+          "description": "The output."
+        },
+        "score": {
+          "description": "The `\\score` played.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "description": "How many MIDI files the build wrote.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "session-id": {
+          "description": "The session id every other method takes.",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/PlaybackStateDto",
+          "description": "The state at opening."
+        },
+        "target-id": {
+          "description": "That build's target.",
+          "type": "string"
+        },
+        "tracks": {
+          "description": "The artifact's tracks.",
+          "items": {
+            "$ref": "#/$defs/PlaybackTrackDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "session-id",
+        "build-id",
+        "target-id",
+        "artifact-id",
+        "score",
+        "scores",
+        "tracks",
+        "following",
+        "interpretation",
+        "output",
+        "state"
+      ],
+      "type": "object"
+    },
+    "PlaybackStaleDto": {
+      "description": "Why a session no longer represents the current source.",
+      "oneOf": [
+        {
+          "description": "A newer build of the same target finished.",
+          "properties": {
+            "build-id": {
+              "description": "That build.",
+              "type": "string"
+            },
+            "reason": {
+              "const": "newer-build",
+              "type": "string"
+            }
+          },
+          "required": [
+            "reason",
+            "build-id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A file the artifact was built from was edited since.",
+          "properties": {
+            "path": {
+              "description": "The file.",
+              "type": "string"
+            },
+            "reason": {
+              "const": "source-edited",
+              "type": "string"
+            }
+          },
+          "required": [
+            "reason",
+            "path"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PlaybackStateDto": {
+      "description": "Everything the transport displays. Published on `playback/state` whenever it changes, at most\ntwenty times a second, and answered by `playback/state`.",
+      "properties": {
+        "bar": {
+          "description": "The bar, from 1.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "beat": {
+          "description": "The beat, from 1.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "duration-micros": {
+          "description": "The duration.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlaybackFaultDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why the session stopped working, if it has."
+        },
+        "following": {
+          "$ref": "#/$defs/FollowingNowDto",
+          "description": "What following highlights."
+        },
+        "late-blocks": {
+          "description": "Audio underruns or late MIDI wake-ups so far.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "micros": {
+          "description": "The playhead, in microseconds at the artifact's own tempo.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "muted": {
+          "description": "Muted track indices.",
+          "items": {
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "session-id": {
+          "description": "The session.",
+          "type": "string"
+        },
+        "signature": {
+          "description": "The time signature in force, `[numerator, denominator]`.",
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "soloed": {
+          "description": "Soloed track indices.",
+          "items": {
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "speed-percent": {
+          "description": "The proofreading speed, in percent.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlaybackStaleDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why the artifact no longer represents the source, if it does not."
+        },
+        "tempo-bpm": {
+          "description": "Quarter notes per minute at the playhead.",
+          "format": "double",
+          "type": "number"
+        },
+        "transport": {
+          "$ref": "#/$defs/TransportStateDto",
+          "description": "Where the transport is."
+        },
+        "volume-db": {
+          "description": "The synthesizer's output volume, in decibels. A MIDI port ignores it.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "session-id",
+        "transport",
+        "micros",
+        "duration-micros",
+        "bar",
+        "beat",
+        "signature",
+        "tempo-bpm",
+        "speed-percent",
+        "volume-db",
+        "muted",
+        "soloed",
+        "late-blocks",
+        "following"
+      ],
+      "type": "object"
+    },
+    "PlaybackTrackDto": {
+      "description": "One track of the artifact.",
+      "properties": {
+        "channels": {
+          "description": "The 1-based channels it uses.",
+          "items": {
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "index": {
+          "description": "Its index, which mute and solo address.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "instrument": {
+          "description": "Its `midiInstrument`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Its name — LilyPond's staff context id and a colon.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "description": "How many notes it strikes; `0` for the conductor track.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "channels",
+        "notes"
+      ],
+      "type": "object"
+    },
+    "PlaybackVoiceDto": {
+      "description": "The voice a session renders with.",
+      "oneOf": [
+        {
+          "description": "The asset-free proofreading voice.",
+          "properties": {
+            "fallback-reason": {
+              "description": "Why a requested SoundFont is not playing.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "proofreading",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A SoundFont the user supplied.",
+          "properties": {
+            "kind": {
+              "const": "sound-font",
+              "type": "string"
+            },
+            "name": {
+              "description": "The bank's name.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A MIDI port renders the sound.",
+          "properties": {
+            "kind": {
+              "const": "external",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SourcePositionDto": {
+      "description": "A source position, in the editor's coordinates.",
+      "properties": {
+        "character": {
+          "description": "0-based UTF-16 character.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "0-based line.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "The file, absolute.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "TransportStateDto": {
+      "description": "Where a transport is.",
+      "oneOf": [
+        {
+          "const": "stopped",
+          "description": "At the start, silent.",
+          "type": "string"
+        },
+        {
+          "const": "playing",
+          "description": "Advancing.",
+          "type": "string"
+        },
+        {
+          "const": "paused",
+          "description": "Held.",
+          "type": "string"
+        },
+        {
+          "const": "ended",
+          "description": "Held at the end.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/resume`'s answer.",
+  "oneOf": [
+    {
+      "description": "A new session on the newer build, paused at the remapped position; the old one is closed.",
+      "properties": {
+        "remap": {
+          "$ref": "#/$defs/PlaybackRemapDto",
+          "description": "How its position was chosen."
+        },
+        "session": {
+          "$ref": "#/$defs/PlaybackSessionDto",
+          "description": "The new session."
+        },
+        "status": {
+          "const": "resumed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "session",
+        "remap"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The newer build could not be opened; the stale session is unchanged.",
+      "properties": {
+        "refusal": {
+          "$ref": "#/$defs/PlaybackRefusalDto",
+          "description": "Why."
+        },
+        "status": {
+          "const": "refused",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "refusal"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "PlaybackResumeResultDto"
+}

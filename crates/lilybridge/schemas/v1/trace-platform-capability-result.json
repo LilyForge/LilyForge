@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "IsolationMechanismDto": {
+      "description": "One row of `docs/SCHEME-DEBUGGER.md` §6's isolation matrix — reproduced verbatim by\n[`platform_capability`], never hand-copied into the frontend as static text.",
+      "properties": {
+        "caveat": {
+          "description": "The honest caveat when `real_boundary` is `false`, or `None` when it is `true`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enforced-on": {
+          "description": "Which platforms it is enforced on.",
+          "type": "string"
+        },
+        "mechanism": {
+          "description": "The mechanism's name, e.g. `\"Process isolation\"`.",
+          "type": "string"
+        },
+        "real-boundary": {
+          "description": "Whether this is a real boundary — `docs/SCHEME-DEBUGGER.md` §6's own \"Real boundary?\"\ncolumn, verbatim.",
+          "type": "boolean"
+        },
+        "stops": {
+          "description": "What it stops.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mechanism",
+        "stops",
+        "enforced-on",
+        "real-boundary"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/platform-capability`'s response: the actual, platform-reported capability set this\nrunning process can measure — `docs/SCHEME-DEBUGGER.md` §6's table, projected fresh on every\ncall rather than baked into the frontend once — never a paraphrase that sounds more reassuring.",
+  "properties": {
+    "mechanisms": {
+      "description": "Every mechanism, in `docs/SCHEME-DEBUGGER.md` §6's own order.",
+      "items": {
+        "$ref": "#/$defs/IsolationMechanismDto"
+      },
+      "type": "array"
+    },
+    "os": {
+      "description": "This process's own operating system, per [`std::env::consts::OS`] — `\"linux\"`, `\"macos\"`,\n`\"windows\"`, or whatever else Rust itself reports.",
+      "type": "string"
+    },
+    "summary": {
+      "description": "The closing summary sentence from `docs/SCHEME-DEBUGGER.md` §6, verbatim.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "os",
+    "mechanisms",
+    "summary"
+  ],
+  "title": "PlatformCapabilityDto",
+  "type": "object"
+}

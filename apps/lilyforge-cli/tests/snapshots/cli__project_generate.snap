@@ -1,0 +1,28 @@
+---
+source: apps/lilyforge-cli/tests/cli.rs
+expression: "serde_json::to_string_pretty(&shape(&run.json())).unwrap()"
+---
+{
+  "problems": [],
+  "project": {
+    "files": [
+      {
+        "contents": "string",
+        "kind": "string",
+        "path": "string"
+      }
+    ],
+    "targets": [
+      {
+        "default": "boolean",
+        "entry": "string",
+        "name": "string",
+        "role": "string"
+      }
+    ],
+    "warnings": []
+  },
+  "refusal": "null",
+  "root": "string",
+  "written": "boolean"
+}

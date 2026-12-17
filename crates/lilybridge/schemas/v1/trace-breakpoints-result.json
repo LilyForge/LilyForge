@@ -1,0 +1,690 @@
+{
+  "$defs": {
+    "AnalysisCompletenessDto": {
+      "description": "Mirrors [`AnalysisCompleteness`] — a *different* type from [`CompletenessDto`]'s own\n[`TraceCompleteness`] (see `grobtrace::analysis`'s own module doc for why the two are not the\nsame enum reused): this one states whether one *analysis result* is trustworthy, not whether one\ntrace stream was fully collected. Carried through to every panel that consumes an analysis\nresult — never summarised away at the DTO boundary.",
+      "oneOf": [
+        {
+          "description": "[`AnalysisCompleteness::Complete`].",
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Partial`] — never empty, matching the real type's own invariant.",
+          "properties": {
+            "gaps": {
+              "description": "Every named gap.",
+              "items": {
+                "$ref": "#/$defs/MissingEvidenceDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "gaps"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unsupported`].",
+          "properties": {
+            "capability": {
+              "description": "The capability this probe/toolchain generation cannot honestly provide.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "capability"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unavailable`].",
+          "properties": {
+            "detail": {
+              "description": "Why no analysis could be produced at all.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BreakpointSnapshotDto": {
+      "description": "Mirrors [`BreakpointSnapshot`].",
+      "properties": {
+        "completeness": {
+          "$ref": "#/$defs/AnalysisCompletenessDto",
+          "description": "[`BreakpointSnapshot::completeness`] — always\n[`AnalysisCompletenessDto::Unsupported`]`{ capability: \"callback-entry\" }`; see\n[`BreakpointSpecDto`]'s own doc."
+        },
+        "event": {
+          "$ref": "#/$defs/TraceEventDto",
+          "description": "[`BreakpointSnapshot::event`]."
+        },
+        "grob": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrobIdDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`BreakpointSnapshot::grob`]."
+        },
+        "hit-number": {
+          "description": "[`BreakpointSnapshot::hit_number`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event",
+        "hit-number",
+        "completeness"
+      ],
+      "type": "object"
+    },
+    "CallbackPurityDto": {
+      "description": "Mirrors [`CallbackPurity`] — kept, though this collector never constructs a\n`CallbackEntered`/`CallbackReturned` event today, because the API is normative in capability;\nsee [`TraceEventKindDto::CallbackEntered`]'s own doc.",
+      "oneOf": [
+        {
+          "const": "pure",
+          "description": "[`CallbackPurity::Pure`].",
+          "type": "string"
+        },
+        {
+          "const": "unpure",
+          "description": "[`CallbackPurity::Unpure`].",
+          "type": "string"
+        }
+      ]
+    },
+    "CompletenessDto": {
+      "description": "Mirrors [`TraceCompleteness`] — rendered honestly rather than folded into a boolean: an\nexplicitly unresolved chain is shown as unresolved.",
+      "oneOf": [
+        {
+          "description": "[`TraceCompleteness::Complete`].",
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceCompleteness::Partial`].",
+          "properties": {
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/PartialReasonDto",
+              "description": "Why collection stopped early."
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceCompleteness::Unsupported`].",
+          "properties": {
+            "capability": {
+              "description": "The capability this probe generation cannot honestly provide.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "capability"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceCompleteness::Unavailable`].",
+          "properties": {
+            "detail": {
+              "description": "Why no trace stream was available at all.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "MissingEvidenceDto": {
+      "description": "One named evidence gap. Mirrors [`MissingEvidence`].",
+      "properties": {
+        "capability": {
+          "description": "[`MissingEvidence::capability`].",
+          "type": "string"
+        },
+        "reason": {
+          "description": "[`MissingEvidence::reason`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "ObservationPhaseDto": {
+      "description": "Mirrors [`ObservationPhase`].",
+      "oneOf": [
+        {
+          "const": "resolved",
+          "description": "[`ObservationPhase::Resolved`].",
+          "type": "string"
+        },
+        {
+          "const": "unresolved",
+          "description": "[`ObservationPhase::Unresolved`].",
+          "type": "string"
+        }
+      ]
+    },
+    "PartialReasonDto": {
+      "description": "Mirrors [`PartialReason`].",
+      "oneOf": [
+        {
+          "const": "max-events",
+          "description": "[`PartialReason::MaxEvents`].",
+          "type": "string"
+        },
+        {
+          "const": "max-bytes",
+          "description": "[`PartialReason::MaxBytes`].",
+          "type": "string"
+        },
+        {
+          "const": "truncated",
+          "description": "[`PartialReason::Truncated`].",
+          "type": "string"
+        },
+        {
+          "const": "corrupt-record",
+          "description": "[`PartialReason::CorruptRecord`].",
+          "type": "string"
+        }
+      ]
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    },
+    "TraceEventDto": {
+      "description": "One trace record, minus its build identity — this session's own bridge state already scopes\nevery query to one build, so `TraceEvent::build_id`/`evidence.build_id` would be redundant on\nevery wire value. Mirrors [`TraceEvent`] otherwise.",
+      "properties": {
+        "context-path": {
+          "description": "[`TraceEvent::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/TraceEventKindDto",
+          "description": "[`TraceEvent::kind`]."
+        },
+        "moment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TraceMomentDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`TraceEvent::moment`]."
+        },
+        "ordinal": {
+          "description": "[`TraceEvent::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "piece": {
+          "description": "[`TraceEvent::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sequence": {
+          "description": "[`TraceEvent::sequence`] — what [`EvidenceRefDto::Trace`] cites.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sequence",
+        "context-path",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "TraceEventKindDto": {
+      "description": "Mirrors [`TraceEventKind`] — every variant, including the two this collector never\nconstructs ([`TraceEventKind::CallbackEntered`]/[`TraceEventKind::CallbackReturned`]), since the\nAPI is normative in capability; see `grobtrace::trace::format`'s own module doc.",
+      "oneOf": [
+        {
+          "description": "[`TraceEventKind::GrobCreated`].",
+          "properties": {
+            "grob_type": {
+              "description": "The grob's type name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "grob-created",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob_type"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceEventKind::PropertyObserved`].",
+          "properties": {
+            "grob_type": {
+              "description": "The grob's type name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "property-observed",
+              "type": "string"
+            },
+            "phase": {
+              "$ref": "#/$defs/ObservationPhaseDto",
+              "description": "Which phase."
+            },
+            "property": {
+              "description": "The property observed.",
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TracePropertyValueDto"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The value, when [`ObservationPhaseDto::Resolved`]."
+            }
+          },
+          "required": [
+            "kind",
+            "grob_type",
+            "property",
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceEventKind::CallbackEntered`] — never constructed by this probe generation.",
+          "properties": {
+            "kind": {
+              "const": "callback-entered",
+              "type": "string"
+            },
+            "name": {
+              "description": "The callback's name, when known.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "purity": {
+              "$ref": "#/$defs/CallbackPurityDto",
+              "description": "Which calling convention."
+            }
+          },
+          "required": [
+            "kind",
+            "purity"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceEventKind::CallbackReturned`] — never constructed by this probe generation.",
+          "properties": {
+            "kind": {
+              "const": "callback-returned",
+              "type": "string"
+            },
+            "name": {
+              "description": "The callback's name, when known.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "purity": {
+              "$ref": "#/$defs/CallbackPurityDto",
+              "description": "Which calling convention."
+            },
+            "value": {
+              "$ref": "#/$defs/TracePropertyValueDto",
+              "description": "The value it returned."
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "purity"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TraceEventKind::EngraverAssigned`].",
+          "properties": {
+            "engraver": {
+              "description": "The engraver's class name.",
+              "type": "string"
+            },
+            "grob_type": {
+              "description": "The grob's type name.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "engraver-assigned",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob_type",
+            "engraver"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TraceMomentDto": {
+      "description": "Mirrors [`TraceMoment`] — distinct from [`ProbeMomentDto`] on the wire for the same reason the\ntwo Rust types stay distinct (`grobtrace::trace`'s own module doc).",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`TraceMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`TraceMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "TracePropertyValueDto": {
+      "description": "Mirrors [`TracePropertyValue`] (`grobtrace::trace::PropertyValue`) — **not**\n[`crate::dto::grob::PropertyValueDto`], which mirrors the unrelated\n`groblens::manifest::PropertyValue` and carries a `Callback` variant this type does not have.\n`Pair`'s two sides are formatted for display, not a recursive DTO — the same established\nconvention [`ObservedValueDto::Pair`] already uses, for the same reason (never round-tripped,\nno benefit from paying a self-referential wire schema's cost).",
+      "oneOf": [
+        {
+          "description": "[`TracePropertyValue::Bool`].",
+          "properties": {
+            "kind": {
+              "const": "bool",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TracePropertyValue::Number`].",
+          "properties": {
+            "kind": {
+              "const": "number",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "format": "double",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TracePropertyValue::Symbol`].",
+          "properties": {
+            "kind": {
+              "const": "symbol",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TracePropertyValue::Str`].",
+          "properties": {
+            "kind": {
+              "const": "str",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TracePropertyValue::Pair`] — formatted for display; see this type's own doc.",
+          "properties": {
+            "first": {
+              "description": "The pair's car, formatted.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "pair",
+              "type": "string"
+            },
+            "second": {
+              "description": "The pair's cdr, formatted.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "first",
+            "second"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`TracePropertyValue::Unrepresentable`].",
+          "properties": {
+            "kind": {
+              "const": "unrepresentable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/breakpoints`'s response.",
+  "properties": {
+    "completeness": {
+      "$ref": "#/$defs/CompletenessDto",
+      "description": "The rebuild's own trace-*collection* completeness — [`CompletenessDto`] (mirrors\n[`TraceCompleteness`]), not [`AnalysisCompletenessDto`]: this is whether the trace stream\nitself was fully collected, distinct from any one snapshot's own always-`Unsupported`\n[`AnalysisCompletenessDto`] for the `\"callback-entry\"` capability (see\n[`BreakpointSnapshotDto::completeness`]'s own doc, and `grobtrace::analysis`'s own module\ndoc for why the two enums are never conflated)."
+    },
+    "snapshots": {
+      "description": "Every match, in the order the trace was collected.",
+      "items": {
+        "$ref": "#/$defs/BreakpointSnapshotDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshots",
+    "completeness"
+  ],
+  "title": "BreakpointsResultDto",
+  "type": "object"
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "session_id": "4242-1767225600000",
+  "state": "running",
+  "started_unix_ms": 1767225600000,
+  "application_version": "0.9.0-beta.1",
+  "consecutive_unclean_starts": 1
+}

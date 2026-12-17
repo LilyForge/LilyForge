@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "DocsCorpusDto": {
+      "description": "Which body of documentation an answer comes from.\n\nThe two are labelled apart everywhere, because they answer different questions: LilyPond's\nmanuals describe a *release* of LilyPond and are found beside an installation, while\nLilyForge's manual describes this build of LilyForge and travels inside it.",
+      "oneOf": [
+        {
+          "const": "lilypond",
+          "description": "The installed LilyPond manuals; `page` is relative to their `Documentation` directory.",
+          "type": "string"
+        },
+        {
+          "const": "lilyforge",
+          "description": "LilyForge's own manual; `page` is relative to the manual.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/search`' parameters.",
+  "properties": {
+    "corpus": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DocsCorpusDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Confine the search to one corpus — the one `page` belongs to, for in-page find, or LilyPond's\nmanuals alone for a search that must not answer from LilyForge's."
+    },
+    "limit": {
+      "default": null,
+      "description": "At most this many results.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "manual": {
+      "default": null,
+      "description": "Restrict to one manual. `lilyforge` searches LilyForge's own manual alone; any other name\nsearches that LilyPond manual alone; `null` searches both, LilyPond's first.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page": {
+      "default": null,
+      "description": "Restrict to the sections of one page — the browser's in-page find, at the granularity the\nindex has, which is the section.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "default": "",
+      "description": "What to look for, case-insensitively. Empty matches nothing.",
+      "type": "string"
+    }
+  },
+  "title": "DocsSearchParamsDto",
+  "type": "object"
+}

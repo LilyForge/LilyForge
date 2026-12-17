@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "RecentProjectDto": {
+      "description": "One entry in `project/recent`'s response. Mirrors [`lilyproject::session::RecentProject`].",
+      "properties": {
+        "last-opened-unix-ms": {
+          "description": "When it was last opened, as Unix milliseconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "root": {
+          "description": "The project's root, absolute.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root",
+        "last-opened-unix-ms"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of `project/recent`: every project `RecentProjects::record` has ever recorded and\nwhose directory still exists, most recently opened first — the `Open Recent` command's data\nsource.",
+  "properties": {
+    "entries": {
+      "description": "Most recently opened first.",
+      "items": {
+        "$ref": "#/$defs/RecentProjectDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "entries"
+  ],
+  "title": "RecentProjectsDto",
+  "type": "object"
+}

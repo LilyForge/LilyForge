@@ -1,0 +1,348 @@
+{
+  "$defs": {
+    "QuickInsertGroupDto": {
+      "description": "A Quick Insert group.",
+      "oneOf": [
+        {
+          "const": "articulations-dynamics",
+          "description": "Articulations and dynamics.",
+          "type": "string"
+        },
+        {
+          "const": "spanners",
+          "description": "Slurs, hairpins and other spanners.",
+          "type": "string"
+        },
+        {
+          "const": "structure",
+          "description": "Clefs, keys, time and tuplets.",
+          "type": "string"
+        },
+        {
+          "const": "text",
+          "description": "Lyrics, chords and markup.",
+          "type": "string"
+        },
+        {
+          "const": "contexts-voices",
+          "description": "Contexts and voices.",
+          "type": "string"
+        },
+        {
+          "const": "layout-overrides",
+          "description": "Layout and overrides.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetDto": {
+      "description": "One inert snippet template.",
+      "properties": {
+        "body": {
+          "description": "Monaco snippet body.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Purpose.",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Whether insertion is enabled.",
+          "type": "boolean"
+        },
+        "follow-up": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnippetFollowUpDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional authoring handoff."
+        },
+        "id": {
+          "description": "Stable id.",
+          "type": "string"
+        },
+        "lilypond-version": {
+          "description": "Optional version requirement.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modes": {
+          "description": "Applicable modes.",
+          "items": {
+            "$ref": "#/$defs/SnippetModeDto"
+          },
+          "type": "array"
+        },
+        "quick-insert": {
+          "description": "Quick Insert groups.",
+          "items": {
+            "$ref": "#/$defs/QuickInsertGroupDto"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Display title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "tags",
+        "body",
+        "modes",
+        "enabled",
+        "quick-insert"
+      ],
+      "type": "object"
+    },
+    "SnippetFollowUpDto": {
+      "description": "Optional IDE follow-up carried by snippet data.",
+      "oneOf": [
+        {
+          "const": "catalog",
+          "description": "Version-aware catalogue.",
+          "type": "string"
+        },
+        {
+          "const": "override-generator",
+          "description": "Verified Override Generator.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetModeDto": {
+      "description": "A snippet applicability mode.",
+      "oneOf": [
+        {
+          "const": "music",
+          "description": "Music expression.",
+          "type": "string"
+        },
+        {
+          "const": "markup",
+          "description": "Markup expression.",
+          "type": "string"
+        },
+        {
+          "const": "lyrics",
+          "description": "Lyrics.",
+          "type": "string"
+        },
+        {
+          "const": "chordmode",
+          "description": "Chord mode.",
+          "type": "string"
+        },
+        {
+          "const": "scheme",
+          "description": "Scheme.",
+          "type": "string"
+        },
+        {
+          "const": "top-level",
+          "description": "File top level.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetScopeDto": {
+      "description": "A snippet scope, in ascending precedence.",
+      "oneOf": [
+        {
+          "const": "builtin",
+          "description": "Shipped read-only definition.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "User definition.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "Workspace definition.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "Project definition.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One mutation routed through `snippets/mutate`.",
+  "oneOf": [
+    {
+      "description": "Create or update one definition.",
+      "properties": {
+        "action": {
+          "const": "save",
+          "type": "string"
+        },
+        "original_id": {
+          "description": "Existing id when editing; absent when creating.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Editable scope."
+        },
+        "snippet": {
+          "$ref": "#/$defs/SnippetDto",
+          "description": "New value."
+        }
+      },
+      "required": [
+        "action",
+        "scope",
+        "snippet"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Delete one definition.",
+      "properties": {
+        "action": {
+          "const": "delete",
+          "type": "string"
+        },
+        "id": {
+          "description": "Id to delete.",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Editable scope."
+        }
+      },
+      "required": [
+        "action",
+        "scope",
+        "id"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Duplicate or promote/copy one definition.",
+      "properties": {
+        "action": {
+          "const": "copy",
+          "type": "string"
+        },
+        "from_scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Scope containing the source definition."
+        },
+        "id": {
+          "description": "Source id.",
+          "type": "string"
+        },
+        "new_id": {
+          "description": "New id; absent keeps the source id and intentionally overrides lower scope.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "New title; absent keeps the source title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to_scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Editable destination scope."
+        }
+      },
+      "required": [
+        "action",
+        "from_scope",
+        "id",
+        "to_scope"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Import a portable JSON file selected by the user.",
+      "properties": {
+        "action": {
+          "const": "import",
+          "type": "string"
+        },
+        "replace": {
+          "description": "Explicitly replace matching ids.",
+          "type": "boolean"
+        },
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Editable destination scope."
+        },
+        "source": {
+          "description": "Source path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "source",
+        "scope",
+        "replace"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Export selected ids (or the whole scope) to a user-selected path.",
+      "properties": {
+        "action": {
+          "const": "export",
+          "type": "string"
+        },
+        "destination": {
+          "description": "Destination path.",
+          "type": "string"
+        },
+        "ids": {
+          "description": "Empty exports all.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Editable source scope."
+        }
+      },
+      "required": [
+        "action",
+        "scope",
+        "ids",
+        "destination"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "SnippetMutationDto"
+}

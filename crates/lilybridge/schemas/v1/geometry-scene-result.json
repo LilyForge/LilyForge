@@ -1,0 +1,311 @@
+{
+  "$defs": {
+    "AxisDto": {
+      "description": "Mirrors [`Axis`].",
+      "oneOf": [
+        {
+          "const": "x",
+          "description": "[`Axis::X`].",
+          "type": "string"
+        },
+        {
+          "const": "y",
+          "description": "[`Axis::Y`].",
+          "type": "string"
+        }
+      ]
+    },
+    "BuildingDto": {
+      "description": "One skyline \"building\" — `(start, end, height)`, mirroring\n[`OverlayPrimitive::SkylineOutline`]'s own tuple element exactly, but as a named struct: see\n[`PointDto`]'s own doc for why a bare Rust tuple never crosses this wire.",
+      "properties": {
+        "end": {
+          "description": "Where the building ends.",
+          "format": "double",
+          "type": "number"
+        },
+        "height": {
+          "description": "The building's height.",
+          "format": "double",
+          "type": "number"
+        },
+        "start": {
+          "description": "Where the building starts.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "height"
+      ],
+      "type": "object"
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "OverlayPrimitiveDto": {
+      "description": "Mirrors [`OverlayPrimitive`] — one variant per case, no more, no fewer. Every coordinate here\nis already absolute/resolved; see this module's own doc.",
+      "oneOf": [
+        {
+          "description": "[`OverlayPrimitive::ExtentBox`].",
+          "properties": {
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The grob this box describes."
+            },
+            "kind": {
+              "const": "extent-box",
+              "type": "string"
+            },
+            "max": {
+              "$ref": "#/$defs/PointDto",
+              "description": "The box's maximum corner."
+            },
+            "min": {
+              "$ref": "#/$defs/PointDto",
+              "description": "The box's minimum corner."
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "min",
+            "max"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`OverlayPrimitive::ReferencePointMarker`].",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/PointDto",
+              "description": "The point."
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The grob whose reference point this marks."
+            },
+            "kind": {
+              "const": "reference-point-marker",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "at"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`OverlayPrimitive::SkylineOutline`].",
+          "properties": {
+            "axis": {
+              "$ref": "#/$defs/AxisDto",
+              "description": "Which axis."
+            },
+            "buildings": {
+              "description": "The buildings, in skyline-building order.",
+              "items": {
+                "$ref": "#/$defs/BuildingDto"
+              },
+              "type": "array"
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The grob this skyline belongs to."
+            },
+            "kind": {
+              "const": "skyline-outline",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "axis",
+            "buildings"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`OverlayPrimitive::AnchorPoint`].",
+          "properties": {
+            "at": {
+              "$ref": "#/$defs/PointDto",
+              "description": "The point."
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The grob this anchor belongs to."
+            },
+            "kind": {
+              "const": "anchor-point",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "at"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`OverlayPrimitive::ParentRelationLine`].",
+          "properties": {
+            "axis": {
+              "$ref": "#/$defs/AxisDto",
+              "description": "Which axis this parent relation is along."
+            },
+            "from": {
+              "$ref": "#/$defs/PointDto",
+              "description": "The child's own reference point."
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "The child grob."
+            },
+            "kind": {
+              "const": "parent-relation-line",
+              "type": "string"
+            },
+            "to": {
+              "$ref": "#/$defs/PointDto",
+              "description": "The parent's reference point."
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "axis",
+            "from",
+            "to"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PointDto": {
+      "description": "A 2D coordinate, in the same SVG-user-unit space `groblens::overlay::OverlayPrimitive` already\nresolved its own coordinates to. **Never a bare `(f64, f64)` tuple**: `cargo xtask gen-ts`'s\nTypeScript generator (`json-schema-to-typescript`) cannot resolve a Rust tuple's JSON-Schema\nshape (`prefixItems`) and silently degrades every element to `unknown` — verified directly, not\na hypothetical. A named `x`/`y` struct sidesteps the generator limitation entirely and is more\nself-documenting on the wire than a positional pair besides.",
+      "properties": {
+        "x": {
+          "description": "The X coordinate.",
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "description": "The Y coordinate.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One page's overlay scene — mirrors [`groblens::overlay::OverlayScene`]'s public fields.",
+  "properties": {
+    "page": {
+      "description": "The page this scene belongs to.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "primitives": {
+      "description": "Every primitive, already culled to the requested viewport when one was given (a client\nrequests only the primitives for the currently visible viewport — the backend does the\nculling, via [`groblens::overlay::OverlayScene::culled`], never the frontend).",
+      "items": {
+        "$ref": "#/$defs/OverlayPrimitiveDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "page",
+    "primitives"
+  ],
+  "title": "OverlaySceneDto",
+  "type": "object"
+}

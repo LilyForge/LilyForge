@@ -1,0 +1,603 @@
+{
+  "$defs": {
+    "AnalysisCompletenessDto": {
+      "description": "Mirrors [`AnalysisCompleteness`] — a *different* type from [`CompletenessDto`]'s own\n[`TraceCompleteness`] (see `grobtrace::analysis`'s own module doc for why the two are not the\nsame enum reused): this one states whether one *analysis result* is trustworthy, not whether one\ntrace stream was fully collected. Carried through to every panel that consumes an analysis\nresult — never summarised away at the DTO boundary.",
+      "oneOf": [
+        {
+          "description": "[`AnalysisCompleteness::Complete`].",
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Partial`] — never empty, matching the real type's own invariant.",
+          "properties": {
+            "gaps": {
+              "description": "Every named gap.",
+              "items": {
+                "$ref": "#/$defs/MissingEvidenceDto"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "partial",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "gaps"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unsupported`].",
+          "properties": {
+            "capability": {
+              "description": "The capability this probe/toolchain generation cannot honestly provide.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unsupported",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "capability"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`AnalysisCompleteness::Unavailable`].",
+          "properties": {
+            "detail": {
+              "description": "Why no analysis could be produced at all.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "unavailable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "CollisionDto": {
+      "description": "One collision/contact/proximity finding. Mirrors [`Collision`].",
+      "properties": {
+        "completeness": {
+          "$ref": "#/$defs/AnalysisCompletenessDto",
+          "description": "[`Collision::completeness`]."
+        },
+        "contact": {
+          "$ref": "#/$defs/ContactKindDto",
+          "description": "[`Collision::contact`]."
+        },
+        "evidence": {
+          "description": "[`Collision::evidence`].",
+          "items": {
+            "$ref": "#/$defs/EvidenceRefDto"
+          },
+          "type": "array"
+        },
+        "interval": {
+          "$ref": "#/$defs/IntervalDto",
+          "description": "[`Collision::interval`]."
+        },
+        "kind": {
+          "$ref": "#/$defs/CollisionKindDto",
+          "description": "[`Collision::kind`]."
+        },
+        "participants": {
+          "description": "[`Collision::participants`] — always exactly two entries, `[left, right]`; never a fixed\nRust array on the wire (json-schema-to-typescript's array handling is more predictable for\na plain, dynamically-sized list than a const-generic one this crate has not exercised\nthrough the generator before).",
+          "items": {
+            "$ref": "#/$defs/GrobIdDto"
+          },
+          "type": "array"
+        },
+        "penetration": {
+          "description": "[`Collision::penetration`].",
+          "format": "double",
+          "type": "number"
+        },
+        "responsible": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GrobIdDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[`Collision::responsible`] — `None` when no property-provenance evidence distinguishes one\nside; rendered honestly rather than defaulting to blaming one participant."
+        },
+        "severity": {
+          "$ref": "#/$defs/CollisionSeverityDto",
+          "description": "[`Collision::severity`]."
+        }
+      },
+      "required": [
+        "participants",
+        "contact",
+        "kind",
+        "penetration",
+        "interval",
+        "severity",
+        "evidence",
+        "completeness"
+      ],
+      "type": "object"
+    },
+    "CollisionKindDto": {
+      "description": "Mirrors [`CollisionKind`] — `Other` preserves the underlying type pair, exactly as the real type\ndoes: never a dead end for a caller wanting to know what actually collided.",
+      "oneOf": [
+        {
+          "description": "[`CollisionKind::NoteStem`].",
+          "properties": {
+            "kind": {
+              "const": "note-stem",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::NoteAccidental`].",
+          "properties": {
+            "kind": {
+              "const": "note-accidental",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::ArticulationCurve`].",
+          "properties": {
+            "kind": {
+              "const": "articulation-curve",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::TextStaff`].",
+          "properties": {
+            "kind": {
+              "const": "text-staff",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::LyricObject`].",
+          "properties": {
+            "kind": {
+              "const": "lyric-object",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::DynamicObject`].",
+          "properties": {
+            "kind": {
+              "const": "dynamic-object",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::InterStaff`].",
+          "properties": {
+            "kind": {
+              "const": "inter-staff",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`CollisionKind::Other`].",
+          "properties": {
+            "kind": {
+              "const": "other",
+              "type": "string"
+            },
+            "left": {
+              "description": "The first grob's type.",
+              "type": "string"
+            },
+            "right": {
+              "description": "The second grob's type.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "CollisionSeverityDto": {
+      "description": "Mirrors [`CollisionSeverity`], ordered least to most severe exactly as the real type is.",
+      "oneOf": [
+        {
+          "const": "info",
+          "description": "[`CollisionSeverity::Info`].",
+          "type": "string"
+        },
+        {
+          "const": "low",
+          "description": "[`CollisionSeverity::Low`].",
+          "type": "string"
+        },
+        {
+          "const": "medium",
+          "description": "[`CollisionSeverity::Medium`].",
+          "type": "string"
+        },
+        {
+          "const": "high",
+          "description": "[`CollisionSeverity::High`].",
+          "type": "string"
+        }
+      ]
+    },
+    "ContactKindDto": {
+      "description": "Mirrors [`ContactKind`].",
+      "oneOf": [
+        {
+          "const": "collision",
+          "description": "[`ContactKind::Collision`].",
+          "type": "string"
+        },
+        {
+          "const": "contact",
+          "description": "[`ContactKind::Contact`].",
+          "type": "string"
+        },
+        {
+          "const": "proximity",
+          "description": "[`ContactKind::Proximity`].",
+          "type": "string"
+        }
+      ]
+    },
+    "EvidenceRefDto": {
+      "description": "Mirrors [`EvidenceRef`] — where a provenance claim can be checked again. `Source` is resolved\nto a [`LocationDto`] eagerly (at projection time), the same way `crate::dto::diagnostic`\nresolves every [`lilycore::span::Span`] it carries — a frontend has no\n[`lilycore::vfs::Vfs`] of its own to resolve one later.",
+      "oneOf": [
+        {
+          "description": "[`EvidenceRef::Source`].",
+          "properties": {
+            "kind": {
+              "const": "source",
+              "type": "string"
+            },
+            "location": {
+              "$ref": "#/$defs/LocationDto",
+              "description": "Where."
+            }
+          },
+          "required": [
+            "kind",
+            "location"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Trace`].",
+          "properties": {
+            "kind": {
+              "const": "trace",
+              "type": "string"
+            },
+            "sequence": {
+              "description": "The trace record's sequence number.",
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "sequence"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Manifest`].",
+          "properties": {
+            "field": {
+              "description": "Which manifest field.",
+              "type": "string"
+            },
+            "kind": {
+              "const": "manifest",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "field"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Builtin`].",
+          "properties": {
+            "kind": {
+              "const": "builtin",
+              "type": "string"
+            },
+            "name": {
+              "description": "The grob type/property name in `BuiltinDb`.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "[`EvidenceRef::Geometry`].",
+          "properties": {
+            "field": {
+              "description": "Which geometric field.",
+              "type": "string"
+            },
+            "grob": {
+              "$ref": "#/$defs/GrobIdDto",
+              "description": "Which grob."
+            },
+            "kind": {
+              "const": "geometry",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "grob",
+            "field"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "IntervalDto": {
+      "description": "A closed interval `[start, end]` — never a bare tuple; see [`crate::dto::grob::PointDto`]'s own\ndoc for why a tuple's JSON-Schema shape defeats `cargo xtask gen-ts`'s generator.",
+      "properties": {
+        "end": {
+          "description": "The interval's end.",
+          "format": "double",
+          "type": "number"
+        },
+        "start": {
+          "description": "The interval's start.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "LocationDto": {
+      "description": "A location in a file: its URI, plus the range within it.",
+      "properties": {
+        "range": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "Where in the file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`VfsPath::to_uri`]) — never a bare path string, and never\nthe internal [`FileId`], which means nothing outside the `Vfs` that issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "range"
+      ],
+      "type": "object"
+    },
+    "MissingEvidenceDto": {
+      "description": "One named evidence gap. Mirrors [`MissingEvidence`].",
+      "properties": {
+        "capability": {
+          "description": "[`MissingEvidence::capability`].",
+          "type": "string"
+        },
+        "reason": {
+          "description": "[`MissingEvidence::reason`].",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/collisions`'s response.",
+  "properties": {
+    "collisions": {
+      "description": "Every finding, in [`grobtrace::collision::collisions`]'s own deterministic order.",
+      "items": {
+        "$ref": "#/$defs/CollisionDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "collisions"
+  ],
+  "title": "CollisionsResultDto",
+  "type": "object"
+}

@@ -467,4 +467,77 @@ mod tests {
         let error = Cli::try_parse_from(["lilyforge", "--no-such-flag"]).unwrap_err();
         assert_eq!(error.exit_code(), i32::from(Exit::Usage.code()));
     }
+
+    /// One line for each command and argument: what a script may type.
+    fn describe(command: &clap::Command, path: &str, lines: &mut Vec<String>) {
+        use std::fmt::Write as _;
+
+        lines.push(path.to_owned());
+        for argument in command.get_arguments() {
+            let mut line = format!("{path} ");
+            match (argument.get_short(), argument.get_long()) {
+                (Some(short), Some(long)) => {
+                    let _ = write!(line, "-{short}, --{long}");
+                }
+                (None, Some(long)) => {
+                    let _ = write!(line, "--{long}");
+                }
+                (Some(short), None) => {
+                    let _ = write!(line, "-{short}");
+                }
+                (None, None) => {
+                    let _ = write!(line, "<{}>", argument.get_id());
+                }
+            }
+            if argument.get_action().takes_values() {
+                let values: Vec<_> = argument
+                    .get_possible_values()
+                    .iter()
+                    .map(|value| value.get_name().to_owned())
+                    .collect();
+                let values = if values.is_empty() {
+                    "value".to_owned()
+                } else {
+                    values.join("|")
+                };
+                let _ = write!(line, " = {values}");
+            }
+            if argument.is_required_set() {
+                line.push_str(", required");
+            }
+            if matches!(
+                argument.get_action(),
+                clap::ArgAction::Append | clap::ArgAction::Count
+            ) {
+                line.push_str(", repeatable");
+            }
+            for default in argument.get_default_values() {
+                let _ = write!(line, ", default {}", default.to_string_lossy());
+            }
+            lines.push(line);
+        }
+        for subcommand in command.get_subcommands() {
+            // Built only for contributors: see `cmd::fixtures`.
+            if subcommand.get_name() != "fixtures" {
+                describe(
+                    subcommand,
+                    &format!("{path} {}", subcommand.get_name()),
+                    lines,
+                );
+            }
+        }
+    }
+
+    /// A command or an option that disappears here breaks the scripts that use it, so a change to the
+    /// snapshot is a change to a contract: see `docs/COMPATIBILITY.md`.
+    #[test]
+    fn the_command_line_is_the_recorded_one() {
+        let mut lines = Vec::new();
+        describe(
+            &<Cli as clap::CommandFactory>::command(),
+            "lilyforge",
+            &mut lines,
+        );
+        insta::assert_snapshot!(lines.join("\n"));
+    }
 }

@@ -1,0 +1,645 @@
+{
+  "$defs": {
+    "BackendDto": {
+      "description": "Mirrors [`Backend`].",
+      "oneOf": [
+        {
+          "const": "ps",
+          "description": "PostScript.",
+          "type": "string"
+        },
+        {
+          "const": "svg",
+          "description": "SVG — the inspection substrate for the whole ecosystem (ADR-0007).",
+          "type": "string"
+        },
+        {
+          "const": "cairo",
+          "description": "Cairo.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A backend this crate does not know about.",
+          "properties": {
+            "other": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "other"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BinaryFingerprintDto": {
+      "description": "What a binary looked like when it was last probed. Mirrors [`BinaryFingerprint`].\n\nThis is what makes \"last validated\" mean something. A binary that has been replaced on disk has\na different size or modification time, so the fingerprint no longer matches and the probe is\nvisibly stale rather than quietly wrong.",
+      "properties": {
+        "modified-unix-ns": {
+          "description": "Its modification time in nanoseconds since the Unix epoch, where the platform reports one.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The path that was fingerprinted.",
+          "type": "string"
+        },
+        "size-bytes": {
+          "description": "Its size in bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size-bytes"
+      ],
+      "type": "object"
+    },
+    "BindingScopeDto": {
+      "description": "Where a binding was expressed. Mirrors [`BindingScope`].",
+      "oneOf": [
+        {
+          "const": "session",
+          "description": "One build only.",
+          "type": "string"
+        },
+        {
+          "const": "target",
+          "description": "One build target within the open project.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "The open project's own configuration.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "The user's default.",
+          "type": "string"
+        }
+      ]
+    },
+    "CapabilitiesSummaryDto": {
+      "description": "A probed capability set. Mirrors [`Capabilities`].",
+      "properties": {
+        "backends": {
+          "description": "Every backend this installation reported.",
+          "items": {
+            "$ref": "#/$defs/BackendDto"
+          },
+          "type": "array"
+        },
+        "formats": {
+          "description": "Every value `--formats` accepts.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "missing-required": {
+          "description": "Options LilyForge depends on that this installation lacks.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "option-count": {
+          "description": "How many entries [`CapabilitiesSummaryDto::options`] has, so a consumer does not have to\ncount.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "options": {
+          "description": "Every `-d` option, with its default.",
+          "items": {
+            "$ref": "#/$defs/OptionInfoDto"
+          },
+          "type": "array"
+        },
+        "probe-age-seconds": {
+          "description": "How many seconds ago that was, if the clock allows the subtraction.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "probed-at-unix-ms": {
+          "description": "When the probe ran, in milliseconds since the Unix epoch.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "backends",
+        "formats",
+        "options",
+        "missing-required",
+        "option-count",
+        "probed-at-unix-ms"
+      ],
+      "type": "object"
+    },
+    "CompanionsDto": {
+      "description": "The companion programs found beside a LilyPond binary. Mirrors [`Companions`].",
+      "properties": {
+        "abc2ly": {
+          "description": "`abc2ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "convert-ly": {
+          "description": "`convert-ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lilypond-book": {
+          "description": "`lilypond-book`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "missing": {
+          "description": "The ones that were looked for and not found.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "musicxml2ly": {
+          "description": "`musicxml2ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "missing"
+      ],
+      "type": "object"
+    },
+    "CompatibilityDto": {
+      "description": "Version verdict and capability shortfall, kept apart. Mirrors [`Compatibility`].",
+      "properties": {
+        "complete": {
+          "description": "Whether everything is in order: usable *and* nothing missing.",
+          "type": "boolean"
+        },
+        "missing-capabilities": {
+          "description": "`-d` options LilyForge depends on that this installation does not accept.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "usable": {
+          "description": "Whether a build could use it at all — the version satisfies the requirement.",
+          "type": "boolean"
+        },
+        "version": {
+          "$ref": "#/$defs/VersionVerdictDto",
+          "description": "The version comparison."
+        }
+      },
+      "required": [
+        "version",
+        "missing-capabilities",
+        "usable",
+        "complete"
+      ],
+      "type": "object"
+    },
+    "DiscoverySourceDto": {
+      "description": "Mirrors [`DiscoverySource`].",
+      "oneOf": [
+        {
+          "const": "explicit",
+          "description": "A path the caller named.",
+          "type": "string"
+        },
+        {
+          "const": "environment",
+          "description": "The override environment variable.",
+          "type": "string"
+        },
+        {
+          "const": "path",
+          "description": "A directory on `PATH`.",
+          "type": "string"
+        },
+        {
+          "const": "platform-location",
+          "description": "A platform-conventional location.",
+          "type": "string"
+        }
+      ]
+    },
+    "IdentificationChannelDto": {
+      "description": "Mirrors [`IdentificationChannel`].",
+      "oneOf": [
+        {
+          "const": "scheme",
+          "description": "`(display (ly:version))` and its companions.",
+          "type": "string"
+        },
+        {
+          "const": "version-output",
+          "description": "`--version`, parsed.",
+          "type": "string"
+        }
+      ]
+    },
+    "OptionInfoDto": {
+      "description": "One `-d` option and the default it was probed with. Mirrors [`OptionInfo`].",
+      "properties": {
+        "default": {
+          "description": "Its default, as the Scheme datum LilyPond printed, verbatim.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The option's name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "RejectedCandidateDto": {
+      "description": "A candidate that was executed and refused. Mirrors [`RejectedCandidate`].\n\n`docs/CLI.md` §4.2 calls this \"the field that answers *why isn't my LilyPond detected?*\": the\nIDE shows the same refusal the CLI prints for the same machine.",
+      "properties": {
+        "path": {
+          "description": "Where it is.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "`lilytool`'s own reason string, verbatim.",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/DiscoverySourceDto",
+          "description": "Which precedence layer produced it."
+        }
+      },
+      "required": [
+        "path",
+        "source",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "ToolchainDto": {
+      "description": "One LilyPond installation. Mirrors [`Toolchain`].",
+      "properties": {
+        "binary": {
+          "description": "The binary, absolute.",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/CapabilitiesSummaryDto",
+          "description": "What it supports."
+        },
+        "companions": {
+          "$ref": "#/$defs/CompanionsDto",
+          "description": "The companion programs found beside the binary."
+        },
+        "datadir": {
+          "description": "Its data tree, absolute.",
+          "type": "string"
+        },
+        "discovered-via": {
+          "$ref": "#/$defs/DiscoverySourceDto",
+          "description": "Which precedence layer found it."
+        },
+        "fingerprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BinaryFingerprintDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the binary looked like when it was last probed.\n\n`None` for an installation whose capabilities were parsed from captured output rather than\nprobed from a real binary — the tests and the benchmark — which is exactly when a\nfingerprint would be a fiction. Present for every installation a user actually has."
+        },
+        "guile-version": {
+          "description": "The Guile it runs on, if it said.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identified-via": {
+          "$ref": "#/$defs/IdentificationChannelDto",
+          "description": "Which channel its facts came from."
+        },
+        "ly-dir": {
+          "description": "`datadir/ly`.",
+          "type": "string"
+        },
+        "scm-dir": {
+          "description": "`datadir/scm`, where `groblens`' probe finds the modules it is written against.",
+          "type": "string"
+        },
+        "validated-at-unix-ms": {
+          "description": "When that probe ran, in milliseconds since the Unix epoch — the \"last validated\" time the\nToolchain Manager shows. Equal to\n[`CapabilitiesSummaryDto::probed_at_unix_ms`]; carried here too so that a client rendering\na list of installations does not have to reach into a nested capability summary for the one\nfact every row shows.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "version": {
+          "description": "Its version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "binary",
+        "datadir",
+        "discovered-via",
+        "identified-via",
+        "scm-dir",
+        "ly-dir",
+        "companions",
+        "capabilities",
+        "validated-at-unix-ms"
+      ],
+      "type": "object"
+    },
+    "ToolchainEntryDto": {
+      "description": "One installation as the Toolchain Manager lists it: the identity, plus everything about it that\ndepends on this machine and this project.",
+      "properties": {
+        "bound-at": {
+          "description": "The scopes currently binding to this installation, if any.",
+          "items": {
+            "$ref": "#/$defs/BindingScopeDto"
+          },
+          "type": "array"
+        },
+        "compatibility": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CompatibilityDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How it stands against the open project's requirement. `None` when no project is open, since\ncompatibility is a statement about a project and there is nothing to compare against."
+        },
+        "is-discovery-default": {
+          "description": "Whether this is the one automatic discovery would choose with no binding anywhere.",
+          "type": "boolean"
+        },
+        "label": {
+          "description": "The user's own name for it, if they registered it and gave one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "registered": {
+          "description": "Whether the user registered this one by hand, as opposed to discovery finding it.",
+          "type": "boolean"
+        },
+        "registered-as": {
+          "description": "Exactly what the user typed when registering, when that differs from the canonical path — a\nsymlink or an installation prefix.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "toolchain": {
+          "$ref": "#/$defs/ToolchainDto",
+          "description": "The installation itself."
+        }
+      },
+      "required": [
+        "toolchain",
+        "registered",
+        "is-discovery-default",
+        "bound-at"
+      ],
+      "type": "object"
+    },
+    "ToolchainInventoryDto": {
+      "description": "The Toolchain Manager's whole inventory: what is here, what was refused, and what was asked for\nand is not here.",
+      "properties": {
+        "installation-advice": {
+          "description": "How to install LilyPond here — [`lilytool::Platform::installation_advice`]'s own words, so\nthe IDE and `lilyforge toolchain check` say the same thing.",
+          "type": "string"
+        },
+        "minimum-supported-version": {
+          "description": "The oldest LilyPond LilyForge supports, for a message that has to name it.",
+          "type": "string"
+        },
+        "override-variable": {
+          "description": "The escape hatches the CLI already documents, routed rather than restated.",
+          "type": "string"
+        },
+        "platform": {
+          "description": "The platform this machine is, as `lilytool` names it.",
+          "type": "string"
+        },
+        "rejected": {
+          "description": "Candidates that were executed and refused.",
+          "items": {
+            "$ref": "#/$defs/RejectedCandidateDto"
+          },
+          "type": "array"
+        },
+        "requirement": {
+          "description": "What the open project asks for, when one is open.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "toolchains": {
+          "description": "Every usable installation.",
+          "items": {
+            "$ref": "#/$defs/ToolchainEntryDto"
+          },
+          "type": "array"
+        },
+        "unresolved": {
+          "description": "Paths a user named that resolved to nothing.",
+          "items": {
+            "$ref": "#/$defs/UnresolvedBindingDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "toolchains",
+        "rejected",
+        "unresolved",
+        "platform",
+        "installation-advice",
+        "override-variable",
+        "minimum-supported-version"
+      ],
+      "type": "object"
+    },
+    "ToolchainRegistrationDto": {
+      "description": "One manual registration, for a client that wants the list without re-deriving it from the\ninventory. Mirrors [`ToolchainRegistration`].",
+      "properties": {
+        "added-at-unix-ms": {
+          "description": "When it was registered.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "as-registered": {
+          "description": "What the user typed.",
+          "type": "string"
+        },
+        "binary": {
+          "description": "The canonical executable path.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Their name for it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "binary",
+        "as-registered",
+        "added-at-unix-ms"
+      ],
+      "type": "object"
+    },
+    "UnresolvedBindingDto": {
+      "description": "A path a user named that resolved to no executable at all. Mirrors [`UnresolvedBinding`].\n\nDistinct from [`RejectedCandidateDto`] because the two mean different things to a user: a\nrefused candidate is \"this is not LilyPond\", an unresolved binding is \"the LilyPond you asked\nfor is not there\". The second must never be silently reported as neither.",
+      "properties": {
+        "reason": {
+          "description": "Why it resolved to nothing.",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/DiscoverySourceDto",
+          "description": "Which layer expressed it."
+        },
+        "value": {
+          "description": "Exactly what the user wrote — not necessarily a valid path, which is the point.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "source",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "VersionVerdictDto": {
+      "description": "How an installation's version stands against a project's requirement. Mirrors\n[`VersionVerdict`].",
+      "oneOf": [
+        {
+          "description": "Satisfies it exactly.",
+          "properties": {
+            "verdict": {
+              "const": "compatible",
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Satisfies it and is newer.",
+          "properties": {
+            "required": {
+              "description": "What the project asked for.",
+              "type": "string"
+            },
+            "verdict": {
+              "const": "newer",
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "required"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Older than the requirement.",
+          "properties": {
+            "found": {
+              "description": "What this installation is.",
+              "type": "string"
+            },
+            "required": {
+              "description": "What the project asked for.",
+              "type": "string"
+            },
+            "verdict": {
+              "const": "older",
+              "type": "string"
+            }
+          },
+          "required": [
+            "verdict",
+            "required",
+            "found"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a mutating `toolchain/*` call answers: the new inventory, so a client never has to guess\nwhat changed and never renders a stale list after a registration.",
+  "properties": {
+    "inventory": {
+      "$ref": "#/$defs/ToolchainInventoryDto",
+      "description": "The inventory as it now stands."
+    },
+    "registrations": {
+      "description": "Every manual registration as it now stands.",
+      "items": {
+        "$ref": "#/$defs/ToolchainRegistrationDto"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "description": "A one-line statement of what happened, for a notification — \"already registered as …\",\n\"forgotten\", \"revalidated\". Never an error: a failure is a [`crate::envelope::BridgeError`].",
+      "type": "string"
+    }
+  },
+  "required": [
+    "inventory",
+    "registrations",
+    "summary"
+  ],
+  "title": "ToolchainMutationResultDto",
+  "type": "object"
+}

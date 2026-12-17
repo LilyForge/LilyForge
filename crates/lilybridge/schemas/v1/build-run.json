@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "InterpretationDto": {
+      "description": "Which reading of the score a session is playing (ADR-0013).\n\nA **session** property: it is never persisted into the user's source or manifest, and nothing is\ninterpreted unless the proofreader asks.",
+      "oneOf": [
+        {
+          "const": "as-written",
+          "description": "The MIDI LilyPond writes unaided. The default.",
+          "type": "string"
+        },
+        {
+          "const": "interpreted",
+          "description": "The MIDI LilyPond writes with LilyForge's interpretation loaded: articulation, slurs,\nornaments, tremolos, glissandi and fermatas — and **every repeat unfolded**, so what is heard\nis longer than what is printed.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `build/run`: mirrors `lilyforge build`'s own CLI arguments this session's live\nproject narrows to just the two a running IDE session still needs (ADR-0004's parity) —\n`project_root` is implicit, since `crate::handlers::ShellState` tracks at most one open project.",
+  "properties": {
+    "entry": {
+      "description": "Which entry point to build, relative to the project root. `None` selects the project's\ndefault entry point.\n\nSupplied by the target selector; without it only the default entry point could be built.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrumented": {
+      "default": false,
+      "description": "Load `groblens`'s Scheme probe (`groblens::inject::instrumented_request`) so this build\nproduces a `Manifest` artifact the `grob`/`geometry`/`trace` domains can index — the same\nthing `lilyforge build --instrumented` requests on the command line. `false` by default: an\nordinary build pays no probe overhead unless the Grob Inspector actually needs one.",
+      "type": "boolean"
+    },
+    "interpretation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InterpretationDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Which reading of the score this build's MIDI file is (ADR-0013).\n\n[`InterpretationDto::Interpreted`] loads `lilyplay`'s interpretation, so the MIDI plays\narticulation, slurs, ornaments, tremolos, glissandi and fermatas — and **unfolds every\nrepeat**. What LilyPond *draws* is byte-identical either way. The two modes land in distinct\ncache entries, so after the first build of each the switch is a cache hit.\nAbsent to follow whatever a playback session is already proofreading this target in — so a\nsave during interpreted proofreading rebuilds in the same mode rather than silently\ndropping back to the written one — and [`InterpretationDto::AsWritten`] when nothing is."
+    },
+    "performance-trace": {
+      "default": false,
+      "description": "Load `lilyplay`'s performer so the build also writes a `Performance` trace beside its MIDI\nfile — the evidence playback's score following needs. A build of a target that a playback\nsession is proofreading carries it whether or not this is set, so a rebuild during\nproofreading stays followable. `false` by default.",
+      "type": "boolean"
+    },
+    "profile": {
+      "description": "The build profile: `default`, `print`, `preview`, `check`, or a name from\n`[build.profiles]`. `None` selects the manifest's default profile.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target": {
+      "description": "The [`lilyproject::target::BuildTargetId::key`] this build is for, when the caller has one.\n\nPurely for *binding resolution*: a target-scoped toolchain binding is looked up under this\nkey. What is actually built still comes from `entry` and `profile`, which the same target\nid decomposes into — carrying the key as well means the caller does not have to explain the\ndecomposition back to the backend.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "toolchain": {
+      "description": "Build this once with this LilyPond, whatever any persistent scope says.\n\nThe IDE equivalent of `lilyforge --lilypond <path> build`. **Persists nothing**: it is the\nhighest precedence layer for exactly one build, and the next build resolves as if it had\nnever been passed. A user who wants it to stick uses `toolchain/bind`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trust": {
+      "default": false,
+      "description": "Confirm building this project even though it is not marked trusted — the same confirmation\n`lilyforge build --trust` gives on the command line (`lilybuild::trust`). Without it,\nbuilding an untrusted project is refused here exactly as it is refused headlessly, per\nADR-0004.",
+      "type": "boolean"
+    }
+  },
+  "title": "BuildRunParamsDto",
+  "type": "object"
+}

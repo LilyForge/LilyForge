@@ -1,0 +1,41 @@
+---
+source: apps/lilyforge-cli/tests/cli.rs
+expression: "serde_json::to_string_pretty(&shape(&run.json())).unwrap()"
+---
+{
+  "instruments": [
+    {
+      "family": "string",
+      "id": "string",
+      "spec": {
+        "count": "number",
+        "id": "string",
+        "kind": "string",
+        "midi-instrument?": "string",
+        "name": "string",
+        "part": "boolean",
+        "role?": "string",
+        "short-name": "string",
+        "staff": {
+          "clef?": "string",
+          "lines?": "number",
+          "lyrics?": "boolean",
+          "notation?": "boolean",
+          "staves?": [
+            "string"
+          ],
+          "tuning?": "string",
+          "type": "string"
+        },
+        "transposition?": "string"
+      }
+    }
+  ],
+  "presets": [
+    {
+      "description": "string",
+      "id": "string",
+      "name": "string"
+    }
+  ]
+}

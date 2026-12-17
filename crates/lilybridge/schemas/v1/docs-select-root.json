@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/select-root`'s parameters: the documentation browser's version selector.",
+  "properties": {
+    "path": {
+      "default": null,
+      "description": "The path of one of `docs/status`' HTML roots, or `null` to return to the best one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "DocsSelectRootParamsDto",
+  "type": "object"
+}

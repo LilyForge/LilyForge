@@ -96,6 +96,8 @@ tokio-stream.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "process", "time"] }
 
 [dev-dependencies]
+# The command line and the shape of its JSON, recorded so that a change to either is seen in review.
+insta.workspace = true
 # The integration tests parse the binary's own `--json` output back, which is the only way to
 # check the declared shapes against what is actually printed.
 serde_json.workspace = true

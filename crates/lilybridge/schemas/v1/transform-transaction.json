@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/rollback` and `transform/finalize` parameters.",
+  "properties": {
+    "transaction": {
+      "description": "The id `transform/write` returned.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transaction"
+  ],
+  "title": "TransformTransactionParamsDto",
+  "type": "object"
+}

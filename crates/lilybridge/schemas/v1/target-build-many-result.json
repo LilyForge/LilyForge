@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "AcceptedTargetDto": {
+      "description": "One target that entered the queue.",
+      "properties": {
+        "id": {
+          "description": "The queue entry id, for `build/cancel` and the progress/log topics.",
+          "type": "string"
+        },
+        "target-id": {
+          "description": "The target id.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target-id",
+        "id"
+      ],
+      "type": "object"
+    },
+    "RefusedTargetDto": {
+      "description": "One target that did not enter the queue.",
+      "properties": {
+        "reason": {
+          "description": "Why.",
+          "type": "string"
+        },
+        "target-id": {
+          "description": "The target id.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target-id",
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`target/build-many`'s response: what was accepted, and what was refused and why.\n\nA partial success is the ordinary case — a project with four parts and one broken include\nbuilds three targets and explains the fourth — so this is never an all-or-nothing error.",
+  "properties": {
+    "accepted": {
+      "description": "One entry per target that entered the queue.",
+      "items": {
+        "$ref": "#/$defs/AcceptedTargetDto"
+      },
+      "type": "array"
+    },
+    "refused": {
+      "description": "One entry per target that did not, with the reason.",
+      "items": {
+        "$ref": "#/$defs/RefusedTargetDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "accepted",
+    "refused"
+  ],
+  "title": "BuildTargetsResultDto",
+  "type": "object"
+}

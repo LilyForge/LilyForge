@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "LocalStateResetItemDto": {
+      "description": "One backend-owned local-state target shown before reset.",
+      "properties": {
+        "path": {
+          "description": "Exact local path affected by reset.",
+          "type": "string"
+        },
+        "resource": {
+          "description": "Stable resource label for localisation/presentation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "path"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Result of an explicitly confirmed local-state reset.",
+  "properties": {
+    "failures": {
+      "description": "Per-target failures; an empty list means the reset completed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "removed": {
+      "description": "Targets removed successfully.",
+      "items": {
+        "$ref": "#/$defs/LocalStateResetItemDto"
+      },
+      "type": "array"
+    },
+    "restart-required": {
+      "description": "The running process still owns in-memory state and should be restarted.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "removed",
+    "failures",
+    "restart-required"
+  ],
+  "title": "LocalStateResetResultDto",
+  "type": "object"
+}

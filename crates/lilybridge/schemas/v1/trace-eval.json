@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/eval`'s parameters. `build`/`entry`/`profile` select the toolchain/project a dedicated\nprocess is spawned from, the same convention [`VerifyParamsDto`] uses; evaluation itself always\nruns in a bare top-level context (`grobtrace::scheme::request::EvalContext::bare`), matching\n`lilyforge grob eval`'s own current behaviour — never `\\include`d against a live score.",
+  "properties": {
+    "entry": {
+      "description": "Which entry point selects the toolchain/project to evaluate against. `None` selects the\nproject's default entry point.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expression": {
+      "description": "The Scheme expression to evaluate — never parsed or inspected by this crate.",
+      "type": "string"
+    },
+    "profile": {
+      "description": "The build profile, same convention as [`VerifyParamsDto::profile`].",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timeout-secs": {
+      "description": "The wall-clock timeout, in seconds. `None` selects\n[`grobtrace::scheme::request::SchemeRequest::new`]'s own default (10s).",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "trust": {
+      "default": false,
+      "description": "Confirm evaluation despite the project not being marked trusted — the Scheme console's own\n`TrustConfirmation` flow, the same boolean convention\n[`crate::dto::build::BuildRunParamsDto::trust`] already uses.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "expression"
+  ],
+  "title": "SchemeEvalParamsDto",
+  "type": "object"
+}

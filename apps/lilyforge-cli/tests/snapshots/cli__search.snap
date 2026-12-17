@@ -1,0 +1,20 @@
+---
+source: apps/lilyforge-cli/tests/cli.rs
+expression: "serde_json::to_string_pretty(&shape(&run.json())).unwrap()"
+---
+{
+  "applied": "boolean",
+  "case-sensitive": "boolean",
+  "matches": [
+    {
+      "column": "number",
+      "file": "string",
+      "line": "number",
+      "line-text": "string"
+    }
+  ],
+  "pattern": "string",
+  "regex": "boolean",
+  "root": "string",
+  "truncated": "boolean"
+}

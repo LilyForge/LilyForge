@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "AppliesWhen": {
+      "description": "When a changed setting actually does something.",
+      "oneOf": [
+        {
+          "const": "immediate",
+          "description": "Immediately, on the next repaint or the next request.",
+          "type": "string"
+        },
+        {
+          "const": "next-build",
+          "description": "At the next build; a build already running is unaffected.",
+          "type": "string"
+        },
+        {
+          "const": "restart-project",
+          "description": "After the project and its language server are reopened.",
+          "type": "string"
+        },
+        {
+          "const": "restart-application",
+          "description": "After LilyForge itself is restarted.",
+          "type": "string"
+        }
+      ]
+    },
+    "SettingAppliesDto": {
+      "description": "When changing one setting takes effect.\n\nCarried beside the schema rather than inside it as a custom keyword: a JSON Schema consumer\nthat does not know a vendor extension silently drops it, and this is a fact the form must\nalways be able to show.",
+      "properties": {
+        "applies": {
+          "$ref": "#/$defs/AppliesWhen",
+          "description": "Its class."
+        },
+        "key": {
+          "description": "The dotted key.",
+          "type": "string"
+        },
+        "user-only": {
+          "description": "Whether only the user can set it, because a project's own configuration may not.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "applies"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`settings/schema`'s response: the JSON Schema for [`WorkbenchConfig`] itself, generated the same\nway `lilyforge config schema` does (`lilycore::config::json_schema_for`: the only source of the\nsettings UI's shape). A schema is already a `Value` with no further structure this crate should\nimpose, so this wraps it in exactly one named field rather than mirroring JSON Schema's own\nvocabulary into a second Rust type.",
+  "properties": {
+    "applies": {
+      "description": "When each setting takes effect. Every leaf key of `schema` appears exactly once; a test in\n[`crate::config`] fails the build if a setting is added without a class.",
+      "items": {
+        "$ref": "#/$defs/SettingAppliesDto"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "description": "The JSON Schema document."
+    },
+    "scopes": {
+      "description": "The scopes this application can write to, in ascending precedence — what a \"write at this\nscope\" or \"reset at this scope\" control offers.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "applies",
+    "scopes"
+  ],
+  "title": "SettingsSchemaDto",
+  "type": "object"
+}

@@ -3689,6 +3689,7 @@ dependencies = [
  "clap",
  "groblens",
  "grobtrace",
+ "insta",
  "lilybridge",
  "lilybuild",
  "lilycore",
@@ -3713,6 +3714,7 @@ version = "0.0.0"
 dependencies = [
  "camino",
  "criterion",
+ "insta",
  "lilybuild",
  "lilycore",
  "lilyfixtures",

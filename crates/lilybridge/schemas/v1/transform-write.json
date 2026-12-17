@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "TransformUnitRevisionDto": {
+      "description": "One document a plan was derived from.",
+      "properties": {
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        },
+        "revision": {
+          "description": "The revision of the text the plan read; empty when the plan depends on it not existing.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "TransformWriteFileDto": {
+      "description": "One file `transform/write` writes.",
+      "properties": {
+        "base-revision": {
+          "description": "The revision the content was planned from; empty for a file the plan creates.",
+          "type": "string"
+        },
+        "content": {
+          "description": "The new content.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "base-revision",
+        "content"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/write`'s parameters: files the editor does not hold open, and the plan's other\ndependencies the editor does not hold open either.",
+  "properties": {
+    "dependencies": {
+      "default": [],
+      "description": "`unit-revisions` entries for documents that are not open and not among `files`: each must\nstill have that revision on disk (or, when empty, still not exist) both before anything is\nstaged and again immediately before the files are committed.",
+      "items": {
+        "$ref": "#/$defs/TransformUnitRevisionDto"
+      },
+      "type": "array"
+    },
+    "files": {
+      "description": "The files. May be empty, to verify `dependencies` only.",
+      "items": {
+        "$ref": "#/$defs/TransformWriteFileDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "files"
+  ],
+  "title": "TransformWriteParamsDto",
+  "type": "object"
+}

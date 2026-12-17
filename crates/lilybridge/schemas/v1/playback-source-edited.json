@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/source-edited`'s parameters.",
+  "properties": {
+    "path": {
+      "description": "The file whose buffer changed, absolute.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "PlaybackSourceEditedParamsDto",
+  "type": "object"
+}

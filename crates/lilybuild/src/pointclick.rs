@@ -453,7 +453,7 @@ mod tests {
     }
 
     #[test]
-    fn the_astral_plane_case_from_prompt_050_converts_correctly() {
+    fn a_column_after_an_astral_plane_character_converts_correctly() {
         // A treble clef, U+1D11E, is one code point (two UTF-16 units, four UTF-8 bytes). `char0`
         // is a code-point count, so it advances by exactly one across it, matching
         // `crate::parse::convert_position`'s own `PositionEncoding::Utf32` treatment.

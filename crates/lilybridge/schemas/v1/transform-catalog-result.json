@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "TransformDatabaseDto": {
+      "description": "The LilyPond release a transformation's semantics are read against.",
+      "properties": {
+        "entry": {
+          "description": "The entry document the release was read from, project-relative.",
+          "type": "string"
+        },
+        "exact": {
+          "description": "Whether the release used is the one wanted; `false` is an approximation to show.",
+          "type": "boolean"
+        },
+        "requested": {
+          "description": "The release wanted, when one was named.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/TransformDatabaseSourceDto",
+          "description": "Where the wanted release came from."
+        },
+        "version": {
+          "description": "The embedded release used.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "source",
+        "exact",
+        "entry"
+      ],
+      "type": "object"
+    },
+    "TransformDatabaseSourceDto": {
+      "description": "Where a transformation's LilyPond release came from.",
+      "oneOf": [
+        {
+          "const": "entry-directive",
+          "description": "The `\\version` of the compilation unit's entry document.",
+          "type": "string"
+        },
+        {
+          "const": "toolchain",
+          "description": "The entry has no `\\version`: the active LilyPond installation.",
+          "type": "string"
+        },
+        {
+          "const": "newest-embedded",
+          "description": "Neither: the newest release this build embeds.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransformOperationInfoDto": {
+      "description": "One transformation, described.",
+      "properties": {
+        "family": {
+          "description": "`pitch`, `rhythm` or `structure`.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The `operation` tag.",
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Its parameters.",
+          "items": {
+            "$ref": "#/$defs/TransformParameterDto"
+          },
+          "type": "array"
+        },
+        "preserves-meaning": {
+          "description": "Whether it claims to preserve pitches, durations and moments.",
+          "type": "boolean"
+        },
+        "target": {
+          "description": "`selection`, `cursor` or `document`.",
+          "type": "string"
+        },
+        "title": {
+          "description": "An English title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "title",
+        "target",
+        "preserves-meaning",
+        "parameters"
+      ],
+      "type": "object"
+    },
+    "TransformParameterDto": {
+      "description": "One parameter of a transformation.",
+      "properties": {
+        "choices": {
+          "description": "The allowed values of a `choice`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "`pitch`, `interval`, `ratio`, `name`, `path`, `count`, `choice`, `flag` or `text`.",
+          "type": "string"
+        },
+        "label": {
+          "description": "An English label; the IDE localises by `name`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The field name in [`TransformOperationDto`].",
+          "type": "string"
+        },
+        "required": {
+          "description": "Whether it must be given.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "required",
+        "choices",
+        "label"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/catalog`'s result.",
+  "properties": {
+    "contexts": {
+      "description": "The context types of that release, for `wrap` with a context.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "database": {
+      "$ref": "#/$defs/TransformDatabaseDto",
+      "description": "The LilyPond release the lists come from."
+    },
+    "languages": {
+      "description": "The note-name languages of the release `database` names.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "operations": {
+      "description": "Every transformation.",
+      "items": {
+        "$ref": "#/$defs/TransformOperationInfoDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "operations",
+    "languages",
+    "contexts",
+    "database"
+  ],
+  "title": "TransformCatalogDto",
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/metadata`'s parameters.",
+  "properties": {
+    "source": {
+      "description": "The source file to explore, as a `file://` URI.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source"
+  ],
+  "title": "ProjectMetadataParamsDto",
+  "type": "object"
+}

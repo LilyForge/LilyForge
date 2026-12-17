@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "GrobIdDto": {
+      "description": "Mirrors [`GrobId`] exactly — every field the probe uses to identify a grob, never the\n`TYPE|CONTEXT|MOMENT|ORDINAL|PIECE` handle string `apps/lilyforge-cli`'s own `grob` subcommand\nprints for a shell (that string form is a CLI-only convenience; the wire form keeps every field\ndistinct so the frontend never has to parse it back apart).",
+      "properties": {
+        "context-path": {
+          "description": "[`GrobId::context_path`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "grob-type": {
+          "description": "[`GrobId::grob_type`].",
+          "type": "string"
+        },
+        "moment": {
+          "$ref": "#/$defs/ProbeMomentDto",
+          "description": "[`GrobId::moment`]."
+        },
+        "ordinal": {
+          "description": "[`GrobId::ordinal`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piece": {
+          "description": "[`GrobId::piece`].",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "grob-type",
+        "context-path",
+        "moment",
+        "ordinal"
+      ],
+      "type": "object"
+    },
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    },
+    "SourcePositionDto": {
+      "description": "A source position crossing the wire: a file URI and a zero-based UTF-16 line/character.\n\nDistinct from [`crate::dto::diagnostic::LocationDto`] (a range) for the reason given in this\nmodule's own doc: every [`lilybuild::pointclick::SourceMap`] entry is a zero-width point, never\na range, and this type says so directly rather than asking a caller to infer it from\n`start == end`.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Where in that file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`lilycore::vfs::VfsPath::to_uri`]) — the included file the\nnote actually came from, not necessarily the build's entry point (point-and-click works\nthrough includes), and never the internal `FileId`, which means nothing outside the `Vfs`\nthat issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "position"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`grob/source`'s response — reuses [`crate::dto::pointclick::SourcePositionDto`] rather than\ninventing a second \"a file URI plus a position\" shape: this is the exact same kind of thing\n`pointclick/at-region` already resolves, just keyed by grob identity instead of a clicked SVG\nregion. `None` for a grob with no source attachment of its own or nearby (`groblens::sourcemap::GrobSourceMap`'s\nown doc: a grob LilyPond synthesised without a direct cause is simply never wrapped in a\n`textedit:`-carrying element — no special case needed here either) — never an error.",
+  "properties": {
+    "position": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourcePositionDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where, when known."
+    },
+    "via": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GrobIdDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The related grob `position` was borrowed from, when the requested one has no anchor of its\nown (`groblens::sourcemap::GrobSourceMap::nearest_to`)."
+    }
+  },
+  "title": "GrobSourceResultDto",
+  "type": "object"
+}

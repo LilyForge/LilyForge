@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "SvgRegionDto": {
+      "description": "Mirrors [`lilybuild::pointclick::SvgRegion`] — see this module's own doc for why this is\nindex-based (artifact position within the build's own `BuildOutcomeDto.artifacts`, element\nposition within that SVG's `<a xlink:href=\"textedit:…\">` elements in document order), never an\nopaque id.",
+      "properties": {
+        "artifact-index": {
+          "description": "[`lilybuild::pointclick::SvgRegion::artifact_index`] — the same position\n`BuildOutcomeDto.artifacts` enumerates that artifact at, for this same build.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "element-index": {
+          "description": "[`lilybuild::pointclick::SvgRegion::element_index`] — the anchor's position among every\n`textedit:` anchor in that artifact's SVG, in document order.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "artifact-index",
+        "element-index"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `pointclick/at-region`: \"which source position produced this rendered region?\" —\nthe click-to-source direction.",
+  "properties": {
+    "build": {
+      "description": "Which build's [`lilybuild::pointclick::SourceMap`] to query.",
+      "type": "string"
+    },
+    "region": {
+      "$ref": "#/$defs/SvgRegionDto",
+      "description": "The clicked region, identified the way `preview/pointclick`'s `onPageClick` computed it — by\ncounting the clicked anchor's position among its inlined SVG's own `textedit:` anchors,\nnever by reading what the anchor's `href` says (this module's own doc)."
+    }
+  },
+  "required": [
+    "build",
+    "region"
+  ],
+  "title": "AtRegionParamsDto",
+  "type": "object"
+}

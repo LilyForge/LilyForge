@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "PlaybackAvailabilityDto": {
+      "description": "What one backend answered when asked for its outputs.",
+      "oneOf": [
+        {
+          "description": "The backend answered; `devices` may be empty.",
+          "properties": {
+            "devices": {
+              "description": "The outputs.",
+              "items": {
+                "$ref": "#/$defs/PlaybackDeviceDto"
+              },
+              "type": "array"
+            },
+            "status": {
+              "const": "listed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "devices"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "This build of LilyForge has no such backend.",
+          "properties": {
+            "status": {
+              "const": "not-built",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The platform refused.",
+          "properties": {
+            "reason": {
+              "description": "Its explanation.",
+              "type": "string"
+            },
+            "status": {
+              "const": "failed",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The platform did not answer in time — Windows' MIDI service starting, typically.",
+          "properties": {
+            "status": {
+              "const": "timed-out",
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PlaybackBackendDto": {
+      "description": "The two playback backends.",
+      "oneOf": [
+        {
+          "const": "synthesizer",
+          "description": "LilyForge's synthesizer on an audio device.",
+          "type": "string"
+        },
+        {
+          "const": "midi-port",
+          "description": "A platform MIDI output port.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackDeviceDto": {
+      "description": "One output a machine offers.",
+      "properties": {
+        "backend": {
+          "$ref": "#/$defs/PlaybackBackendDto",
+          "description": "The backend that reaches it."
+        },
+        "id": {
+          "description": "The platform identifier a preference stores.",
+          "type": "string"
+        },
+        "is-default": {
+          "description": "Whether it is the platform default of its kind.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "The name to show.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "backend",
+        "is-default"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/outputs`' answer.",
+  "properties": {
+    "audio": {
+      "$ref": "#/$defs/PlaybackAvailabilityDto",
+      "description": "Audio devices, for the synthesizer."
+    },
+    "ports": {
+      "$ref": "#/$defs/PlaybackAvailabilityDto",
+      "description": "MIDI output ports."
+    }
+  },
+  "required": [
+    "audio",
+    "ports"
+  ],
+  "title": "PlaybackOutputsDto",
+  "type": "object"
+}

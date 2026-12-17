@@ -51,6 +51,8 @@ regex.workspace = true
 rustc-hash.workspace = true
 
 [dev-dependencies]
+# The advertised capabilities, recorded so that one withdrawn or changed is seen in review.
+insta.workspace = true
 lilyfixtures.workspace = true
 # Only to construct a `lilytool::LilyPondVersion` for a synthetic `lilybuild::BuildOutcome` in
 # tests — `lilytool` is a foundations-layer crate, strictly below `lilyls`'s own `services` rank,

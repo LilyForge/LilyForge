@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "CatalogKindDto": {
+      "description": "Which kind of thing an entry describes. Mirrors [`CatalogKind`].",
+      "oneOf": [
+        {
+          "const": "grob",
+          "description": "A graphical object.",
+          "type": "string"
+        },
+        {
+          "const": "interface",
+          "description": "A grob interface.",
+          "type": "string"
+        },
+        {
+          "const": "context",
+          "description": "A context type.",
+          "type": "string"
+        },
+        {
+          "const": "property",
+          "description": "A grob property.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `catalog/entry`: one name, one kind.",
+  "properties": {
+    "kind": {
+      "$ref": "#/$defs/CatalogKindDto",
+      "description": "Which kind of thing to describe."
+    },
+    "name": {
+      "description": "Its canonical name.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Which LilyPond release to answer for. Absent uses the active toolchain's version.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "name"
+  ],
+  "title": "CatalogEntryParamsDto",
+  "type": "object"
+}

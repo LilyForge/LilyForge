@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "BuildTargetDto": {
+      "description": "One thing a user can build. Mirrors [`BuildTarget`].",
+      "properties": {
+        "available": {
+          "description": "Whether it can be built as it stands.",
+          "type": "boolean"
+        },
+        "entry": {
+          "description": "The entry point, relative to the project root.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The stable identity, as a [`lilyproject::target::BuildTargetId::key`]. What every\ntarget-scoped surface persists and correlates on.",
+          "type": "string"
+        },
+        "is-default": {
+          "description": "Whether this is the project's default target.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "The entry point's declared name — *Violin part*, not `parts/violin.ly`. It is what reaches\nthe screen.",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/EntryPointOriginDto",
+          "description": "Whether the manifest declared this entry point or inference found it. Shown beside the\nname, because \"LilyForge guessed this\" and \"the project says this\" are different claims."
+        },
+        "profile": {
+          "description": "The profile.",
+          "type": "string"
+        },
+        "role": {
+          "description": "What kind of output it produces, when the manifest declares one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unavailable": {
+          "description": "Why not, when it cannot. Empty when it can.",
+          "items": {
+            "$ref": "#/$defs/TargetUnavailableDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "entry",
+        "profile",
+        "name",
+        "origin",
+        "is-default",
+        "available",
+        "unavailable"
+      ],
+      "type": "object"
+    },
+    "EntryPointOriginDto": {
+      "description": "Where an entry point came from. Mirrors [`lilyproject::model::EntryPointOrigin`].",
+      "oneOf": [
+        {
+          "const": "declared",
+          "description": "The manifest's `[[entry]]` table names it.",
+          "type": "string"
+        },
+        {
+          "const": "inferred",
+          "description": "Entry-point inference selected it.",
+          "type": "string"
+        }
+      ]
+    },
+    "TargetUnavailableDto": {
+      "description": "Why a target cannot be built. Mirrors [`TargetUnavailable`].\n\nCarries the rendered sentence as well as the structured cause: a client shows the sentence, and\na test or a headless caller matches on the cause. The software *explains* an unavailable target\nrather than omitting it — an omitted target looks like a bug in the project.",
+      "properties": {
+        "cause": {
+          "description": "A stable cause name: `missing-entry`, `unknown-profile`, `unresolved-includes`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "The reason in words, from the domain type's own `Display`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cause",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`target/list`'s response: every target this project offers, the profiles it can be built under,\nand which target is the default.",
+  "properties": {
+    "default-profile": {
+      "description": "The profile preselected when nothing else says — the manifest's `default-profile`.",
+      "type": "string"
+    },
+    "default-target": {
+      "description": "The default target's id, when the project has one. A project with no entry point at all —\na library of `.ily` files — has none, which is a normal state and not an error.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profiles": {
+      "description": "Every profile this project offers: the built-in ones plus every `[build.profiles.<name>]`\nthe manifest declares.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "root": {
+      "description": "The project root these targets belong to, so a client can tell a stale list from a current\none after a project switch.",
+      "type": "string"
+    },
+    "targets": {
+      "description": "One target per entry point, under the project's default profile, in entry-point order.",
+      "items": {
+        "$ref": "#/$defs/BuildTargetDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "targets",
+    "profiles",
+    "default-profile",
+    "root"
+  ],
+  "title": "TargetListDto",
+  "type": "object"
+}

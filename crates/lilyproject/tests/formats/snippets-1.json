@@ -1,0 +1,17 @@
+{
+  "schema-version": 1,
+  "snippets": [
+    {
+      "id": "my-tempo",
+      "title": "Tempo mark",
+      "description": "A tempo mark with a metronome figure.",
+      "tags": ["metronome", "tempo"],
+      "body": "\\tempo \"${1:Allegro}\" 4 = ${2:120}\n$0",
+      "modes": ["music", "top-level"],
+      "lilypond-version": ">=2.24",
+      "enabled": false,
+      "quick-insert": ["structure"],
+      "follow-up": "catalog"
+    }
+  ]
+}
