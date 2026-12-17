@@ -85,15 +85,36 @@ export async function gatherDiagnostics(
   };
 }
 
-// An absolute path: Unix (`/a/b`, not a URL's `//host/…` and not `crates/x`) or Windows (`C:\a\b`).
-const UNIX_PATH = /(?<![\w.:/])\/(?:[^\s/:'"`<>|]+\/)+([^\s/:'"`<>|]*)/g;
-const WINDOWS_PATH = /\b[A-Za-z]:\\(?:[^\s\\:'"`<>|]+\\)+([^\s\\:'"`<>|]*)/g;
+// Where an absolute path starts: a file URI, a Windows drive (`C:\`, `C:/` as LilyForge itself
+// spells it, or `\\?\C:\`), a network share, or a Unix root. What may come before the last two keeps
+// `https://host/…`, `crates/x` and `3/4` out.
+const ROOT = String.raw`(?:file:\/\/[^\s\\/]*\/(?:[A-Za-z]:\/)?|(?:[\\/]{2}[?.][\\/])?\b[A-Za-z]:[\\/]+|(?<![\w.:\\/])[\\/]{2}|(?<![\w.:\\/])\/)`;
+const SEPARATOR = String.raw`[\\/]+`;
+// One character of a file name. Quotation marks and colons end a path in a message; an apostrophe
+// inside a word does not.
+const CHARACTER = String.raw`(?:[^\\/:'"\`<>|\r\n]|(?<=\w)'(?=\w))`;
+// A folder: it may hold spaces, but not begin or end with one, so that `a.ly to /b` is two paths.
+const FOLDER = String.raw`(?!\s)${CHARACTER}*(?<!\s)${SEPARATOR}`;
 
-/** `text` with every absolute path cut down to `…/` and its last component. */
+/** The home folder itself, whose last component is the user's name, up to the end of the phrase. */
+const HOME = new RegExp(
+  String.raw`${ROOT}(?:${FOLDER})*?(?:Users|home)${SEPARATOR}${CHARACTER}+(?=$|[:'"\`<>|\r\n])`,
+  'gim',
+);
+const PATH = new RegExp(String.raw`${ROOT}((?:${FOLDER})+)([^\s\\/:'"\`<>|]*)`, 'g');
+
+/**
+ * `text` with every absolute path cut down to `…/` and its last component, and the user's home folder
+ * to `…`. A message does not say where a path with spaces ends, so a doubtful case loses more of the
+ * text rather than keeping a folder's name.
+ */
 export function redactPaths(text: string): string {
-  return text
-    .replace(UNIX_PATH, (_match, last: string) => `…/${last}`)
-    .replace(WINDOWS_PATH, (_match, last: string) => `…\\${last}`);
+  return text.replace(HOME, '…').replace(PATH, (_match, folders: string, last: string) => {
+    if (/(?:^|[\\/])(?:Users|home)[\\/]+$/i.test(folders)) {
+      return '…';
+    }
+    return `…${folders.endsWith('\\') ? '\\' : '/'}${last}`;
+  });
 }
 
 function section<T>(title: string, gathered: Gathered<T>, render: (value: T) => string[]): string {

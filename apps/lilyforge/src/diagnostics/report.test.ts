@@ -91,10 +91,32 @@ describe('diagnostic report', () => {
     expect(report).toContain('warn [bridge] slow reply');
   });
 
+  it.each([
+    ['a Windows path as LilyForge spells it', 'at C:/Users/someone/Scores/a.ly', 'at …/a.ly'],
+    ['a Windows path', 'at C:\\Users\\someone\\Scores\\a.ly', 'at …\\a.ly'],
+    ['an escaped Windows path', '"C:\\\\Users\\\\someone\\\\a.ly"', '"…\\a.ly"'],
+    ['an extended-length Windows path', 'at \\\\?\\C:\\Users\\someone\\a.ly', 'at …\\a.ly'],
+    ['a network path', 'at \\\\nas\\someone\\a.ly', 'at …\\a.ly'],
+    ['a file URI', 'see file:///Users/someone/My%20Scores/a.ly', 'see …/a.ly'],
+    ['a Windows file URI', 'see file:///C:/Users/someone/a.ly', 'see …/a.ly'],
+    ['folders with spaces', 'cannot read /Users/someone/My Scores/Opus 1/a.ly: denied', 'cannot read …/a.ly: denied'],
+    ['a user name with a space', 'at C:/Users/someone else/Scores/a.ly', 'at …/a.ly'],
+    ['a folder with an apostrophe', "at /home/someone/Anna's Scores/a.ly", 'at …/a.ly'],
+    ['two paths in one message', 'moved /Users/someone/a.ly to /Users/someone/b.ly', 'moved …/a.ly to …/b.ly'],
+    ['the home folder itself', 'cannot open /home/someone: denied', 'cannot open …: denied'],
+    ['a home folder with a space', 'cannot open C:/Users/someone else', 'cannot open …'],
+    ['a home folder before another path', 'from /Users/someone to /tmp/x/a.ly', 'from … to …/a.ly'],
+  ])('shortens %s', (_what, text, expected) => {
+    expect(redactPaths(text)).toBe(expected);
+  });
+
   it('leaves URLs and relative paths alone', () => {
     expect(redactPaths('see https://lilypond.org/doc/v2.26 and crates/lilycore/src')).toBe(
       'see https://lilypond.org/doc/v2.26 and crates/lilycore/src',
     );
+    for (const text of ['\\time 3/4 and either/or', 'ratio 1 / 2', 'stopped at 12:30', 'a / b / c']) {
+      expect(redactPaths(text)).toBe(text);
+    }
   });
 
   it('summarises the build, the platform and the default LilyPond', () => {
