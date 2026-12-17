@@ -40,7 +40,9 @@ function anyLilyPondProcessRunning(): boolean {
       );
       return output.toLowerCase().includes('lilypond.exe');
     }
-    const output = execFileSync('pgrep', ['-f', 'lilypond'], { encoding: 'utf8' });
+    // By process name: a whole command line can name LilyPond without being one, such as an editor
+    // open on a folder called `lilypond-something`.
+    const output = execFileSync('pgrep', ['-x', 'lilypond'], { encoding: 'utf8' });
     return output.trim().length > 0;
   } catch {
     // `pgrep`/`tasklist` exit non-zero when nothing matches — that means "not running", not an
