@@ -1,0 +1,76 @@
+name: Accessibility
+description: Something cannot be used, or is not announced, with a keyboard, a screen reader, magnification or another aid.
+labels: [bug, accessibility]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        You do not need to know how to fix it, or what the rule is called. `docs/ACCESSIBILITY.md`
+        §4.2 has a checklist, if you would like to go through the whole application.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you were doing, and what stopped you
+    validations:
+      required: true
+  - type: input
+    id: aid
+    attributes:
+      label: What you use, and its version
+      description: >
+        For example NVDA 2026.1, VoiceOver, a switch, the keyboard alone, or 200 % zoom.
+    validations:
+      required: true
+  - type: textarea
+    id: heard
+    attributes:
+      label: What was announced, if you use a screen reader
+      description: >
+        The exact words, or *nothing*.
+  - type: input
+    id: version
+    attributes:
+      label: LilyForge version
+      description: >
+        **Help → Copy System Information** in the desktop application, or `lilyforge --version`.
+      placeholder: "0.9.0-beta.1 (0123456)"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple silicon)
+        - Windows
+        - Linux, from the .deb package
+        - Linux, from the AppImage
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system version
+      description: >
+        For example macOS 15.2, Windows 11 24H2 or Ubuntu 24.04.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: >
+        **Help → Export Diagnostic Report…** It holds no score, and shortens the paths of your
+        folders. Read it before you paste it.
+      render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you send it
+      description: An issue is public, and stays public.
+      options:
+        - label: >
+            I have read what I am sending. I am free to share any music in it, and it holds no password,
+            private name or address.
+          required: true

@@ -1,0 +1,87 @@
+name: Installing, updating or uninstalling
+description: A package does not install, open, update or go away as described.
+labels: [bug, 'area: packaging']
+body:
+  - type: dropdown
+    id: step
+    attributes:
+      label: Step
+      options:
+        - Downloading or verifying
+        - Installing
+        - Opening for the first time
+        - Updating
+        - Going back to an earlier version
+        - Uninstalling
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: >
+        From opening LilyForge to the problem, one step a line.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LilyForge version
+      description: >
+        **Help → Copy System Information** in the desktop application, or `lilyforge --version`.
+      placeholder: "0.9.0-beta.1 (0123456)"
+    validations:
+      required: true
+  - type: input
+    id: previous
+    attributes:
+      label: The version you had before, if any
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple silicon)
+        - Windows
+        - Linux, from the .deb package
+        - Linux, from the AppImage
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system version
+      description: >
+        For example macOS 15.2, Windows 11 24H2 or Ubuntu 24.04.
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: The exact message of the operating system
+      render: text
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: >
+        **Help → Export Diagnostic Report…** It holds no score, and shortens the paths of your
+        folders. Read it before you paste it.
+      render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you send it
+      description: An issue is public, and stays public.
+      options:
+        - label: >
+            I have read what I am sending. I am free to share any music in it, and it holds no password,
+            private name or address.
+          required: true

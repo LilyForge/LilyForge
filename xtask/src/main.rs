@@ -15,6 +15,8 @@
 
 mod command;
 mod context;
+#[cfg(test)]
+mod issue_forms;
 mod layers;
 mod report;
 mod sexpr;
