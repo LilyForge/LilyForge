@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "What a clean would remove, or what one did remove.",
+  "properties": {
+    "applied": {
+      "description": "Whether anything was actually deleted. A preview reports `false` and lists what *would* go.",
+      "type": "boolean"
+    },
+    "bytes": {
+      "description": "Their combined size in bytes.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "output-dir": {
+      "description": "The directory the clean was scoped to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "removed": {
+      "description": "The files, by name, that were (or would be) removed.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "applied",
+    "removed",
+    "bytes"
+  ],
+  "title": "ArtifactCleanResultDto",
+  "type": "object"
+}

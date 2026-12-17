@@ -1,0 +1,10 @@
+{
+  "$schema": "https://example.org/theme.json",
+  "schema-version": 1,
+  "id": "dusk",
+  "name": "Dusk",
+  "author": "A. Designer",
+  "themes": [
+    { "id": "dark", "name": "Dusk Dark", "base": "dark", "colors": { "accent": "#88c0d0" } }
+  ]
+}

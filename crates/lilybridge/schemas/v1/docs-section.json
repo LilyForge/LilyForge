@@ -1,0 +1,40 @@
+{
+  "$defs": {
+    "DocsCorpusDto": {
+      "description": "Which body of documentation an answer comes from.\n\nThe two are labelled apart everywhere, because they answer different questions: LilyPond's\nmanuals describe a *release* of LilyPond and are found beside an installation, while\nLilyForge's manual describes this build of LilyForge and travels inside it.",
+      "oneOf": [
+        {
+          "const": "lilypond",
+          "description": "The installed LilyPond manuals; `page` is relative to their `Documentation` directory.",
+          "type": "string"
+        },
+        {
+          "const": "lilyforge",
+          "description": "LilyForge's own manual; `page` is relative to the manual.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/section`'s parameters: one section, by the address a hit or a link gave.",
+  "properties": {
+    "anchor": {
+      "default": "",
+      "description": "The anchor within it; empty, or one that names no section, is the page's first section.",
+      "type": "string"
+    },
+    "corpus": {
+      "$ref": "#/$defs/DocsCorpusDto",
+      "default": "lilypond",
+      "description": "Which corpus the page belongs to."
+    },
+    "page": {
+      "default": "",
+      "description": "The page, as a hit names it.",
+      "type": "string"
+    }
+  },
+  "title": "DocsSectionParamsDto",
+  "type": "object"
+}

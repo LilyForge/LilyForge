@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `artifact/list`.",
+  "properties": {
+    "format": {
+      "description": "Restrict to one format, e.g. `svg`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "include-superseded": {
+      "default": false,
+      "description": "Include artifacts a later build of the same target has superseded. `false` by default: the\nquestion \"what did my project produce?\" is about current output.",
+      "type": "boolean"
+    },
+    "limit": {
+      "description": "At most this many rows, newest build first. The Artifact Manager virtualises, and a\nheadless caller can page.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "target-id": {
+      "description": "Restrict to one target, by [`lilyproject::target::BuildTargetId::key`].",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "ArtifactListParamsDto",
+  "type": "object"
+}

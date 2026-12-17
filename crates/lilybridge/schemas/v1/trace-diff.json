@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "DiffPolicyDto": {
+      "description": "Mirrors [`DiffPolicy`] — request-side, so a caller may state a regression policy explicitly (the\nbefore/after mode, and the desktop regression checks).",
+      "properties": {
+        "allowed-additions": {
+          "default": [],
+          "description": "[`DiffPolicy::allowed_additions`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "allowed-removals": {
+          "default": [],
+          "description": "[`DiffPolicy::allowed_removals`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ignored-grob-types": {
+          "default": [],
+          "description": "[`DiffPolicy::ignored_grob_types`].",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reflow-is-failure": {
+          "default": false,
+          "description": "[`DiffPolicy::reflow_is_failure`].",
+          "type": "boolean"
+        },
+        "tolerance": {
+          "default": 0.0,
+          "description": "[`DiffPolicy::tolerance`], in staff spaces.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/diff`'s parameters: two already-indexed builds, before and after.",
+  "properties": {
+    "after-build": {
+      "description": "The `after` build.",
+      "type": "string"
+    },
+    "before-build": {
+      "description": "The `before` build.",
+      "type": "string"
+    },
+    "policy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiffPolicyDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The regression policy to judge the diff against. `None` selects [`DiffPolicy::default`]."
+    }
+  },
+  "required": [
+    "before-build",
+    "after-build"
+  ],
+  "title": "DiffParamsDto",
+  "type": "object"
+}

@@ -1,0 +1,250 @@
+{
+  "$defs": {
+    "ContextDetailDto": {
+      "description": "Everything known about one context type. Mirrors [`ContextDetail`].",
+      "properties": {
+        "accepts": {
+          "description": "The context types it can directly contain.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "aliases": {
+          "description": "Other names it also accepts commands for.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "default-child": {
+          "description": "The context created implicitly when music appears without a `\\new`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Its documentation, verbatim.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The context name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "aliases",
+        "accepts"
+      ],
+      "type": "object"
+    },
+    "GrobDetailDto": {
+      "description": "Everything known about one grob. Mirrors [`GrobDetail`].",
+      "properties": {
+        "accepts": {
+          "description": "Every property it accepts — the interface closure, which is what `\\override` takes and\ntherefore what completion offers.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "class": {
+          "description": "`Item`, `Spanner`, or a specialisation.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Its documentation, verbatim from the installation.",
+          "type": "string"
+        },
+        "interfaces": {
+          "description": "Every interface it declares.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Its canonical name.",
+          "type": "string"
+        },
+        "properties": {
+          "description": "Every property it has a default for, with that default.",
+          "items": {
+            "$ref": "#/$defs/PropertyDefaultDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "class",
+        "description",
+        "interfaces",
+        "properties",
+        "accepts"
+      ],
+      "type": "object"
+    },
+    "InterfaceDetailDto": {
+      "description": "Everything known about one interface. Mirrors [`InterfaceDetail`].",
+      "properties": {
+        "description": {
+          "description": "Its documentation, verbatim.",
+          "type": "string"
+        },
+        "grobs": {
+          "description": "Every grob that declares it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The interface name.",
+          "type": "string"
+        },
+        "properties": {
+          "description": "The properties it bundles.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "properties",
+        "grobs"
+      ],
+      "type": "object"
+    },
+    "PropertyDefaultDto": {
+      "description": "One property's default on one grob. Mirrors [`PropertyDefault`].",
+      "properties": {
+        "is-callback": {
+          "description": "Whether the default is computed at engrave time by a procedure rather than being a literal.\nThe difference between a property a user can reason about statically and one they cannot.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "The property name.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The default, rendered close to Scheme's own printed form — a user reading this is reading\nLilyPond, and `(-0.2 . 0.0)` is what they will type back.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "is-callback"
+      ],
+      "type": "object"
+    },
+    "PropertyDetailDto": {
+      "description": "Everything known about one grob property. Mirrors [`PropertyDetail`].",
+      "properties": {
+        "description": {
+          "description": "Its documentation, verbatim.",
+          "type": "string"
+        },
+        "grobs": {
+          "description": "Every grob that carries a default for it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "interfaces": {
+          "description": "Every interface that bundles it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "The property name.",
+          "type": "string"
+        },
+        "type-predicate": {
+          "description": "Its declared type predicate.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type-predicate",
+        "description",
+        "interfaces",
+        "grobs"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`catalog/entry`'s response: exactly one of the four detail shapes, or none.\n\nFour optional fields rather than an untagged union, because a JSON Schema — and therefore the\ngenerated TypeScript — describes a named object far better than a four-way `anyOf`, matching\nthis crate's own convention for every other domain root.",
+  "properties": {
+    "context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ContextDetailDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set when `kind` was `context` and the name is one."
+    },
+    "exact-version": {
+      "description": "Whether that is the version that was asked for.",
+      "type": "boolean"
+    },
+    "grob": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GrobDetailDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set when `kind` was `grob` and the name is one."
+    },
+    "interface": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InterfaceDetailDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set when `kind` was `interface` and the name is one."
+    },
+    "property": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PropertyDetailDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set when `kind` was `property` and the name is one."
+    },
+    "version": {
+      "description": "The release this answer describes.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "exact-version"
+  ],
+  "title": "CatalogEntryResultDto",
+  "type": "object"
+}

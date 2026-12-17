@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "FontFamilyDto": {
+      "description": "One installed font family. Mirrors [`lilycore::fonts::FontFamily`].",
+      "properties": {
+        "ligatures": {
+          "description": "Whether a monospaced face of the family has OpenType ligature features.",
+          "type": "boolean"
+        },
+        "monospaced": {
+          "description": "Whether the family declares, or measures as, fixed-pitch Latin text — what code needs to\nkeep indentation aligned.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "The family name, as `editor.font-family` names it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "monospaced",
+        "ligatures"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`settings/fonts`: the font families installed on this computer, for the editor font setting.",
+  "properties": {
+    "families": {
+      "description": "Every installed family, sorted by name without regard to case. Empty on a machine with no\nreadable fonts, which is an answer, not an error.",
+      "items": {
+        "$ref": "#/$defs/FontFamilyDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "families"
+  ],
+  "title": "SettingsFontsDto",
+  "type": "object"
+}

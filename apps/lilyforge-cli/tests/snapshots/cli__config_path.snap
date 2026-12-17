@@ -1,0 +1,16 @@
+---
+source: apps/lilyforge-cli/tests/cli.rs
+expression: "serde_json::to_string_pretty(&shape(&run.json())).unwrap()"
+---
+{
+  "cache-dir": "string",
+  "config-dir": "string",
+  "data-dir": "string",
+  "files": [
+    {
+      "exists": "boolean",
+      "layer": "string",
+      "path": "string"
+    }
+  ]
+}

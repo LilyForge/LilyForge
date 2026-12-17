@@ -1,0 +1,299 @@
+{
+  "$defs": {
+    "QuickInsertGroupDto": {
+      "description": "A Quick Insert group.",
+      "oneOf": [
+        {
+          "const": "articulations-dynamics",
+          "description": "Articulations and dynamics.",
+          "type": "string"
+        },
+        {
+          "const": "spanners",
+          "description": "Slurs, hairpins and other spanners.",
+          "type": "string"
+        },
+        {
+          "const": "structure",
+          "description": "Clefs, keys, time and tuplets.",
+          "type": "string"
+        },
+        {
+          "const": "text",
+          "description": "Lyrics, chords and markup.",
+          "type": "string"
+        },
+        {
+          "const": "contexts-voices",
+          "description": "Contexts and voices.",
+          "type": "string"
+        },
+        {
+          "const": "layout-overrides",
+          "description": "Layout and overrides.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetDefinitionDto": {
+      "description": "One definition and its precedence state.",
+      "properties": {
+        "effective": {
+          "description": "Whether it wins precedence.",
+          "type": "boolean"
+        },
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Owning scope."
+        },
+        "shadowed-by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnippetScopeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Higher scope that shadows it."
+        },
+        "snippet": {
+          "$ref": "#/$defs/SnippetDto",
+          "description": "Definition."
+        }
+      },
+      "required": [
+        "snippet",
+        "scope",
+        "effective"
+      ],
+      "type": "object"
+    },
+    "SnippetDto": {
+      "description": "One inert snippet template.",
+      "properties": {
+        "body": {
+          "description": "Monaco snippet body.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Purpose.",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Whether insertion is enabled.",
+          "type": "boolean"
+        },
+        "follow-up": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SnippetFollowUpDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional authoring handoff."
+        },
+        "id": {
+          "description": "Stable id.",
+          "type": "string"
+        },
+        "lilypond-version": {
+          "description": "Optional version requirement.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modes": {
+          "description": "Applicable modes.",
+          "items": {
+            "$ref": "#/$defs/SnippetModeDto"
+          },
+          "type": "array"
+        },
+        "quick-insert": {
+          "description": "Quick Insert groups.",
+          "items": {
+            "$ref": "#/$defs/QuickInsertGroupDto"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "description": "Search tags.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Display title.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "tags",
+        "body",
+        "modes",
+        "enabled",
+        "quick-insert"
+      ],
+      "type": "object"
+    },
+    "SnippetFollowUpDto": {
+      "description": "Optional IDE follow-up carried by snippet data.",
+      "oneOf": [
+        {
+          "const": "catalog",
+          "description": "Version-aware catalogue.",
+          "type": "string"
+        },
+        {
+          "const": "override-generator",
+          "description": "Verified Override Generator.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetListResultDto": {
+      "description": "`snippets/list` answer.",
+      "properties": {
+        "recoveries": {
+          "description": "Invalid files preserved during loading.",
+          "items": {
+            "$ref": "#/$defs/SnippetRecoveryDto"
+          },
+          "type": "array"
+        },
+        "snippets": {
+          "description": "Matching definitions.",
+          "items": {
+            "$ref": "#/$defs/SnippetDefinitionDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "snippets",
+        "recoveries"
+      ],
+      "type": "object"
+    },
+    "SnippetModeDto": {
+      "description": "A snippet applicability mode.",
+      "oneOf": [
+        {
+          "const": "music",
+          "description": "Music expression.",
+          "type": "string"
+        },
+        {
+          "const": "markup",
+          "description": "Markup expression.",
+          "type": "string"
+        },
+        {
+          "const": "lyrics",
+          "description": "Lyrics.",
+          "type": "string"
+        },
+        {
+          "const": "chordmode",
+          "description": "Chord mode.",
+          "type": "string"
+        },
+        {
+          "const": "scheme",
+          "description": "Scheme.",
+          "type": "string"
+        },
+        {
+          "const": "top-level",
+          "description": "File top level.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetRecoveryDto": {
+      "description": "Recovery information for one invalid scope file.",
+      "properties": {
+        "preserved": {
+          "description": "Preserved invalid original.",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Exact failure.",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Scope recovered."
+        }
+      },
+      "required": [
+        "scope",
+        "preserved",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "SnippetScopeDto": {
+      "description": "A snippet scope, in ascending precedence.",
+      "oneOf": [
+        {
+          "const": "builtin",
+          "description": "Shipped read-only definition.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "User definition.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "Workspace definition.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "Project definition.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`snippets/mutate` answer.",
+  "properties": {
+    "destination": {
+      "description": "Export destination, when relevant.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "list": {
+      "$ref": "#/$defs/SnippetListResultDto",
+      "description": "Updated full definition list."
+    },
+    "transferred": {
+      "description": "Number imported/exported, when relevant.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "list"
+  ],
+  "title": "SnippetMutationResultDto",
+  "type": "object"
+}

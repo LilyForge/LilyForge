@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Parameters for an explicit recovery export.",
+  "properties": {
+    "id": {
+      "description": "Opaque recovery id.",
+      "type": "string"
+    },
+    "path": {
+      "description": "User-selected destination path.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "path"
+  ],
+  "title": "RecoveryExportParamsDto",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `toolchain/resolve`: which target's resolution to explain.",
+  "properties": {
+    "session-override": {
+      "description": "A one-build override to include as the highest-precedence layer, so the Build Manager can\nshow what *would* happen before committing to it.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target": {
+      "description": "The target, as a [`lilyproject::target::BuildTargetId::key`]. Absent resolves for the\nproject as a whole, which is what the status bar shows.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "ResolveToolchainParamsDto",
+  "type": "object"
+}

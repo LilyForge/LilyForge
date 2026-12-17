@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "SourcePositionDto": {
+      "description": "A source position crossing the wire: a file URI and a zero-based UTF-16 line/character.\n\nDistinct from [`crate::dto::diagnostic::LocationDto`] (a range) for the reason given in this\nmodule's own doc: every [`lilybuild::pointclick::SourceMap`] entry is a zero-width point, never\na range, and this type says so directly rather than asking a caller to infer it from\n`start == end`.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Where in that file."
+        },
+        "uri": {
+          "description": "The file, as a `file://` URI ([`lilycore::vfs::VfsPath::to_uri`]) — the included file the\nnote actually came from, not necessarily the build's entry point (point-and-click works\nthrough includes), and never the internal `FileId`, which means nothing outside the `Vfs`\nthat issued it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "position"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `pointclick/at-source`: \"which rendered regions correspond to this source\nposition (or selection)?\" — the cursor-to-highlight direction.",
+  "properties": {
+    "build": {
+      "description": "Which build's [`lilybuild::pointclick::SourceMap`] to query — see this module's own doc for\nwhy a build id is needed at all.",
+      "type": "string"
+    },
+    "end": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PositionDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A selection's end, in the same file `position.uri` names — when present, every region\nwhose recorded source position falls anywhere within `[position.position, end)` is\nreturned, not only the ones exactly at `position` itself\n([`lilybuild::pointclick::SourceMap::at_range`]). `None` (the collapsed-cursor case, and\nthe only shape this request had before selection support) preserves the original\nexact-point query ([`lilybuild::pointclick::SourceMap::at`]) exactly — half-open-range\nsemantics do not apply to a bare point, which is why this is a whole extra field rather\nthan a `position == end` convention a caller would have to remember to construct."
+    },
+    "position": {
+      "$ref": "#/$defs/SourcePositionDto",
+      "description": "The cursor's current position, or a selection's start."
+    }
+  },
+  "required": [
+    "build",
+    "position"
+  ],
+  "title": "AtSourceParamsDto",
+  "type": "object"
+}

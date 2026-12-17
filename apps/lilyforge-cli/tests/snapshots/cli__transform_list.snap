@@ -1,0 +1,26 @@
+---
+source: apps/lilyforge-cli/tests/cli.rs
+expression: "serde_json::to_string_pretty(&shape(&run.json())).unwrap()"
+---
+{
+  "operations": [
+    {
+      "family": "string",
+      "id": "string",
+      "parameters": [
+        {
+          "choices": [
+            "string"
+          ],
+          "kind": "string",
+          "label": "string",
+          "name": "string",
+          "required": "boolean"
+        }
+      ],
+      "preservesMeaning": "boolean",
+      "target": "string",
+      "title": "string"
+    }
+  ]
+}

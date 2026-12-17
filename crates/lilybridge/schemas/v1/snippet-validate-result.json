@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "SnippetProblemDto": {
+      "description": "One validation problem.",
+      "properties": {
+        "field": {
+          "description": "Invalid field.",
+          "type": "string"
+        },
+        "message": {
+          "description": "Actionable explanation.",
+          "type": "string"
+        },
+        "offset": {
+          "description": "Byte offset inside that field.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "snippet-id": {
+          "description": "Snippet id, when available.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "field",
+        "message"
+      ],
+      "type": "object"
+    },
+    "SnippetRenderResultDto": {
+      "description": "`snippets/render` answer.",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/SnippetScopeDto",
+          "description": "Definition scope."
+        },
+        "tabstops": {
+          "description": "Placeholder navigation order.",
+          "items": {
+            "$ref": "#/$defs/SnippetTabstopDto"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "Exact rendered insertion text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "text",
+        "tabstops"
+      ],
+      "type": "object"
+    },
+    "SnippetScopeDto": {
+      "description": "A snippet scope, in ascending precedence.",
+      "oneOf": [
+        {
+          "const": "builtin",
+          "description": "Shipped read-only definition.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "User definition.",
+          "type": "string"
+        },
+        {
+          "const": "workspace",
+          "description": "Workspace definition.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "Project definition.",
+          "type": "string"
+        }
+      ]
+    },
+    "SnippetTabstopDto": {
+      "description": "One placeholder in preview order.",
+      "properties": {
+        "default": {
+          "description": "Default or first choice.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "index": {
+          "description": "Index, with zero last.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occurrences": {
+          "description": "Occurrence count.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "occurrences"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`snippets/validate` answer.",
+  "properties": {
+    "preview": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SnippetRenderResultDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Exact rendered preview when valid."
+    },
+    "problems": {
+      "description": "All problems.",
+      "items": {
+        "$ref": "#/$defs/SnippetProblemDto"
+      },
+      "type": "array"
+    },
+    "valid": {
+      "description": "Whether the candidate is valid.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "valid",
+    "problems"
+  ],
+  "title": "SnippetValidateResultDto",
+  "type": "object"
+}

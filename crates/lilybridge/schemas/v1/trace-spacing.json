@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/spacing`'s parameters.",
+  "properties": {
+    "build": {
+      "description": "Which build's instrumented manifest to analyse.",
+      "type": "string"
+    },
+    "system": {
+      "description": "Restrict to one system; every system otherwise.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "build"
+  ],
+  "title": "SpacingParamsDto",
+  "type": "object"
+}

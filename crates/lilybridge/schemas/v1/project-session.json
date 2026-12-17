@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "EntryPointDto": {
+      "description": "A file that can be compiled on its own. Mirrors [`EntryPoint`].",
+      "properties": {
+        "default": {
+          "description": "Whether this is [`Project::default_entry_point`].",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Its display name.",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/EntryPointOriginDto",
+          "description": "Where it came from."
+        },
+        "path": {
+          "description": "Its path, relative to the project root when it is under it, absolute otherwise.",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Its rank among entry points; lower is more prominent.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "name",
+        "origin",
+        "rank",
+        "default"
+      ],
+      "type": "object"
+    },
+    "EntryPointOriginDto": {
+      "description": "Where an [`EntryPoint`] came from.",
+      "oneOf": [
+        {
+          "const": "declared",
+          "description": "Named in the manifest's `[[entry]]` table.",
+          "type": "string"
+        },
+        {
+          "const": "inferred",
+          "description": "Selected by entry-point inference.",
+          "type": "string"
+        }
+      ]
+    },
+    "ManifestOriginDto": {
+      "description": "Where a [`Project`]'s manifest came from.",
+      "oneOf": [
+        {
+          "const": "real",
+          "description": "A real `lilyforge.toml` was found and parsed.",
+          "type": "string"
+        },
+        {
+          "const": "synthetic",
+          "description": "No manifest file existed; one was synthesised from the directory name.",
+          "type": "string"
+        }
+      ]
+    },
+    "ProjectSummaryDto": {
+      "description": "A project's identity, entry points and VCS status. Mirrors [`Project`].",
+      "properties": {
+        "entry-points": {
+          "description": "Every entry point, manifest-declared ones first, then inferred ones by rank.",
+          "items": {
+            "$ref": "#/$defs/EntryPointDto"
+          },
+          "type": "array"
+        },
+        "manifest-origin": {
+          "$ref": "#/$defs/ManifestOriginDto",
+          "description": "Whether `lilyforge.toml` existed."
+        },
+        "name": {
+          "description": "`project.name`.",
+          "type": "string"
+        },
+        "output-dir": {
+          "description": "The output directory, absolute.",
+          "type": "string"
+        },
+        "root": {
+          "description": "The project root, absolute.",
+          "type": "string"
+        },
+        "vcs": {
+          "$ref": "#/$defs/VcsSummaryDto",
+          "description": "Read-only VCS status."
+        }
+      },
+      "required": [
+        "root",
+        "name",
+        "manifest-origin",
+        "output-dir",
+        "entry-points",
+        "vcs"
+      ],
+      "type": "object"
+    },
+    "VcsSummaryDto": {
+      "description": "Read-only VCS status. Mirrors [`VcsStatus`]/[`RepositoryStatus`].",
+      "properties": {
+        "available": {
+          "description": "Whether a usable repository was found.",
+          "type": "boolean"
+        },
+        "branch": {
+          "description": "The current branch, on a usable repository.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dirty": {
+          "description": "Whether the working tree has changes.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "head": {
+          "description": "`HEAD`'s short id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "description": "Why not, when it was not.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of `project/restore-session`: the most recently opened project, if there is one and\nit still opens cleanly, plus its persisted panel layout.\n\n`layout` mirrors [`lilyproject::session::SessionState::layout`] verbatim: an opaque JSON value\nthis crate — like `lilyproject` itself — never interprets. `apps/lilyforge`'s own `LayoutState`\ntype owns its shape entirely: the panel layout is the shell's, and this crate does not invent a\nsecond slot for it.",
+  "properties": {
+    "layout": {
+      "description": "That project's persisted panel layout, or `null` if there is no project or it has never\nbeen saved."
+    },
+    "project": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProjectSummaryDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The most recently opened project, or `None` when there is not one, or the one recorded no\nlonger opens (its directory was moved or deleted, say — degrading to a fresh default is\nthis method's own contract, matching [`lilyproject::session::SessionState::load`]'s\nexisting corrupt-file policy applied to the same failure at the whole-project scale)."
+    }
+  },
+  "title": "RestoreSessionDto",
+  "type": "object"
+}

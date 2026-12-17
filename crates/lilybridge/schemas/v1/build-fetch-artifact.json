@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `build/fetch-artifact`: redeem an [`ArtifactHandleDto`] for its raw bytes.\n\nGrouped under the `build` domain rather than a new one, matching this file's own convention (the\nmodule doc's \"grouped here rather than invented as a domain of its own\" reasoning, applied\nagain): an artifact's bytes are build-adjacent data, and `ArtifactHandleDto`'s own doc names\nthis request as the way to redeem one.\n\nCarries only the handle's opaque `id`, never a path: the whole point of\n[`ArtifactHandleDto::id`] is that the frontend cannot construct or guess where an artifact\nlives, only ask the backend — which alone knows the artifact store's directory layout — to\nresolve it.",
+  "properties": {
+    "handle": {
+      "description": "[`ArtifactHandleDto::id`] of the artifact to fetch.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "handle"
+  ],
+  "title": "FetchArtifactParamsDto",
+  "type": "object"
+}

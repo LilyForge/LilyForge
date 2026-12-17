@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "BuildPhaseDto": {
+      "description": "Mirrors [`BuildPhase`], the vocabulary `lilybuild::progress::ProgressSink` reports and this\ncrate's `request/{id}/progress` events carry.",
+      "oneOf": [
+        {
+          "description": "The child has been spawned.",
+          "properties": {
+            "phase": {
+              "const": "starting",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`Parsing...`",
+          "properties": {
+            "phase": {
+              "const": "parsing",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`Interpreting music...`",
+          "properties": {
+            "phase": {
+              "const": "interpreting",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`Preprocessing graphical objects...`",
+          "properties": {
+            "phase": {
+              "const": "preprocessing",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Page layout.",
+          "properties": {
+            "phase": {
+              "const": "page-layout",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`Drawing systems...`",
+          "properties": {
+            "phase": {
+              "const": "drawing",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Converting to a format.",
+          "properties": {
+            "format": {
+              "description": "The target format.",
+              "type": "string"
+            },
+            "phase": {
+              "const": "converting",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase",
+            "format"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The child has exited.",
+          "properties": {
+            "phase": {
+              "const": "finished",
+              "type": "string"
+            }
+          },
+          "required": [
+            "phase"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One phase reached, and how long into the build it started.",
+  "properties": {
+    "elapsed-ms": {
+      "description": "Milliseconds after the build started that this phase began.",
+      "format": "uint128",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "phase": {
+      "$ref": "#/$defs/BuildPhaseDto",
+      "description": "The phase."
+    }
+  },
+  "required": [
+    "phase",
+    "elapsed-ms"
+  ],
+  "title": "BuildPhaseEntryDto",
+  "type": "object"
+}

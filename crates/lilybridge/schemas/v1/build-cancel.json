@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `build/cancel`.",
+  "properties": {
+    "id": {
+      "description": "The queue entry id to cancel, from [`BuildQueueEntryDto::id`].",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "BuildCancelParamsDto",
+  "type": "object"
+}

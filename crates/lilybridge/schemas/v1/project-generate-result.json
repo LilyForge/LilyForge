@@ -1,0 +1,110 @@
+{
+  "$defs": {
+    "DestinationProblemDto": {
+      "description": "Why a destination cannot receive a project.",
+      "properties": {
+        "code": {
+          "description": "`project.create.not-empty`, `project.create.parent-missing`, …",
+          "type": "string"
+        },
+        "message": {
+          "description": "What is wrong, naming the path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "Severity": {
+      "description": "How serious a problem is.",
+      "oneOf": [
+        {
+          "const": "error",
+          "description": "Generation is refused.",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "description": "Generation proceeds; the project is still worth a look.",
+          "type": "string"
+        }
+      ]
+    },
+    "SpecProblem": {
+      "description": "One thing wrong with, or worth knowing about, a specification.",
+      "properties": {
+        "code": {
+          "description": "A stable identifier, `spec.<area>.<condition>`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "What is wrong, and what would fix it.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The field it concerns, spelled as the specification spells it.",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "description": "Error or warning."
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "path",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/generate`'s answer.",
+  "properties": {
+    "created": {
+      "description": "Whether the project now exists at `root`.",
+      "type": "boolean"
+    },
+    "files": {
+      "description": "Every file written, absolute. Empty when nothing was.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "problems": {
+      "description": "The specification's problems: its warnings when created, everything when refused for them.",
+      "items": {
+        "$ref": "#/$defs/SpecProblem"
+      },
+      "type": "array"
+    },
+    "refusal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DestinationProblemDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Why the destination refused the project, when it did. Nothing was written."
+    },
+    "root": {
+      "description": "The project root, absolute.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "created",
+    "root",
+    "files",
+    "problems"
+  ],
+  "title": "GenerateResultDto",
+  "type": "object"
+}

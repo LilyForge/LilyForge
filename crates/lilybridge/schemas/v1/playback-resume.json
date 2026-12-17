@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "SourcePositionDto": {
+      "description": "A source position, in the editor's coordinates.",
+      "properties": {
+        "character": {
+          "description": "0-based UTF-16 character.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "0-based line.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "The file, absolute.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/resume`'s parameters: continue proofreading in a newer build.",
+  "properties": {
+    "anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourcePositionDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The source position of what was sounding when proofreading paused, as the editor tracks it\nthrough the edits since — the anchor the position is remapped by."
+    },
+    "build-id": {
+      "description": "The newer build.",
+      "type": "string"
+    },
+    "session-id": {
+      "description": "The stale session.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session-id",
+    "build-id"
+  ],
+  "title": "PlaybackResumeParamsDto",
+  "type": "object"
+}

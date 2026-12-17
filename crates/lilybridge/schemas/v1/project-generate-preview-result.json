@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "DestinationProblemDto": {
+      "description": "Why a destination cannot receive a project.",
+      "properties": {
+        "code": {
+          "description": "`project.create.not-empty`, `project.create.parent-missing`, …",
+          "type": "string"
+        },
+        "message": {
+          "description": "What is wrong, naming the path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "GeneratedFile": {
+      "description": "One generated file.",
+      "properties": {
+        "contents": {
+          "description": "Its exact content.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/GeneratedFileKind",
+          "description": "What it is for."
+        },
+        "path": {
+          "description": "Its path relative to the project root, with `/` separators.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "contents"
+      ],
+      "type": "object"
+    },
+    "GeneratedFileKind": {
+      "description": "What a generated file is for.",
+      "oneOf": [
+        {
+          "const": "manifest",
+          "description": "`lilyforge.toml`.",
+          "type": "string"
+        },
+        {
+          "const": "specification",
+          "description": "The saved `instrumentation.toml`.",
+          "type": "string"
+        },
+        {
+          "const": "full-score",
+          "description": "`score.ly`.",
+          "type": "string"
+        },
+        {
+          "const": "study-score",
+          "description": "`study-score.ly`.",
+          "type": "string"
+        },
+        {
+          "const": "part",
+          "description": "`parts/<player>.ly`.",
+          "type": "string"
+        },
+        {
+          "const": "music",
+          "description": "A file of music variables.",
+          "type": "string"
+        },
+        {
+          "const": "style",
+          "description": "The generated house style.",
+          "type": "string"
+        }
+      ]
+    },
+    "GeneratedProject": {
+      "description": "A generated project, not yet written anywhere.",
+      "properties": {
+        "files": {
+          "description": "Every file, manifest first, then entry files, music and style.",
+          "items": {
+            "$ref": "#/$defs/GeneratedFile"
+          },
+          "type": "array"
+        },
+        "targets": {
+          "description": "The targets the manifest declares, default first.",
+          "items": {
+            "$ref": "#/$defs/GeneratedTarget"
+          },
+          "type": "array"
+        },
+        "warnings": {
+          "description": "Warnings the specification carries.",
+          "items": {
+            "$ref": "#/$defs/SpecProblem"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "files",
+        "targets",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "GeneratedTarget": {
+      "description": "One build target the manifest declares.",
+      "properties": {
+        "default": {
+          "description": "Whether it is the project's default target.",
+          "type": "boolean"
+        },
+        "entry": {
+          "description": "The entry file, relative to the project root.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Its display name.",
+          "type": "string"
+        },
+        "role": {
+          "description": "`score`, `study-score` or `part`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry",
+        "name",
+        "role",
+        "default"
+      ],
+      "type": "object"
+    },
+    "Severity": {
+      "description": "How serious a problem is.",
+      "oneOf": [
+        {
+          "const": "error",
+          "description": "Generation is refused.",
+          "type": "string"
+        },
+        {
+          "const": "warning",
+          "description": "Generation proceeds; the project is still worth a look.",
+          "type": "string"
+        }
+      ]
+    },
+    "SpecProblem": {
+      "description": "One thing wrong with, or worth knowing about, a specification.",
+      "properties": {
+        "code": {
+          "description": "A stable identifier, `spec.<area>.<condition>`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "What is wrong, and what would fix it.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The field it concerns, spelled as the specification spells it.",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "description": "Error or warning."
+        }
+      },
+      "required": [
+        "severity",
+        "code",
+        "path",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`project/generate-preview`'s answer.",
+  "properties": {
+    "destination": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DestinationProblemDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Why `into` cannot receive the project right now, when it cannot."
+    },
+    "problems": {
+      "description": "Every problem the specification has, errors first.",
+      "items": {
+        "$ref": "#/$defs/SpecProblem"
+      },
+      "type": "array"
+    },
+    "project": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeneratedProject"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The project, when the specification has no errors."
+    }
+  },
+  "required": [
+    "problems"
+  ],
+  "title": "GeneratePreviewDto",
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "FollowStateDto": {
+      "description": "The state of score following, for a position, a location or a whole session.",
+      "oneOf": [
+        {
+          "const": "exact",
+          "description": "Everything relevant maps to one source origin.",
+          "type": "string"
+        },
+        {
+          "const": "partial",
+          "description": "Some of it maps, or maps with a stated limitation.",
+          "type": "string"
+        },
+        {
+          "const": "ambiguous",
+          "description": "It maps to more than one origin, or a location sounds at more than one time.",
+          "type": "string"
+        },
+        {
+          "const": "unavailable",
+          "description": "Nothing relevant maps: no trace, or no evidence here.",
+          "type": "string"
+        }
+      ]
+    },
+    "SourcePositionDto": {
+      "description": "A source position, in the editor's coordinates.",
+      "properties": {
+        "character": {
+          "description": "0-based UTF-16 character.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "0-based line.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "The file, absolute.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "character"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`playback/locate`'s answer.",
+  "properties": {
+    "origin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourcePositionDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The origin that matched: the nearest note written at or before the position on its line."
+    },
+    "state": {
+      "$ref": "#/$defs/FollowStateDto",
+      "description": "`exact` for one time, `ambiguous` for several, `partial` for a grace or Scheme note,\n`unavailable` for none."
+    },
+    "times": {
+      "description": "Every onset of that note, ascending.",
+      "items": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "state",
+    "times"
+  ],
+  "title": "PlaybackLocateResultDto",
+  "type": "object"
+}

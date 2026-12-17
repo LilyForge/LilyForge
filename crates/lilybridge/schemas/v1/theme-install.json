@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`themes/install` request.",
+  "properties": {
+    "source": {
+      "description": "The absolute path of the theme file to install.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source"
+  ],
+  "title": "ThemeInstallParamsDto",
+  "type": "object"
+}

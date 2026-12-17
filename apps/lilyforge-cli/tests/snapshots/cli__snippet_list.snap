@@ -1,0 +1,30 @@
+---
+source: apps/lilyforge-cli/tests/cli.rs
+expression: "serde_json::to_string_pretty(&shape(&run.json())).unwrap()"
+---
+{
+  "recoveries": [],
+  "snippets": [
+    {
+      "description": "string",
+      "effective": "boolean",
+      "enabled": "boolean",
+      "follow-up": "null | string",
+      "id": "string",
+      "lilypond-version": "string",
+      "modes": [
+        "string"
+      ],
+      "quick-insert": [
+        "string"
+      ],
+      "scope": "string",
+      "shadowed-by": "null",
+      "tags": [
+        "string"
+      ],
+      "title": "string"
+    }
+  ],
+  "total": "number"
+}

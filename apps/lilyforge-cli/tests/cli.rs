@@ -2235,3 +2235,135 @@ fn a_shipped_approval_is_ignored_and_a_real_one_is_remembered_outside_the_projec
         "the command line writes no approval into the project"
     );
 }
+
+// --- the recorded shape of the JSON ---------------------------------------------
+
+/// `value` with every scalar replaced by the name of its type and every array by the shape all its
+/// elements share, so that the recorded text changes only when the document's structure does. A key
+/// some elements lack is marked with `?`.
+fn shape(value: &serde_json::Value) -> serde_json::Value {
+    use serde_json::Value;
+    match value {
+        Value::Null => "null".into(),
+        Value::Bool(_) => "boolean".into(),
+        Value::Number(_) => "number".into(),
+        Value::String(_) => "string".into(),
+        Value::Array(items) => {
+            Value::Array(items.iter().map(shape).reduce(merge).into_iter().collect())
+        }
+        Value::Object(fields) => Value::Object(
+            fields
+                .iter()
+                .map(|(key, field)| (key.clone(), shape(field)))
+                .collect(),
+        ),
+    }
+}
+
+/// The shape that covers both of two elements of one array.
+fn merge(left: serde_json::Value, right: serde_json::Value) -> serde_json::Value {
+    use serde_json::Value;
+    match (left, right) {
+        (left, right) if left == right => left,
+        (Value::Object(left), Value::Object(right)) => {
+            let mut merged = serde_json::Map::new();
+            let names: std::collections::BTreeSet<String> = left
+                .keys()
+                .chain(right.keys())
+                .map(|key| key.trim_end_matches('?').to_owned())
+                .collect();
+            for name in names {
+                let optional = format!("{name}?");
+                let sides: Vec<Value> = [&left, &right]
+                    .into_iter()
+                    .filter_map(|side| side.get(&name).or_else(|| side.get(&optional)))
+                    .cloned()
+                    .collect();
+                let always = left.contains_key(&name) && right.contains_key(&name);
+                if let Some(field) = sides.into_iter().reduce(merge) {
+                    merged.insert(if always { name } else { optional }, field);
+                }
+            }
+            Value::Object(merged)
+        }
+        (Value::Array(left), Value::Array(right)) => Value::Array(
+            left.into_iter()
+                .chain(right)
+                .reduce(merge)
+                .into_iter()
+                .collect(),
+        ),
+        (left, right) => {
+            let mut names: Vec<String> = [left, right]
+                .iter()
+                .flat_map(|side| match side {
+                    Value::String(names) => names.split(" | ").map(str::to_owned).collect(),
+                    other => vec![other.to_string()],
+                })
+                .collect();
+            names.sort();
+            names.dedup();
+            names.join(" | ").into()
+        }
+    }
+}
+
+/// Scripts read these documents. A key that disappears or changes type here breaks them, so a change
+/// to a snapshot is a change to a contract: see `docs/COMPATIBILITY.md`. Only commands whose answer
+/// does not depend on the machine are recorded.
+#[test]
+fn the_shape_of_the_json_is_the_recorded_one() {
+    let sandbox = Sandbox::new();
+    let project = sandbox.path("duo");
+    let run = sandbox.run(&[
+        "project",
+        "generate",
+        &project,
+        "--preset",
+        "string-quartet",
+    ]);
+    assert_eq!(run.code(), 0, "{}{}", run.stdout, run.stderr);
+    let flawed = sandbox.path("flawed");
+    std::fs::create_dir(&flawed).unwrap();
+    std::fs::write(
+        sandbox.path("flawed/score.ly"),
+        "\\version \"2.24.0\"\n{ c4 \\nonsense d4\n",
+    )
+    .unwrap();
+    let preview = sandbox.path("preview");
+
+    let commands: &[(&str, &[&str])] = &[
+        ("artifact_list", &["artifact", "list", &project]),
+        ("check", &["check", &flawed]),
+        ("config_path", &["config", "path"]),
+        (
+            "project_generate",
+            &[
+                "project",
+                "generate",
+                &preview,
+                "--preset",
+                "wind-quintet",
+                "--dry-run",
+            ],
+        ),
+        ("project_instruments", &["project", "instruments"]),
+        ("search", &["search", "version", &project]),
+        ("snippet_list", &["snippet", "list"]),
+        ("target_list", &["target", "list", &project]),
+        ("transform_list", &["transform", "list"]),
+    ];
+    for (name, arguments) in commands {
+        let run = sandbox.run(&[&["--json"], *arguments].concat());
+        assert!(
+            matches!(run.code(), 0 | 4),
+            "{name} exited {}:\n{}",
+            run.code(),
+            run.stderr
+        );
+        insta::assert_snapshot!(
+            *name,
+            serde_json::to_string_pretty(&shape(&run.json())).unwrap()
+        );
+    }
+}

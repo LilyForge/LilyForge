@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "CatalogKindDto": {
+      "description": "Which kind of thing an entry describes. Mirrors [`CatalogKind`].",
+      "oneOf": [
+        {
+          "const": "grob",
+          "description": "A graphical object.",
+          "type": "string"
+        },
+        {
+          "const": "interface",
+          "description": "A grob interface.",
+          "type": "string"
+        },
+        {
+          "const": "context",
+          "description": "A context type.",
+          "type": "string"
+        },
+        {
+          "const": "property",
+          "description": "A grob property.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `catalog/search`.",
+  "properties": {
+    "grob": {
+      "description": "Restrict to the properties one grob accepts — the \"click from a selected grob to its\nsupported property catalog\" route, and the completion source for the trace and override\nfields.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CatalogKindDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Restrict to one kind."
+    },
+    "limit": {
+      "description": "At most this many results.",
+      "format": "uint",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "text": {
+      "default": "",
+      "description": "What to look for, case-insensitively. Empty lists everything, which is a catalogue panel's\ninitial state.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Which LilyPond release to answer for, as `major.minor.patch`. Absent uses the active\ntoolchain's version, which is what makes the catalogue *version-aware* rather than merely\nversion-stamped.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "CatalogSearchParamsDto",
+  "type": "object"
+}

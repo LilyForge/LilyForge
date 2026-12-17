@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "InstalledThemeDto": {
+      "description": "One installed theme: a single variant of an installed family, which is what a picker offers.",
+      "properties": {
+        "author": {
+          "description": "Who made the family.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "base": {
+          "$ref": "#/$defs/ThemeBase",
+          "description": "The built-in theme it is layered over."
+        },
+        "family": {
+          "description": "The family's id.",
+          "type": "string"
+        },
+        "family-name": {
+          "description": "The family's name.",
+          "type": "string"
+        },
+        "id": {
+          "description": "`family/variant`: what the `appearance.theme` setting names this theme by.",
+          "type": "string"
+        },
+        "name": {
+          "description": "This variant's name.",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The CSS custom properties it sets, by property name (`--color-accent`), each a lowercase\n`#rrggbb` or `#rrggbbaa`. Only the ones the theme sets; the rest are its base's.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "family-name",
+        "name",
+        "base",
+        "properties"
+      ],
+      "type": "object"
+    },
+    "ThemeBase": {
+      "description": "The built-in theme a variant is layered over.",
+      "oneOf": [
+        {
+          "const": "light",
+          "description": "The light theme.",
+          "type": "string"
+        },
+        {
+          "const": "dark",
+          "description": "The dark theme.",
+          "type": "string"
+        },
+        {
+          "const": "high-contrast",
+          "description": "The high-contrast theme.",
+          "type": "string"
+        }
+      ]
+    },
+    "ThemeListResultDto": {
+      "description": "`themes/list` answer.",
+      "properties": {
+        "directory": {
+          "description": "The directory installed themes are kept in.",
+          "type": "string"
+        },
+        "problems": {
+          "description": "The files that could not be used.",
+          "items": {
+            "$ref": "#/$defs/ThemeProblemDto"
+          },
+          "type": "array"
+        },
+        "themes": {
+          "description": "Every installed theme, families ordered by name and variants in their file's order.",
+          "items": {
+            "$ref": "#/$defs/InstalledThemeDto"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "themes",
+        "problems",
+        "directory"
+      ],
+      "type": "object"
+    },
+    "ThemeProblemDto": {
+      "description": "A file in the themes directory that could not be used.",
+      "properties": {
+        "file": {
+          "description": "The file.",
+          "type": "string"
+        },
+        "id": {
+          "description": "The file's name without `.json`, when that is a theme id: what `themes/uninstall` accepts to\nremove it. A file named otherwise has to be removed by hand from the themes directory.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "message": {
+          "description": "Why it could not be used.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`themes/install` answer.",
+  "properties": {
+    "family-name": {
+      "description": "The installed family's name.",
+      "type": "string"
+    },
+    "installed": {
+      "description": "The ids of the themes it installed, in its file's order.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "list": {
+      "$ref": "#/$defs/ThemeListResultDto",
+      "description": "The installed themes, after the install."
+    },
+    "replaced": {
+      "description": "Whether it replaced a family with the same id.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "list",
+    "family-name",
+    "installed",
+    "replaced"
+  ],
+  "title": "ThemeInstallResultDto",
+  "type": "object"
+}

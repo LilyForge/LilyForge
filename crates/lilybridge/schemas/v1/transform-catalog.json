@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "TransformOverlayDto": {
+      "description": "An editor buffer whose text differs from the file on disk.",
+      "properties": {
+        "content": {
+          "description": "The buffer's text.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/catalog`'s parameters: the document a dialog is about to transform, so the languages\nand contexts it offers are those of the release that document's compilation unit is read with.\nAbsent or `null` for the release that applies with no document.",
+  "properties": {
+    "overlays": {
+      "default": [],
+      "description": "Unsaved buffers, read instead of the files.",
+      "items": {
+        "$ref": "#/$defs/TransformOverlayDto"
+      },
+      "type": "array"
+    },
+    "path": {
+      "default": null,
+      "description": "The document, project-relative.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "title": "TransformCatalogParamsDto",
+  "type": "object"
+}

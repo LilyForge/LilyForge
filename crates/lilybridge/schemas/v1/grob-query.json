@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "ProbeMomentDto": {
+      "description": "Mirrors [`ProbeMoment`]: real musical time, plus the grace-note offset.",
+      "properties": {
+        "grace": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::grace`]."
+        },
+        "main": {
+          "$ref": "#/$defs/RationalDto",
+          "description": "[`ProbeMoment::main`]."
+        }
+      },
+      "required": [
+        "main",
+        "grace"
+      ],
+      "type": "object"
+    },
+    "RationalDto": {
+      "description": "Mirrors [`groblens::manifest::format::Rational`] (`num_rational::Ratio<i64>`) — a fraction\ncrossing the wire as its own two integers, never a floating-point approximation.",
+      "properties": {
+        "denom": {
+          "description": "The denominator.",
+          "format": "int64",
+          "type": "integer"
+        },
+        "numer": {
+          "description": "The numerator.",
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numer",
+        "denom"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`grob/query`'s parameters — a thin pass-through to [`groblens::query::QueryFilter`] plus the\nseparate page/measure/moment query axes `groblens::query::temporal` exposes (confirmed:\n`QueryFilter` itself carries no `page` field, so these stay distinct params rather than being\nfolded into one filter object).",
+  "properties": {
+    "build": {
+      "description": "Which build's instrumented manifest to query.",
+      "type": "string"
+    },
+    "interface": {
+      "description": "[`groblens::query::QueryFilter::interface`].",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "description": "[`groblens::query::QueryFilter::kind`].",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "measure": {
+      "description": "Keep only grobs in this 0-based measure ([`groblens::query::in_measure`]).",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "moment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProbeMomentDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Keep only grobs at this exact moment ([`groblens::query::at_moment`])."
+    },
+    "page": {
+      "description": "Keep only grobs on this page.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "build"
+  ],
+  "title": "GrobQueryParamsDto",
+  "type": "object"
+}

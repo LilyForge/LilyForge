@@ -1,0 +1,48 @@
+position_encoding = "utf-8"
+
+[log]
+level = "debug"
+file = "/var/log/lilyforge.log"
+format = "pretty"
+
+[watcher]
+debounce_ms = 250
+queue_capacity = 512
+
+[appearance]
+theme = "dark"
+locale = "it"
+
+[editor]
+font-size = 15
+font-family = "JetBrains Mono"
+font-ligatures = true
+tab-size = 4
+word-wrap = "on"
+minimap = true
+render-whitespace = true
+inlay-hints = "off"
+
+[build]
+auto-build-on-save = true
+profile = "check"
+
+[toolchain]
+binary = "/opt/lilypond-2.24.4/bin/lilypond"
+
+[toolchain.targets]
+"score.ly::draft" = "/opt/lilypond-2.26.0/bin/lilypond"
+
+[documentation]
+root = "/opt/lilypond-documentation"
+
+[playback]
+backend = "midi-port"
+device = "Synth"
+soundfont = "/opt/sounds/piano.sf2"
+speed = 75
+volume = -6
+
+[updates]
+check-on-startup = true
+channel = "beta"

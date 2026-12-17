@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "SeverityThresholdsDto": {
+      "description": "Mirrors [`grobtrace::collision::SeverityThresholds`] — request-side only, so a caller may\noverride the default the same way `lilyforge grob collisions` could if it exposed the flag.",
+      "properties": {
+        "high-penetration": {
+          "description": "In staff spaces.",
+          "format": "double",
+          "type": "number"
+        },
+        "long-interval": {
+          "description": "In staff spaces, along the sweep axis.",
+          "format": "double",
+          "type": "number"
+        },
+        "medium-penetration": {
+          "description": "In staff spaces — see the real type's own field doc.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "medium-penetration",
+        "high-penetration",
+        "long-interval"
+      ],
+      "type": "object"
+    },
+    "SweepAxisDto": {
+      "description": "Mirrors [`SweepAxis`].",
+      "oneOf": [
+        {
+          "const": "vertical",
+          "description": "[`SweepAxis::Vertical`].",
+          "type": "string"
+        },
+        {
+          "const": "horizontal",
+          "description": "[`SweepAxis::Horizontal`].",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`trace/collisions`'s parameters — mirrors `lilyforge grob collisions`'s own flags exactly with\n`build` standing in for that command's `--manifest`/`--svg` (the IDE already has both indexed\nfor an instrumented build).",
+  "properties": {
+    "axis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SweepAxisDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Which axis to sweep. `None` selects [`SweepAxis::Vertical`]."
+    },
+    "build": {
+      "description": "Which build's instrumented manifest to analyse.",
+      "type": "string"
+    },
+    "page": {
+      "description": "Restrict analysis to one page; every page otherwise.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "proximity-threshold": {
+      "description": "The proximity threshold, in staff spaces. `None` selects\n[`grobtrace::collision::CollisionOptions::default`]'s own `0.5`.",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "severity-thresholds": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SeverityThresholdsDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Severity thresholds. `None` selects the default."
+    }
+  },
+  "required": [
+    "build"
+  ],
+  "title": "CollisionsParamsDto",
+  "type": "object"
+}

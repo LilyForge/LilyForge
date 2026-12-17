@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "DiskRelationshipDto": {
+      "description": "Current disk relationship.",
+      "oneOf": [
+        {
+          "const": "unchanged",
+          "description": "Disk matches the saved base.",
+          "type": "string"
+        },
+        {
+          "const": "changed",
+          "description": "Disk diverged from the saved base.",
+          "type": "string"
+        },
+        {
+          "const": "missing",
+          "description": "Disk file is absent.",
+          "type": "string"
+        },
+        {
+          "const": "inaccessible",
+          "description": "Disk file cannot be read.",
+          "type": "string"
+        }
+      ]
+    },
+    "RecoveryDispositionDto": {
+      "description": "Recovery lifecycle state.",
+      "oneOf": [
+        {
+          "const": "pending",
+          "description": "Awaiting a choice.",
+          "type": "string"
+        },
+        {
+          "const": "restored",
+          "description": "Restored into a dirty buffer.",
+          "type": "string"
+        },
+        {
+          "const": "exported",
+          "description": "Exported as a copy.",
+          "type": "string"
+        },
+        {
+          "const": "deferred",
+          "description": "Deferred.",
+          "type": "string"
+        }
+      ]
+    },
+    "RecoveryEntryDto": {
+      "description": "Metadata for one protected buffer; source text is returned only by `recovery/read`.",
+      "properties": {
+        "captured-unix-ms": {
+          "description": "Capture time as Unix milliseconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "disk-relationship": {
+          "$ref": "#/$defs/DiskRelationshipDto",
+          "description": "Relationship with disk now."
+        },
+        "disposition": {
+          "$ref": "#/$defs/RecoveryDispositionDto",
+          "description": "Current lifecycle state."
+        },
+        "generation": {
+          "description": "Editor generation.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "has-bom": {
+          "description": "BOM metadata.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Opaque stable identity.",
+          "type": "string"
+        },
+        "line-ending": {
+          "$ref": "#/$defs/RecoveryLineEndingDto",
+          "description": "Line-ending metadata."
+        },
+        "path": {
+          "description": "Project-relative source path.",
+          "type": "string"
+        },
+        "project-root": {
+          "description": "Project root needed for explicit restoration.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "project-root",
+        "path",
+        "captured-unix-ms",
+        "generation",
+        "has-bom",
+        "line-ending",
+        "disk-relationship",
+        "disposition"
+      ],
+      "type": "object"
+    },
+    "RecoveryLineEndingDto": {
+      "description": "Line-ending metadata on the wire.",
+      "oneOf": [
+        {
+          "const": "lf",
+          "description": "Line feed.",
+          "type": "string"
+        },
+        {
+          "const": "cr-lf",
+          "description": "Carriage return plus line feed.",
+          "type": "string"
+        },
+        {
+          "const": "cr",
+          "description": "Legacy carriage-return terminators.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Result of `recovery/read`.",
+  "properties": {
+    "entry": {
+      "$ref": "#/$defs/RecoveryEntryDto",
+      "description": "Entry metadata."
+    },
+    "text": {
+      "description": "Exact protected editor text.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entry",
+    "text"
+  ],
+  "title": "RecoveryReadResultDto",
+  "type": "object"
+}

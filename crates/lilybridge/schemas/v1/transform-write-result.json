@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "TransformRefusalDto": {
+      "description": "A refusal.",
+      "properties": {
+        "code": {
+          "description": "`transform.refused.<reason>`, for localisation.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/TransformRefusalKindDto",
+          "description": "The category."
+        },
+        "message": {
+          "description": "English text.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The document of the construct responsible.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RangeDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Its range."
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "TransformRefusalKindDto": {
+      "description": "Why a transformation declined.",
+      "oneOf": [
+        {
+          "const": "unsupported-syntax",
+          "description": "The selection is not a supported region.",
+          "type": "string"
+        },
+        {
+          "const": "ambiguous-semantics",
+          "description": "Its meaning cannot be established.",
+          "type": "string"
+        },
+        {
+          "const": "invalid-parameter",
+          "description": "A parameter is invalid.",
+          "type": "string"
+        },
+        {
+          "const": "nothing-to-change",
+          "description": "Nothing would change.",
+          "type": "string"
+        },
+        {
+          "const": "not-project-owned",
+          "description": "A file to edit is outside the project.",
+          "type": "string"
+        },
+        {
+          "const": "stale-base",
+          "description": "A document changed since planning.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransformWriteFailureDto": {
+      "description": "A write that failed after it had begun replacing files.",
+      "properties": {
+        "message": {
+          "description": "The failure, in English.",
+          "type": "string"
+        },
+        "path": {
+          "description": "The file whose write failed.",
+          "type": "string"
+        },
+        "restored": {
+          "description": "Whether every file already replaced was restored. When `false`, `unrestored` names what\ncould not be, which the user must be told.",
+          "type": "boolean"
+        },
+        "unrestored": {
+          "description": "Files left in an unknown state.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "path",
+        "message",
+        "restored",
+        "unrestored"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/write`'s result: exactly one of `transaction`, `refusal` and `failure`.",
+  "properties": {
+    "failure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransformWriteFailureDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Writing failed partway and was rolled back."
+    },
+    "refusal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransformRefusalDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Why nothing was written: a base or a dependency changed, or a planned new file exists now."
+    },
+    "transaction": {
+      "description": "When written: the id to pass to `transform/rollback` if a later step fails, or to\n`transform/finalize` once the change is complete.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "written": {
+      "description": "The paths written: every file of the set, or none.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "written"
+  ],
+  "title": "TransformWriteResultDto",
+  "type": "object"
+}

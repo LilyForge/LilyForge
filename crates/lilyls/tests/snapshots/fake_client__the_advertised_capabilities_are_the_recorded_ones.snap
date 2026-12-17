@@ -1,0 +1,81 @@
+---
+source: crates/lilyls/tests/fake_client.rs
+expression: "serde_json::to_string_pretty(&result.capabilities).unwrap()"
+---
+{
+  "positionEncoding": "utf-16",
+  "textDocumentSync": 2,
+  "selectionRangeProvider": true,
+  "hoverProvider": true,
+  "completionProvider": {
+    "triggerCharacters": [
+      "\\",
+      "."
+    ]
+  },
+  "signatureHelpProvider": {
+    "triggerCharacters": [
+      "\\",
+      " "
+    ]
+  },
+  "definitionProvider": true,
+  "referencesProvider": true,
+  "documentSymbolProvider": true,
+  "workspaceSymbolProvider": true,
+  "codeActionProvider": {
+    "codeActionKinds": [
+      "quickfix",
+      "refactor.extract",
+      "refactor.inline",
+      "refactor.rewrite",
+      "source.fixAll.convertLy"
+    ],
+    "resolveProvider": false
+  },
+  "documentFormattingProvider": true,
+  "documentRangeFormattingProvider": true,
+  "documentOnTypeFormattingProvider": {
+    "firstTriggerCharacter": "}",
+    "moreTriggerCharacter": [
+      "\n"
+    ]
+  },
+  "renameProvider": {
+    "prepareProvider": true
+  },
+  "documentLinkProvider": {
+    "resolveProvider": false
+  },
+  "foldingRangeProvider": true,
+  "executeCommandProvider": {
+    "commands": [
+      "lilyforge.convertLy"
+    ]
+  },
+  "semanticTokensProvider": {
+    "legend": {
+      "tokenTypes": [
+        "comment",
+        "string",
+        "function",
+        "number",
+        "variable",
+        "pitch",
+        "keyword",
+        "operator",
+        "punctuation",
+        "constant"
+      ],
+      "tokenModifiers": [
+        "unresolved",
+        "embeddedScheme"
+      ]
+    },
+    "range": false,
+    "full": {
+      "delta": true
+    }
+  },
+  "inlayHintProvider": true
+}

@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "CatalogEntryDto": {
+      "description": "One search result row. Mirrors [`CatalogEntry`].",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/CatalogKindDto",
+          "description": "What it is."
+        },
+        "name": {
+          "description": "Its canonical name, exactly as LilyPond spells it.",
+          "type": "string"
+        },
+        "summary": {
+          "description": "A one-line summary. Empty when the database carries none — never invented.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "summary"
+      ],
+      "type": "object"
+    },
+    "CatalogKindDto": {
+      "description": "Which kind of thing an entry describes. Mirrors [`CatalogKind`].",
+      "oneOf": [
+        {
+          "const": "grob",
+          "description": "A graphical object.",
+          "type": "string"
+        },
+        {
+          "const": "interface",
+          "description": "A grob interface.",
+          "type": "string"
+        },
+        {
+          "const": "context",
+          "description": "A context type.",
+          "type": "string"
+        },
+        {
+          "const": "property",
+          "description": "A grob property.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`catalog/search`'s response.",
+  "properties": {
+    "entries": {
+      "description": "The matches, ranked.",
+      "items": {
+        "$ref": "#/$defs/CatalogEntryDto"
+      },
+      "type": "array"
+    },
+    "exact-version": {
+      "description": "Whether that is the version that was asked for. `false` means the nearest embedded database\nwas used instead — an honest approximation, stated rather than hidden.",
+      "type": "boolean"
+    },
+    "total": {
+      "description": "How many matched before `limit` truncated the list, so a panel can say \"showing 50 of 812\".",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "version": {
+      "description": "The release this answer describes.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "exact-version",
+    "entries",
+    "total"
+  ],
+  "title": "CatalogSearchResultDto",
+  "type": "object"
+}

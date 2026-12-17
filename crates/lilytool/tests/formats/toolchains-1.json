@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "binary": "/opt/lilypond-2.24.4/bin/lilypond",
+      "as-registered": "/usr/local/bin/lilypond",
+      "label": "Stable",
+      "added-at-unix-ms": 1767225600000
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "$defs": {
+    "PositionDto": {
+      "description": "A zero-based line/character position, in UTF-16 code units — the encoding every LSP client\n(and therefore Monaco) is guaranteed to support, per `lilycore::text::PositionEncoding`'s own\ndocumentation.",
+      "properties": {
+        "character": {
+          "description": "Zero-based column, in UTF-16 code units.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line": {
+          "description": "Zero-based line number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "character"
+      ],
+      "type": "object"
+    },
+    "RangeDto": {
+      "description": "A half-open range between two [`PositionDto`]s.",
+      "properties": {
+        "end": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Exclusive."
+        },
+        "start": {
+          "$ref": "#/$defs/PositionDto",
+          "description": "Inclusive."
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "type": "object"
+    },
+    "TransformOperationDto": {
+      "description": "A transformation and its parameters. Mirrors [`domain::Operation`].",
+      "oneOf": [
+        {
+          "description": "Transpose from one pitch to another.",
+          "properties": {
+            "from": {
+              "description": "First pitch.",
+              "type": "string"
+            },
+            "operation": {
+              "const": "transpose",
+              "type": "string"
+            },
+            "to": {
+              "description": "Second pitch.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Transpose by a named interval.",
+          "properties": {
+            "interval": {
+              "description": "`M3`, `-m2`.",
+              "type": "string"
+            },
+            "operation": {
+              "const": "transpose-interval",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "interval"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Remove `\\relative` or `\\fixed`.",
+          "properties": {
+            "operation": {
+              "const": "to-absolute",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Wrap in `\\relative`.",
+          "properties": {
+            "operation": {
+              "const": "to-relative",
+              "type": "string"
+            },
+            "reference": {
+              "default": null,
+              "description": "The reference pitch.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Change the note-name language.",
+          "properties": {
+            "language": {
+              "description": "The language.",
+              "type": "string"
+            },
+            "operation": {
+              "const": "change-language",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "language"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Respell pitches.",
+          "properties": {
+            "operation": {
+              "const": "respell",
+              "type": "string"
+            },
+            "policy": {
+              "$ref": "#/$defs/TransformSpellingDto",
+              "description": "The policy."
+            }
+          },
+          "required": [
+            "operation",
+            "policy"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Scale durations.",
+          "properties": {
+            "factor": {
+              "description": "The factor.",
+              "type": "string"
+            },
+            "operation": {
+              "const": "scale-durations",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "factor"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Write inherited durations.",
+          "properties": {
+            "operation": {
+              "const": "make-durations-explicit",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Remove repeated durations.",
+          "properties": {
+            "operation": {
+              "const": "remove-redundant-durations",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Wrap in a tuplet.",
+          "properties": {
+            "form": {
+              "$ref": "#/$defs/TransformTupletFormDto",
+              "description": "The command."
+            },
+            "operation": {
+              "const": "wrap-tuplet",
+              "type": "string"
+            },
+            "ratio": {
+              "description": "The ratio.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "ratio",
+            "form"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Remove a tuplet.",
+          "properties": {
+            "operation": {
+              "const": "unwrap-tuplet",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Join tied notes.",
+          "properties": {
+            "operation": {
+              "const": "join-tied-notes",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Split dotted notes.",
+          "properties": {
+            "operation": {
+              "const": "split-dotted-notes",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Extract a variable.",
+          "properties": {
+            "name": {
+              "description": "Its name.",
+              "type": "string"
+            },
+            "operation": {
+              "const": "extract-variable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Inline a variable reference.",
+          "properties": {
+            "operation": {
+              "const": "inline-variable",
+              "type": "string"
+            },
+            "remove-definition": {
+              "default": false,
+              "description": "Remove the definition with its last use.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Move a definition into an included file.",
+          "properties": {
+            "include": {
+              "description": "The include path.",
+              "type": "string"
+            },
+            "operation": {
+              "const": "move-definition",
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation",
+            "include"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Wrap in a scaffold.",
+          "properties": {
+            "operation": {
+              "const": "wrap",
+              "type": "string"
+            },
+            "scaffold": {
+              "$ref": "#/$defs/TransformScaffoldDto",
+              "description": "The scaffold."
+            }
+          },
+          "required": [
+            "operation",
+            "scaffold"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TransformOverlayDto": {
+      "description": "An editor buffer whose text differs from the file on disk.",
+      "properties": {
+        "content": {
+          "description": "The buffer's text.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "type": "object"
+    },
+    "TransformPlanParamsDto": {
+      "description": "`transform/plan`'s parameters.",
+      "properties": {
+        "entry": {
+          "default": null,
+          "description": "The file compilation starts from; absent to use the project entry point that includes the\ndocument, or the document itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "$ref": "#/$defs/TransformOperationDto",
+          "description": "What to do."
+        },
+        "overlays": {
+          "default": [],
+          "description": "Unsaved buffers, which are read instead of the files.",
+          "items": {
+            "$ref": "#/$defs/TransformOverlayDto"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "The document, project-relative.",
+          "type": "string"
+        },
+        "selection": {
+          "$ref": "#/$defs/RangeDto",
+          "description": "The selection, or an empty range at the cursor."
+        }
+      },
+      "required": [
+        "path",
+        "selection",
+        "operation"
+      ],
+      "type": "object"
+    },
+    "TransformRevisionDto": {
+      "description": "One changed document's base revision.",
+      "properties": {
+        "base-revision": {
+          "description": "The plan's `base-revision` for it; empty for a created file.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Project-relative path.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "base-revision"
+      ],
+      "type": "object"
+    },
+    "TransformScaffoldDto": {
+      "description": "A scaffold for `wrap`.",
+      "oneOf": [
+        {
+          "description": "`\\relative`.",
+          "properties": {
+            "reference": {
+              "default": null,
+              "description": "The reference pitch; absent for the first note's own.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scaffold": {
+              "const": "relative",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scaffold"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`\\transpose from to`.",
+          "properties": {
+            "from": {
+              "description": "First pitch.",
+              "type": "string"
+            },
+            "scaffold": {
+              "const": "transpose",
+              "type": "string"
+            },
+            "to": {
+              "description": "Second pitch.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scaffold",
+            "from",
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`\\repeat kind count`.",
+          "properties": {
+            "count": {
+              "description": "The count.",
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "description": "`volta`, `unfold`, `percent`, `tremolo` or `segno`.",
+              "type": "string"
+            },
+            "scaffold": {
+              "const": "repeat",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scaffold",
+            "kind",
+            "count"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`\\tag #'name`.",
+          "properties": {
+            "name": {
+              "description": "The tag.",
+              "type": "string"
+            },
+            "scaffold": {
+              "const": "tag",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scaffold",
+            "name"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`\\new Voice`.",
+          "properties": {
+            "name": {
+              "default": null,
+              "description": "The voice name, if any.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scaffold": {
+              "const": "voice",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scaffold"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "`\\new Context`.",
+          "properties": {
+            "context": {
+              "description": "The context type.",
+              "type": "string"
+            },
+            "name": {
+              "default": null,
+              "description": "Its name, if any.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scaffold": {
+              "const": "context",
+              "type": "string"
+            }
+          },
+          "required": [
+            "scaffold",
+            "context"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TransformSpellingDto": {
+      "description": "A spelling policy for `respell`.",
+      "oneOf": [
+        {
+          "const": "sharps",
+          "description": "Naturals, else sharps.",
+          "type": "string"
+        },
+        {
+          "const": "flats",
+          "description": "Naturals, else flats.",
+          "type": "string"
+        },
+        {
+          "const": "simplest",
+          "description": "Only double accidentals and accidentals on naturals are removed.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransformTupletFormDto": {
+      "description": "Which tuplet command `wrap-tuplet` writes.",
+      "oneOf": [
+        {
+          "const": "tuplet",
+          "description": "`\\tuplet 3/2`.",
+          "type": "string"
+        },
+        {
+          "const": "times",
+          "description": "`\\times 2/3`.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`transform/check`'s parameters: the plan to check, planned again from the same request, and\nthe base revisions of the plan the user saw, so a check can never describe a different plan.",
+  "properties": {
+    "plan": {
+      "$ref": "#/$defs/TransformPlanParamsDto",
+      "description": "The request the plan was made from."
+    },
+    "revisions": {
+      "description": "Each changed document's base revision in that plan.",
+      "items": {
+        "$ref": "#/$defs/TransformRevisionDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan",
+    "revisions"
+  ],
+  "title": "TransformCheckParamsDto",
+  "type": "object"
+}

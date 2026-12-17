@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "DocsCorpusDto": {
+      "description": "Which body of documentation an answer comes from.\n\nThe two are labelled apart everywhere, because they answer different questions: LilyPond's\nmanuals describe a *release* of LilyPond and are found beside an installation, while\nLilyForge's manual describes this build of LilyForge and travels inside it.",
+      "oneOf": [
+        {
+          "const": "lilypond",
+          "description": "The installed LilyPond manuals; `page` is relative to their `Documentation` directory.",
+          "type": "string"
+        },
+        {
+          "const": "lilyforge",
+          "description": "LilyForge's own manual; `page` is relative to the manual.",
+          "type": "string"
+        }
+      ]
+    },
+    "DocsHitDto": {
+      "description": "One search result.",
+      "properties": {
+        "anchor": {
+          "description": "The anchor within that page — a section, not merely the page it lives in.",
+          "type": "string"
+        },
+        "corpus": {
+          "$ref": "#/$defs/DocsCorpusDto",
+          "description": "Which body of documentation it is in, which decides how `page` is addressed."
+        },
+        "manual": {
+          "description": "The manual it is in.",
+          "type": "string"
+        },
+        "matched": {
+          "$ref": "#/$defs/DocsMatchDto",
+          "description": "What matched."
+        },
+        "page": {
+          "description": "Its page, relative to the manuals directory.",
+          "type": "string"
+        },
+        "snippet": {
+          "description": "A short excerpt, which is what tells a reader why this section is in the list.",
+          "type": "string"
+        },
+        "term": {
+          "description": "The index term that matched, when one did.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "The section's own heading.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "corpus",
+        "manual",
+        "title",
+        "page",
+        "anchor",
+        "matched",
+        "snippet"
+      ],
+      "type": "object"
+    },
+    "DocsMatchDto": {
+      "description": "How a hit matched. Mirrors [`MatchKind`].",
+      "oneOf": [
+        {
+          "const": "symbol",
+          "description": "An index term the manual's author wrote, matched exactly.",
+          "type": "string"
+        },
+        {
+          "const": "symbol-prefix",
+          "description": "An index term matched by prefix.",
+          "type": "string"
+        },
+        {
+          "const": "title",
+          "description": "The section's own title, matched exactly.",
+          "type": "string"
+        },
+        {
+          "const": "title-substring",
+          "description": "The title, partially.",
+          "type": "string"
+        },
+        {
+          "const": "text",
+          "description": "The section's text.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`docs/search` and `docs/symbol`'s answer.",
+  "properties": {
+    "documentation-version": {
+      "description": "The release the documentation describes, when it states one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hits": {
+      "description": "The matches, ranked.",
+      "items": {
+        "$ref": "#/$defs/DocsHitDto"
+      },
+      "type": "array"
+    },
+    "indexed": {
+      "description": "Whether there was an index to search at all. `false` with no hits is \"no manuals here\",\nwhich is a different thing from \"no manual says that\".",
+      "type": "boolean"
+    },
+    "total": {
+      "description": "How many matched, before any limit.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "total",
+    "hits",
+    "indexed"
+  ],
+  "title": "DocsSearchResultDto",
+  "type": "object"
+}

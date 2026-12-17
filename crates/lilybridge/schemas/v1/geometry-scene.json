@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "PointDto": {
+      "description": "A 2D coordinate, in the same SVG-user-unit space `groblens::overlay::OverlayPrimitive` already\nresolved its own coordinates to. **Never a bare `(f64, f64)` tuple**: `cargo xtask gen-ts`'s\nTypeScript generator (`json-schema-to-typescript`) cannot resolve a Rust tuple's JSON-Schema\nshape (`prefixItems`) and silently degrades every element to `unknown` — verified directly, not\na hypothetical. A named `x`/`y` struct sidesteps the generator limitation entirely and is more\nself-documenting on the wire than a positional pair besides.",
+      "properties": {
+        "x": {
+          "description": "The X coordinate.",
+          "format": "double",
+          "type": "number"
+        },
+        "y": {
+          "description": "The Y coordinate.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "RectDto": {
+      "description": "An axis-aligned rectangle in SVG user units — `geometry/scene`'s optional culling viewport, and\neach hit's box in `grob/hit-test`'s answer. Mirrors [`groblens::query::Rect`].",
+      "properties": {
+        "max": {
+          "$ref": "#/$defs/PointDto",
+          "description": "The rectangle's maximum corner."
+        },
+        "min": {
+          "$ref": "#/$defs/PointDto",
+          "description": "The rectangle's minimum corner."
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`geometry/scene`'s parameters.",
+  "properties": {
+    "build": {
+      "description": "Which build's instrumented manifest to draw an overlay for.",
+      "type": "string"
+    },
+    "page": {
+      "description": "Which page.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "viewport": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RectDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Restrict to primitives whose grob's bounding box intersects this viewport — omitted means\nthe whole page's scene (culling is opt-in per request, not a standing server decision)."
+    }
+  },
+  "required": [
+    "build",
+    "page"
+  ],
+  "title": "GeometrySceneParamsDto",
+  "type": "object"
+}

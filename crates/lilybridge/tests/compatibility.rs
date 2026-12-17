@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-//! The compatibility gate: the archived `schemas/v1/` snapshot, taken at this crate's own `1.0`,
-//! must still be a backward-compatible prefix of what the current Rust types generate. The
-//! rule-by-rule exercises (added field, removed field, narrowed type, enum variant added/removed)
-//! live as unit tests inside `crates/lilybridge/src/version.rs`, against small inline fixture
-//! schemas — seeded, then proven, then not left behind as real product state. This test is the one
-//! that actually matters once a real `1.1` exists: it runs the same `diff` against real, generated
-//! data.
+//! The compatibility gate: every schema under `schemas/v1/`, taken when protocol `1.0` was last
+//! released or first frozen, must still be a backward-compatible prefix of what the current Rust
+//! types generate. `docs/COMPATIBILITY.md` says when the archive is taken again.
+//!
+//! The rules themselves are exercised one by one in `crates/lilybridge/src/version.rs`, against
+//! small inline schemas. This test runs the same `diff` against the real ones.
 
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 

@@ -12,7 +12,7 @@ mod support;
 use support::Client;
 
 #[test]
-fn initialize_advertises_prompt_130_capabilities() {
+fn initialize_advertises_the_editing_capabilities() {
     let mut client = Client::spawn();
     let result = client.initialize();
     let capabilities = &result["capabilities"];

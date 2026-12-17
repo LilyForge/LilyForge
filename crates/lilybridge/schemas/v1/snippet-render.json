@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`snippets/render` request.",
+  "properties": {
+    "id": {
+      "default": "",
+      "description": "Effective snippet id.",
+      "type": "string"
+    },
+    "values": {
+      "additionalProperties": false,
+      "default": {},
+      "description": "Placeholder values keyed by index.",
+      "patternProperties": {
+        "^\\d+$": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "title": "SnippetRenderParamsDto",
+  "type": "object"
+}

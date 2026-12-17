@@ -1,0 +1,32 @@
+manifest_version = 1
+
+[project]
+name = "quartet"
+title = "String Quartet"
+composer = "A. Composer"
+description = "Four movements"
+tags = ["strings", "chamber"]
+
+[lilypond]
+version = ">=2.24.0"
+
+[[entry]]
+path = "score.ly"
+name = "Full score"
+default = true
+
+[include]
+paths = ["lib"]
+
+[build]
+output-dir = "engraved"
+default-profile = "draft"
+
+[build.profiles.draft]
+formats = ["svg"]
+backend = "svg"
+options = { point-and-click = true }
+
+[files]
+exclude = ["sketches/**"]
+include-hidden = true

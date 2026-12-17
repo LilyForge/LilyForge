@@ -1,0 +1,15 @@
+{
+  "open_files": [
+    {
+      "path": "parts/violin.ly",
+      "cursor": { "line": 12, "column": 4 },
+      "selection": [{ "line": 12, "column": 0 }, { "line": 12, "column": 4 }],
+      "scroll_line": 8
+    },
+    { "path": "score.ly", "cursor": { "line": 0, "column": 0 }, "scroll_line": 0 }
+  ],
+  "active_file": "parts/violin.ly",
+  "layout": { "panels": ["files", "preview"], "split": 0.5 },
+  "last_profile": "draft",
+  "last_entry_point": "score.ly"
+}

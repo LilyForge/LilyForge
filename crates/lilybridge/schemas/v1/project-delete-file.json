@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `project/delete-file`. Deletes a directory and everything under it, or a single\nfile.",
+  "properties": {
+    "path": {
+      "description": "The path to delete, relative to the project root.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "DeleteFileParamsDto",
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters naming a session.",
+  "properties": {
+    "session-id": {
+      "description": "The session.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session-id"
+  ],
+  "title": "PlaybackSessionParamsDto",
+  "type": "object"
+}

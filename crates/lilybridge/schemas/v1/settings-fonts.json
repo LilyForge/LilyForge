@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `settings/fonts`.",
+  "properties": {
+    "refresh": {
+      "default": false,
+      "description": "Scan the font folders again instead of answering from this session's first scan — after\nthe user installs a font while LilyForge is open.",
+      "type": "boolean"
+    }
+  },
+  "title": "SettingsFontsParamsDto",
+  "type": "object"
+}

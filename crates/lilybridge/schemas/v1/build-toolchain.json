@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "BackendDto": {
+      "description": "Mirrors [`Backend`].",
+      "oneOf": [
+        {
+          "const": "ps",
+          "description": "PostScript.",
+          "type": "string"
+        },
+        {
+          "const": "svg",
+          "description": "SVG — the inspection substrate for the whole ecosystem (ADR-0007).",
+          "type": "string"
+        },
+        {
+          "const": "cairo",
+          "description": "Cairo.",
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A backend this crate does not know about.",
+          "properties": {
+            "other": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "other"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "BinaryFingerprintDto": {
+      "description": "What a binary looked like when it was last probed. Mirrors [`BinaryFingerprint`].\n\nThis is what makes \"last validated\" mean something. A binary that has been replaced on disk has\na different size or modification time, so the fingerprint no longer matches and the probe is\nvisibly stale rather than quietly wrong.",
+      "properties": {
+        "modified-unix-ns": {
+          "description": "Its modification time in nanoseconds since the Unix epoch, where the platform reports one.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "path": {
+          "description": "The path that was fingerprinted.",
+          "type": "string"
+        },
+        "size-bytes": {
+          "description": "Its size in bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size-bytes"
+      ],
+      "type": "object"
+    },
+    "CapabilitiesSummaryDto": {
+      "description": "A probed capability set. Mirrors [`Capabilities`].",
+      "properties": {
+        "backends": {
+          "description": "Every backend this installation reported.",
+          "items": {
+            "$ref": "#/$defs/BackendDto"
+          },
+          "type": "array"
+        },
+        "formats": {
+          "description": "Every value `--formats` accepts.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "missing-required": {
+          "description": "Options LilyForge depends on that this installation lacks.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "option-count": {
+          "description": "How many entries [`CapabilitiesSummaryDto::options`] has, so a consumer does not have to\ncount.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "options": {
+          "description": "Every `-d` option, with its default.",
+          "items": {
+            "$ref": "#/$defs/OptionInfoDto"
+          },
+          "type": "array"
+        },
+        "probe-age-seconds": {
+          "description": "How many seconds ago that was, if the clock allows the subtraction.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "probed-at-unix-ms": {
+          "description": "When the probe ran, in milliseconds since the Unix epoch.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "backends",
+        "formats",
+        "options",
+        "missing-required",
+        "option-count",
+        "probed-at-unix-ms"
+      ],
+      "type": "object"
+    },
+    "CompanionsDto": {
+      "description": "The companion programs found beside a LilyPond binary. Mirrors [`Companions`].",
+      "properties": {
+        "abc2ly": {
+          "description": "`abc2ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "convert-ly": {
+          "description": "`convert-ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lilypond-book": {
+          "description": "`lilypond-book`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "missing": {
+          "description": "The ones that were looked for and not found.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "musicxml2ly": {
+          "description": "`musicxml2ly`, if present.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "missing"
+      ],
+      "type": "object"
+    },
+    "DiscoverySourceDto": {
+      "description": "Mirrors [`DiscoverySource`].",
+      "oneOf": [
+        {
+          "const": "explicit",
+          "description": "A path the caller named.",
+          "type": "string"
+        },
+        {
+          "const": "environment",
+          "description": "The override environment variable.",
+          "type": "string"
+        },
+        {
+          "const": "path",
+          "description": "A directory on `PATH`.",
+          "type": "string"
+        },
+        {
+          "const": "platform-location",
+          "description": "A platform-conventional location.",
+          "type": "string"
+        }
+      ]
+    },
+    "IdentificationChannelDto": {
+      "description": "Mirrors [`IdentificationChannel`].",
+      "oneOf": [
+        {
+          "const": "scheme",
+          "description": "`(display (ly:version))` and its companions.",
+          "type": "string"
+        },
+        {
+          "const": "version-output",
+          "description": "`--version`, parsed.",
+          "type": "string"
+        }
+      ]
+    },
+    "OptionInfoDto": {
+      "description": "One `-d` option and the default it was probed with. Mirrors [`OptionInfo`].",
+      "properties": {
+        "default": {
+          "description": "Its default, as the Scheme datum LilyPond printed, verbatim.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "The option's name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "ToolchainDto": {
+      "description": "One LilyPond installation. Mirrors [`Toolchain`].",
+      "properties": {
+        "binary": {
+          "description": "The binary, absolute.",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/CapabilitiesSummaryDto",
+          "description": "What it supports."
+        },
+        "companions": {
+          "$ref": "#/$defs/CompanionsDto",
+          "description": "The companion programs found beside the binary."
+        },
+        "datadir": {
+          "description": "Its data tree, absolute.",
+          "type": "string"
+        },
+        "discovered-via": {
+          "$ref": "#/$defs/DiscoverySourceDto",
+          "description": "Which precedence layer found it."
+        },
+        "fingerprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BinaryFingerprintDto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What the binary looked like when it was last probed.\n\n`None` for an installation whose capabilities were parsed from captured output rather than\nprobed from a real binary — the tests and the benchmark — which is exactly when a\nfingerprint would be a fiction. Present for every installation a user actually has."
+        },
+        "guile-version": {
+          "description": "The Guile it runs on, if it said.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identified-via": {
+          "$ref": "#/$defs/IdentificationChannelDto",
+          "description": "Which channel its facts came from."
+        },
+        "ly-dir": {
+          "description": "`datadir/ly`.",
+          "type": "string"
+        },
+        "scm-dir": {
+          "description": "`datadir/scm`, where `groblens`' probe finds the modules it is written against.",
+          "type": "string"
+        },
+        "validated-at-unix-ms": {
+          "description": "When that probe ran, in milliseconds since the Unix epoch — the \"last validated\" time the\nToolchain Manager shows. Equal to\n[`CapabilitiesSummaryDto::probed_at_unix_ms`]; carried here too so that a client rendering\na list of installations does not have to reach into a nested capability summary for the one\nfact every row shows.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "version": {
+          "description": "Its version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "binary",
+        "datadir",
+        "discovered-via",
+        "identified-via",
+        "scm-dir",
+        "ly-dir",
+        "companions",
+        "capabilities",
+        "validated-at-unix-ms"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The result of `build/toolchain`: the installation `apps/lilyforge`'s status bar names as active,\nor `None` when discovery found nothing to use.\n\nA dedicated root rather than a bare `Option<ToolchainDto>` at the schema's top level: a JSON\nSchema (and therefore the generated TypeScript) describes an object's shape far more directly\nthan a nullable non-object, and every other domain root in this crate is a named struct for the\nsame reason.",
+  "properties": {
+    "toolchain": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ToolchainDto"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The installation [`lilytool::ToolchainRegistry::default`] selected, or `None` if discovery\nfound none. Never fabricated: an absent toolchain is reported as absent, not guessed at."
+    }
+  },
+  "title": "ActiveToolchainDto",
+  "type": "object"
+}

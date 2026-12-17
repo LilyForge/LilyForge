@@ -1,0 +1,51 @@
+{
+  "$defs": {
+    "PreviewFontFaceDto": {
+      "description": "One face of one family, with the font file's own bytes.",
+      "properties": {
+        "bytes-base64": {
+          "description": "The OpenType or TrueType file, base64-encoded.",
+          "type": "string"
+        },
+        "family": {
+          "description": "The family as it was asked for.",
+          "type": "string"
+        },
+        "italic": {
+          "description": "Whether the face is italic or oblique.",
+          "type": "boolean"
+        },
+        "weight": {
+          "description": "The CSS weight: 400 is regular, 700 bold.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "family",
+        "weight",
+        "italic",
+        "bytes-base64"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`preview/fonts`: the font files for those of the families a renderer cannot find by name.",
+  "properties": {
+    "faces": {
+      "description": "Up to four faces per family. An installed font, drawn by name, has none, and neither has a\nfamily nothing was found for.",
+      "items": {
+        "$ref": "#/$defs/PreviewFontFaceDto"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "faces"
+  ],
+  "title": "PreviewFontsDto",
+  "type": "object"
+}

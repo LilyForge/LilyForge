@@ -1,0 +1,500 @@
+{
+  "$defs": {
+    "ThemeBase": {
+      "description": "The built-in theme a variant is layered over.",
+      "oneOf": [
+        {
+          "const": "light",
+          "description": "The light theme.",
+          "type": "string"
+        },
+        {
+          "const": "dark",
+          "description": "The dark theme.",
+          "type": "string"
+        },
+        {
+          "const": "high-contrast",
+          "description": "The high-contrast theme.",
+          "type": "string"
+        }
+      ]
+    },
+    "ThemeColors": {
+      "additionalProperties": false,
+      "description": "The colours one theme variant sets. Every key is optional: one left out keeps the value\nthe variant's `base` theme gives it.",
+      "properties": {
+        "accent": {
+          "description": "The accent: selection, primary actions, the editor's cursor.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accent-active": {
+          "description": "The accent, pressed.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accent-hover": {
+          "description": "The accent, hovered.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accent-surface": {
+          "description": "The ground behind an informational message.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "border": {
+          "description": "The line between regions.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "border-strong": {
+          "description": "The outline of a control that is a UI element in its own right, such as a checkbox.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "border-variant": {
+          "description": "The quieter line between rows of a dense table.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "danger": {
+          "description": "Errors: icons, the editor's squiggles.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "danger-surface": {
+          "description": "The ground behind an error message.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "danger-text": {
+          "description": "Error text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "element-active": {
+          "description": "A pressed row or button.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "element-hover": {
+          "description": "A hovered row or button. Translucent, so one value suits every surface.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "element-selected": {
+          "description": "A selected row.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-inferred": {
+          "description": "Layout evidence LilyForge inferred.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-inferred-surface": {
+          "description": "The ground behind inferred evidence.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-inferred-text": {
+          "description": "Inferred-evidence text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-proposed": {
+          "description": "A proposed change.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-proposed-surface": {
+          "description": "The ground behind a proposed change.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-proposed-text": {
+          "description": "Proposed-change text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-unresolved": {
+          "description": "Layout evidence LilyForge could not resolve.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-unresolved-surface": {
+          "description": "The ground behind unresolved evidence.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence-unresolved-text": {
+          "description": "Unresolved-evidence text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "focus-ring": {
+          "description": "The keyboard focus ring.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scrollbar-thumb": {
+          "description": "A scrollbar's thumb.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scrollbar-thumb-hover": {
+          "description": "A scrollbar's thumb, hovered.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shadow-color": {
+          "description": "The colour of drop shadows under floating surfaces.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "success": {
+          "description": "Success.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "success-surface": {
+          "description": "The ground behind a success message.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "success-text": {
+          "description": "Success text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface-app": {
+          "description": "The window chrome: the activity rail, the tab strips, the status bar.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface-content": {
+          "description": "The editor's and the score's own ground: the surface the eye rests on longest.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface-overlay": {
+          "description": "The scrim behind a modal dialog. Usually translucent.",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface-panel": {
+          "description": "Panels beside the content: the explorer, the problems list, the inspector.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface-raised": {
+          "description": "Floating surfaces: menus, popovers, dialogs, the editor's hover cards.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface-sunken": {
+          "description": "A recessed well: an input's field, a code sample.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "syntax-comment": {
+          "description": "Comments in LilyPond source.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "syntax-keyword": {
+          "description": "Commands such as `\\relative`.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "syntax-number": {
+          "description": "Numbers and durations.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "syntax-punctuation": {
+          "description": "Braces, brackets and other delimiters.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "syntax-string": {
+          "description": "Strings.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "syntax-variable": {
+          "description": "Everything else in the source, including notes; also the editor's default text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text-disabled": {
+          "description": "Disabled text, and the editor's line numbers.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text-on-accent": {
+          "description": "Text drawn on the accent colour, such as a primary button's label.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text-primary": {
+          "description": "Body text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text-secondary": {
+          "description": "Supporting text: descriptions, secondary columns.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text-tertiary": {
+          "description": "The quietest text still meant to be read: section headers, column heads.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warning": {
+          "description": "Warnings: icons, the editor's squiggles, find matches.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warning-surface": {
+          "description": "The ground behind a warning.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warning-text": {
+          "description": "Warning text.",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ThemeVariant": {
+      "additionalProperties": false,
+      "description": "One theme in a family: what a user picks.",
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/ThemeBase",
+          "description": "The built-in theme this variant starts from. Every colour it does not set is the base's,\nand so are the editor's built-in defaults and the operating system's form controls."
+        },
+        "colors": {
+          "$ref": "#/$defs/ThemeColors",
+          "default": {},
+          "description": "The colours this variant sets."
+        },
+        "id": {
+          "description": "Unique within the family: lowercase letters, digits and single hyphens, such as `dark`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "What the theme pickers show, such as `Nord Dark`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "base"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A portable LilyForge theme file: one family of one or more variants.",
+  "properties": {
+    "$schema": {
+      "description": "The JSON Schema this file was written against. Read by editors for completion; ignored by\nLilyForge, which checks `schema-version` instead.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author": {
+      "description": "Who made it.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "The family's id: lowercase letters, digits and single hyphens, such as `nord`. Installing a\nfamily whose id is already installed replaces it.",
+      "type": "string"
+    },
+    "name": {
+      "description": "The family's name.",
+      "type": "string"
+    },
+    "schema-version": {
+      "description": "The format version. This build reads `1`.",
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "themes": {
+      "description": "The variants, in the order the pickers show them.",
+      "items": {
+        "$ref": "#/$defs/ThemeVariant"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema-version",
+    "id",
+    "name",
+    "themes"
+  ],
+  "title": "ThemeFile",
+  "type": "object"
+}

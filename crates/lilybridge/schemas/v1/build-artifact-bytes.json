@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "`build/fetch-artifact`'s response: one artifact's complete bytes, base64-encoded so they fit\ninside the JSON envelope every transport (Tauri IPC, stdio, WebSocket) already speaks.\n\n# Why base64-in-JSON here, when a multi-megabyte SVG should avoid exactly that\n\nThis is the protocol-generic, always-available path — the one every transport can answer and the\none a Rust-side test exercises directly: the fallback shape for stdio/WebSocket. For the actual\nTauri desktop application, the hot path a real preview page takes is a custom\n`lilyforge-artifact://` URI-scheme protocol (`apps/lilyforge/src-tauri/src/main.rs`) that serves\nthe same bytes raw, with no encoding and no envelope at all — see `apps/lilyforge/README.md`'s\n\"Preview architecture\" section and `docs/BRIDGE-PROTOCOL.md`'s `FetchArtifact` entry for the\nfull reasoning. This DTO exists so that capability is real and testable over every transport,\nnot only the one the desktop app happens to use by default.",
+  "properties": {
+    "bytes-base64": {
+      "description": "The artifact's raw bytes, base64-encoded (RFC 4648 standard alphabet, with padding).",
+      "type": "string"
+    },
+    "content-type": {
+      "description": "The artifact's MIME type, inferred from [`ArtifactHandleDto::format`] — `image/svg+xml` for\n`svg`, `audio/midi` for `midi`/`mid`, `text/plain` for `log`, `application/octet-stream`\notherwise. A formatting decision (which label describes already-known bytes), not a domain\none (ADR-0004): the format itself came from `lilybuild::artifact::Artifact::format`, which\nthis DTO does not re-derive, only labels for the browser's benefit.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "content-type",
+    "bytes-base64"
+  ],
+  "title": "ArtifactBytesDto",
+  "type": "object"
+}

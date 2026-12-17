@@ -1,5 +1,68 @@
 {
   "$defs": {
+    "AppearanceConfig": {
+      "additionalProperties": false,
+      "description": "Appearance and language.\n\nThe two controls the status bar also shows. They are settings, with an origin and a scope like\nevery other; the status-bar switchers write **through** this rather than beside it.",
+      "properties": {
+        "locale": {
+          "description": "The interface language, as a BCP-47 tag. `None` follows the operating system.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "theme": {
+          "$ref": "#/$defs/ThemePreference",
+          "default": "system",
+          "description": "The colour scheme."
+        }
+      },
+      "type": "object"
+    },
+    "BuildConfig": {
+      "additionalProperties": false,
+      "description": "Build preferences.",
+      "properties": {
+        "auto-build-on-save": {
+          "default": false,
+          "description": "Whether saving a file enqueues a preview build at watch priority.",
+          "type": "boolean"
+        },
+        "profile": {
+          "description": "The profile a build uses when nothing else says. `None` defers to the project's manifest,\nwhich is the ordinary case — this exists for a user who wants `check` everywhere regardless\nof what a project declares.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "BuiltinTheme": {
+      "description": "One of the colour schemes LilyForge ships.",
+      "oneOf": [
+        {
+          "const": "system",
+          "description": "Follow the operating system.",
+          "type": "string"
+        },
+        {
+          "const": "light",
+          "description": "Always light.",
+          "type": "string"
+        },
+        {
+          "const": "dark",
+          "description": "Always dark.",
+          "type": "string"
+        },
+        {
+          "const": "high-contrast",
+          "description": "The high-contrast scheme.",
+          "type": "string"
+        }
+      ]
+    },
     "ConfigLayerDto": {
       "description": "Mirrors [`ConfigLayer`].",
       "oneOf": [
@@ -30,34 +93,92 @@
         }
       ]
     },
-    "CoreConfig": {
+    "DocumentationConfig": {
       "additionalProperties": false,
-      "description": "The settings `lilycore` itself needs, and nothing else.\n\nFour settings, as required: the log level, the log file location, the watcher debounce\nand the position-encoding preference. Every later feature adds its own struct rather than growing\nthis one, because a settings type that everything shares is a settings type nothing owns.\n\n# Examples\n\n```\nuse lilycore::config::{ConfigSources, CoreConfig, resolve};\nuse lilycore::text::PositionEncoding;\n\n// No files anywhere: the defaults are a valid resolution.\nlet resolution = resolve::<CoreConfig>(&ConfigSources::new());\nassert!(resolution.log_level().is_default());\nassert_eq!(resolution.position_encoding().value, PositionEncoding::Utf16);\n```",
+      "description": "Where the LilyPond manuals are, when they are not beside the installation.\n\n# Why this setting exists at all\n\nMost LilyPond packages ship no documentation: the Homebrew build this project develops against\nships none, and the official binary tarball is minimal by its build scripts' own description\n(`docs/DOCUMENTATION-SERVICE.md` §1.1). Pointing LilyForge at an unpacked documentation archive\nis therefore the *ordinary* way to have manuals, not a fallback, which is why it is a setting\nrather than a command-line flag.",
       "properties": {
-        "log": {
-          "$ref": "#/$defs/LogConfig",
-          "default": {
-            "file": null,
-            "format": "compact",
-            "level": "info"
-          },
-          "description": "Logging."
-        },
-        "position_encoding": {
-          "$ref": "#/$defs/PositionEncoding",
-          "default": "utf-16",
-          "description": "Which encoding to prefer when negotiating positions with a client.\n\nA *preference*: the LSP client has the final say, and `lilyls` negotiates. UTF-16 by default\nbecause that is what the protocol mandates every client support, and therefore the only value\nthat always works."
-        },
-        "watcher": {
-          "$ref": "#/$defs/WatcherConfig",
-          "default": {
-            "debounce_ms": 200,
-            "queue_capacity": 64
-          },
-          "description": "Filesystem watching."
+        "root": {
+          "description": "A documentation tree to use as well as the installation's own, and before it.\n\nMay be the HTML tree itself, the Info directory, their parent `share` directory, or a prefix\ncontaining either — including the directory an official\n`lilypond-<version>-documentation.tar.xz` unpacks into. All four are probed, so this\ndescription does not have to explain which one to give.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "type": "object"
+    },
+    "EditorConfig": {
+      "additionalProperties": false,
+      "description": "Editor preferences.",
+      "properties": {
+        "font-family": {
+          "description": "The font family the editor renders in, by the name the font itself gives. Absent for the\nworkbench's own monospaced stack; a family that is not installed falls back to that stack.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "font-ligatures": {
+          "default": false,
+          "description": "Whether the editor draws the font's ligatures, such as `->` as one arrow. Only a font that\nhas ligatures changes.",
+          "type": "boolean"
+        },
+        "font-size": {
+          "default": 13,
+          "description": "Editor font size in points.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "inlay-hints": {
+          "$ref": "#/$defs/InlayHints",
+          "default": "on",
+          "description": "When the inlay hints beside the notes are drawn."
+        },
+        "minimap": {
+          "default": false,
+          "description": "Whether the minimap is shown beside the scrollbar.",
+          "type": "boolean"
+        },
+        "render-whitespace": {
+          "default": false,
+          "description": "Whether whitespace characters are drawn.",
+          "type": "boolean"
+        },
+        "tab-size": {
+          "default": 2,
+          "description": "How many spaces one indentation level is.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "word-wrap": {
+          "$ref": "#/$defs/WordWrap",
+          "default": "off",
+          "description": "Whether long lines wrap."
+        }
+      },
+      "type": "object"
+    },
+    "InlayHints": {
+      "description": "When the editor draws its inlay hints: a note's onset, the absolute pitch a note inside\n`\\relative` resolves to, and the duration a note leaves unwritten.",
+      "oneOf": [
+        {
+          "const": "on",
+          "description": "Always drawn.",
+          "type": "string"
+        },
+        {
+          "const": "off",
+          "description": "Never drawn.",
+          "type": "string"
+        },
+        {
+          "const": "while-pressed",
+          "description": "Drawn only while Ctrl+Alt (Ctrl+Option on a Mac) is held down.",
+          "type": "string"
+        }
+      ]
     },
     "LogConfig": {
       "additionalProperties": false,
@@ -139,6 +260,60 @@
         }
       ]
     },
+    "PlaybackBackendPreference": {
+      "description": "Which playback backend a session opens with when nothing else says.",
+      "oneOf": [
+        {
+          "const": "synthesizer",
+          "description": "LilyForge's synthesizer on an audio device: available wherever there is one.",
+          "type": "string"
+        },
+        {
+          "const": "midi-port",
+          "description": "A platform MIDI output port: a hardware or software synthesizer outside LilyForge.",
+          "type": "string"
+        }
+      ]
+    },
+    "PlaybackConfig": {
+      "additionalProperties": false,
+      "description": "MIDI proofreading preferences.",
+      "properties": {
+        "backend": {
+          "$ref": "#/$defs/PlaybackBackendPreference",
+          "default": "synthesizer",
+          "description": "The backend playback opens with."
+        },
+        "device": {
+          "description": "The audio device or MIDI port, by the id `lilyforge playback devices` prints. Absent for the\nplatform default; a device that is no longer present falls back to the default, visibly.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "soundfont": {
+          "description": "A SoundFont 2 file the synthesizer renders with instead of the asset-free proofreading\nvoice. LilyForge ships none; point this at one you have.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speed": {
+          "default": 100,
+          "description": "The proofreading speed a session starts at, in percent (25–200).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "volume": {
+          "default": 0,
+          "description": "The synthesizer's output volume, in decibels (−30 to +12). A MIDI port ignores it.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "PositionEncoding": {
       "description": "How a column is counted.\n\nThe three encodings LilyForge has to speak, and the reason every conversion in this crate names\none. The variants' `serde` representations are the strings the LSP `positionEncoding` capability\nuses, so that `lilyls` can negotiate with a client without a translation table.\n\nThere is deliberately **no** `Default` implementation. A default would be chosen once, by\nwhoever wrote the type, and then silently applied in the one place where the client had asked for\nsomething else.\n\nIts `serde` representation is **not** behind the `serde` feature: it is a configuration setting\n(`position_encoding` in `config.toml`), and configuration is parsed from TOML by `serde`, so its\nimplementations are load-bearing rather than optional. See the feature matrix in the crate\ndocumentation.",
       "oneOf": [
@@ -177,6 +352,72 @@
       ],
       "type": "object"
     },
+    "ThemePreference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BuiltinTheme",
+          "description": "A built-in scheme."
+        },
+        {
+          "description": "An installed theme, as `family/variant`. Whether it is installed is not a configuration\nquestion: a reference to one that has been removed falls back to its last known base.",
+          "type": "string"
+        }
+      ],
+      "description": "Which colour scheme the workbench renders in: a built-in one, or an installed one by its\n`family/variant` id (see [`crate::theme`]).\n\nOne string either way, so a configuration file reads `theme = \"dark\"` or `theme = \"nord/dark\"`.\nUntagged, and the installed arm takes any string, so a misspelt built-in name (`\"drak\"`) parses —\nand is then reported by [`WorkbenchConfig`]'s validation against this key, because it contains\nno `/` and so cannot name an installed theme either."
+    },
+    "ToolchainConfig": {
+      "additionalProperties": false,
+      "description": "Which LilyPond to build with, at this configuration layer.\n\n# Why the binding is a path\n\n*Never select only by version string*. A version would silently change which binary a project\nbuilds with the moment another installation of the same version appeared. See\n[`lilytool::resolve`](mod@lilytool::resolve) for the precedence this participates in.",
+      "properties": {
+        "binary": {
+          "description": "The LilyPond executable this layer binds to, if this layer binds one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "targets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Per-target bindings, keyed by [`lilyproject::target::BuildTargetId::key`].\n\nOnly ever written to a *workspace* file, never to a manifest: these are machine-specific\nabsolute paths, and `lilyforge.toml` is shared with collaborators.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateChannel": {
+      "description": "Which release stream the update check follows.",
+      "oneOf": [
+        {
+          "const": "stable",
+          "description": "Published releases only.",
+          "type": "string"
+        },
+        {
+          "const": "beta",
+          "description": "Betas and release candidates as well.",
+          "type": "string"
+        }
+      ]
+    },
+    "UpdatesConfig": {
+      "additionalProperties": false,
+      "description": "Update checking. LilyForge never contacts the network on its own: with the default settings it\nchecks only when asked to.",
+      "properties": {
+        "channel": {
+          "$ref": "#/$defs/UpdateChannel",
+          "default": "stable",
+          "description": "The release stream to follow."
+        },
+        "check-on-startup": {
+          "default": false,
+          "description": "Check for a newer version each time LilyForge starts. Nothing is downloaded without asking.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "WatcherConfig": {
       "additionalProperties": false,
       "description": "How a [`FileWatcher`] behaves.\n\nLives here rather than in the `watch` submodule, and derives `serde` unconditionally, because it\nis part of [`CoreConfig`](crate::config::CoreConfig): a build with the `watch` feature off still\nhas to parse a configuration file that mentions the watcher, and the alternative — a setting that\nexists or not depending on a feature — would make the generated JSON Schema depend on how the\ncrate was compiled.",
@@ -197,10 +438,108 @@
         }
       },
       "type": "object"
+    },
+    "WordWrap": {
+      "description": "Whether long lines wrap in the editor.",
+      "oneOf": [
+        {
+          "const": "off",
+          "description": "Never wrap; scroll horizontally.",
+          "type": "string"
+        },
+        {
+          "const": "on",
+          "description": "Wrap at the viewport width.",
+          "type": "string"
+        }
+      ]
+    },
+    "WorkbenchConfig": {
+      "additionalProperties": false,
+      "description": "The whole of what a LilyForge workbench can be configured with.\n\nThe first three fields are [`CoreConfig`]'s own, by value and not by reference: the wire form\nhas to be one flat document (`log.level`, `editor.font-size`) that\n[`lilycore::config::resolve`] can layer key by key, and `serde`'s `flatten` is incompatible with\nthe `deny_unknown_fields` that makes an unknown key a reported problem rather than a silent\none. Three field declarations are duplicated; no *type* is, and [`WorkbenchConfig::core`] keeps\nthe two in step by construction.",
+      "properties": {
+        "appearance": {
+          "$ref": "#/$defs/AppearanceConfig",
+          "default": {
+            "theme": "system"
+          },
+          "description": "Appearance and language."
+        },
+        "build": {
+          "$ref": "#/$defs/BuildConfig",
+          "default": {
+            "auto-build-on-save": false
+          },
+          "description": "Build preferences."
+        },
+        "documentation": {
+          "$ref": "#/$defs/DocumentationConfig",
+          "default": {},
+          "description": "Where the manuals are."
+        },
+        "editor": {
+          "$ref": "#/$defs/EditorConfig",
+          "default": {
+            "font-ligatures": false,
+            "font-size": 13,
+            "inlay-hints": "on",
+            "minimap": false,
+            "render-whitespace": false,
+            "tab-size": 2,
+            "word-wrap": "off"
+          },
+          "description": "Editor preferences."
+        },
+        "log": {
+          "$ref": "#/$defs/LogConfig",
+          "default": {
+            "file": null,
+            "format": "compact",
+            "level": "info"
+          },
+          "description": "Logging. Shared with [`CoreConfig`]."
+        },
+        "playback": {
+          "$ref": "#/$defs/PlaybackConfig",
+          "default": {
+            "backend": "synthesizer",
+            "speed": 100,
+            "volume": 0
+          },
+          "description": "MIDI proofreading."
+        },
+        "position_encoding": {
+          "$ref": "#/$defs/PositionEncoding",
+          "default": "utf-16",
+          "description": "Position encoding preference. Shared with [`CoreConfig`]."
+        },
+        "toolchain": {
+          "$ref": "#/$defs/ToolchainConfig",
+          "default": {},
+          "description": "Which LilyPond to build with."
+        },
+        "updates": {
+          "$ref": "#/$defs/UpdatesConfig",
+          "default": {
+            "channel": "stable",
+            "check-on-startup": false
+          },
+          "description": "Update checking, off unless turned on."
+        },
+        "watcher": {
+          "$ref": "#/$defs/WatcherConfig",
+          "default": {
+            "debounce_ms": 200,
+            "queue_capacity": 64
+          },
+          "description": "Filesystem watching. Shared with [`CoreConfig`]."
+        }
+      },
+      "type": "object"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "The resolved configuration, plus which layer supplied each setting anybody set.",
+  "description": "The resolved configuration, plus which layer supplied each setting anybody set.\n\n`value` is a [`WorkbenchConfig`], not a `CoreConfig`: projecting `CoreConfig` would show only\n`log`, `watcher` and `position_encoding`, because that is the whole of that type. See\n[`crate::config`] for why the workbench's own type lives there rather than growing `lilycore`'s.",
   "properties": {
     "origins": {
       "description": "Every setting anybody set, in key order. A key absent here was never overridden and is\n[`ConfigLayer::Default`], matching [`Resolution::origin`]'s own fallback.",
@@ -210,7 +549,7 @@
       "type": "array"
     },
     "value": {
-      "$ref": "#/$defs/CoreConfig",
+      "$ref": "#/$defs/WorkbenchConfig",
       "description": "The fully resolved value."
     }
   },

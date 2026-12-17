@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Parameters for `toolchain/register`.",
+  "properties": {
+    "label": {
+      "description": "A name for it, if the user gave one.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "description": "An application bundle, an installation prefix, a `bin` directory, or the executable itself\n— every form [`lilytool::discovery::DiscoveryOptions::explicit`] accepts.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "path"
+  ],
+  "title": "RegisterToolchainParamsDto",
+  "type": "object"
+}
