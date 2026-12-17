@@ -333,7 +333,7 @@ async fn write_binding(
             })?;
             (
                 crate::config::SettingsScope::Workspace,
-                format!("toolchain.targets.{target}"),
+                lilycore::config::join_key("toolchain.targets", target),
             )
         }
         BindingScope::Workspace => (

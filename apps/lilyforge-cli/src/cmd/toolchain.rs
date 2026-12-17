@@ -749,7 +749,7 @@ fn write_binding(
     };
 
     let key = match target {
-        Some(target) => format!("toolchain.targets.{target}"),
+        Some(target) => lilycore::config::join_key("toolchain.targets", target),
         None => "toolchain.binary".to_owned(),
     };
     lilybridge::handlers::apply_setting(

@@ -64,12 +64,7 @@ fn flatten(prefix: String, node: &SpannedNode, leaves: &mut Vec<Leaf>) {
     match &node.value {
         NodeValue::Table(entries) if !entries.is_empty() => {
             for (key, child) in entries {
-                let joined = if prefix.is_empty() {
-                    key.clone()
-                } else {
-                    format!("{prefix}.{key}")
-                };
-                flatten(joined, child, leaves);
+                flatten(super::join_key(&prefix, key), child, leaves);
             }
         }
         // An empty table is itself a leaf: `[log]` with nothing under it says something — that the
@@ -282,6 +277,22 @@ mod tests {
     fn a_dotted_key_and_a_table_produce_the_same_leaf() {
         assert_eq!(leaves("log.level = \"debug\"\n")[0].0, "log.level");
         assert_eq!(leaves("[log]\nlevel = \"debug\"\n")[0].0, "log.level");
+    }
+
+    #[test]
+    fn a_key_with_a_dot_of_its_own_stays_one_part() {
+        for name in ["parts/violin 1.ly::draft", "a\\b", "a\"b.c", "", "plain"] {
+            let mut table = toml::Table::new();
+            table.insert(name.to_owned(), toml::Value::Boolean(true));
+            let text = toml::to_string(&table).unwrap();
+            let key = &leaves(&text)[0].0;
+            assert_eq!(super::super::key_parts(key), [name], "{key}");
+            assert_eq!(
+                super::super::key_parts(&super::super::join_key("a.b", name)),
+                ["a", "b", name]
+            );
+        }
+        assert_eq!(super::super::join_key("log", "level"), "log.level");
     }
 
     #[test]

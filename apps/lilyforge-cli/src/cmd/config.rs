@@ -370,12 +370,7 @@ fn flatten(value: &toml::Value, prefix: String, into: &mut Vec<(String, toml::Va
     match value {
         toml::Value::Table(table) => {
             for (key, child) in table {
-                let dotted = if prefix.is_empty() {
-                    key.clone()
-                } else {
-                    format!("{prefix}.{key}")
-                };
-                flatten(child, dotted, into);
+                flatten(child, lilycore::config::join_key(&prefix, key), into);
             }
         }
         leaf => into.push((prefix, leaf.clone())),

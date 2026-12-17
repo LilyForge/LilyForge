@@ -3851,15 +3851,15 @@ fn json_to_toml(value: &Value) -> Result<toml::Value, BridgeError> {
 /// the write-side counterpart of `lilycore::config`'s own private `set_dotted`, which resolves
 /// layers rather than editing a file and so is not reusable here as-is.
 fn set_dotted_key(table: &mut toml::Table, dotted_key: &str, value: toml::Value) {
-    let mut parts = dotted_key.split('.').peekable();
+    let mut parts = config::key_parts(dotted_key).into_iter().peekable();
     let mut current = table;
     while let Some(part) = parts.next() {
         if parts.peek().is_none() {
-            current.insert(part.to_owned(), value);
+            current.insert(part, value);
             return;
         }
         let entry = current
-            .entry(part.to_owned())
+            .entry(part)
             .or_insert_with(|| toml::Value::Table(toml::Table::new()));
         if !entry.is_table() {
             *entry = toml::Value::Table(toml::Table::new());
@@ -3953,7 +3953,7 @@ pub fn apply_setting(
 /// inverse of [`set_dotted_key`]. A key that is not there is not an error: "reset a setting nobody
 /// set" is a no-op, which is the honest answer.
 fn remove_dotted_key(table: &mut toml::Table, dotted_key: &str) {
-    let parts: Vec<&str> = dotted_key.split('.').collect();
+    let parts = config::key_parts(dotted_key);
     let Some((last, parents)) = parts.split_last() else {
         return;
     };
@@ -3961,15 +3961,15 @@ fn remove_dotted_key(table: &mut toml::Table, dotted_key: &str) {
     {
         let mut current = &mut *table;
         for part in parents {
-            match current.get_mut(*part).and_then(toml::Value::as_table_mut) {
+            match current.get_mut(part).and_then(toml::Value::as_table_mut) {
                 Some(next) => {
-                    trail.push((*part).to_owned());
+                    trail.push(part.clone());
                     current = next;
                 }
                 None => return,
             }
         }
-        current.remove(*last);
+        current.remove(last);
     }
 
     // Prune upward: a `[toolchain]` header left behind with nothing in it is noise in a file a
