@@ -1,0 +1,106 @@
+name: Preview or point and click
+description: The page shown is wrong or missing, or a click leads to the wrong place.
+labels: [bug, 'area: preview']
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: >
+        From opening LilyForge to the problem, one step a line.
+    validations:
+      required: true
+  - type: dropdown
+    id: pdf
+    attributes:
+      label: The PDF or SVG opened in another program
+      options:
+        - Is right
+        - Is wrong in the same way
+        - I have not looked
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LilyForge version
+      description: >
+        **Help → Copy System Information** in the desktop application, or `lilyforge --version`.
+      placeholder: "0.9.0-beta.1 (0123456)"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple silicon)
+        - Windows
+        - Linux, from the .deb package
+        - Linux, from the AppImage
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system version
+      description: >
+        For example macOS 15.2, Windows 11 24H2 or Ubuntu 24.04.
+    validations:
+      required: true
+  - type: input
+    id: lilypond
+    attributes:
+      label: LilyPond version
+      description: >
+        `lilypond --version`, or the name the status bar shows. Write *none* if it is not installed.
+    validations:
+      required: true
+  - type: dropdown
+    id: project
+    attributes:
+      label: The project
+      description: >
+        How the files are arranged, not what they hold.
+      options:
+        - One file
+        - Several files joined with include
+        - Made with New Project
+        - A folder with its own lilyforge.toml
+        - No project was open
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: The smallest source that shows it
+      description: >
+        Please do not send your whole score. A few bars written for the report, under names that say
+        nothing about the piece, are more useful. Leave this empty if the problem does not depend on
+        the source.
+      render: text
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: >
+        **Help → Export Diagnostic Report…** It holds no score, and shortens the paths of your
+        folders. Read it before you paste it.
+      render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you send it
+      description: An issue is public, and stays public.
+      options:
+        - label: >
+            I have read what I am sending. I am free to share any music in it, and it holds no password,
+            private name or address.
+          required: true

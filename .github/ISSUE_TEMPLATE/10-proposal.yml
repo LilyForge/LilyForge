@@ -22,4 +22,5 @@ body:
   - type: markdown
     attributes:
       value: >
-        `docs/NON-GOALS.md` lists what LilyForge deliberately does not do, and why.
+        `docs/NON-GOALS.md` lists what LilyForge deliberately does not do, and why. No new feature area is
+        added between the first beta and 1.0, so a proposal may wait until after it.

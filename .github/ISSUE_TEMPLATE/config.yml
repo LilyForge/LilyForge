@@ -1,5 +1,11 @@
 blank_issues_enabled: true
 contact_links:
+  - name: How to report, and what not to send
+    url: https://github.com/LilyForge/LilyForge/blob/main/docs/SUPPORT.md
+    about: What makes a report useful, what stays private, and what happens next.
+  - name: Known issues
+    url: https://github.com/LilyForge/LilyForge/blob/main/docs/KNOWN-ISSUES.md
+    about: What is already known not to work.
   - name: Report a vulnerability
     url: https://github.com/LilyForge/LilyForge/security/advisories/new
     about: Private, read only by the maintainers. Never report a vulnerability in a public issue.
