@@ -1,6 +1,6 @@
 {
   "name": "@lilyforge/lilyforge",
-  "version": "0.0.0",
+  "version": "0.9.0-beta.1",
   "private": true,
   "description": "The LilyForge desktop IDE frontend: Vite + React + TypeScript strict, coordinating the domain crates through the generated lilybridge client",
   "license": "GPL-3.0-or-later",

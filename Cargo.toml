@@ -50,7 +50,7 @@ members = [
 [workspace.package]
 # The one product version. `cargo xtask release set-version` changes it and everything that
 # cannot inherit it; `cargo xtask release check` verifies them in CI.
-version = "0.0.0"
+version = "0.9.0-beta.1"
 edition = "2021"
 # MSRV. Equal to the pinned toolchain in `rust-toolchain.toml`; see `docs/DEPENDENCIES.md` for why
 # no margin is claimed and when the policy is revisited.
@@ -71,17 +71,17 @@ keywords = ["lilypond", "music", "engraving", "notation"]
 # `allow-wildcard-paths = false` requires — a path dependency with no version is a wildcard, and an
 # unbounded requirement is exactly what that rule refuses. Every consumer writes `dep.workspace =
 # true` and adds only its features.
-lilycore = { path = "crates/lilycore", version = "0.0.0" }
-lilytool = { path = "crates/lilytool", version = "0.0.0" }
-lilyfixtures = { path = "crates/lilyfixtures", version = "0.0.0" }
-lilyproject = { path = "crates/lilyproject", version = "0.0.0" }
-lilybuild = { path = "crates/lilybuild", version = "0.0.0" }
-lilyparse = { path = "crates/lilyparse", version = "0.0.0" }
-lilyplay = { path = "crates/lilyplay", version = "0.0.0" }
-lilyls = { path = "crates/lilyls", version = "0.0.0" }
-lilybridge = { path = "crates/lilybridge", version = "0.0.0" }
-groblens = { path = "crates/groblens", version = "0.0.0" }
-grobtrace = { path = "crates/grobtrace", version = "0.0.0" }
+lilycore = { path = "crates/lilycore", version = "0.9.0-beta.1" }
+lilytool = { path = "crates/lilytool", version = "0.9.0-beta.1" }
+lilyfixtures = { path = "crates/lilyfixtures", version = "0.9.0-beta.1" }
+lilyproject = { path = "crates/lilyproject", version = "0.9.0-beta.1" }
+lilybuild = { path = "crates/lilybuild", version = "0.9.0-beta.1" }
+lilyparse = { path = "crates/lilyparse", version = "0.9.0-beta.1" }
+lilyplay = { path = "crates/lilyplay", version = "0.9.0-beta.1" }
+lilyls = { path = "crates/lilyls", version = "0.9.0-beta.1" }
+lilybridge = { path = "crates/lilybridge", version = "0.9.0-beta.1" }
+groblens = { path = "crates/groblens", version = "0.9.0-beta.1" }
+grobtrace = { path = "crates/grobtrace", version = "0.9.0-beta.1" }
 
 # Error handling — `thiserror` in libraries, `anyhow` in binaries only (CONVENTIONS.md §1.2).
 thiserror = "2.0"
