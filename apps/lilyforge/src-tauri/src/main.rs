@@ -114,6 +114,12 @@ fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     )?;
     let revert = MenuItem::with_id(app, "editor.revert", "Revert", true, None::<&str>)?;
 
+    // Settings was reachable only through the Command Palette and ⌘/Ctrl+, — no menu named it on
+    // any platform, so a Windows user who did not already know the shortcut had no way in at all.
+    // macOS keeps it in the application menu, where its users look for it; everywhere else it goes
+    // in File, the convention for apps without an application menu.
+    let settings = MenuItem::with_id(app, "settings.open", "Settings…", true, Some("CmdOrCtrl+,"))?;
+
     let file_menu = Submenu::with_items(
         app,
         "File",
@@ -135,8 +141,16 @@ fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
             &PredefinedMenuItem::close_window(app, None)?,
         ],
     )?;
+    if !cfg!(target_os = "macos") {
+        // Ahead of Close Project, in its own group: `items` is New, sep, Open×3, sep, Save×4, sep.
+        file_menu.insert(&settings, 11)?;
+        file_menu.insert(&PredefinedMenuItem::separator(app)?, 12)?;
+    }
 
     let menu = Menu::default(app)?;
+    if cfg!(target_os = "macos") {
+        insert_settings_in_app_menu(app, &menu, &settings)?;
+    }
     let stock_file_position = menu.items()?.iter().position(|item| {
         item.as_submenu()
             .and_then(|submenu| submenu.text().ok())
@@ -155,6 +169,27 @@ fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
 
     append_help_items(app, &menu)?;
     Ok(menu)
+}
+
+/// Puts Settings in the macOS application menu, right after About and its separator, the place
+/// every Mac app keeps it. Falls back to the end of that menu if it is shorter than expected.
+fn insert_settings_in_app_menu(
+    app: &tauri::AppHandle,
+    menu: &Menu<tauri::Wry>,
+    settings: &MenuItem<tauri::Wry>,
+) -> tauri::Result<()> {
+    let Some(app_menu) = menu
+        .items()?
+        .into_iter()
+        .find_map(|item| item.as_submenu().cloned())
+    else {
+        menu.insert(&Submenu::with_items(app, "Settings", true, &[settings])?, 0)?;
+        return Ok(());
+    };
+    let position = app_menu.items()?.len().min(2);
+    app_menu.insert(settings, position)?;
+    app_menu.insert(&PredefinedMenuItem::separator(app)?, position + 1)?;
+    Ok(())
 }
 
 /// Check for Updates and the two support actions, in the platform's own Help menu when it builds
