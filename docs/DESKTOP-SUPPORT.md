@@ -51,8 +51,8 @@ reports have expired, so the source and executable hashes are not recorded here.
 ## Capability grants added after qualification
 
 The artifact actions widened the shipped application's native capability set, which the matrix above
-was qualified without. Recorded here rather than only in the manifest, because packaging signs,
-notarises and declares whatever is granted:
+was qualified without. Recorded here rather than only in the manifest, because the packaged
+application ships with whatever is granted:
 
 | Grant | Why | Exercised by |
 |---|---|---|

@@ -12,6 +12,10 @@ An issue leaves this list when a release fixes it. What LilyForge does not inten
 - **The packages are not signed with an Apple or Microsoft certificate**, so macOS and Windows warn
   before the first launch. [INSTALLATION.md](INSTALLATION.md) explains how to verify a download and
   open it. Updates are signed with LilyForge's own key and checked before they are installed.
+- **On macOS the first launch may only say that “LilyForge.app” can't be opened**, with no reason
+  given. The application is not notarised, and on macOS 15 Sequoia Control-click → Open no longer
+  gets past that. [INSTALLATION.md](INSTALLATION.md#macos-apple-silicon-macos-14-or-later) gives
+  the steps that do.
 - **macOS needs Apple silicon.** There is no package for Intel Macs.
 - **On Debian and Ubuntu a final release can look older than its beta.** Debian reads the `-` in
   `0.9.0-beta.1` as the start of a package revision, and therefore sorts it after `0.9.0`. If `apt`
