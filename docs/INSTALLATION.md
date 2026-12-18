@@ -30,11 +30,22 @@ one that was published.
 ## macOS (Apple silicon, macOS 14 or later)
 
 1. Open `LilyForge_<version>_aarch64.dmg` and drag LilyForge into Applications.
-2. Open LilyForge. macOS refuses, saying it cannot verify the developer.
+2. Open LilyForge from Applications. macOS refuses. Depending on the version and on how you opened
+   it, it either says that Apple could not verify LilyForge is free of malware, or only that
+   “LilyForge.app” can't be opened, with a single **OK** button. Both mean the same thing: the
+   application is not notarised by Apple. The file is not damaged.
 3. Open System Settings → Privacy & Security, scroll to the message about LilyForge, and choose
-   **Open Anyway**. Confirm once more.
+   **Open Anyway**. Enter your password and confirm once more.
 
 macOS remembers the choice; later launches and updates open normally.
+
+On macOS 15 Sequoia and later, Control-clicking the application and choosing **Open** no longer
+gets past the warning: only **Open Anyway** in Privacy & Security does. If that button does not
+appear, remove the mark macOS puts on downloaded files, then open LilyForge again:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/LilyForge.app
+```
 
 ## Windows (x86-64, Windows 10 or later)
 
