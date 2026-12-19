@@ -1,8 +1,8 @@
 # New projects from an instrumentation
 
 **Project: New From Template…** in the Command Palette opens the new-project wizard, which starts a
-project in one of two ways; **Project: New From Instrumentation…** opens it on the second. **Template** offers the six small
-starting points LilyForge has always had. **Custom instrumentation** builds a complete score and
+project in one of two ways; **Project: New From Instrumentation…** opens it on the second. The first step, **Starting
+point**, offers six small templates, each with a drawing of its staves. **Custom instrumentation** builds a complete score and
 parts project from a description of your ensemble, and shows you every file before it writes one.
 
 ## Describing the ensemble
@@ -12,7 +12,7 @@ combo — or from nothing, and add instruments from the catalogue. Each row of *
 moved up or down among its neighbours. Tick rows at the same level and choose **Group selected** to
 put them under a bracket, a brace, a choir bracket or a square bracket; groups can contain groups.
 
-**Edit** opens an instrument's details:
+Choose an instrument to change its details:
 
 - **Players** — two flutes become *Flute 1* and *Flute 2*, each with its own music and part. Two
   players can share one staff, where LilyPond's `\partCombine` prints *a2* and *Solo* for you.

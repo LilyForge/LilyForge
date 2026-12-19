@@ -2,67 +2,161 @@
 
 /**
  * The new-project wizard: drives `lilyproject`'s real
- * `templates()`/`instantiate()` directly through the `project` bridge domain. The form fields are
- * exactly `TemplateVarsDto`'s fields — title, composer, instrument — no more, no fewer, so this
- * UI cannot silently support a template variable `lilyproject` does not.
+ * `templates()`/`instantiate()` directly through the `project` bridge domain. The template form's
+ * fields are exactly `TemplateVarsDto`'s fields — title, composer, instrument — no more, no fewer,
+ * so this UI cannot silently support a template variable `lilyproject` does not.
  *
- * The authoring tools extends it rather than replacing it: **Template** is the six-template form
- * above, unchanged; **Custom instrumentation** is `AdvancedWizard`, which generates a multi-file
- * score and parts project from an instrumentation specification.
+ * One window of one size, with the steps listed beside their content. The first step chooses the
+ * starting point; a template then needs only its project details, and **Custom instrumentation**
+ * continues through the three steps of `AdvancedWizard`, which generates a multi-file score and
+ * parts project from an instrumentation specification.
  */
 
-import { Dialog as AriaDialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
+import {
+  Button as AriaButton,
+  Dialog as AriaDialog,
+  Heading,
+  Modal,
+  ModalOverlay,
+  RadioButton,
+  RadioField,
+  RadioGroup,
+} from 'react-aria-components';
+import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useBridgeClient } from '../bridge/BridgeContext.js';
 import { pickProjectFolder } from '../bridge/dialog.js';
 import { requestOpenProject } from '../project/projectLifecycle.js';
-import { Button, Input, Select, Tabs } from '../design-system/primitives/index.js';
+import { Button, Input } from '../design-system/primitives/index.js';
 import { AdvancedWizard } from './AdvancedWizard.js';
+import { canCreateProject, destinationOf, useAdvancedWizardStore, type WizardStep } from './advancedWizardStore.js';
 import { useNewProjectWizardStore } from './newProjectWizardStore.js';
+import { TemplateThumbnail } from './TemplateThumbnail.js';
 import { log } from '../log.js';
 import { DialogCloseButton } from '../design-system/primitives/Dialog.js';
 import '../design-system/primitives/Dialog.css';
 import './NewProjectWizardDialog.css';
 
-export function NewProjectWizardDialog(): React.JSX.Element | null {
+type StepId = 'start' | 'project' | WizardStep;
+
+/** The starting-point choice that is not a template; no template can have this id. */
+const CUSTOM = ':custom';
+
+function StartStep(): React.JSX.Element {
   const { t } = useTranslation();
-  const client = useBridgeClient();
+  const { status, error, templates, selectedTemplateId, selectTemplate, mode, setMode } = useNewProjectWizardStore();
 
-  const isOpen = useNewProjectWizardStore((store) => store.isOpen);
-  const mode = useNewProjectWizardStore((store) => store.mode);
-  const setMode = useNewProjectWizardStore((store) => store.setMode);
-  const status = useNewProjectWizardStore((store) => store.status);
-  const error = useNewProjectWizardStore((store) => store.error);
-  const templates = useNewProjectWizardStore((store) => store.templates);
-  const selectedTemplateId = useNewProjectWizardStore((store) => store.selectedTemplateId);
-  const selectTemplate = useNewProjectWizardStore((store) => store.selectTemplate);
-  const parentDirectory = useNewProjectWizardStore((store) => store.parentDirectory);
-  const setParentDirectory = useNewProjectWizardStore((store) => store.setParentDirectory);
-  const projectName = useNewProjectWizardStore((store) => store.projectName);
-  const setProjectName = useNewProjectWizardStore((store) => store.setProjectName);
-  const title = useNewProjectWizardStore((store) => store.title);
-  const setTitle = useNewProjectWizardStore((store) => store.setTitle);
-  const composer = useNewProjectWizardStore((store) => store.composer);
-  const setComposer = useNewProjectWizardStore((store) => store.setComposer);
-  const instrument = useNewProjectWizardStore((store) => store.instrument);
-  const setInstrument = useNewProjectWizardStore((store) => store.setInstrument);
-  const close = useNewProjectWizardStore((store) => store.close);
-  const create = useNewProjectWizardStore((store) => store.create);
+  return (
+    <div className="lf-new-project-wizard__step">
+      <p className="lf-new-project-wizard__lede">{t('newProjectWizard.startHint')}</p>
+      {status === 'loading-templates' ? <p role="status">{t('newProjectWizard.loadingTemplates')}</p> : null}
+      {error ? <p role="alert" className="lf-new-project-wizard__error">{error}</p> : null}
+      <RadioGroup
+        aria-label={t('newProjectWizard.stepStart')}
+        className="lf-new-project-wizard__choices"
+        value={mode === 'custom' ? CUSTOM : selectedTemplateId}
+        onChange={(choice) => {
+          if (choice === CUSTOM) {
+            setMode('custom');
+          } else {
+            setMode('template');
+            selectTemplate(choice);
+          }
+        }}
+      >
+        {templates.map((template) => (
+          <RadioField key={template.id} value={template.id} className="lf-new-project-wizard__choice">
+            <RadioButton className="lf-new-project-wizard__choice-button">
+              <TemplateThumbnail templateId={template.id} />
+              <span className="lf-new-project-wizard__choice-text">
+                <span className="lf-new-project-wizard__choice-name">{template.name}</span>
+                <span className="lf-new-project-wizard__choice-description">{template.description}</span>
+              </span>
+            </RadioButton>
+          </RadioField>
+        ))}
+        <RadioField value={CUSTOM} className="lf-new-project-wizard__choice lf-new-project-wizard__choice--custom">
+          <RadioButton className="lf-new-project-wizard__choice-button">
+            <span className="lf-new-project-wizard__thumb lf-new-project-wizard__thumb--empty" aria-hidden="true">
+              <Plus size={16} strokeWidth={1.5} />
+            </span>
+            <span className="lf-new-project-wizard__choice-text">
+              <span className="lf-new-project-wizard__choice-name">{t('newProjectWizard.modeCustom')}</span>
+              <span className="lf-new-project-wizard__choice-description">{t('newProjectWizard.customHint')}</span>
+            </span>
+          </RadioButton>
+        </RadioField>
+      </RadioGroup>
+    </div>
+  );
+}
 
-  if (!isOpen) {
-    return null;
-  }
-
-  const selectedTemplate = templates.find((template) => template.id === selectedTemplateId);
+function ProjectStep(): React.JSX.Element {
+  const { t } = useTranslation();
+  const store = useNewProjectWizardStore();
 
   const handlePickFolder = async (): Promise<void> => {
     try {
       const path = await pickProjectFolder();
       if (path) {
-        setParentDirectory(path);
+        store.setParentDirectory(path);
       }
     } catch (pickError: unknown) {
       log.error('new-project-wizard', 'could not open the folder picker', pickError);
+    }
+  };
+
+  return (
+    <div className="lf-new-project-wizard__step">
+      <div className="lf-new-project-wizard__folder">
+        <Input label={t('newProjectWizard.parentDirectory')} value={store.parentDirectory} isReadOnly />
+        <Button onPress={() => { void handlePickFolder(); }}>{t('newProjectWizard.chooseFolder')}</Button>
+      </div>
+      <div className="lf-new-project-wizard__fields">
+        <Input label={t('newProjectWizard.projectName')} value={store.projectName} onChange={store.setProjectName} />
+        {store.selectedTemplateId === 'solo' ? (
+          <Input label={t('newProjectWizard.instrument')} value={store.instrument} onChange={store.setInstrument} />
+        ) : <span />}
+        <Input label={t('newProjectWizard.titleField')} value={store.title} onChange={store.setTitle} />
+        <Input label={t('newProjectWizard.composer')} value={store.composer} onChange={store.setComposer} />
+      </div>
+      {store.error ? <p role="alert" className="lf-new-project-wizard__error">{store.error}</p> : null}
+    </div>
+  );
+}
+
+export function NewProjectWizardDialog(): React.JSX.Element | null {
+  const isOpen = useNewProjectWizardStore((store) => store.isOpen);
+  return isOpen ? <OpenWizard /> : null;
+}
+
+function OpenWizard(): React.JSX.Element {
+  const { t } = useTranslation();
+  const client = useBridgeClient();
+  const wizard = useNewProjectWizardStore();
+  const advanced = useAdvancedWizardStore();
+  const { mode, started, setStarted, close } = wizard;
+  const isCustom = mode === 'custom';
+
+  const steps: { id: StepId; label: string }[] = [
+    { id: 'start', label: t('newProjectWizard.stepStart') },
+    ...(isCustom
+      ? [
+          { id: 'ensemble' as const, label: t('advancedWizard.stepEnsemble') },
+          { id: 'targets' as const, label: t('advancedWizard.stepTargets') },
+          { id: 'review' as const, label: t('advancedWizard.stepReview') },
+        ]
+      : [{ id: 'project' as const, label: t('newProjectWizard.stepProject') }]),
+  ];
+  const step: StepId = !started ? 'start' : isCustom ? advanced.step : 'project';
+  const position = steps.findIndex((candidate) => candidate.id === step);
+  const previous = steps[position - 1];
+  const next = steps[position + 1];
+
+  const goTo = (id: StepId): void => {
+    setStarted(id !== 'start');
+    if (id !== 'start' && id !== 'project') {
+      advanced.setStep(id);
     }
   };
 
@@ -70,8 +164,17 @@ export function NewProjectWizardDialog(): React.JSX.Element | null {
     if (!client) {
       return;
     }
+    if (isCustom) {
+      const root = await advanced.create(client);
+      if (root) {
+        close();
+        advanced.reset();
+        requestOpenProject(client, root);
+      }
+      return;
+    }
     try {
-      const into = await create(client);
+      const into = await wizard.create(client);
       requestOpenProject(client, into);
     } catch {
       // `error`/`status` already carry the failure for display; the dialog stays open so the
@@ -79,75 +182,16 @@ export function NewProjectWizardDialog(): React.JSX.Element | null {
     }
   };
 
-  const templateForm = (
-    <div className="lf-new-project-wizard__template">
-      {status === 'loading-templates' ? (
-        <p>{t('newProjectWizard.loadingTemplates')}</p>
-      ) : (
-        <>
-          <Select
-            label={t('newProjectWizard.template')}
-            items={templates.map((template) => ({ id: template.id, label: template.name }))}
-            value={selectedTemplateId ?? ''}
-            onChange={(key) => { selectTemplate(String(key)); }}
-          />
-          {selectedTemplate ? (
-            <p className="lf-new-project-wizard__description">
-              {selectedTemplate.description}
-            </p>
-          ) : null}
-
-          <div className="lf-new-project-wizard__folder">
-            <Input
-              label={t('newProjectWizard.parentDirectory')}
-              value={parentDirectory}
-              onChange={setParentDirectory}
-              isReadOnly
-            />
-            <Button onPress={() => { void handlePickFolder(); }}>
-              {t('newProjectWizard.chooseFolder')}
-            </Button>
-          </div>
-          <Input
-            label={t('newProjectWizard.projectName')}
-            value={projectName}
-            onChange={setProjectName}
-          />
-
-          <Input label={t('newProjectWizard.titleField')} value={title} onChange={setTitle} />
-          <Input label={t('newProjectWizard.composer')} value={composer} onChange={setComposer} />
-          {selectedTemplateId === 'solo' ? (
-            <Input
-              label={t('newProjectWizard.instrument')}
-              value={instrument}
-              onChange={setInstrument}
-            />
-          ) : null}
-
-          {error ? <p className="lf-new-project-wizard__error">{error}</p> : null}
-
-          <div className="lf-new-project-wizard__actions">
-            <Button variant="secondary" onPress={close}>
-              {t('newProjectWizard.cancel')}
-            </Button>
-            <Button
-              variant="primary"
-              onPress={() => { void handleCreate(); }}
-              isDisabled={
-                status === 'creating' ||
-                !client ||
-                !selectedTemplateId ||
-                !parentDirectory.trim() ||
-                !projectName.trim()
-              }
-            >
-              {status === 'creating' ? t('newProjectWizard.creating') : t('newProjectWizard.create')}
-            </Button>
-          </div>
-        </>
-      )}
-    </div>
-  );
+  const creating = isCustom ? advanced.creating : wizard.status === 'creating';
+  const canCreate = isCustom
+    ? Boolean(client) && canCreateProject(advanced)
+    : Boolean(client && wizard.selectedTemplateId && wizard.parentDirectory.trim() && wizard.projectName.trim()) && !creating;
+  const destination = isCustom
+    ? destinationOf(advanced.parentDirectory, advanced.folderName)
+    : destinationOf(wizard.parentDirectory, wizard.projectName);
+  const choice = isCustom
+    ? t('newProjectWizard.modeCustom')
+    : wizard.templates.find((template) => template.id === wizard.selectedTemplateId)?.name;
 
   return (
     <ModalOverlay
@@ -160,28 +204,60 @@ export function NewProjectWizardDialog(): React.JSX.Element | null {
         }
       }}
     >
-      <Modal
-        className={['lf-dialog__modal', mode === 'custom' ? 'lf-new-project-wizard__modal--custom' : null]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        <AriaDialog className="lf-dialog">
-          <div className="lf-dialog__header">
-            <Heading slot="title" className="lf-dialog__title">
+      <Modal className="lf-dialog__modal lf-new-project-wizard__modal">
+        <AriaDialog className="lf-new-project-wizard">
+          <div className="lf-new-project-wizard__header">
+            <Heading slot="title" className="lf-new-project-wizard__title">
               {t('newProjectWizard.title')}
             </Heading>
-            <DialogCloseButton onPress={() => { close(); }} />
+            <DialogCloseButton onPress={close} />
           </div>
-          <div className="lf-dialog__body lf-new-project-wizard">
-            <Tabs
-              aria-label={t('newProjectWizard.mode')}
-              selectedKey={mode}
-              onSelectionChange={(key) => { setMode(key === 'custom' ? 'custom' : 'template'); }}
-              items={[
-                { id: 'template', label: t('newProjectWizard.modeTemplate'), content: templateForm },
-                { id: 'custom', label: t('newProjectWizard.modeCustom'), content: <AdvancedWizard /> },
-              ]}
-            />
+
+          <div className="lf-new-project-wizard__body">
+            <nav className="lf-new-project-wizard__rail" aria-label={t('advancedWizard.steps')}>
+              <ol className="lf-new-project-wizard__steps">
+                {steps.map(({ id, label }, index) => (
+                  <li key={id}>
+                    <AriaButton
+                      className="lf-new-project-wizard__step-button"
+                      aria-current={id === step ? 'step' : undefined}
+                      isDisabled={id === 'project' && !wizard.selectedTemplateId}
+                      onPress={() => { goTo(id); }}
+                    >
+                      <span className="lf-new-project-wizard__step-number" aria-hidden="true">{index + 1}</span>
+                      {label}
+                    </AriaButton>
+                  </li>
+                ))}
+              </ol>
+              {started && choice ? <p className="lf-new-project-wizard__choice-made">{choice}</p> : null}
+            </nav>
+            {/* Keyed by step, so each one opens at its top. */}
+            <div key={step} className="lf-new-project-wizard__main">
+              {step === 'start' ? <StartStep /> : step === 'project' ? <ProjectStep /> : <AdvancedWizard />}
+            </div>
+          </div>
+
+          <div className="lf-new-project-wizard__footer">
+            <span className="lf-new-project-wizard__destination" title={destination ?? undefined}>
+              {started ? destination : null}
+            </span>
+            {previous ? (
+              <Button variant="ghost" onPress={() => { goTo(previous.id); }}>{t('newProjectWizard.back')}</Button>
+            ) : null}
+            {next ? (
+              <Button
+                variant="primary"
+                isDisabled={next.id === 'project' && !wizard.selectedTemplateId}
+                onPress={() => { goTo(next.id); }}
+              >
+                {t('newProjectWizard.next')}
+              </Button>
+            ) : (
+              <Button variant="primary" isDisabled={!canCreate} onPress={() => { void handleCreate(); }}>
+                {creating ? t('newProjectWizard.creating') : t('newProjectWizard.create')}
+              </Button>
+            )}
           </div>
         </AriaDialog>
       </Modal>

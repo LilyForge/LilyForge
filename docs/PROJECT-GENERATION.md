@@ -263,9 +263,9 @@ into the destination between staging and the rename.
 ### 7.1 The wizard
 
 **Project: New From Instrumentation…** in the Command Palette (or **Project: New From Template…**,
-tab **Custom instrumentation**):
+starting point **Custom instrumentation**):
 
-1. **Ensemble** — start from a preset or from nothing; add catalogue instruments; reorder rows
+1. **Ensemble** — start from a preset or from nothing; add catalogue instruments by name; reorder rows
    among their siblings; tick rows at the same level and **Group selected** (groups nest); edit an
    instrument's players, combination, role and divisi, transposition, staff type and its clefs,
    tuning, lines or lyrics, MIDI instrument and part; edit a group's name and delimiter, or ungroup

@@ -110,7 +110,7 @@ const PROJECT_COMMANDS: Command[] = [
     category: 'Project',
     isEnabled: () => Boolean(getCurrentBridgeClient()),
     ideOnlyReason:
-      'Opens the same wizard on its Custom instrumentation tab, driving the `lilyproject` generator '
+      'Opens the same wizard on its Custom instrumentation steps, driving the `lilyproject` generator '
       + '`lilyforge project generate <PATH> (--spec <FILE> | --preset <ID>)` runs headlessly'
       + ' — the GUI entry point, not a second '
       + 'implementation.',
@@ -120,6 +120,7 @@ const PROJECT_COMMANDS: Command[] = [
         const wizard = useNewProjectWizardStore.getState();
         void wizard.open(client);
         wizard.setMode('custom');
+        wizard.setStarted(true);
       }
     },
   },

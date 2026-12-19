@@ -39,7 +39,7 @@ database for, and the honest answer is that it cannot say what the contexts are.
 
 ## The new-project wizard
 
-**Project: New from Template** asks for a template, a parent directory, a project folder name, and
+**Project: New from Template** asks for a template, then for a location, a folder name, and
 the template's own variables — **Title**, **Composer**, and **Instrument** where the template uses
 it. The six templates are the same ones the CLI offers: solo instrument, piano, string quartet,
 SATB choir, lead sheet and orchestral score.

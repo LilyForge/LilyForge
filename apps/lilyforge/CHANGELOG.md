@@ -12,6 +12,9 @@ product's; [COMPATIBILITY.md](../../docs/COMPATIBILITY.md) says what a version m
 
 ### Changed
 
+- The new-project wizard keeps one size and lists its steps. Templates show the staves they write, and
+  a custom ensemble is drawn with its brackets and braces. A preset asks before replacing an
+  ensemble.
 - The message about a snippet file that cannot be read gives its path and the reason.
 
 ### Fixed

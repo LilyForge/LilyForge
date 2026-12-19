@@ -21,6 +21,8 @@ export type WizardMode = 'template' | 'custom';
 export interface NewProjectWizardState {
   isOpen: boolean;
   mode: WizardMode;
+  /** Whether the wizard is past its first step, the choice of a starting point. */
+  started: boolean;
   status: WizardStatus;
   error: string | null;
   templates: projectTemplatesResult.TemplateDto[];
@@ -34,6 +36,7 @@ export interface NewProjectWizardState {
   open: (client: BridgeClient) => Promise<void>;
   close: () => void;
   setMode: (mode: WizardMode) => void;
+  setStarted: (started: boolean) => void;
   selectTemplate: (id: string) => void;
   setParentDirectory: (path: string) => void;
   setProjectName: (name: string) => void;
@@ -53,6 +56,7 @@ function targetPath(parentDirectory: string, projectName: string): string {
 export const useNewProjectWizardStore = create<NewProjectWizardState>((set, get) => ({
   isOpen: false,
   mode: 'template',
+  started: false,
   status: 'idle',
   error: null,
   templates: [],
@@ -67,6 +71,7 @@ export const useNewProjectWizardStore = create<NewProjectWizardState>((set, get)
     set({
       isOpen: true,
       mode: 'template',
+      started: false,
       status: 'loading-templates',
       error: null,
       selectedTemplateId: null,
@@ -90,6 +95,7 @@ export const useNewProjectWizardStore = create<NewProjectWizardState>((set, get)
 
   close: () => { set({ isOpen: false }); },
   setMode: (mode) => { set({ mode }); },
+  setStarted: (started) => { set({ started }); },
   selectTemplate: (id) => { set({ selectedTemplateId: id }); },
   setParentDirectory: (parentDirectory) => { set({ parentDirectory }); },
   setProjectName: (projectName) => { set({ projectName }); },
