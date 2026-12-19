@@ -6,8 +6,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BridgeClientProvider } from '../bridge/BridgeClientProvider.js';
 import type { BridgeClient } from '../bridge/client.js';
-import { AdvancedWizard } from './AdvancedWizard.js';
 import { useAdvancedWizardStore, type Catalog, type Preview } from './advancedWizardStore.js';
+import { NewProjectWizardDialog } from './NewProjectWizardDialog.js';
 import { useNewProjectWizardStore } from './newProjectWizardStore.js';
 
 const requestOpenProject = vi.fn();
@@ -71,17 +71,17 @@ function client(previewAnswer: Preview = preview) {
 async function renderWizard(bridge: BridgeClient): Promise<void> {
   render(
     <BridgeClientProvider client={bridge}>
-      <AdvancedWizard />
+      <NewProjectWizardDialog />
     </BridgeClientProvider>,
   );
-  await screen.findByRole('tab', { name: 'Ensemble' });
+  await screen.findByRole('region', { name: 'Score order' });
 }
 
 beforeEach(() => {
   requestOpenProject.mockReset();
   useAdvancedWizardStore.setState({ catalog: null });
   useAdvancedWizardStore.getState().reset();
-  useNewProjectWizardStore.setState({ isOpen: true, mode: 'custom' });
+  useNewProjectWizardStore.setState({ isOpen: true, mode: 'custom', started: true, status: 'ready', error: null });
 });
 
 describe('AdvancedWizard', () => {
@@ -92,7 +92,7 @@ describe('AdvancedWizard', () => {
     act(() => { useAdvancedWizardStore.getState().startFrom(quartet); });
 
     const order = screen.getByRole('region', { name: 'Score order' });
-    expect(within(order).getAllByRole('checkbox').map((box) => box.closest('label')?.textContent)).toEqual([
+    expect(within(order).getAllByRole('checkbox').map((box) => box.getAttribute('aria-label'))).toEqual([
       'Violin I', 'Violin II', 'Viola', 'Cello',
     ]);
     expect(screen.getByRole('button', { name: 'Move Violin I up' })).toBeDisabled();
@@ -133,9 +133,9 @@ describe('AdvancedWizard', () => {
 
     const source = screen.getByRole('region', { name: 'Source' });
     expect(within(source).getByLabelText('Source of score.ly')).toHaveTextContent('\\score { }');
-    await user.click(screen.getByRole('button', { name: 'parts/viola.ly' }));
+    await user.click(screen.getByRole('button', { name: /^parts\/viola\.ly/ }));
     expect(within(source).getByLabelText('Source of parts/viola.ly')).toHaveTextContent('\\include "../music/viola.ily"');
-    expect(screen.getByText(/Viola ·/)).toBeInTheDocument();
+    expect(within(source).getByText('Viola')).toBeInTheDocument();
   });
 
   it('creates the project and opens it', async () => {
@@ -157,4 +157,66 @@ describe('AdvancedWizard', () => {
     expect(bridge.request).toHaveBeenCalledWith('project/generate', expect.objectContaining({ into: '/scores/quartet' }));
     expect(useNewProjectWizardStore.getState().isOpen).toBe(false);
   });
+
+  it('asks before a preset replaces an ensemble, and not before it fills an empty one', async () => {
+    const user = userEvent.setup();
+    await renderWizard(client().value);
+    const choosePreset = async (): Promise<void> => {
+      await user.click(screen.getByRole('button', { name: /Start from preset/ }));
+      await user.click(await screen.findByRole('option', { name: 'String quartet' }));
+    };
+
+    await choosePreset();
+    expect(useAdvancedWizardStore.getState().spec.instruments).toHaveLength(4);
+
+    act(() => { useAdvancedWizardStore.getState().edit((spec) => ({ ...spec, instruments: spec.instruments?.slice(0, 1), order: ['violin-1'] })); });
+    await choosePreset();
+    expect(useAdvancedWizardStore.getState().spec.instruments).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Replace' }));
+    expect(useAdvancedWizardStore.getState().spec.instruments).toHaveLength(4);
+  }, 30_000);
+
+  it('adds the instrument found by typing its name', async () => {
+    const user = userEvent.setup();
+    await renderWizard(client().value);
+    await user.type(screen.getByRole('combobox', { name: 'Add instrument' }), 'flu');
+    await user.click(await screen.findByRole('option', { name: /Flute/ }));
+    expect(useAdvancedWizardStore.getState().spec.instruments).toEqual([{ id: 'flute', name: 'Flute' }]);
+    expect(screen.getByRole('combobox', { name: 'Add instrument' })).toHaveValue('');
+  }, 30_000);
+});
+
+describe('NewProjectWizardDialog', () => {
+  it('goes from a template to its project details, and from custom instrumentation to the ensemble', async () => {
+    const user = userEvent.setup();
+    useNewProjectWizardStore.setState({
+      mode: 'template',
+      started: false,
+      templates: [
+        { id: 'solo', name: 'Solo instrument', description: 'One staff' },
+        { id: 'piano', name: 'Piano', description: 'Two staves' },
+      ],
+      selectedTemplateId: 'solo',
+      parentDirectory: '/scores',
+      projectName: '',
+    });
+    render(
+      <BridgeClientProvider client={client().value}>
+        <NewProjectWizardDialog />
+      </BridgeClientProvider>,
+    );
+
+    await user.click(screen.getByRole('radio', { name: /Piano/ }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.queryByRole('textbox', { name: 'Instrument' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create project' })).toBeDisabled();
+    await user.type(screen.getByRole('textbox', { name: 'Folder name' }), 'sonata');
+    expect(screen.getByText('/scores/sonata')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create project' })).toBeEnabled();
+
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await user.click(screen.getByRole('radio', { name: /Custom instrumentation/ }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByRole('region', { name: 'Score order' })).toBeInTheDocument();
+  }, 30_000);
 });

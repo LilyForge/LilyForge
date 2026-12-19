@@ -97,6 +97,21 @@ export function folderNameProblem(name: string): string | null {
   return null;
 }
 
+/** Whether the project as it stands can be written: the preview answers the latest edit, has no
+ * error, and the destination is usable. */
+export function canCreateProject(state: AdvancedWizardState): boolean {
+  const { preview } = state;
+  return Boolean(
+    preview?.project
+    && state.previewRevision === state.revision
+    && !preview.problems.some((problem) => problem.severity === 'error')
+    && destinationOf(state.parentDirectory, state.folderName)
+    && !folderNameProblem(state.folderName)
+    && !preview.destination
+    && !state.creating,
+  );
+}
+
 function empty(): Spec {
   return normalize({ 'spec-version': 1 });
 }

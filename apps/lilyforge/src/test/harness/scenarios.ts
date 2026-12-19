@@ -26,6 +26,7 @@ import {
   PLATFORM_CAPABILITY,
   SPACING,
 } from './debuggerFixture.js';
+import { INSTRUMENTATION_CATALOG, QUARTET_PREVIEW, TEMPLATES } from './wizardFixture.js';
 
 import type { BridgeClient } from '@lilyforge/lilybridge-client';
 
@@ -38,7 +39,8 @@ export type ScenarioId =
   | 'diagnostics'
   | 'instrumented'
   | 'playback'
-  | 'settings';
+  | 'settings'
+  | 'wizard';
 
 export interface Scenario {
   id: ScenarioId;
@@ -485,6 +487,21 @@ export const SCENARIOS: Readonly<Record<ScenarioId, Scenario>> = {
       await useSettingsStore.getState().load(client);
       const { useSettingsUiStore } = await import('../../stores/settingsUiStore.js');
       useSettingsUiStore.getState().open();
+    },
+  },
+  /** The new-project wizard as File > New Project opens it, over an empty workbench, answered with
+   * the real templates, instrument catalogue and string quartet preview (`wizardFixture.ts`). */
+  wizard: {
+    id: 'wizard',
+    handlers: {
+      ...BASE_HANDLERS,
+      'project/templates': TEMPLATES,
+      'project/instrumentation-catalog': INSTRUMENTATION_CATALOG,
+      'project/generate-preview': QUARTET_PREVIEW,
+    },
+    afterMount: async (client) => {
+      const { useNewProjectWizardStore } = await import('../../new-project-wizard/newProjectWizardStore.js');
+      await useNewProjectWizardStore.getState().open(client);
     },
   },
   dialogs: {

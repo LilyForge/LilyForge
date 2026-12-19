@@ -1,10 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
-.lf-new-project-wizard__modal--custom {
-  width: min(1100px, calc(100vw - 2 * var(--space-6)));
-}
-
-.lf-advanced-wizard,
 .lf-advanced-wizard__step,
 .lf-advanced-wizard__editor,
 .lf-advanced-wizard__validation {
@@ -14,52 +9,511 @@
   min-width: 0;
 }
 
-.lf-advanced-wizard h3,
-.lf-advanced-wizard h4 {
+.lf-advanced-wizard__step h3,
+.lf-advanced-wizard__step h4,
+.lf-advanced-wizard__editor h3,
+.lf-advanced-wizard__editor h4 {
   margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
-.lf-advanced-wizard__row {
+.lf-advanced-wizard__editor h4,
+.lf-advanced-wizard__step > h3 {
+  margin-top: var(--space-3);
+}
+
+.lf-advanced-wizard__editor h3 {
+  font-size: var(--font-size-lg);
+}
+
+.lf-advanced-wizard__step code,
+.lf-advanced-wizard__editor code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+/* Controls align at the top, so a field's own message lengthens its row without moving the fields
+   beside it. */
+.lf-advanced-wizard__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-3) var(--space-4);
+}
+
+.lf-advanced-wizard__grid.is-thirds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lf-advanced-wizard__grid .lf-checkbox {
+  align-self: end;
+  min-height: var(--control-height-md);
+}
+
+.lf-advanced-wizard__grid .lf-select__value,
+.lf-advanced-wizard__targets .lf-select__value,
+.lf-advanced-wizard__toolbar .lf-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lf-advanced-wizard__key {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.lf-advanced-wizard__hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.lf-advanced-wizard__error {
+  color: var(--color-danger-text);
+}
+
+/* What a field expects, gathered under the fields instead of between them. */
+.lf-advanced-wizard__help {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-panel);
+  font-size: var(--font-size-xs);
+}
+
+.lf-advanced-wizard__help dt {
+  color: var(--color-text-tertiary);
+}
+
+.lf-advanced-wizard__help dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* ---- ensemble -------------------------------------------------------------------------------- */
+
+/* The list and the details scroll apart, so a long score keeps the instrument being edited in
+   view. */
+.lf-advanced-wizard__ensemble {
+  height: 100%;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lf-advanced-wizard__toolbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.lf-advanced-wizard__preset .lf-field__label {
+  display: none;
+}
+
+.lf-advanced-wizard__add .lf-input {
+  flex: none;
+}
+
+.lf-advanced-wizard__replace {
+  flex: none;
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
 }
 
 .lf-advanced-wizard__columns {
-  display: grid;
-  grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
-  gap: var(--space-4);
+  flex: 1;
   min-height: 0;
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  gap: var(--space-5);
 }
 
-.lf-advanced-wizard__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: var(--space-2) var(--space-3);
-  align-items: end;
-}
-
-.lf-advanced-wizard__targets {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+.lf-advanced-wizard__order {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
 }
 
-.lf-advanced-wizard__fieldset {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-3);
+.lf-advanced-wizard__system {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-2);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-panel);
+}
+
+.lf-advanced-wizard__details {
+  min-height: 0;
+  overflow: auto;
+}
+
+.lf-advanced-wizard__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lf-advanced-wizard__score-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--control-height-lg);
+  padding-inline-end: var(--space-2);
   border-radius: var(--radius-md);
 }
 
-.lf-advanced-wizard__rows,
+.lf-advanced-wizard__score-row:hover {
+  background: var(--color-element-hover);
+}
+
+.lf-advanced-wizard__score-row.is-selected {
+  background: var(--color-element-selected);
+}
+
+.lf-advanced-wizard__score-item {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lf-advanced-wizard__score-row.is-group .lf-advanced-wizard__score-item {
+  color: var(--color-text-secondary);
+}
+
+.lf-advanced-wizard__score-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-advanced-wizard__score-meta {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* A row's actions take the place of its clef while the row is in use. They stay in the tab order
+   when hidden, and focus shows them. */
+.lf-advanced-wizard__row-actions {
+  position: absolute;
+  inset-inline-end: 1.75rem;
+  display: inline-flex;
+  opacity: 0;
+}
+
+.lf-advanced-wizard__score-check {
+  opacity: 0;
+}
+
+.lf-advanced-wizard__score-row:hover :is(.lf-advanced-wizard__row-actions, .lf-advanced-wizard__score-check),
+.lf-advanced-wizard__score-row:focus-within :is(.lf-advanced-wizard__row-actions, .lf-advanced-wizard__score-check),
+.is-grouping .lf-advanced-wizard__score-check {
+  opacity: 1;
+}
+
+.lf-advanced-wizard__score-row:hover .lf-advanced-wizard__score-meta,
+.lf-advanced-wizard__score-row:focus-within .lf-advanced-wizard__score-meta {
+  visibility: hidden;
+}
+
+.lf-advanced-wizard__score-row:hover .lf-advanced-wizard__score-item,
+.lf-advanced-wizard__score-row:focus-within .lf-advanced-wizard__score-item {
+  padding-inline-end: 5rem;
+}
+
+@media (hover: none) {
+  .lf-advanced-wizard__row-actions,
+  .lf-advanced-wizard__score-check {
+    opacity: 1;
+  }
+
+  .lf-advanced-wizard__score-meta {
+    display: none;
+  }
+
+  .lf-advanced-wizard__score-item {
+    padding-inline-end: 5rem;
+  }
+}
+
+/* The delimiter runs down the margin of the rows it joins, as at the left of a printed system. */
+.lf-advanced-wizard__members {
+  position: relative;
+  padding-inline-start: var(--space-4);
+}
+
+.lf-advanced-wizard__delimiter {
+  position: absolute;
+  inset-block: var(--space-1);
+  inset-inline-start: var(--space-1);
+  width: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.lf-advanced-wizard__delimiter.is-bracket,
+.lf-advanced-wizard__delimiter.is-choir {
+  border-inline-start: 3px solid;
+}
+
+.lf-advanced-wizard__delimiter.is-bracket::before,
+.lf-advanced-wizard__delimiter.is-bracket::after,
+.lf-advanced-wizard__delimiter.is-choir::before,
+.lf-advanced-wizard__delimiter.is-choir::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -3px;
+  width: var(--space-2);
+  height: var(--space-1);
+  border: 0 solid;
+}
+
+.lf-advanced-wizard__delimiter:is(.is-bracket, .is-choir)::before {
+  bottom: 100%;
+  border-bottom-width: 1.5px;
+  border-end-end-radius: 100%;
+}
+
+.lf-advanced-wizard__delimiter:is(.is-bracket, .is-choir)::after {
+  top: 100%;
+  border-top-width: 1.5px;
+  border-start-end-radius: 100%;
+}
+
+.lf-advanced-wizard__delimiter.is-square {
+  width: 6px;
+  border: 1px solid;
+  border-inline-end: 0;
+}
+
+.lf-advanced-wizard__delimiter svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lf-advanced-wizard__grouping {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.lf-advanced-wizard__grouping .lf-field {
+  flex: 1 0 10rem;
+}
+
+/* ---- targets --------------------------------------------------------------------------------- */
+
+.lf-advanced-wizard__targets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.lf-advanced-wizard__target {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-panel);
+}
+
+.lf-advanced-wizard__target .lf-select__trigger,
+.lf-advanced-wizard__target .lf-input {
+  background: var(--color-surface-content);
+}
+
+.lf-advanced-wizard__target-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lf-advanced-wizard__target [data-disabled='true'].lf-field {
+  opacity: 0.5;
+}
+
+.lf-advanced-wizard__paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.lf-advanced-wizard__page {
+  place-self: end center;
+  width: 24px;
+  height: 34px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1px;
+  background: var(--wizard-paper);
+}
+
+.lf-advanced-wizard__page.is-landscape {
+  width: 34px;
+  height: 24px;
+}
+
+/* ---- review ---------------------------------------------------------------------------------- */
+
+.lf-advanced-wizard__destination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+}
+
+.lf-advanced-wizard__destination > .lf-button {
+  /* Level with the inputs, below their labels. */
+  margin-top: calc(var(--font-size-xs) * var(--line-height-normal) + var(--space-1));
+}
+
+.lf-advanced-wizard__review {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.lf-advanced-wizard__review h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 1.25rem;
+}
+
+.lf-advanced-wizard__files,
+.lf-advanced-wizard__source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lf-advanced-wizard__tree,
+.lf-advanced-wizard__source pre {
+  height: 18rem;
+  margin: 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.lf-advanced-wizard__tree {
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--color-surface-panel);
+}
+
+.lf-advanced-wizard__directory,
+.lf-advanced-wizard__file {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+}
+
+.lf-advanced-wizard__directory {
+  color: var(--color-text-tertiary);
+}
+
+.lf-advanced-wizard__file {
+  gap: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lf-advanced-wizard__file.is-nested {
+  padding-inline-start: var(--space-5);
+}
+
+.lf-advanced-wizard__file[data-hovered='true'] {
+  background: var(--color-element-hover);
+  color: var(--color-text-primary);
+}
+
+.lf-advanced-wizard__file[aria-current='true'] {
+  background: var(--color-element-selected);
+  color: var(--color-text-primary);
+}
+
+.lf-advanced-wizard__file-name {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-advanced-wizard__file-role {
+  color: var(--color-text-tertiary);
+  font-family: var(--font-family-ui);
+}
+
+.lf-advanced-wizard__source pre {
+  padding: var(--space-3);
+  background: var(--color-surface-content);
+  color: var(--color-syntax-variable);
+  line-height: var(--line-height-relaxed);
+  white-space: pre;
+}
+
+.lf-advanced-wizard__source .is-string {
+  color: var(--color-syntax-string);
+}
+
+.lf-advanced-wizard__source .is-keyword {
+  color: var(--color-syntax-keyword);
+}
+
+.lf-advanced-wizard__source .is-comment {
+  color: var(--color-syntax-comment);
+}
+
+.lf-advanced-wizard__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .lf-advanced-wizard__problems,
-.lf-advanced-wizard__builds,
-.lf-advanced-wizard__targets-list {
+.lf-advanced-wizard__builds {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -68,66 +522,20 @@
   gap: var(--space-1);
 }
 
-.lf-advanced-wizard__score-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  border-radius: var(--radius-sm);
-}
-
-.lf-advanced-wizard__score-row.is-selected {
-  background: var(--color-element-selected);
-}
-
-.lf-advanced-wizard__row-actions {
-  margin-inline-start: auto;
-  display: inline-flex;
-}
-
-.lf-advanced-wizard__order,
-.lf-advanced-wizard__files {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  max-height: 28rem;
-  overflow: auto;
-}
-
-.lf-advanced-wizard__source pre {
-  margin: 0;
-  max-height: 28rem;
-  overflow: auto;
-  padding: var(--space-3);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-xs);
-  background: var(--color-surface-sunken);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  white-space: pre;
-}
-
 .lf-advanced-wizard__problems .is-error {
   color: var(--color-danger-text);
 }
 
-.lf-advanced-wizard code {
-  font-family: var(--font-family-mono);
-  font-size: 0.95em;
-}
+@media (max-width: 48rem) {
+  .lf-advanced-wizard__ensemble {
+    height: auto;
+  }
 
-.lf-advanced-wizard__hint {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-xs);
-}
-
-.lf-advanced-wizard__error {
-  margin: 0;
-  color: var(--color-danger-text);
-}
-
-.lf-advanced-wizard__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
+  .lf-advanced-wizard__toolbar,
+  .lf-advanced-wizard__columns,
+  .lf-advanced-wizard__targets,
+  .lf-advanced-wizard__review,
+  .lf-advanced-wizard__grid.is-thirds {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
