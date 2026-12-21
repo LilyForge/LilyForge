@@ -16,9 +16,10 @@ const MAX_CHUNK_GZIP_BYTES = 1_150_000;
 // measured 4,653,000 B and raised to 5,600,000 B when restoring Monaco's completion widget pushed the
 // measured total to 5,297,960 B: the suggest controller, the snippet controller it depends on, and
 // Monaco's codicon font, which no earlier import had bundled; and to 6,200,000 B when restoring the
-// editor contributions behind go-to-definition, hover, find and the rest measured 5,880,637 B.
+// editor contributions behind go-to-definition, hover, find and the rest measured 5,880,637 B; and
+// to 6,300,000 B when the new-project wizard's instrument search and radio cards measured 6,214,007 B.
 // `docs/PERFORMANCE.md` records each measurement; the per-chunk limits above did not move.
-const MAX_TOTAL_BYTES = 6_200_000;
+const MAX_TOTAL_BYTES = 6_300_000;
 
 /** The versions of DOMPurify in `source`, read from the `DOMPurify.version = "…"` each copy sets. */
 function sanitizerVersions(source) {
