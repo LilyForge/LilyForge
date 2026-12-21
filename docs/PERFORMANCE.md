@@ -165,7 +165,7 @@ stale request ownership; see `docs/RELIABILITY.md`.
 
 Stable mandatory gates are:
 
-- every JavaScript chunk ≤ 4,200,000 B raw and ≤ 1,150,000 B gzip; all assets ≤ 6,200,000 B
+- every JavaScript chunk ≤ 4,200,000 B raw and ≤ 1,150,000 B gzip; all assets ≤ 6,300,000 B
   (see *The total-asset budget, revisited* below);
 - generated 5,000-file project/index/search contract tests;
 - every parser/LSP Criterion target executes in one-iteration smoke mode in CI and its
@@ -227,6 +227,22 @@ its Cmd/Ctrl-click and document links together 14,967 B.
 `register.all.js` was rejected for the further ~470,000 B of features LilyForge has no use for (diff
 editor, colour picker, GPU rendering, sticky scroll and more). The new limit leaves 5.4% over the
 measured total; the per-chunk limits are unchanged.
+
+It was raised a third time, to 6,300,000 B, for the redesigned new-project wizard, the first part
+of the application to use React Aria's `ComboBox` and `RadioGroup`. Measured the same way, with
+`npm run perf:bundle`, on 2026-12-21:
+
+| Build | All assets (B) | Largest chunk raw / gzip (B) |
+|---|---:|---:|
+| `10a6653`, before | 6,140,954 | 2,185,179 / 558,954 |
+| the redesigned wizard | **6,214,007** | 2,185,179 / 558,956 |
+| the same, without the instrument search | 6,177,202 | 2,185,179 / 558,956 |
+| the same, without the search and the radio cards | 6,167,315 | 2,185,179 / 558,956 |
+
+Of the 73,053 B, the `ComboBox` that finds an instrument by typing its name costs 36,805 B and the
+radio cards of the starting point 9,887 B; the wizard's own stylesheet adds 21,396 B. A menu, which
+the application already bundles, would have kept the total under the old limit, at the price of the
+search. The new limit leaves 1.4% over the measured total; the per-chunk limits are unchanged.
 
 ## Reproduction
 
