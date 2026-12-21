@@ -141,7 +141,7 @@ directories = "6.0"
 ignore = "0.4"
 # Read-only git status for `lilyproject::vcs`, pure Rust with no `git`
 # binary required. See `docs/DEPENDENCIES.md` §3.12.
-gix = { version = "0.87", default-features = false }
+gix = { version = "0.90", default-features = false }
 
 # Command-line surfaces.
 clap = { version = "4.6", features = ["derive"] }
