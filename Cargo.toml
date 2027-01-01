@@ -233,7 +233,7 @@ tauri-build = { version = "2", default-features = false }
 # `docs/DEPENDENCIES.md`.
 tauri-plugin-dialog = "2"
 # Only for `webview_version`, which `tauri` does not re-export; the version `tauri` itself uses.
-wry = { version = "0.55", default-features = false }
+wry = { version = "0.58", default-features = false }
 # The signed, opt-in updater. Its signatures are checked against the public key in
 # `tauri.conf.json`; the private key never enters this repository.
 # Without the default `zip` feature: it only reads the legacy v1 update archives, which this
