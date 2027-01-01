@@ -27,7 +27,7 @@
     "@lilyforge/lilybridge-client": "file:../../packages/lilybridge-client",
     "@tauri-apps/api": "^2.11.1",
     "@tauri-apps/plugin-dialog": "^2.4.1",
-    "dockview-react": "^7.0.4",
+    "dockview-react": "^8.11.1",
     "dompurify": "^3.5.1",
     "fuzzysort": "4.0.0",
     "i18next": "^26.3.6",
