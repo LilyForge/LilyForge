@@ -51,7 +51,7 @@ jobs:
     env:
       LILYFORGE_E2E_RESULTS: ${{ github.workspace }}/target/e2e/windows
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: rustup show
@@ -62,7 +62,7 @@ jobs:
         with:
           frontend-placeholder: "false"
       - uses: ./.github/actions/lilypond
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.6.0"
           package-manager-cache: false
@@ -83,7 +83,7 @@ jobs:
         run: node e2e/scripts/write-environment-error.mjs
       - name: evidence
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-windows
           # Reports, logs and screenshots; not the application state each suite ran against.
@@ -103,7 +103,7 @@ jobs:
     env:
       LILYFORGE_E2E_RESULTS: ${{ github.workspace }}/target/e2e/linux
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: rustup show
@@ -116,7 +116,7 @@ jobs:
       - name: virtual display
         run: sudo apt-get install -y xvfb
       - uses: ./.github/actions/lilypond
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.6.0"
           package-manager-cache: false
@@ -137,7 +137,7 @@ jobs:
         run: node e2e/scripts/write-environment-error.mjs
       - name: evidence
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-linux
           # Reports, logs and screenshots; not the application state each suite ran against.

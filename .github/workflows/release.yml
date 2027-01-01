@@ -77,7 +77,7 @@ jobs:
             [ "$SIGN" = true ] || { echo "::error::a release is signed for the updater: tick sign"; exit 1; }
             [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::a release is built from main"; exit 1; }
           fi
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # The notes are reviewed with the code they describe. A test build may do without them.
@@ -91,7 +91,7 @@ jobs:
       - run: cargo xtask release check
       # `$TEST` is empty or one fixed flag.
       - run: cargo xtask release plan --version "$VERSION" --channel "$CHANNEL" $TEST
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: plan
           path: target/lilyforge-release/release-plan.json
@@ -112,7 +112,7 @@ jobs:
           - { os: macos, runner: macos-15 }
           - { os: windows, runner: windows-2025 }
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: rustup show
@@ -121,14 +121,14 @@ jobs:
         with:
           # The real bundle is built below; a placeholder would hide a broken frontend build.
           frontend-placeholder: "false"
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "25"
           package-manager-cache: false
       - name: npm ci
         working-directory: apps/lilyforge
         run: npm ci
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: plan
           path: target/lilyforge-release
@@ -146,7 +146,7 @@ jobs:
             "target/lilyforge-release/$VERSION/aarch64-apple-darwin/LilyForge.app.tar.gz" \
             -C target/dist/bundle/macos LilyForge.app
       - name: published files
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: built-${{ matrix.os }}
           path: |
@@ -156,7 +156,7 @@ jobs:
           retention-days: 3
       - name: debug symbols (kept by the maintainer, never published)
         if: ${{ !inputs.test }}
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: debug-symbols-${{ matrix.os }}
           path: target/lilyforge-release/${{ inputs.version }}/*/private/*.tar.gz
@@ -172,10 +172,10 @@ jobs:
     timeout-minutes: 20
     environment: release
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: built-*
           path: staging
@@ -188,7 +188,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: .github/scripts/sign-updates.sh staging signatures
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: signatures
           path: signatures
@@ -206,17 +206,17 @@ jobs:
       TEST: ${{ inputs.test && '--test' || '' }}
       VERSION: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: rustup show
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: built-*
           path: staging
           merge-multiple: true
       - if: ${{ inputs.sign }}
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: signatures
           path: staging
@@ -235,7 +235,7 @@ jobs:
       - name: update manifest
         if: ${{ inputs.sign }}
         run: cargo xtask release manifest --input staging --notes staging/RELEASE-NOTES.md --output staging/latest.json $TEST
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: staged
           path: staging
@@ -252,7 +252,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: staged
           path: staging
