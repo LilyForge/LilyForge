@@ -16,6 +16,6 @@
   },
   "devDependencies": {
     "json-schema-to-typescript": "^15.0.3",
-    "typescript": "^5.7.3"
+    "typescript": "^7.1.2"
   }
 }
