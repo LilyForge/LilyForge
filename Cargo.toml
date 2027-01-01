@@ -134,7 +134,7 @@ notify = "8.0"
 # Google Fonts' maintained `fontations`; chosen over `fontdb`, whose `ttf-parser` is unmaintained
 # (RUSTSEC-2026-0192). See `docs/DEPENDENCIES.md`.
 read-fonts = { version = "0.44", default-features = false, features = ["std"] }
-notify-debouncer-full = "0.7"
+notify-debouncer-full = "0.8"
 directories = "6.0"
 # `.gitignore`-aware directory walking for `lilyproject::scan`. See
 # `docs/DEPENDENCIES.md` §3.11.
